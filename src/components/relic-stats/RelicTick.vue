@@ -88,7 +88,7 @@ function onKey(e) {
       class="size-full object-contain p-0.5 transition"
       :class="{ 'opacity-45 grayscale': !ticked }"
     />
-    <span v-else class="grid size-full grid-cols-2 p-0.5 transition" :class="{ 'opacity-45 grayscale': !ticked }">
+    <span v-else class="grid size-4/5 grid-cols-2 grid-rows-2 transition" :class="{ 'opacity-45 grayscale': !ticked }">
       <img
         v-for="id in item.set.relics.slice(0, 4)"
         :key="id"
@@ -97,7 +97,7 @@ function onKey(e) {
         width="64"
         height="55"
         loading="lazy"
-        class="size-full object-contain"
+        class="size-full min-h-0 min-w-0 object-contain"
       />
     </span>
     <span
