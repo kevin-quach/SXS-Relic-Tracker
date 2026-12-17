@@ -17,7 +17,7 @@ export const routes = [
     path: '/stats',
     name: 'relic-stats',
     component: RelicStatsPage,
-    meta: { nav: 'Relic Stat Tracker', title: 'Relic Stat Tracker' },
+    meta: { nav: 'Relic Special Stat Tracker', title: 'Relic Special Stat Tracker' },
   },
   {
     path: '/stars',

@@ -20,8 +20,8 @@ const toolbarInView = useInView(toolbar);
   <main>
     <PageHeader
       eyebrow="Tracker"
-      title="Relic Stat Tracker"
-      intro="Tick the relics and set bonuses you own, and see what each stat adds up to."
+      title="Relic Special Stat Tracker"
+      intro="Tracks the special stats from relics and set bonuses: crit, accuracy, block, DMG boost, DMG RES and healing boost. Effect Hit Rate and Effect RES aren't tracked. Tick what you own to see what each stat adds up to."
     >
       <div ref="toolbar" class="mt-5 scroll-mt-4"><ToolBar /></div>
       <p class="mt-3 text-sm text-faint">

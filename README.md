@@ -1,7 +1,7 @@
 # Relic Tools
 
 A small site of relic trackers:
-- **Relic Stat Tracker:** a checklist for relic collections. Tick the relics and set bonuses you own, and the bar at the top shows the obtained, missing and total percentage of every stat.
+- **Relic Special Stat Tracker:** a checklist for relic collections that tracks special stats only: crit rate, crit DMG, crit RES, accuracy, block, block efficiency, DMG boost, DMG RES and healing boost. Effect Hit Rate and Effect RES are not tracked. Tick the relics and set bonuses you own, and the bar at the top shows the obtained, missing and total percentage of every stat.
 - **Relic Star Tracker:** a work-in-progress placeholder page.
 
 It builds to a static site, so it needs no server. Relic names, details and icons come from [Purrwikimania](https://www.purrwikimania.com/relics).
@@ -80,7 +80,7 @@ src/
 
   router.js          The pages, and the main navigation built from them
   pages/             One component per page
-    RelicStatsPage.vue   Relic Stat Tracker
+    RelicStatsPage.vue   Relic Special Stat Tracker
     RelicStarsPage.vue   Relic Star Tracker (WIP)
 
   components/        Vue components. They read the store and call its actions; no logic.
