@@ -122,7 +122,7 @@ Progress is one object (see `TrackerState` in `src/core/model.js`):
 | `x` | relic series left out of the totals (their switch is off) | series id |
 | `sb` | whether set bonuses count | |
 
-View settings (`editMode`, `exportOpen`) live in the store and are not saved. `hideDisabled` ("Hide disabled") and `hiddenRegions` (region banners whose relic series are hidden with the eye button) are per-browser preferences in localStorage (`hide-disabled-series`, `hidden-regions`), not part of progress or export codes.
+View settings (`editMode`, `exportOpen`) live in the store and are not saved. `hideDisabled` ("Hide disabled") and `hiddenRegions` (region banners whose relic series are hidden with the eye button) are per-browser preferences in localStorage (`hide-disabled-series`, `hidden-regions`), not part of progress or export codes. So are the stat totals card's condensed and hidden views (`totals-condensed`, `totals-hidden`), kept in `TotalsBar.vue`.
 
 It's saved in localStorage under the key `relic-tracker`.
 

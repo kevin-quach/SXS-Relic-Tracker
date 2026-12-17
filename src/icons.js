@@ -10,7 +10,11 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import {
   faArrowUp,
   faCheck,
+  faChevronDown,
   faChevronRight,
+  faChevronUp,
+  faCompress,
+  faExpand,
   faEye,
   faEyeSlash,
   faFileExport,
@@ -30,7 +34,11 @@ library.add(
   // UI
   faArrowUp,
   faCheck,
+  faChevronDown,
   faChevronRight,
+  faChevronUp,
+  faCompress,
+  faExpand,
   faEye,
   faEyeSlash,
   faFileExport,
