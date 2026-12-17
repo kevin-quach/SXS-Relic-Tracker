@@ -4,7 +4,22 @@ A small site of relic trackers:
 - **Relic Stat Tracker:** a checklist for relic collections. Tick the relics and set bonuses you own, and the bar at the top shows the obtained, missing and total percentage of every stat.
 - **Relic Star Tracker:** a work-in-progress placeholder page.
 
-Built with [Vite](https://vite.dev), [Vue 3](https://vuejs.org), [Vue Router](https://router.vuejs.org), [Pinia](https://pinia.vuejs.org), [Tailwind CSS v4](https://tailwindcss.com) and [Vitest](https://vitest.dev). It builds to a static site, so it needs no server.
+It builds to a static site, so it needs no server.
+
+## Stack
+
+| Part | What it does | Package |
+| --- | --- | --- |
+| [Vite](https://vite.dev) 8 | Dev server (`npm run dev`), production build (`npm run build`) and preview (`npm run preview`). Config in `vite.config.js`. | `vite`, `@vitejs/plugin-vue` |
+| [Vue 3](https://vuejs.org) | UI, as single-file components (`.vue`, `<script setup>`). | `vue` |
+| [Vue Router](https://router.vuejs.org) 5 | Pages and the main navigation (hash URLs, e.g. `/#/stars`). | `vue-router` |
+| [Pinia](https://pinia.vuejs.org) 4 | The tracker's state store (`src/stores/`). | `pinia` |
+| [Tailwind CSS](https://tailwindcss.com) v4 | Styling. Loaded through its Vite plugin; no `tailwind.config.js`, the theme lives in `src/css/app.css`. | `tailwindcss`, `@tailwindcss/vite` |
+| [Font Awesome](https://fontawesome.com) 7 (free, solid) | Icons, used as `<FaIcon icon="tree" />`. Only icons registered in `src/icons.js` are bundled. | `@fortawesome/fontawesome-svg-core`, `@fortawesome/free-solid-svg-icons`, `@fortawesome/vue-fontawesome` |
+| [Fontsource](https://fontsource.org) | Self-hosted fonts: Barlow (text), Spectral (headings), IBM Plex Mono (numbers). | `@fontsource/barlow`, `@fontsource/spectral`, `@fontsource/ibm-plex-mono` |
+| [Vitest](https://vitest.dev) 5 | Unit tests for the pure logic in `src/core/` (`npm test`). | `vitest` |
+
+Plain JavaScript (ES modules) with JSDoc comments; no TypeScript. Data lives in JSON files in `src/data/` and is bundled at build time.
 
 ---
 
