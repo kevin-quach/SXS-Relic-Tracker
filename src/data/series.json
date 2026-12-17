@@ -3,6 +3,9 @@
     "id": "syl",
     "name": "Sylvan Relics",
     "region": "verdantglade",
+    "pools": [
+      11
+    ],
     "color": "#38761d",
     "rows": [
       "m",
@@ -39,6 +42,10 @@
       "verdantglade",
       "cinder-ridge"
     ],
+    "pools": [
+      11,
+      21
+    ],
     "color": "linear-gradient(90deg,#38761d,#8a6500)",
     "rows": [
       "ms",
@@ -66,6 +73,9 @@
     "id": "mac",
     "name": "Machina Trove",
     "region": "cinder-ridge",
+    "pools": [
+      21
+    ],
     "color": "#8a6500",
     "rows": [
       "m",
@@ -100,6 +110,9 @@
     "id": "uki",
     "name": "Ukiyo Tales",
     "region": "aqualis",
+    "pools": [
+      31
+    ],
     "color": "#1155cc",
     "rows": [
       "m",
@@ -117,11 +130,10 @@
         "cr": 2,
         "cs": 1,
         "ac": 1,
-        "bl": 1,
-        "db": 1
+        "bl": 1
       },
       "la": {
-        "db": 2,
+        "db": 3,
         "dr": 2
       }
     }
@@ -132,6 +144,10 @@
     "region": [
       "aqualis",
       "loong-haven"
+    ],
+    "pools": [
+      31,
+      41
     ],
     "note": "Shared with Celestial Crafts",
     "color": "linear-gradient(90deg,#1155cc,#38761d)",
@@ -161,6 +177,9 @@
     "id": "cel",
     "name": "Celestial Crafts",
     "region": "loong-haven",
+    "pools": [
+      41
+    ],
     "color": "#38761d",
     "rows": [
       "m",
@@ -201,6 +220,9 @@
     "id": "eth",
     "name": "Ethereal Oracle",
     "region": "loong-haven",
+    "pools": [
+      42
+    ],
     "color": "#38761d",
     "rows": [
       "m",
@@ -244,10 +266,10 @@
       "l3": {
         "cs": 2,
         "bl": 2,
-        "db": 2
+        "db": 1
       },
       "la": {
-        "db": 2,
+        "db": 3,
         "dr": 2
       }
     }
@@ -255,7 +277,10 @@
   {
     "id": "aur",
     "name": "Aurora Pact",
-    "region": "aethryis",
+    "region": "aethyris",
+    "pools": [
+      51
+    ],
     "color": "#0b5394",
     "rows": [
       "m",
@@ -307,7 +332,10 @@
   {
     "id": "sta",
     "name": "Starfall Covenant",
-    "region": "aethryis",
+    "region": "aethyris",
+    "pools": [
+      52
+    ],
     "color": "#0b5394",
     "rows": [
       "m",
@@ -360,7 +388,10 @@
   {
     "id": "azu",
     "name": "Azure Tenet",
-    "region": "aethryis",
+    "region": "aethyris",
+    "pools": [
+      53
+    ],
     "color": "#0b5394",
     "rows": [
       "m",
@@ -391,7 +422,7 @@
       },
       "ma": {
         "db": 3,
-        "dr": 1
+        "dr": 2
       },
       "l": {
         "cr": 1,
@@ -415,6 +446,9 @@
     "id": "joc",
     "name": "Jocular Feast",
     "region": "harpadia",
+    "pools": [
+      61
+    ],
     "color": "#674ea7",
     "rows": [
       "m",
@@ -469,6 +503,9 @@
     "id": "abs",
     "name": "Absurdist Farce",
     "region": "harpadia",
+    "pools": [
+      62
+    ],
     "color": "#674ea7",
     "rows": [
       "m",
@@ -524,6 +561,9 @@
     "id": "h3",
     "name": "Wonderland Reverie",
     "region": "harpadia",
+    "pools": [
+      63
+    ],
     "color": "#674ea7",
     "rows": [
       "m",
@@ -546,16 +586,16 @@
         "dr": 1
       },
       "ms": {
-        "cr": 2,
-        "cs": 1,
-        "ac": 1
+        "cr": 1,
+        "cs": 2,
+        "ac": 2
       },
       "m3": {
         "db": 1,
-        "dr": 3
+        "dr": 4
       },
       "ma": {
-        "db": 3,
+        "db": 4,
         "dr": 1
       },
       "l": {

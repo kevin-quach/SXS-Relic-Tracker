@@ -3,6 +3,6 @@
   { "id": "cinder-ridge", "name": "Cinder Ridge", "icon": "mountain", "color": "#8a6500" },
   { "id": "aqualis", "name": "Aqualis", "icon": "water", "color": "#1155cc" },
   { "id": "loong-haven", "name": "Loong Haven", "icon": "dragon", "color": "#38761d" },
-  { "id": "aethryis", "name": "Aethryis", "icon": "circle-half-stroke", "color": "#0b5394" },
+  { "id": "aethyris", "name": "Aethyris", "icon": "circle-half-stroke", "color": "#0b5394" },
   { "id": "harpadia", "name": "Harpadia", "icon": "masks-theater", "color": "#674ea7" }
 ]

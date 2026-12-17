@@ -1,9 +1,11 @@
 <script setup>
 import { computed } from 'vue';
 import TickBox from '../ui/TickBox.vue';
+import RelicTick from './RelicTick.vue';
 import NumberInput from '../ui/NumberInput.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { MAX_COUNT, cellKey } from '../../core/model.js';
+import { boxItem } from '../../data/index.js';
 
 const props = defineProps({
   series: { type: Object, required: true },
@@ -14,7 +16,15 @@ const store = useTrackerStore();
 
 const id = computed(() => cellKey(props.series.id, props.rowType.key, props.stat.key));
 const n = computed(() => store.count(props.series.id, props.rowType.key, props.stat.key));
-const tickLabel = (j) => `${props.series.name}, ${props.rowType.fullName}, ${props.stat.label} ${j + 1} of ${n.value}`;
+// The relic or set behind each box (null for a box with none, e.g. one added in edit mode).
+const items = computed(() =>
+  Array.from({ length: n.value }, (_, j) => boxItem(store.data, props.series.id, props.rowType.key, props.stat.key, j)),
+);
+const tickLabel = (j) => {
+  const item = items.value[j];
+  const name = item ? `${item.relic?.name ?? item.set.name}, ` : '';
+  return `${name}${props.series.name}, ${props.rowType.fullName}, ${props.stat.label} ${j + 1} of ${n.value}`;
+};
 </script>
 
 <template>
@@ -33,13 +43,22 @@ const tickLabel = (j) => `${props.series.name}, ${props.rowType.fullName}, ${pro
       @commit="store.setCount(series.id, rowType.key, stat.key, $event)"
     />
     <template v-else>
-      <TickBox
-        v-for="j in n"
-        :key="j"
-        :model-value="store.isTicked(`${id}-${j - 1}`)"
-        :label="tickLabel(j - 1)"
-        @update:model-value="store.setTick(`${id}-${j - 1}`, $event)"
-      />
+      <template v-for="(item, j) in items" :key="j">
+        <RelicTick
+          v-if="item"
+          :item="item"
+          :row="rowType"
+          :model-value="store.isTicked(`${id}-${j}`)"
+          :label="tickLabel(j)"
+          @update:model-value="store.setTick(`${id}-${j}`, $event)"
+        />
+        <TickBox
+          v-else
+          :model-value="store.isTicked(`${id}-${j}`)"
+          :label="tickLabel(j)"
+          @update:model-value="store.setTick(`${id}-${j}`, $event)"
+        />
+      </template>
     </template>
   </div>
 </template>

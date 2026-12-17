@@ -6,6 +6,7 @@ import TotalsBar from '../components/relic-stats/TotalsBar.vue';
 import SeriesList from '../components/relic-stats/SeriesList.vue';
 import SettingsDrawer from '../components/relic-stats/SettingsDrawer.vue';
 import QuickToolbar from '../components/relic-stats/QuickToolbar.vue';
+import RelicTooltip from '../components/relic-stats/RelicTooltip.vue';
 import { ref } from 'vue';
 import { useInView } from '../composables/useInView.js';
 import { useTrackerStore } from '../stores/tracker.js';
@@ -24,7 +25,8 @@ const toolbarInView = useInView(toolbar);
     >
       <div ref="toolbar" class="mt-5 scroll-mt-4"><ToolBar /></div>
       <p class="mt-3 text-sm text-faint">
-        Select a row name to tick or clear the whole row. Switch off Count to leave a series out of the totals.
+        Select a relic to tick it, or a row name to tick or clear the whole row. Hover a relic for its details.
+        Switch off Count to leave a series out of the totals.
         <span role="status" class="text-muted">{{ store.saveStatus }}</span>
       </p>
       <ExportPanel v-if="store.exportOpen" id="export-panel" />
@@ -35,5 +37,6 @@ const toolbarInView = useInView(toolbar);
     </div>
     <SettingsDrawer />
     <QuickToolbar :show="!toolbarInView" :anchor="toolbar" />
+    <RelicTooltip />
   </main>
 </template>
