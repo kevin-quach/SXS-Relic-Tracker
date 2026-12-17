@@ -1,6 +1,6 @@
 <script setup>
 /**
- * The stat totals card, kept at the top while scrolling. It can be condensed (one line and a bar per stat)
+ * The stat totals card, kept at the top while scrolling: frosted glass (a see-through tint over a blur). It can be condensed (one line and a bar per stat)
  * or hidden (a slim bar with a Show button, not kept at the top). Both are per-browser view preferences.
  */
 import StatTotal from './StatTotal.vue';
@@ -29,8 +29,9 @@ const control =
     </div>
   </div>
 
-  <div v-else class="sticky top-0 z-10 bg-ground/85 py-2 backdrop-blur-md">
-    <section aria-label="Stat totals" class="card flex gap-2 pr-2 pl-4" :class="condensed ? 'py-2' : 'py-3'">
+  <!-- No background or blur on this wrapper: a backdrop-filter here would stop the card's own blur from seeing the page. -->
+  <div v-else class="sticky top-0 z-10 py-2">
+    <section aria-label="Stat totals" class="card flex gap-2 bg-frost! pr-2 pl-4 backdrop-blur-lg backdrop-saturate-150" :class="condensed ? 'py-2' : 'py-3'">
       <div
         class="grid min-w-0 flex-1 grid-cols-3 sm:grid-cols-5 lg:grid-cols-[repeat(var(--stat-count),minmax(0,1fr))]"
         :class="condensed ? 'gap-x-4 gap-y-2' : 'gap-x-4 gap-y-3'"

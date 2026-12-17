@@ -12,6 +12,8 @@
 
   /* Page structure */
   --color-ground: light-dark(#f2f1ec, #0e1226); /* page background */
+  /* Frosted glass over a blur: mutes what's behind so the text on it stays readable. */
+  --color-frost: light-dark(color-mix(in oklab, #fffefa 68%, transparent), color-mix(in oklab, #0e1226 72%, transparent));
   --color-surface: light-dark(#fffefa, #171c38); /* cards, header */
   --color-raised: light-dark(#f8f6ef, #1f2547); /* hover, insets */
   --color-line: light-dark(#ddd9cd, #2b3157); /* borders */
