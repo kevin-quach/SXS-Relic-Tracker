@@ -29,7 +29,7 @@ describe('export codes', () => {
   it('still load after a series is added', () => {
     const s = { ...defaultState(fixtureData()), on: { 'one-m-aa-1': 1, 'two-m-aa-0': 1 } };
     const code = encode(fixtureData(), s);
-    const newer = fixtureData([{ id: 'new', name: 'New', region: 'r', color: '#000', rows: ['m'], counts: { m: { bb: 3 } } }]);
+    const newer = fixtureData([{ id: 'new', name: 'New', region: 'r', rows: ['m'], counts: { m: { bb: 3 } } }]);
     expect(decode(code, newer)).toEqual({ state: s, skipped: [] });
   });
   it('skip only a series whose boxes changed', () => {

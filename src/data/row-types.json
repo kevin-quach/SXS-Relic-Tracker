@@ -56,5 +56,20 @@
     "fullName": "Legendary awakened",
     "kind": "set",
     "tone": "l2"
+  },
+  {
+    "key": "e",
+    "label": "Epic",
+    "fullName": "Epic",
+    "kind": "relic",
+    "tone": "e1",
+    "valueLabel": "Each epic relic"
+  },
+  {
+    "key": "e3",
+    "label": "3-star",
+    "fullName": "Epic 3-star",
+    "kind": "set",
+    "tone": "e2"
   }
 ]

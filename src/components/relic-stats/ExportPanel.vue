@@ -22,7 +22,9 @@ async function copy() {
 }
 
 function load() {
-  const res = store.importCode(input.value);
+  const res = store.importCode(input.value, () =>
+    window.confirm('Loading this code replaces your current ticks and stars. This can’t be undone. Continue?'),
+  );
   loadMsg.value = res.message;
   if (res.ok) input.value = '';
 }

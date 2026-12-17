@@ -6,6 +6,10 @@ A small site of relic trackers:
 
 It builds to a static site, so it needs no server. Relic names, details and icons come from [Purrwikimania](https://www.purrwikimania.com/relics).
 
+The game's terms (relic series, regions, sets, stars …) and how they map to the code are in the glossary in [CLAUDE.md](CLAUDE.md). A **relic series** is one gacha pool of relics, such as Sylvan Relics; the code calls it a "series".
+
+**Counting and hiding relic series:** each relic series card has a switch to leave it out of the totals, and each region banner has one that switches every relic series under it at once. **Hide disabled** in the toolbar hides the relic series that are switched off (and a region's banner when all of its are off); turn it off to bring them back.
+
 ## Stack
 
 | Part | What it does | Package |
@@ -15,7 +19,7 @@ It builds to a static site, so it needs no server. Relic names, details and icon
 | [Vue Router](https://router.vuejs.org) 5 | Pages and the main navigation (hash URLs, e.g. `/#/stars`). | `vue-router` |
 | [Pinia](https://pinia.vuejs.org) 4 | The tracker's state store (`src/stores/`). | `pinia` |
 | [Tailwind CSS](https://tailwindcss.com) v4 | Styling. Loaded through its Vite plugin; no `tailwind.config.js`, the theme lives in `src/css/app.css`. | `tailwindcss`, `@tailwindcss/vite` |
-| [Font Awesome](https://fontawesome.com) 7 (free, solid) | Icons, used as `<FaIcon icon="tree" />`. Only icons registered in `src/icons.js` are bundled. | `@fortawesome/fontawesome-svg-core`, `@fortawesome/free-solid-svg-icons`, `@fortawesome/vue-fontawesome` |
+| [Font Awesome](https://fontawesome.com) 7 (free, solid) | Icons, used as `<FaIcon icon="star" />`. Only icons registered in `src/icons.js` are bundled. | `@fortawesome/fontawesome-svg-core`, `@fortawesome/free-solid-svg-icons`, `@fortawesome/vue-fontawesome` |
 | [Fontsource](https://fontsource.org) | Self-hosted fonts: Barlow (text), Spectral (headings), IBM Plex Mono (numbers). | `@fontsource/barlow`, `@fontsource/spectral`, `@fontsource/ibm-plex-mono` |
 | [Vitest](https://vitest.dev) 5 | Unit tests for the pure logic in `src/core/` (`npm test`). | `vitest` |
 
@@ -63,7 +67,7 @@ src/
     stats.json         the stat columns, in display order
     row-types.json     the kinds of row (Mythic, Complete set, 3-star …), in display order
     defaults.json      what a new visitor starts with: settings + default % per relic and set bonus
-    regions.json       the regions (Verdantglade, Cinder Ridge …) with their heading icon and colour
+    regions.json       the regions (Verdantglade, Cinder Ridge …) with their banner colour and picture
     series.json        every relic series: name, region(s), game relic pools, colour, rows, box counts
     relics.json        GENERATED: the relic or set behind each box, with its details (don't edit)
     index.js           loads the JSON and builds lookups
@@ -71,7 +75,6 @@ src/
   core/            Pure logic: no Vue, no DOM, unit-tested.
     model.js           counts, values, tick keys, totals, which rows are visible
     state.js           turning state into JSON and back, dropping anything invalid
-    history.js         the undo stack
     format.js          percent formatting
     codec.js           export / import codes
     storage/           where progress is saved (localStorage today)
@@ -97,6 +100,7 @@ src/
   css/app.css      Tailwind import, design tokens (colours, fonts), small component styles
 public/
   relics/          relic icons, <relic id>.webp (downloaded by the import script)
+  backgrounds/     region banner pictures (named in regions.json)
 scripts/
   import-relics.mjs  syncs game data and icons with Purrwikimania (npm run import:relics)
 tests/             Vitest unit tests for core/ and the relic data
@@ -114,10 +118,10 @@ Progress is one object (see `TrackerState` in `src/core/model.js`):
 | `n` | edited box counts | `series-row-stat` |
 | `v` | edited stat values | `row-stat`, e.g. `m-cr`, `l3-db` |
 | `st` | star level of ticked relics: 1–5, 6 = awakened (0★ is left out) | same as `on` |
-| `x` | series left out of the totals | series id |
+| `x` | relic series left out of the totals (their switch is off) | series id |
 | `sb` | whether set bonuses count | |
 
-View settings (`editMode`, `missingOnly`, `exportOpen`) live in the store and are not saved.
+View settings (`editMode`, `exportOpen`) live in the store and are not saved. `hideDisabled` ("Hide disabled") is a per-browser preference in localStorage (`hide-disabled-series`), not part of progress or export codes.
 
 It's saved in localStorage under the key `relic-tracker`.
 
@@ -136,7 +140,7 @@ It's saved in localStorage under the key `relic-tracker`.
 3. If the page needs its own data or state, give it its own folder under `components/` and, if needed, its own store in `stores/`, following the relic-stats pattern.
 
 ### Add a relic series
-Usually nothing to do: when the wiki has a series that `series.json` doesn't, `npm run import:relics` adds it (id from its initials, region matched by name, colour from the region). If its region is new, add it to `regions.json` first (see below). Afterwards you can change its `id` (before anyone ticks it), `color` or `note`; the import keeps those.
+Usually nothing to do: when the wiki has a series that `series.json` doesn't, `npm run import:relics` adds it (id from its initials, region matched by name). If its region is new, add it to `regions.json` first (see below). Afterwards you can change its `id` (before anyone ticks it) or `note`; the import keeps those.
 
 An entry in `src/data/series.json` looks like this:
 
@@ -146,7 +150,6 @@ An entry in `src/data/series.json` looks like this:
   "name": "Frostfire Waltz",
   "region": "ignis",
   "pools": [71],
-  "color": "#a61c00",
   "rows": ["m", "ms", "m3", "ma", "l", "l3", "la"],
   "counts": {
     "m":  { "cr": 1, "db": 2 },
@@ -158,7 +161,6 @@ An entry in `src/data/series.json` looks like this:
 - `id`: short, lowercase letters and digits only, unique, and **never changed later** (saved ticks use it).
 - `region`: a region `id` from `regions.json`. For a series shared by two regions use a list, e.g. `["aqualis", "loong-haven"]`. Series that are next to each other in the file and share a region appear under one heading.
 - `note` (optional): a short line shown next to the name, e.g. `"Shared with Celestial Crafts"`.
-- `color`: the bar beside the series name; any CSS background, including a `linear-gradient(...)`.
 - `pools`: the game's relic pool id(s), which tie the series to the wiki (see `pools` in Purrwikimania's `relics.json`, e.g. `11` is Sylvan Relics). A shared set series lists both pools, e.g. `[11, 21]`, and holds only the sets made of relics from both.
 - `name`, `rows`, `counts`: **set by the import from the wiki**; don't edit them by hand. A series with one pool takes the pool's name; a shared series keeps its own.
 
@@ -183,7 +185,7 @@ Run it after a game update, and check what changed in its output:
 
 `npm test` fails if `series.json` or the default values drift from `relics.json`, so a hand edit gets caught; re-run the import to fix it.
 
-How a box is matched: a relic row (Mythic, Legendary) takes the relics of that quality from the series' pool whose effect is the box's stat (shared series have no relic rows). A set row takes the sets of that quality whose relics come from exactly the series' pools and whose bonus for that row (complete, 3-star, awakened) is the box's stat. Within a cell they're in game id order. Relics and sets with other stats (ATK, DEF, HP, SPD) are left out, which is why there's no legendary Complete set row. The maps from stat keys and row types to the game's names (`STAT_PROPS`, `ROWS`) are at the top of the script.
+How a box is matched: a relic row (Mythic, Legendary, Epic) takes the relics of that quality from the series' pool whose effect is the box's stat (shared series have no relic rows). A set row takes the sets of that quality whose relics come from exactly the series' pools and whose bonus for that row (complete, 3-star, awakened) is the box's stat. Within a cell they're in game id order. Relics and sets with other stats (ATK, DEF, HP, SPD) are left out, which is why there's no legendary Complete set row and epic sets only have a 3-star row. The maps from stat keys and row types to the game's names (`STAT_PROPS`, `ROWS`) are at the top of the script.
 
 ### Relic boxes, stars and the popover
 Each box shows the relic it stands for (on set rows, the set's four relics), greyed out until ticked. Hovering or focusing one opens a popover; on touch screens, tap the box. For a relic it shows the name, quality, element, effect, set and source, plus a **star picker** (0★–5★, AWK = awakened). Choosing a star ticks the relic. With a relic box focused, keys 0–6 set its stars too. For a set it shows its relics and all three bonuses, with the row's bonus highlighted.
@@ -196,10 +198,22 @@ A box with no relic bound, for example one added with Edit box counts, shows as 
 Edit `src/data/regions.json`:
 
 ```json
-{ "id": "new-region", "name": "New Region", "icon": "tree", "color": "#38761d" }
+{
+  "id": "aqualis",
+  "name": "Aqualis",
+  "color": "#2a1c68",
+  "background": "Moonlit_Shrine_of_Spirit_Flames.webp",
+  "backgroundPosition": "center 40%"
+}
 ```
 
-`icon` is a Font Awesome icon name (free, solid; browse at https://fontawesome.com/search?ic=free). If it isn't used anywhere yet, register it in `src/icons.js`: import it (`faTree` for `"tree"`) and add it to `library.add(...)`. An icon that isn't registered shows nothing, and the browser console says which name is missing.
+Each region gets a banner above its series: the region's name in white on its solid `color`, with the `background` picture fading into that colour from the right. Without a `background` the banner is just the colour.
+
+- `background` (optional): a file in `public/backgrounds/`. Use a `.webp` about 1600px wide (a few hundred KB at most): every file in `public/` is copied into the built site, so a large PNG there makes the download bigger.
+- `backgroundPosition` (optional): which part of the picture shows in the short, wide banner, as a CSS `object-position` (default `center`).
+- `color`: pick a dark tone from the picture's left side so the fade is seamless and the white name stays readable.
+
+A shared series' banner (e.g. "Aqualis + Loong Haven") blends the two colours and shows the first region's picture.
 
 ### Use an icon
 `<FaIcon icon="sliders" />` works in any component. Register new icons in `src/icons.js` as above. For an icon-only button with a hover tooltip, use `<IconButton icon="…" label="…" />` from `components/ui/`.
@@ -214,7 +228,6 @@ Everything a first-time visitor (or anyone without saved progress) starts with i
 {
   "setBonuses": true,          // count set bonuses in the totals
   "excludedSeries": [],        // series ids left out of the totals, e.g. ["vc", "ac"]
-  "missingOnly": false,        // start with "Missing only" on
   "editMode": false,           // start with "Edit counts" on
   "statValues": {               // % one box adds, per row type, per stat (set by the import)
     "m":  { "cr": 5, "cd": 7.5, … },
@@ -225,7 +238,7 @@ Everything a first-time visitor (or anyone without saved progress) starts with i
 
 (JSON has no comments; they are only here to explain.) `statValues` is overwritten by `npm run import:relics`, since the wiki's values are the reference; visitors can still change them in Settings. `null` means "no value", shown with a dashed outline. Rebuild (`npm run build`) after editing; `npm run dev` picks changes up straight away.
 
-Saved progress wins over the defaults: values a visitor typed in, their Count switches and their Set bonuses setting stay as they are. The new default values apply to every stat value they haven't edited.
+Saved progress wins over the defaults: values a visitor typed in, their relic series switches and their Set bonuses setting stay as they are. The new default values apply to every stat value they haven't edited.
 
 ### Add a stat column
 1. Add `{ "key": "xx", "label": "New stat" }` to `src/data/stats.json`. The key is two lowercase letters, never changed later.
@@ -243,7 +256,7 @@ Add to `src/data/row-types.json`:
 
 ### Add a feature
 1. **Logic:** write a pure function in `src/core/` and a test for it in `tests/`.
-2. **State:** if it changes saved data, add an action to `src/stores/tracker.js` that goes through `change(...)`, so undo and saving work automatically. If it is a view setting, add a `ref` to the store.
+2. **State:** if it changes saved data, add an action to `src/stores/tracker.js` that goes through `change(...)`, so saving works automatically. If it is a view setting, add a `ref` to the store.
 3. **UI:** add or extend a component in `src/components/relic-stats/` that calls the action. Reuse `ui/` pieces. Rarely used options belong in `SettingsDrawer.vue` rather than the toolbar. A toolbar action usually belongs in both `ToolBar.vue` (text button) and `QuickToolbar.vue` (icon button).
 
 Example: a "hide finished series" toggle would be a `hideDone` ref in the store, a check in `SeriesList.vue`'s `groups`, and a `BaseButton` with `:pressed` in `ToolBar.vue`.

@@ -1,7 +1,6 @@
 {
   "setBonuses": true,
   "excludedSeries": [],
-  "missingOnly": false,
   "editMode": false,
   "statValues": {
     "m": {
@@ -91,6 +90,28 @@
       "db": 0.5,
       "dr": 0.5,
       "hb": 0.5
+    },
+    "e": {
+      "cr": 2,
+      "cd": 3,
+      "cs": 2,
+      "ac": 2,
+      "bl": 2,
+      "be": 3,
+      "db": 1,
+      "dr": 1,
+      "hb": null
+    },
+    "e3": {
+      "cr": 0.6,
+      "cd": 1.2,
+      "cs": 0.6,
+      "ac": 0.6,
+      "bl": 0.6,
+      "be": null,
+      "db": 0.3,
+      "dr": 0.3,
+      "hb": 0.3
     }
   }
 }

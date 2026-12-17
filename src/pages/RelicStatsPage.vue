@@ -25,9 +25,8 @@ const toolbarInView = useInView(toolbar);
     >
       <div ref="toolbar" class="mt-5 scroll-mt-4"><ToolBar /></div>
       <p class="mt-3 text-sm text-faint">
-        Select a relic to tick it, or a row name to tick or clear the whole row. Hover a relic for its details and
-        to set its stars.
-        Switch off Count to leave a series out of the totals.
+        Select a relic or set to tick it. Hover a relic for its details and to set its stars.
+        Switch a relic series off to leave it out of the totals; a region banner's switch does a whole region.
         <span role="status" class="text-muted">{{ store.saveStatus }}</span>
       </p>
       <ExportPanel v-if="store.exportOpen" id="export-panel" />

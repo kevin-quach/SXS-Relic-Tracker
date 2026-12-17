@@ -12,8 +12,8 @@ describe('rowsOf', () => {
   });
   it('shows the right rows for shared, split and full series', () => {
     expect(rowsOf(data, data.seriesById.vc)).toEqual(['ms', 'm3', 'ma']);
-    expect(rowsOf(data, data.seriesById.syl)).toEqual(['m', 'l', 'l3', 'la']);
-    expect(rowsOf(data, data.seriesById.eth)).toEqual(['m', 'ms', 'm3', 'ma', 'l', 'l3', 'la']);
+    expect(rowsOf(data, data.seriesById.syl)).toEqual(['m', 'l', 'l3', 'la', 'e3']);
+    expect(rowsOf(data, data.seriesById.aur)).toEqual(['m', 'ms', 'm3', 'ma', 'l', 'l3', 'la', 'e', 'e3']);
   });
 });
 
@@ -82,13 +82,11 @@ describe('defaultState', () => {
 });
 
 describe('visibleRows', () => {
-  it('hides empty rows unless editing, and done rows with missing only', () => {
+  it('hides empty rows unless editing', () => {
     const s = defaultState(fx);
     s.n['one-ms-aa'] = 0;
     expect(visibleRows(fx, s, one)).toEqual(['m']);
     expect(visibleRows(fx, s, one, { editMode: true })).toEqual(['m', 'ms']);
-    s.on = { 'one-m-aa-0': 1, 'one-m-aa-1': 1, 'one-m-bb-0': 1 };
-    expect(visibleRows(fx, s, one, { missingOnly: true })).toEqual([]);
   });
   it('hides set bonus rows while set bonuses are off, even when editing', () => {
     const s = { ...defaultState(fx), sb: false };

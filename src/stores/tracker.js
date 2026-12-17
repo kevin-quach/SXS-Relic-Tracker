@@ -1,5 +1,5 @@
 /**
- * The one store for the tracker: saved state, view flags, undo and saving.
+ * The one store for the tracker: saved state, view flags and saving.
  * Calculations live in src/core; this file only wires them to Vue.
  */
 import { defineStore } from 'pinia';
@@ -14,16 +14,15 @@ import {
   rate as rateOf,
   starMultiplier,
   starOf,
-  tickKeys,
   toCount,
   toStar,
   toValue,
   valueKey,
   visibleRows,
 } from '../core/model.js';
-import { createHistory } from '../core/history.js';
 import { decode, encode } from '../core/codec.js';
 import { createStorage } from '../core/storage/index.js';
+import { usePersistentRef } from '../composables/usePersistentRef.js';
 
 export const useTrackerStore = defineStore('tracker', () => {
   // ── state ────────────────────────────────────────────────────────────
@@ -32,13 +31,12 @@ export const useTrackerStore = defineStore('tracker', () => {
 
   // View flags: not saved. Starting values come from defaults.json.
   const editMode = ref(!!data.defaults.editMode);
-  const missingOnly = ref(!!data.defaults.missingOnly && !data.defaults.editMode);
   const exportOpen = ref(false);
   const settingsOpen = ref(false);
+  // "Hide disabled": hides relic series that are switched off. A preference, remembered per browser.
+  const hideDisabled = usePersistentRef('hide-disabled-series', false);
 
   const saveStatus = ref('');
-  const history = createHistory(50);
-  const canUndo = ref(false);
   const storage = shallowRef(createStorage(data));
 
   // ── getters ──────────────────────────────────────────────────────────
@@ -58,7 +56,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   const isExcluded = (seriesId) => !!state.value.x[seriesId];
   const rowIncluded = (seriesId, row) => isIncluded(data, state.value, series(seriesId), row);
   const rowsToShow = (seriesId) =>
-    visibleRows(data, state.value, series(seriesId), { editMode: editMode.value, missingOnly: missingOnly.value });
+    visibleRows(data, state.value, series(seriesId), { editMode: editMode.value });
 
   // ── saving ───────────────────────────────────────────────────────────
   let saving = null;
@@ -83,12 +81,8 @@ export const useTrackerStore = defineStore('tracker', () => {
     return saving;
   }
 
-  /** Every change goes through here: snapshot for undo, apply, save. */
-  function change(fn, { undoable = true } = {}) {
-    if (undoable) {
-      history.push(state.value);
-      canUndo.value = history.size > 0;
-    }
+  /** Every change goes through here: apply, then save. */
+  function change(fn) {
     fn(state.value);
     return persist();
   }
@@ -121,21 +115,6 @@ export const useTrackerStore = defineStore('tracker', () => {
     });
   }
 
-  /** Ticks the whole row, or clears it if it was already fully ticked. */
-  function toggleRow(seriesId, row) {
-    const keys = tickKeys(data, state.value, series(seriesId), row);
-    const on = !keys.every((k) => state.value.on[k]);
-    change((s) =>
-      keys.forEach((k) => {
-        if (on) s.on[k] = 1;
-        else {
-          delete s.on[k];
-          delete s.st[k];
-        }
-      }),
-    );
-  }
-
   function setCount(seriesId, row, stat, raw) {
     const n = toCount(toValue(raw) ?? 0);
     change((s) => {
@@ -159,10 +138,21 @@ export const useTrackerStore = defineStore('tracker', () => {
   }
 
   function setSeriesCounted(seriesId, counted) {
+    setManyCounted([seriesId], counted);
+  }
+
+  /** Switches several relic series on or off at once, e.g. every series under a region banner. */
+  function setManyCounted(seriesIds, counted) {
     change((s) => {
-      if (counted) delete s.x[seriesId];
-      else s.x[seriesId] = 1;
+      for (const id of seriesIds) {
+        if (counted) delete s.x[id];
+        else s.x[id] = 1;
+      }
     });
+  }
+
+  function toggleHideDisabled() {
+    hideDisabled.value = !hideDisabled.value;
   }
 
   function toggleSetBonuses() {
@@ -177,47 +167,37 @@ export const useTrackerStore = defineStore('tracker', () => {
       s.on = {};
       s.st = {};
     });
-    saveStatus.value = 'Ticks cleared. Undo brings them back.';
+    saveStatus.value = 'Ticks cleared.';
   }
 
-  function undo() {
-    const prev = history.pop();
-    canUndo.value = history.size > 0;
-    if (!prev) return;
-    change((s) => Object.assign(s, prev), { undoable: false });
-  }
-
-  /** @returns {{ ok: boolean, message: string }} */
-  function importCode(text) {
+  /**
+   * Loads an export code, replacing the current progress. With progress to lose, `confirmReplace()` is asked
+   * first (once the code is known to be valid); returning false changes nothing.
+   * @returns {{ ok: boolean, message: string }}
+   */
+  function importCode(text, confirmReplace = () => true) {
     if (!String(text).trim()) return { ok: false, message: 'Paste a code first.' };
     const res = decode(text, data);
     if (!res) return { ok: false, message: 'That code is incomplete or not from this tracker. Nothing was changed.' };
+    if (hasTicks.value && !confirmReplace()) return { ok: false, message: 'Nothing was changed.' };
     change((s) => Object.assign(s, res.state));
     const n = Object.keys(res.state.on).length;
-    let message = `Loaded ${n} ${n === 1 ? 'tick' : 'ticks'}. Undo brings back what you had.`;
+    let message = `Loaded ${n} ${n === 1 ? 'tick' : 'ticks'}.`;
     if (res.skipped.length) message += ` These series have changed since the code was made, so their ticks were skipped: ${res.skipped.join(', ')}.`;
     return { ok: true, message };
   }
 
   function toggleEditMode() {
     editMode.value = !editMode.value;
-    if (editMode.value) missingOnly.value = false;
-  }
-
-  function toggleMissingOnly() {
-    missingOnly.value = !missingOnly.value;
-    if (missingOnly.value) editMode.value = false;
   }
 
   return {
     data,
     state,
     editMode,
-    missingOnly,
     exportOpen,
     settingsOpen,
     saveStatus,
-    canUndo,
     storage,
     totals,
     exportCode,
@@ -234,16 +214,16 @@ export const useTrackerStore = defineStore('tracker', () => {
     init,
     setTick,
     setStar,
-    toggleRow,
     setCount,
     setValue,
     resetValues,
     setSeriesCounted,
+    setManyCounted,
+    hideDisabled,
+    toggleHideDisabled,
     toggleSetBonuses,
     clearTicks,
-    undo,
     importCode,
     toggleEditMode,
-    toggleMissingOnly,
   };
 });

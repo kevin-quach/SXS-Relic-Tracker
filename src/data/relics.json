@@ -98,6 +98,28 @@
       "db": 0.5,
       "dr": 0.5,
       "hb": 0.5
+    },
+    "e": {
+      "cr": 2,
+      "cd": 3,
+      "cs": 2,
+      "ac": 2,
+      "bl": 2,
+      "be": 3,
+      "db": 1,
+      "dr": 1,
+      "hb": null
+    },
+    "e3": {
+      "cr": 0.6,
+      "cd": 1.2,
+      "cs": 0.6,
+      "ac": 0.6,
+      "bl": 0.6,
+      "be": null,
+      "db": 0.3,
+      "dr": 0.3,
+      "hb": 0.3
     }
   },
   "relics": {
@@ -1790,6 +1812,1046 @@
       "effect": "Block Rate +3%",
       "set": "Volcanic Fury",
       "from": "Cinder Ridge · Machina Trove"
+    },
+    "62001": {
+      "name": "Hawkeye Spyglass",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Mind's Eye",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62002": {
+      "name": "Daruma's Balance",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Mind's Eye",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62003": {
+      "name": "Thunderbolt Sigil",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Mind's Eye",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62004": {
+      "name": "Spiritforge Alloy",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Mind's Eye",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62005": {
+      "name": "Mystic Scarab",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Fleeting Memories",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62006": {
+      "name": "Glowshroom Cap",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Fleeting Memories",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62007": {
+      "name": "Dawn's Scroll",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Fleeting Memories",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62008": {
+      "name": "Prismwing",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Fleeting Memories",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62009": {
+      "name": "Thunderpulse Drum",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Dawning White",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62010": {
+      "name": "Jade Chime",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Dawning White",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62011": {
+      "name": "Rooster of Dawn",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Dawning White",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62012": {
+      "name": "Jade in Gold",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Dawning White",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62013": {
+      "name": "Gold Seeker",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Fractured Luminary",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62014": {
+      "name": "Warm Lantern",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Fractured Luminary",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62015": {
+      "name": "Thunderbolt Maul",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Fractured Luminary",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62016": {
+      "name": "Luminbomb",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Fractured Luminary",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62101": {
+      "name": "Exile's Shackles",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Unveiled Mystery",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62102": {
+      "name": "Cogwork Blocks",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Unveiled Mystery",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62103": {
+      "name": "Arcane Doll",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Unveiled Mystery",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62104": {
+      "name": "Spellblade Fetters",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Unveiled Mystery",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62105": {
+      "name": "Tome of Oddities",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Enigma",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62106": {
+      "name": "Soulwail Stone",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Enigma",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62107": {
+      "name": "Oni Mask",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Enigma",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62108": {
+      "name": "Moonlit Hat",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Enigma",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62109": {
+      "name": "White Lotus Ocarina",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Illusory Ascension",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62110": {
+      "name": "Spirit Ward Mask",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Illusory Ascension",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62111": {
+      "name": "Coiled Serpent",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Illusory Ascension",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62112": {
+      "name": "Shaman's Vessel",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Illusory Ascension",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62113": {
+      "name": "Crystal of Phantasma",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Nocturne's Cadence",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62114": {
+      "name": "Scorpion Tail Brooch",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Nocturne's Cadence",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62115": {
+      "name": "Spiderweb Eyepatch",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Nocturne's Cadence",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62116": {
+      "name": "Crown of Tendrils",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Nocturne's Cadence",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62201": {
+      "name": "Fox Hunter's Claw",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Predator or Prey",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62202": {
+      "name": "Windrunner's Sling",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Predator or Prey",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62203": {
+      "name": "Windwhisper's Flute",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Predator or Prey",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62204": {
+      "name": "Scout's Whistle",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Predator or Prey",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62205": {
+      "name": "Ritual Catalpa Bow",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Whirling Leaves",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62206": {
+      "name": "Gale Shuriken",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Whirling Leaves",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62207": {
+      "name": "Windwalker's Geta",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Whirling Leaves",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62208": {
+      "name": "Arrow Talisman",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Whirling Leaves",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62209": {
+      "name": "Windrend Shell",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Howling Gale",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62210": {
+      "name": "Mechanical Arrow",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Howling Gale",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62211": {
+      "name": "Megastinger",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental Mastery +18",
+      "set": "Howling Gale",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62212": {
+      "name": "Awakening Hammer",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental RES +18",
+      "set": "Howling Gale",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62213": {
+      "name": "Moon Pipa",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Endless Romance",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62214": {
+      "name": "Wind Whisk",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Endless Romance",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62215": {
+      "name": "Boshan Censer",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Endless Romance",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62216": {
+      "name": "Divine Banner",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Endless Romance",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62301": {
+      "name": "Memory Shell",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Golden Surge",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62302": {
+      "name": "Hexbane Urn",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Golden Surge",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62303": {
+      "name": "Tsukumogami Umbrella",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Golden Surge",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62304": {
+      "name": "Water Strider",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Golden Surge",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62305": {
+      "name": "Dunescale",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Dune Sail",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62306": {
+      "name": "Sand Ship Model",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Dune Sail",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62307": {
+      "name": "Shellhaven",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Dune Sail",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62308": {
+      "name": "Sage Jellyfish Helm",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Dune Sail",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62309": {
+      "name": "Lucky Dewdrop Vial",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Pristine Waters",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62310": {
+      "name": "Waterflow Veil",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Pristine Waters",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62311": {
+      "name": "Hunter's Requiem",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical Mastery +18",
+      "set": "Pristine Waters",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62312": {
+      "name": "Bubble Tube",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical RES +18",
+      "set": "Pristine Waters",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62313": {
+      "name": "Water Gourd",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Formless Waters",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62314": {
+      "name": "Floodtamer's Codex",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Formless Waters",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62315": {
+      "name": "Pisces Pendant",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Formless Waters",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62316": {
+      "name": "Tidebreaker Rule",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Formless Waters",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62401": {
+      "name": "Quake Pick",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Faint Ember Glow",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62402": {
+      "name": "Pyrecrown",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Faint Ember Glow",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62403": {
+      "name": "Ignic Loop",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Faint Ember Glow",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62404": {
+      "name": "Blade Saw",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Faint Ember Glow",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62405": {
+      "name": "Flame Dancer",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +25",
+      "set": "Fiery Heartbeat",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62406": {
+      "name": "Fire Serpent Belt",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +25",
+      "set": "Fiery Heartbeat",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62407": {
+      "name": "Spark Boomerang",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +127",
+      "set": "Fiery Heartbeat",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62408": {
+      "name": "Mirage Tinder Box",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +20",
+      "set": "Fiery Heartbeat",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62409": {
+      "name": "Flameman's Mask",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG Boost +1%",
+      "set": "Realm of Shiranui",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62410": {
+      "name": "Ghostfire Lantern",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG RES +1%",
+      "set": "Realm of Shiranui",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62411": {
+      "name": "Flame Crest Charm",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect Hit Rate +18",
+      "set": "Realm of Shiranui",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62412": {
+      "name": "Triad Flame",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect RES +18",
+      "set": "Realm of Shiranui",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62413": {
+      "name": "Scorched Tail Qin",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Eternal Flame",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62414": {
+      "name": "Ox Lantern",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Eternal Flame",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62415": {
+      "name": "Fire Spirit Flute",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Eternal Flame",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62416": {
+      "name": "Fire Beacon",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Eternal Flame",
+      "from": "Loong Haven · Celestial Crafts"
     },
     "71000": {
       "name": "Skyward Tower",
@@ -8550,6 +9612,3386 @@
       "effect": "SPD +7.5%",
       "set": "Forged Elegance",
       "from": "Aeperis · Hallowed Verses"
+    },
+    "73000": {
+      "name": "Copper Coin String",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Ephemeral Splendor",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73001": {
+      "name": "Lightweave Drum",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Ephemeral Splendor",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73002": {
+      "name": "Lucky Tiger Doll",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Ephemeral Splendor",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73003": {
+      "name": "Baguenaudier",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Ephemeral Splendor",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73004": {
+      "name": "Starstone Plate",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Blooming Light",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73005": {
+      "name": "Lion Key",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Blooming Light",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73006": {
+      "name": "Gleaming Mask",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Blooming Light",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73007": {
+      "name": "Celestial Pointer",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG Boost +1%",
+      "set": "Blooming Light",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73008": {
+      "name": "Radiant Rhythm",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Creator's Light",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73009": {
+      "name": "Stargazer Telescope",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Creator's Light",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73010": {
+      "name": "Solar Lens",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Creator's Light",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73011": {
+      "name": "Lumi Timepiece",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Creator's Light",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73012": {
+      "name": "Wheat Halo",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Shining Flow",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73013": {
+      "name": "Radiant Gear",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical Mastery +18",
+      "set": "Shining Flow",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73014": {
+      "name": "Lumiblade",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Shining Flow",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73015": {
+      "name": "Solemn Bell",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Shining Flow",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73016": {
+      "name": "Romantic Touch",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Echoed Pages",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73017": {
+      "name": "Laughter Lens",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Echoed Pages",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73018": {
+      "name": "Fragmented Time",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Echoed Pages",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73019": {
+      "name": "Bouncing Arrow",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental Mastery +18",
+      "set": "Echoed Pages",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73020": {
+      "name": "Triumphant Sword",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Lingering Echoes",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73021": {
+      "name": "Snowman Doll",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Lingering Echoes",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73022": {
+      "name": "Bullseye Shot",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Lingering Echoes",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73023": {
+      "name": "Pineapple Nest",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Lingering Echoes",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73024": {
+      "name": "Tic-Tac Board",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Unbidden Wonder",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73025": {
+      "name": "Box Dweller",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG RES +1%",
+      "set": "Unbidden Wonder",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73026": {
+      "name": "Lion's Might",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Unbidden Wonder",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73027": {
+      "name": "Gravity Axis",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Unbidden Wonder",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73028": {
+      "name": "Moonlit Token",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect RES +18",
+      "set": "Faithful Bliss",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73029": {
+      "name": "Bottled Hymn",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Faithful Bliss",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73030": {
+      "name": "Lightvine Arrow",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Faithful Bliss",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73031": {
+      "name": "Tangled Pouch",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Faithful Bliss",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73032": {
+      "name": "Radiant Choker",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Solar Boon",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73033": {
+      "name": "Solar Armlet",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Solar Boon",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73034": {
+      "name": "Portioned Ambrosia",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Solar Boon",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73035": {
+      "name": "Gilded Horn",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Solar Boon",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73036": {
+      "name": "Banquet Bell",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Radiant Epiphany",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73037": {
+      "name": "Hero's Ally",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Radiant Epiphany",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73038": {
+      "name": "Holy Pulpit",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental RES +18",
+      "set": "Radiant Epiphany",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73039": {
+      "name": "Flourishing Bloom",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Radiant Epiphany",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73040": {
+      "name": "Amberbound Insect",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Treasured Finds",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73041": {
+      "name": "Warding Gloves",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Treasured Finds",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73042": {
+      "name": "Crystalbug Specimen",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical Mastery +18",
+      "set": "Treasured Finds",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73043": {
+      "name": "Glimmer Lens",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Treasured Finds",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73044": {
+      "name": "Amber Earring",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Tranquil Charms",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73045": {
+      "name": "Goldenbough Bracelet",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Tranquil Charms",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73046": {
+      "name": "Dreamglow Lamp",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Tranquil Charms",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73047": {
+      "name": "Thunderflash Brooch",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Tranquil Charms",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73048": {
+      "name": "Fungal Fieldnotes",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Dawn Seeker",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73049": {
+      "name": "Timber Chimes",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Dawn Seeker",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73050": {
+      "name": "Solar Halo",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Dawn Seeker",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73051": {
+      "name": "Pocket Xylophone",
+      "quality": "Epic",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Dawn Seeker",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73200": {
+      "name": "Beast-Faced Knocker",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Nocturnal Hunt",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73201": {
+      "name": "Backscratcher",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Nocturnal Hunt",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73202": {
+      "name": "Darkwolf Fang",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Nocturnal Hunt",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73203": {
+      "name": "Shadowrap",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Nocturnal Hunt",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73204": {
+      "name": "Nocturnal Horn",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Dance in Shadows",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73205": {
+      "name": "Caged Lantern",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Dance in Shadows",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73206": {
+      "name": "Gloom Charm",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Dance in Shadows",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73207": {
+      "name": "Alchemist's Belt",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Dance in Shadows",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73208": {
+      "name": "Shadow Pauldrons",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG RES +1%",
+      "set": "Art of Shadows",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73209": {
+      "name": "Owl Statue",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Art of Shadows",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73210": {
+      "name": "Gloaming Umbrella",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Art of Shadows",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73211": {
+      "name": "Shadow Scroll",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Art of Shadows",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73212": {
+      "name": "Darkling Blades",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Midnight Silence",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73213": {
+      "name": "Owleye Goggles",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Midnight Silence",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73214": {
+      "name": "Nightshade Veil",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical RES +18",
+      "set": "Midnight Silence",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73215": {
+      "name": "Lunacide Potion",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Midnight Silence",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73216": {
+      "name": "Apple Dance",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Ordinary Wonders",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73217": {
+      "name": "Pointed Havoc",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Ordinary Wonders",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73218": {
+      "name": "Moment Catcher",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG Boost +1%",
+      "set": "Ordinary Wonders",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73219": {
+      "name": "Shattered Clock",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Ordinary Wonders",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73220": {
+      "name": "Mirth Scale",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Monstrous Bargain",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73221": {
+      "name": "Hollow Monster",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Monstrous Bargain",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73222": {
+      "name": "Brickbox",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Monstrous Bargain",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73223": {
+      "name": "Monster Energy",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Monstrous Bargain",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73224": {
+      "name": "Marlin Mixer",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Restless Ambition",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73225": {
+      "name": "Three-Peat",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Restless Ambition",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73226": {
+      "name": "Ebon Raven",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Restless Ambition",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73227": {
+      "name": "Infinite Canvas",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Restless Ambition",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73228": {
+      "name": "Umbral Flail",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Bitter Penance",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73229": {
+      "name": "Penance Knuckles",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical Mastery +18",
+      "set": "Bitter Penance",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73230": {
+      "name": "Drowned Anchor",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Bitter Penance",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73231": {
+      "name": "Sinner's Shackles",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Bitter Penance",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73232": {
+      "name": "Gloom Spike",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect Hit Rate +18",
+      "set": "Profound Path",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73233": {
+      "name": "Pinecone Chime",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Profound Path",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73234": {
+      "name": "Midnight Claw",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Profound Path",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73235": {
+      "name": "Cursed Iron Spike",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Profound Path",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73236": {
+      "name": "Woodland Spirit",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Inverted Enigma",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73237": {
+      "name": "Aegis Charm",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Inverted Enigma",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73238": {
+      "name": "Umbral Gaze",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Inverted Enigma",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73239": {
+      "name": "Oracle's Envoy",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental Mastery +18",
+      "set": "Inverted Enigma",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73240": {
+      "name": "Nightowl Talon",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Midnight Edge",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73241": {
+      "name": "Duskstone Ore",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Midnight Edge",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73242": {
+      "name": "Scorpion Stinger",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental RES +18",
+      "set": "Midnight Edge",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73243": {
+      "name": "Nightfall Twinblades",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Midnight Edge",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73244": {
+      "name": "Voidheart Crystal",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Buried Ages",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73245": {
+      "name": "Shadowshark Fossil",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Buried Ages",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73246": {
+      "name": "Duskfall Bell",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Buried Ages",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73247": {
+      "name": "Blackgold Gorget",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Buried Ages",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73248": {
+      "name": "Crystal Bouquet",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Outlaw Legacy",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73249": {
+      "name": "Nightscar Veil",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Outlaw Legacy",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73250": {
+      "name": "Darkcrystal Prosthetic",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Outlaw Legacy",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73251": {
+      "name": "Midnight Brick",
+      "quality": "Epic",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG RES +1%",
+      "set": "Outlaw Legacy",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73400": {
+      "name": "Folding Screen",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Reverie in the Clouds",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73401": {
+      "name": "Milewalker",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Reverie in the Clouds",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73402": {
+      "name": "Cerulean Plate",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Reverie in the Clouds",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73403": {
+      "name": "Auric Sachet",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Reverie in the Clouds",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73404": {
+      "name": "Windrite Pot",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Windborne Epic",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73405": {
+      "name": "Wind Whisperer",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Windborne Epic",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73406": {
+      "name": "Whistling Cicada",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Windborne Epic",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73407": {
+      "name": "Gale Talon",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Windborne Epic",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73408": {
+      "name": "Dawnwind Triangle",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Ballad of the Wind",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73409": {
+      "name": "Melodic Fragment",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Ballad of the Wind",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73410": {
+      "name": "Aerial Bait",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Ballad of the Wind",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73411": {
+      "name": "Honking Horn",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Ballad of the Wind",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73412": {
+      "name": "Aero Antler",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Breezy Lullaby",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73413": {
+      "name": "Windwhisper Harmonica",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect Hit Rate +18",
+      "set": "Breezy Lullaby",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73414": {
+      "name": "Windcutter",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Breezy Lullaby",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73415": {
+      "name": "Headwind Sail",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Breezy Lullaby",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73416": {
+      "name": "Ticktock Tweet",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical RES +18",
+      "set": "Curious Gazes",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73417": {
+      "name": "Rocking Racer",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Curious Gazes",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73418": {
+      "name": "Slide Escape",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Curious Gazes",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73419": {
+      "name": "Eyes on Me",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Curious Gazes",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73420": {
+      "name": "Remote Allure",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Sailborne Dreams",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73421": {
+      "name": "Melody Bricks",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Sailborne Dreams",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73422": {
+      "name": "Elephant Envoy",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Sailborne Dreams",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73423": {
+      "name": "Chirpy Holder",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Sailborne Dreams",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73424": {
+      "name": "Fingertip Whirl",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect Hit Rate +18",
+      "set": "Ordinary Physics",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73425": {
+      "name": "Helical Fall",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Ordinary Physics",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73426": {
+      "name": "Turtle Climber",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Ordinary Physics",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73427": {
+      "name": "Bear Tambourine",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Ordinary Physics",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73428": {
+      "name": "Windwhisper Panflute",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG Boost +1%",
+      "set": "Airy Delight",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73429": {
+      "name": "Mystic Leaf Hairpin",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Airy Delight",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73430": {
+      "name": "Zephyr Signet Ring",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Airy Delight",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73431": {
+      "name": "Whitebough Windcore",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Airy Delight",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73432": {
+      "name": "Swift Quill",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Zephyr Plume",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73433": {
+      "name": "Gale Idol",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Zephyr Plume",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73434": {
+      "name": "Winged Bladefist",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Zephyr Plume",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73435": {
+      "name": "Tempest Down",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Zephyr Plume",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73436": {
+      "name": "Woven Tapestry",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Vigil of Life",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73437": {
+      "name": "Bramble Wish",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Vigil of Life",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73438": {
+      "name": "Ivy Pendant",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG RES +1%",
+      "set": "Vigil of Life",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73439": {
+      "name": "Carved Acorn",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Vigil of Life",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73440": {
+      "name": "Wildwood Heart",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Sylvan Zephyr",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73441": {
+      "name": "Venomspider Husk",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Sylvan Zephyr",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73442": {
+      "name": "Jadeglow Butterfly",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Sylvan Zephyr",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73443": {
+      "name": "Windwhisper Bell",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Sylvan Zephyr",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73444": {
+      "name": "Wind Vane",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Windswept Nomad",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73445": {
+      "name": "Breezespirit Satchel",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Windswept Nomad",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73446": {
+      "name": "Windward Compass",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect RES +18",
+      "set": "Windswept Nomad",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73447": {
+      "name": "Windborne Doll",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Windswept Nomad",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73448": {
+      "name": "Gale Sigil",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Picnic Bliss",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73449": {
+      "name": "Jadefish",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Picnic Bliss",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73450": {
+      "name": "Airflow Stove",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Picnic Bliss",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73451": {
+      "name": "Canvas Windmill",
+      "quality": "Epic",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Picnic Bliss",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73600": {
+      "name": "Precious Waterwheel",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Time's Delight",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73601": {
+      "name": "Interwoven Chainmail",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Time's Delight",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73602": {
+      "name": "Water Rake",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Time's Delight",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73603": {
+      "name": "Glass Cup",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Time's Delight",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73604": {
+      "name": "Crystal Pot",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Rolling Waves",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73605": {
+      "name": "Seacaller Bell",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Rolling Waves",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73606": {
+      "name": "Dreamcatcher",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Rolling Waves",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73607": {
+      "name": "Eco Orb",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect RES +18",
+      "set": "Rolling Waves",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73608": {
+      "name": "Azure Quill",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Ocean's Favor",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73609": {
+      "name": "Glacial Cover",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Ocean's Favor",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73610": {
+      "name": "Frost Snow Globe",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental Mastery +18",
+      "set": "Ocean's Favor",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73611": {
+      "name": "Icy Perfume",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Ocean's Favor",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73612": {
+      "name": "Flowing River",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Rushing Tide",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73613": {
+      "name": "Glacier Chain",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Rushing Tide",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73614": {
+      "name": "Seafoam Net",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Rushing Tide",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73615": {
+      "name": "Golden Elixir",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Rushing Tide",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73616": {
+      "name": "Brain Teaser",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Sunken Thoughts",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73617": {
+      "name": "Wonder Wash",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Sunken Thoughts",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73618": {
+      "name": "Energy Valve",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental RES +18",
+      "set": "Sunken Thoughts",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73619": {
+      "name": "Night of Glass",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Sunken Thoughts",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73620": {
+      "name": "Fisher Rod",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Raindrop Refrain",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73621": {
+      "name": "Paint Injector",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Raindrop Refrain",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73622": {
+      "name": "Fish Chorus",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Raindrop Refrain",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73623": {
+      "name": "Rainy Frog",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect RES +18",
+      "set": "Raindrop Refrain",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73624": {
+      "name": "Pulsing Beat",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Invisible Flows",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73625": {
+      "name": "Giggling Stream",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Invisible Flows",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73626": {
+      "name": "Unbound Palette",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Invisible Flows",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73627": {
+      "name": "Hydro Hammer",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Invisible Flows",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73628": {
+      "name": "Winter's Dart",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Glacial Sorrow",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73629": {
+      "name": "Aqueous Mirror",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Glacial Sorrow",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73630": {
+      "name": "Droplet Pendant",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Glacial Sorrow",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73631": {
+      "name": "Surge Pitcher",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Glacial Sorrow",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73632": {
+      "name": "Crystal Star",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Nomadic Winds",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73633": {
+      "name": "Sourcewater Path",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Nomadic Winds",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73634": {
+      "name": "Rimebloom Branch",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Nomadic Winds",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73635": {
+      "name": "Aquatic Enigma",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Nomadic Winds",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73636": {
+      "name": "Sweet Ambrosia",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Expedition Overture",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73637": {
+      "name": "Permafrost Basin",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Expedition Overture",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73638": {
+      "name": "War Galley",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Expedition Overture",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73639": {
+      "name": "Carved Conch",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Expedition Overture",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73640": {
+      "name": "Tidehorn Flute",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Tidewrought Craft",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73641": {
+      "name": "Abyssal Reef",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Tidewrought Craft",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73642": {
+      "name": "Rippleclay Jar",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DMG Boost +1%",
+      "set": "Tidewrought Craft",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73643": {
+      "name": "Abyssal Pearls",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Effect Hit Rate +18",
+      "set": "Tidewrought Craft",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73644": {
+      "name": "Purewater Essence",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Artisan Marvel",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73645": {
+      "name": "Frozen Saltfish",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Artisan Marvel",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73646": {
+      "name": "Frostcrystal Bloom",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Artisan Marvel",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73647": {
+      "name": "Tidespirit Stone",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Artisan Marvel",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73648": {
+      "name": "Seaecho Flute",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Wellspring Renewal",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73649": {
+      "name": "Rippledance Scallop",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Wellspring Renewal",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73650": {
+      "name": "Crystal Doll",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Wellspring Renewal",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73651": {
+      "name": "Clearwater Purifier",
+      "quality": "Epic",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Wellspring Renewal",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73800": {
+      "name": "Gourd Flute",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Worldly Moment",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73801": {
+      "name": "Tiger-Head Hat",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Worldly Moment",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73802": {
+      "name": "Fire Rabbit",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Worldly Moment",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73803": {
+      "name": "Forsaken Sword",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Worldly Moment",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "73804": {
+      "name": "Undying Lamp",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Inferno of Heaven",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73805": {
+      "name": "Searing Flask",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Inferno of Heaven",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73806": {
+      "name": "Infernal Essence",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Inferno of Heaven",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73807": {
+      "name": "Lava Goggles",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Inferno of Heaven",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "73808": {
+      "name": "Ancient Brazier",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Turmoil's Blaze",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73809": {
+      "name": "Flamefang Stone",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Turmoil's Blaze",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73810": {
+      "name": "Flaming Armbands",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental RES +18",
+      "set": "Turmoil's Blaze",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73811": {
+      "name": "Field Stove",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Turmoil's Blaze",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "73812": {
+      "name": "Crystal Rooster",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Crimson Art",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73813": {
+      "name": "Lava Ointment",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Crimson Art",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73814": {
+      "name": "Crimson Resolve",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Crimson Art",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73815": {
+      "name": "Bloodeye Tablet",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Crimson Art",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "73816": {
+      "name": "Mood Signal",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical Mastery +18",
+      "set": "Ember of Feeling",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73817": {
+      "name": "Waning Candlestick",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Ember of Feeling",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73818": {
+      "name": "Stacking Logic",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Ember of Feeling",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73819": {
+      "name": "Fleeing Fuse",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Ember of Feeling",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "73820": {
+      "name": "Tire Avenger",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Withered Warmth",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73821": {
+      "name": "Waiting Fox",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Withered Warmth",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73822": {
+      "name": "Fiery Clamp",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Withered Warmth",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73823": {
+      "name": "Timeless Rose",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +5%",
+      "set": "Withered Warmth",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "73824": {
+      "name": "Cone Tantrum",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Glamour Parade",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73825": {
+      "name": "Clown Dilemma",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Glamour Parade",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73826": {
+      "name": "Rider Masque",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Glamour Parade",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73827": {
+      "name": "Crackling Octopus",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Glamour Parade",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "73828": {
+      "name": "Emberthorn Root",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Blazing Resolve",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73829": {
+      "name": "Purging Charm",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Blazing Resolve",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73830": {
+      "name": "Evernight Torch",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Blazing Resolve",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73831": {
+      "name": "Blazing Lion Fang",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Blazing Resolve",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "73832": {
+      "name": "Hellforge Anvil",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Forgemark",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73833": {
+      "name": "Blazing Fetters",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Forgemark",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73834": {
+      "name": "Corona Signet",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +5%",
+      "set": "Forgemark",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73835": {
+      "name": "Ember Crystal",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Forgemark",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "73836": {
+      "name": "Vital Spark",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Ash Rebirth",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73837": {
+      "name": "Iron Muzzle",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +5%",
+      "set": "Ash Rebirth",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73838": {
+      "name": "Runic Orb",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical RES +18",
+      "set": "Ash Rebirth",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73839": {
+      "name": "Shattered Ember",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Ash Rebirth",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "73840": {
+      "name": "Stonehide Shell",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Elemental Mastery +18",
+      "set": "Ember Prospector",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73841": {
+      "name": "Hearthside Cookware",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Ember Prospector",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73842": {
+      "name": "Firelight Helm",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +5%",
+      "set": "Ember Prospector",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73843": {
+      "name": "Crimson Lantern",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "Physical RES +18",
+      "set": "Ember Prospector",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "73844": {
+      "name": "Flamespirit Oven",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Ember Temper",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73845": {
+      "name": "Scorchstone Stove",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Ember Temper",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73846": {
+      "name": "Baking Hearth",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Ember Temper",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73847": {
+      "name": "Ironclaw Prosthetic",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Ember Temper",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "73848": {
+      "name": "Ember Ladle",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "ATK +23",
+      "set": "Ember Artistry",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73849": {
+      "name": "Sunhearth Furnace",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "DEF +23",
+      "set": "Ember Artistry",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73850": {
+      "name": "Flameborn Orb",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "SPD +18",
+      "set": "Ember Artistry",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "73851": {
+      "name": "Ember Puppet",
+      "quality": "Epic",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 80,
+        "unit": ""
+      },
+      "effect": "HP +115",
+      "set": "Ember Artistry",
+      "from": "Aeperis · Hallowed Verses"
     }
   },
   "sets": {
@@ -8978,6 +13420,131 @@
         }
       ]
     },
+    "60120": {
+      "name": "Fleeting Memories",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "62005",
+        "62006",
+        "62007",
+        "62008"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "60121": {
+      "name": "Nocturne's Cadence",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "62113",
+        "62114",
+        "62115",
+        "62116"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "60122": {
+      "name": "Predator or Prey",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "62201",
+        "62202",
+        "62203",
+        "62204"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "60123": {
+      "name": "Pristine Waters",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "62309",
+        "62310",
+        "62311",
+        "62312"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "60124": {
+      "name": "Fiery Heartbeat",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "62405",
+        "62406",
+        "62407",
+        "62408"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
     "60200": {
       "name": "Solar Embrace",
       "quality": "Legendary",
@@ -9100,6 +13667,131 @@
         {
           "label": "Awakened",
           "effect": "DMG RES +0.5%"
+        }
+      ]
+    },
+    "60220": {
+      "name": "Fractured Luminary",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "62013",
+        "62014",
+        "62015",
+        "62016"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "60221": {
+      "name": "Unveiled Mystery",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "62101",
+        "62102",
+        "62103",
+        "62104"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "60222": {
+      "name": "Howling Gale",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "62209",
+        "62210",
+        "62211",
+        "62212"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "60223": {
+      "name": "Dune Sail",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "62305",
+        "62306",
+        "62307",
+        "62308"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "60224": {
+      "name": "Faint Ember Glow",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "62401",
+        "62402",
+        "62403",
+        "62404"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
         }
       ]
     },
@@ -9228,6 +13920,131 @@
         }
       ]
     },
+    "60320": {
+      "name": "Mind's Eye",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "62001",
+        "62002",
+        "62003",
+        "62004"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "60321": {
+      "name": "Enigma",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "62105",
+        "62106",
+        "62107",
+        "62108"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "60322": {
+      "name": "Whirling Leaves",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "62205",
+        "62206",
+        "62207",
+        "62208"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "60323": {
+      "name": "Golden Surge",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "62301",
+        "62302",
+        "62303",
+        "62304"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "60324": {
+      "name": "Realm of Shiranui",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "62409",
+        "62410",
+        "62411",
+        "62412"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
     "60400": {
       "name": "Ethereal Path",
       "quality": "Legendary",
@@ -9350,6 +14167,131 @@
         {
           "label": "Awakened",
           "effect": "DMG Boost +0.5%"
+        }
+      ]
+    },
+    "60420": {
+      "name": "Dawning White",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "62009",
+        "62010",
+        "62011",
+        "62012"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "60421": {
+      "name": "Illusory Ascension",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "62109",
+        "62110",
+        "62111",
+        "62112"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "60422": {
+      "name": "Endless Romance",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "62213",
+        "62214",
+        "62215",
+        "62216"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "60423": {
+      "name": "Formless Waters",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "62313",
+        "62314",
+        "62315",
+        "62316"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "60424": {
+      "name": "Eternal Flame",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "62413",
+        "62414",
+        "62415",
+        "62416"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
         }
       ]
     },
@@ -12602,6 +17544,1631 @@
           "effect": "DMG Boost +0.5%"
         }
       ]
+    },
+    "68900": {
+      "name": "Ephemeral Splendor",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73000",
+        "73001",
+        "73002",
+        "73003"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68901": {
+      "name": "Nocturnal Hunt",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73200",
+        "73201",
+        "73202",
+        "73203"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68902": {
+      "name": "Reverie in the Clouds",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73400",
+        "73401",
+        "73402",
+        "73403"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68903": {
+      "name": "Time's Delight",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73600",
+        "73601",
+        "73602",
+        "73603"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68904": {
+      "name": "Worldly Moment",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73800",
+        "73801",
+        "73802",
+        "73803"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68905": {
+      "name": "Blooming Light",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73004",
+        "73005",
+        "73006",
+        "73007"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68906": {
+      "name": "Dance in Shadows",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73204",
+        "73205",
+        "73206",
+        "73207"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68907": {
+      "name": "Windborne Epic",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73404",
+        "73405",
+        "73406",
+        "73407"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68908": {
+      "name": "Rolling Waves",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73604",
+        "73605",
+        "73606",
+        "73607"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68909": {
+      "name": "Inferno of Heaven",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73804",
+        "73805",
+        "73806",
+        "73807"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68910": {
+      "name": "Creator's Light",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73008",
+        "73009",
+        "73010",
+        "73011"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68911": {
+      "name": "Art of Shadows",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73208",
+        "73209",
+        "73210",
+        "73211"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68912": {
+      "name": "Ballad of the Wind",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73408",
+        "73409",
+        "73410",
+        "73411"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68913": {
+      "name": "Ocean's Favor",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73608",
+        "73609",
+        "73610",
+        "73611"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68914": {
+      "name": "Turmoil's Blaze",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73808",
+        "73809",
+        "73810",
+        "73811"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68915": {
+      "name": "Shining Flow",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73012",
+        "73013",
+        "73014",
+        "73015"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68916": {
+      "name": "Midnight Silence",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73212",
+        "73213",
+        "73214",
+        "73215"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68917": {
+      "name": "Breezy Lullaby",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73412",
+        "73413",
+        "73414",
+        "73415"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68918": {
+      "name": "Rushing Tide",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73612",
+        "73613",
+        "73614",
+        "73615"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68919": {
+      "name": "Crimson Art",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73812",
+        "73813",
+        "73814",
+        "73815"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68920": {
+      "name": "Echoed Pages",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73016",
+        "73017",
+        "73018",
+        "73019"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68921": {
+      "name": "Ordinary Wonders",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73216",
+        "73217",
+        "73218",
+        "73219"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68922": {
+      "name": "Curious Gazes",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73416",
+        "73417",
+        "73418",
+        "73419"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68923": {
+      "name": "Sunken Thoughts",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73616",
+        "73617",
+        "73618",
+        "73619"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68924": {
+      "name": "Ember of Feeling",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73816",
+        "73817",
+        "73818",
+        "73819"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68925": {
+      "name": "Lingering Echoes",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73020",
+        "73021",
+        "73022",
+        "73023"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68926": {
+      "name": "Monstrous Bargain",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73220",
+        "73221",
+        "73222",
+        "73223"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68927": {
+      "name": "Sailborne Dreams",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73420",
+        "73421",
+        "73422",
+        "73423"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68928": {
+      "name": "Raindrop Refrain",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73620",
+        "73621",
+        "73622",
+        "73623"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68929": {
+      "name": "Withered Warmth",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73820",
+        "73821",
+        "73822",
+        "73823"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68930": {
+      "name": "Unbidden Wonder",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73024",
+        "73025",
+        "73026",
+        "73027"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68931": {
+      "name": "Restless Ambition",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73224",
+        "73225",
+        "73226",
+        "73227"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68932": {
+      "name": "Ordinary Physics",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73424",
+        "73425",
+        "73426",
+        "73427"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68933": {
+      "name": "Invisible Flows",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73624",
+        "73625",
+        "73626",
+        "73627"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68934": {
+      "name": "Glamour Parade",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73824",
+        "73825",
+        "73826",
+        "73827"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68935": {
+      "name": "Faithful Bliss",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73028",
+        "73029",
+        "73030",
+        "73031"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68936": {
+      "name": "Bitter Penance",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73228",
+        "73229",
+        "73230",
+        "73231"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68937": {
+      "name": "Airy Delight",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73428",
+        "73429",
+        "73430",
+        "73431"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68938": {
+      "name": "Glacial Sorrow",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73628",
+        "73629",
+        "73630",
+        "73631"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68939": {
+      "name": "Blazing Resolve",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73828",
+        "73829",
+        "73830",
+        "73831"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68940": {
+      "name": "Solar Boon",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73032",
+        "73033",
+        "73034",
+        "73035"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68941": {
+      "name": "Profound Path",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73232",
+        "73233",
+        "73234",
+        "73235"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68942": {
+      "name": "Zephyr Plume",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73432",
+        "73433",
+        "73434",
+        "73435"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68943": {
+      "name": "Nomadic Winds",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73632",
+        "73633",
+        "73634",
+        "73635"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68944": {
+      "name": "Forgemark",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73832",
+        "73833",
+        "73834",
+        "73835"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68945": {
+      "name": "Radiant Epiphany",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73036",
+        "73037",
+        "73038",
+        "73039"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68946": {
+      "name": "Inverted Enigma",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73236",
+        "73237",
+        "73238",
+        "73239"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68947": {
+      "name": "Vigil of Life",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73436",
+        "73437",
+        "73438",
+        "73439"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68948": {
+      "name": "Expedition Overture",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73636",
+        "73637",
+        "73638",
+        "73639"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68949": {
+      "name": "Ash Rebirth",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73836",
+        "73837",
+        "73838",
+        "73839"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68950": {
+      "name": "Treasured Finds",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73040",
+        "73041",
+        "73042",
+        "73043"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68951": {
+      "name": "Midnight Edge",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73240",
+        "73241",
+        "73242",
+        "73243"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68952": {
+      "name": "Sylvan Zephyr",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73440",
+        "73441",
+        "73442",
+        "73443"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68953": {
+      "name": "Tidewrought Craft",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73640",
+        "73641",
+        "73642",
+        "73643"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68954": {
+      "name": "Ember Prospector",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73840",
+        "73841",
+        "73842",
+        "73843"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68955": {
+      "name": "Tranquil Charms",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73044",
+        "73045",
+        "73046",
+        "73047"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68956": {
+      "name": "Buried Ages",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73244",
+        "73245",
+        "73246",
+        "73247"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68957": {
+      "name": "Windswept Nomad",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73444",
+        "73445",
+        "73446",
+        "73447"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68958": {
+      "name": "Artisan Marvel",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73644",
+        "73645",
+        "73646",
+        "73647"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68959": {
+      "name": "Ember Temper",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73844",
+        "73845",
+        "73846",
+        "73847"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
+    },
+    "68960": {
+      "name": "Dawn Seeker",
+      "quality": "Epic",
+      "element": "Light",
+      "relics": [
+        "73048",
+        "73049",
+        "73050",
+        "73051"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +2%"
+        }
+      ]
+    },
+    "68961": {
+      "name": "Outlaw Legacy",
+      "quality": "Epic",
+      "element": "Dark",
+      "relics": [
+        "73248",
+        "73249",
+        "73250",
+        "73251"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG Boost +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68962": {
+      "name": "Picnic Bliss",
+      "quality": "Epic",
+      "element": "Wind",
+      "relics": [
+        "73448",
+        "73449",
+        "73450",
+        "73451"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +2%"
+        }
+      ]
+    },
+    "68963": {
+      "name": "Wellspring Renewal",
+      "quality": "Epic",
+      "element": "Water",
+      "relics": [
+        "73648",
+        "73649",
+        "73650",
+        "73651"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DMG RES +0.3%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +2%"
+        }
+      ]
+    },
+    "68964": {
+      "name": "Ember Artistry",
+      "quality": "Epic",
+      "element": "Fire",
+      "relics": [
+        "73848",
+        "73849",
+        "73850",
+        "73851"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1.5%"
+        },
+        {
+          "label": "3-star",
+          "effect": "CureAddPercent +30"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +2%"
+        }
+      ]
     }
   },
   "cells": {
@@ -12647,6 +19214,19 @@
         "dr": [
           "60100",
           "60102"
+        ]
+      },
+      "e3": {
+        "db": [
+          "60120",
+          "60121"
+        ],
+        "dr": [
+          "60122",
+          "60123"
+        ],
+        "hb": [
+          "60124"
         ]
       }
     },
@@ -12735,6 +19315,19 @@
           "60203",
           "60204"
         ]
+      },
+      "e3": {
+        "db": [
+          "60223"
+        ],
+        "dr": [
+          "60220"
+        ],
+        "hb": [
+          "60221",
+          "60222",
+          "60224"
+        ]
       }
     },
     "uki": {
@@ -12767,6 +19360,27 @@
         "dr": [
           "60301",
           "60303"
+        ]
+      },
+      "e": {
+        "db": [
+          "62409"
+        ],
+        "dr": [
+          "62410"
+        ]
+      },
+      "e3": {
+        "db": [
+          "60321",
+          "60324"
+        ],
+        "dr": [
+          "60320",
+          "60323"
+        ],
+        "hb": [
+          "60322"
         ]
       }
     },
@@ -12895,6 +19509,19 @@
           "60400",
           "60402"
         ]
+      },
+      "e3": {
+        "db": [
+          "60420",
+          "60421"
+        ],
+        "dr": [
+          "60422",
+          "60423"
+        ],
+        "hb": [
+          "60424"
+        ]
       }
     },
     "eth": {
@@ -12994,6 +19621,19 @@
           "68600",
           "68602"
         ]
+      },
+      "e3": {
+        "db": [
+          "68900",
+          "68901"
+        ],
+        "dr": [
+          "68902",
+          "68903"
+        ],
+        "hb": [
+          "68904"
+        ]
       }
     },
     "aur": {
@@ -13084,6 +19724,22 @@
           "68605",
           "68607",
           "68608"
+        ]
+      },
+      "e": {
+        "db": [
+          "73007"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68905",
+          "68906"
+        ],
+        "dr": [
+          "68907",
+          "68908",
+          "68909"
         ]
       }
     },
@@ -13176,6 +19832,22 @@
         "dr": [
           "68610",
           "68612"
+        ]
+      },
+      "e": {
+        "dr": [
+          "73208"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68910",
+          "68911",
+          "68914"
+        ],
+        "dr": [
+          "68912",
+          "68913"
         ]
       }
     },
@@ -13272,6 +19944,19 @@
         "dr": [
           "68615",
           "68617"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68915",
+          "68916"
+        ],
+        "dr": [
+          "68917",
+          "68918"
+        ],
+        "hb": [
+          "68919"
         ]
       }
     },
@@ -13371,6 +20056,22 @@
           "68622",
           "68623"
         ]
+      },
+      "e": {
+        "db": [
+          "73218"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68920",
+          "68921"
+        ],
+        "dr": [
+          "68922",
+          "68923",
+          "68924"
+        ]
       }
     },
     "abs": {
@@ -13466,6 +20167,17 @@
         "dr": [
           "68625",
           "68628"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68925",
+          "68926",
+          "68929"
+        ],
+        "dr": [
+          "68927",
+          "68928"
         ]
       }
     },
@@ -13564,6 +20276,24 @@
           "68630",
           "68633"
         ]
+      },
+      "e": {
+        "dr": [
+          "73025"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68930",
+          "68931"
+        ],
+        "dr": [
+          "68932",
+          "68933"
+        ],
+        "hb": [
+          "68934"
+        ]
       }
     },
     "fw": {
@@ -13655,6 +20385,22 @@
           "68635",
           "68637",
           "68638"
+        ]
+      },
+      "e": {
+        "db": [
+          "73428"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68935",
+          "68936"
+        ],
+        "dr": [
+          "68937",
+          "68938",
+          "68939"
         ]
       }
     },
@@ -13755,6 +20501,17 @@
           "68640",
           "68643"
         ]
+      },
+      "e3": {
+        "db": [
+          "68940",
+          "68941",
+          "68944"
+        ],
+        "dr": [
+          "68942",
+          "68943"
+        ]
       }
     },
     "ea": {
@@ -13849,6 +20606,24 @@
         "dr": [
           "68645",
           "68648"
+        ]
+      },
+      "e": {
+        "dr": [
+          "73438"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68945",
+          "68946"
+        ],
+        "dr": [
+          "68947",
+          "68948"
+        ],
+        "hb": [
+          "68949"
         ]
       }
     },
@@ -13949,6 +20724,22 @@
           "68652",
           "68653"
         ]
+      },
+      "e": {
+        "db": [
+          "73642"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68950",
+          "68951"
+        ],
+        "dr": [
+          "68952",
+          "68953",
+          "68954"
+        ]
       }
     },
     "ec": {
@@ -14047,6 +20838,17 @@
         "dr": [
           "68655",
           "68658"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68955",
+          "68956",
+          "68959"
+        ],
+        "dr": [
+          "68957",
+          "68958"
         ]
       }
     },
@@ -14150,6 +20952,24 @@
         "dr": [
           "68660",
           "68663"
+        ]
+      },
+      "e": {
+        "dr": [
+          "73251"
+        ]
+      },
+      "e3": {
+        "db": [
+          "68960",
+          "68961"
+        ],
+        "dr": [
+          "68962",
+          "68963"
+        ],
+        "hb": [
+          "68964"
         ]
       }
     }

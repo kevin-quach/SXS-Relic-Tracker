@@ -1,0 +1,28 @@
+# Relic Tools: project notes
+
+A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the gacha game **Sword x Staff**. See README.md for setup, structure and how-tos.
+
+## Glossary (use these words in code, UI text and docs)
+
+- **Relic series**: a gacha pool of relics, such as Sylvan Relics, Machina Trove or Ukiyo Tales. In code it's a "series": an entry in `src/data/series.json`, matched to the game by its `pools` ids. Say "relic series" in UI text and docs, not "gacha series", "set" or "pool".
+- **Shared relic series**: a series that holds only the mythic sets whose relics come from two regions' pools, e.g. "Shared mythic sets" (Verdantglade + Cinder Ridge). It has set rows only.
+- **Region**: a map (Verdantglade, Cinder Ridge, Aqualis, Loong Haven, Aethyris, Harpadia, Ignis, Aeperis). It has a banner above its relic series (`src/data/regions.json`).
+- **Relic**: one item in a relic series. Quality is **Mythic** (game code `Gold`), **Legendary** (`Orange`) or **Epic** (`Purple`). Its effect is the stat the tracker counts. It also has an element stat (Affinity/Aegis), which the tracker doesn't count.
+- **Relic set** (or just **set**): 4 relics. A set gives bonuses when **complete**, when all four are **3-star**, and when all four are **awakened**. These are the set rows: `ms`/`m3`/`ma` (mythic), `ls`/`l3`/`la` (legendary), `e3` (epic).
+- **Row type**: a row in a relic series card (`src/data/row-types.json`). `kind: "relic"` means one box per relic, and stars apply. `kind: "set"` means one box per set bonus.
+- **Box / tick**: one relic or set bonus the player owns. Tick key: `series-row-stat-index`, e.g. `syl-m-cr-0`.
+- **Stars**: 0★–5★, then **awakened** (stored as 6). They multiply a relic's value: ×1.2, ×1.4, ×1.6, ×1.8, ×2 and ×4. Only relic rows have stars.
+- **Special stats**: the 9 stats tracked (`src/data/stats.json`): crit rate, crit DMG, crit RES, accuracy, block, block efficiency, DMG boost, DMG RES, healing boost. Not tracked: Effect Hit Rate, Effect RES, ATK/DEF/HP/SPD (flat or %), and element stats.
+- **Switch on a relic series card or region banner** (no visible label; stored as "counted"): whether a relic series (or all of a region's) adds to the totals; stored in state `x`. "Disabled" relic series are those switched off. "Hide disabled" in the toolbar hides them from the page.
+
+## Data rules
+
+- **Purrwikimania (https://www.purrwikimania.com/relics) is the source of truth.** `npm run import:relics` syncs `series.json` (names, rows, counts, and new relic series), `defaults.json` `statValues`, `relics.json` and the icons in `public/relics/`. Don't edit those by hand. Use `npm run import:relics -- --check` to compare against the wiki; `npm test` fails if they drift.
+- Hand-edited: `regions.json` (banner colour and picture), and a series' `id`, `region` and `note`.
+- No legacy or backwards compatibility is needed; keep the code lean.
+
+## Conventions
+
+- Data in `src/data/`, pure logic in `src/core/` (unit tested), wiring in `src/stores/tracker.js`, markup in components.
+- Icons: Font Awesome, registered in `src/icons.js`; use `<FaIcon icon="…" />`.
+- Checks: `npm test`, `npm run build`. The app is served with `npm run preview` (http://localhost:4173).

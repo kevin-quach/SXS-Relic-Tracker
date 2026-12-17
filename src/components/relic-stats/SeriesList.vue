@@ -8,23 +8,24 @@ import { regionsOf } from '../../data/index.js';
 
 const store = useTrackerStore();
 
-// A series shows when it has rows to show, or when it is switched off (so it can be switched on again).
-const groups = computed(() =>
-  store.data.series
-    .map((series) => ({ series, rows: store.rowsToShow(series.id) }))
-    .filter((g) => g.rows.length || store.isExcluded(g.series.id)),
-);
-const shownRows = computed(() => groups.value.reduce((n, g) => n + g.rows.length, 0));
-
-// Consecutive series of the same region(s) go under one heading.
+// Consecutive relic series of the same region(s) go under one banner. A section's switch covers all its
+// relic series, including any hidden ones.
 const sections = computed(() => {
   const out = [];
-  for (const g of groups.value) {
-    const key = [].concat(g.series.region || []).join('+');
-    if (out.at(-1)?.key !== key) out.push({ key, regions: regionsOf(store.data, g.series), groups: [] });
-    out.at(-1).groups.push(g);
+  for (const series of store.data.series) {
+    const key = [].concat(series.region || []).join('+');
+    if (out.at(-1)?.key !== key) out.push({ key, regions: regionsOf(store.data, series), ids: [], groups: [] });
+    const sec = out.at(-1);
+    sec.ids.push(series.id);
+    // A relic series shows when it has rows to show, or when it is switched off (so it can be switched on
+    // again), unless "Hide disabled" is on.
+    const off = store.isExcluded(series.id);
+    const rows = store.rowsToShow(series.id);
+    if (off ? !store.hideDisabled : rows.length) sec.groups.push({ series, rows });
   }
-  return out;
+  return out
+    .map((sec, i) => ({ ...sec, key: `${i}-${sec.key}`, counted: sec.ids.some((id) => !store.isExcluded(id)) }))
+    .filter((sec) => sec.groups.length);
 });
 </script>
 
@@ -38,11 +39,16 @@ const sections = computed(() => {
       <span class="flex-1">Editing box counts. Type how many boxes each cell should have (0–12).</span>
       <BaseButton variant="primary" @click="store.toggleEditMode()">Done</BaseButton>
     </div>
-    <p v-if="!shownRows" class="card mt-4 px-5 py-8 text-center font-display text-xl text-muted">
-      Nothing missing in what you’re counting.
+    <p v-if="!sections.length" class="card mt-4 px-5 py-8 text-center font-display text-xl text-muted">
+      Every relic series is switched off. Turn off “Hide disabled” to see them.
     </p>
     <template v-for="sec in sections" :key="sec.key">
-      <RegionHeading v-if="sec.regions.length" :regions="sec.regions" />
+      <RegionHeading
+        v-if="sec.regions.length"
+        :regions="sec.regions"
+        :counted="sec.counted"
+        @update:counted="store.setManyCounted(sec.ids, $event)"
+      />
       <SeriesGroup v-for="g in sec.groups" :key="g.series.id" :series="g.series" :rows="g.rows" />
     </template>
   </div>

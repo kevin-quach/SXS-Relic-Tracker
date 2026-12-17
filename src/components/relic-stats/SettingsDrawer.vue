@@ -7,6 +7,10 @@ import StatValueInput from './StatValueInput.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 const store = useTrackerStore();
+
+function clearAll() {
+  if (window.confirm('Clear every tick and star? This can’t be undone.')) store.clearTicks();
+}
 const data = store.data;
 
 const editCounts = computed({
@@ -62,8 +66,8 @@ const groups = computed(() =>
 
     <section>
       <h3 class="eyebrow mb-3">Progress</h3>
-      <BaseButton variant="danger" :disabled="!store.hasTicks" @click="store.clearTicks()">Clear all ticks</BaseButton>
-      <p class="mt-1.5 text-sm text-faint">Undo brings them back.</p>
+      <BaseButton variant="danger" :disabled="!store.hasTicks" @click="clearAll">Clear all ticks</BaseButton>
+      <p class="mt-1.5 text-sm text-faint">Clears every tick and star. This can’t be undone; export a code first to keep a copy.</p>
     </section>
   </SideDrawer>
 </template>

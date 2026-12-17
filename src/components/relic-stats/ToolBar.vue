@@ -7,12 +7,11 @@ const store = useTrackerStore();
 
 <template>
   <div class="flex flex-wrap items-center gap-2">
-    <BaseButton :disabled="!store.canUndo" @click="store.undo()">
-      <FaIcon icon="rotate-left" class="text-[13px]" />
-      Undo
-    </BaseButton>
     <BaseButton :pressed="store.state.sb" @click="store.toggleSetBonuses()"><FaIcon icon="layer-group" class="text-[13px]" />Set bonuses {{ store.state.sb ? 'on' : 'off' }}</BaseButton>
-    <BaseButton :pressed="store.missingOnly" @click="store.toggleMissingOnly()"><FaIcon icon="filter" class="text-[13px]" />Missing only</BaseButton>
+    <BaseButton :pressed="store.hideDisabled" @click="store.toggleHideDisabled()">
+      <FaIcon icon="filter" class="text-[13px]" />
+      Hide disabled
+    </BaseButton>
     <BaseButton :aria-expanded="String(store.exportOpen)" aria-controls="export-panel" @click="store.exportOpen = !store.exportOpen">
       <FaIcon icon="file-export" class="text-[13px]" />
       Export / import

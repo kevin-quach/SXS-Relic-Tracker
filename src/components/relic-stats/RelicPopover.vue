@@ -2,9 +2,11 @@
 /**
  * The details card for the relic or set under the pointer (or focused). Place once per page.
  * For a relic it has a star picker: choosing a star ticks the relic and adds the star bonus to the totals.
+ * Behind the content, the relic series' region picture (if any) shows faintly at the top, fading out by
+ * about half the card's height.
  */
 import { computed, nextTick, ref, watch } from 'vue';
-import { data, relicIcon } from '../../data/index.js';
+import { backgroundUrl, data, regionsOf, regionWithPicture, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
@@ -14,9 +16,14 @@ const { tip, keep, hideSoon } = useRelicTip();
 const card = ref(null);
 const pos = ref({ left: 0, top: 0 });
 
-const QUALITY = { Mythic: 'text-mythic', Legendary: 'text-legendary' };
+const QUALITY = { Mythic: 'text-mythic', Legendary: 'text-legendary', Epic: 'text-epic' };
 const item = computed(() => tip.value?.item);
 const relicName = (id) => data.relics.relics[id]?.name ?? '';
+// The box's relic series is the first part of its tick key (`syl-m-cr-0`).
+const pic = computed(() => {
+  const series = tip.value && data.seriesById[tip.value.key.split('-')[0]];
+  return series && regionWithPicture(regionsOf(data, series));
+});
 
 const max = data.stars.length - 1;
 const levels = Array.from({ length: max + 1 }, (_, n) => n);
@@ -56,13 +63,21 @@ watch(tip, place);
       role="dialog"
       data-relic-popover
       :aria-label="item.kind === 'relic' ? item.relic.name : item.set.name"
-      class="fixed z-50 w-72 max-w-[calc(100vw-16px)] rounded-xl border border-line bg-surface p-3 text-sm text-ink shadow-card"
+      class="fixed z-50 w-72 max-w-[calc(100vw-16px)] overflow-hidden rounded-xl border border-line bg-surface p-3 text-sm text-ink shadow-card"
       :style="{ left: `${pos.left}px`, top: `${pos.top}px` }"
       @mouseenter="keep()"
       @mouseleave="hideSoon()"
       @focusin="keep()"
       @focusout="hideSoon()"
     >
+      <img
+        v-if="pic"
+        :src="backgroundUrl(pic.background)"
+        alt=""
+        class="pointer-events-none absolute inset-0 size-full object-cover opacity-20 [mask-image:linear-gradient(to_bottom,#000,transparent_50%)]"
+        :style="{ objectPosition: pic.backgroundPosition || 'center' }"
+      />
+      <div class="relative">
       <template v-if="item.kind === 'relic'">
         <div class="flex gap-3">
           <img :src="relicIcon(item.id)" alt="" width="64" height="55" class="h-12 w-14 shrink-0 object-contain" />
@@ -145,6 +160,7 @@ watch(tip, place);
           </template>
         </dl>
       </template>
+      </div>
     </div>
   </Teleport>
 </template>

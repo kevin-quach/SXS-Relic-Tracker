@@ -29,12 +29,6 @@ const done = computed(() => p.value.total > 0 && p.value.have === p.value.total)
 <template>
   <section class="card mt-3 overflow-hidden">
     <h2 class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3" :class="{ 'border-b border-line': rows.length }">
-      <span
-        class="h-7 w-1.5 shrink-0 rounded-full"
-        :class="{ 'bg-line-strong': off }"
-        :style="off ? null : { background: series.color }"
-        aria-hidden="true"
-      />
       <span class="text-xl" :class="{ 'text-muted': off }">{{ series.name }}</span>
       <span v-if="series.note" class="font-sans text-sm font-medium text-muted">{{ series.note }}</span>
       <span
@@ -43,7 +37,7 @@ const done = computed(() => p.value.total > 0 && p.value.have === p.value.total)
       >
         {{ progress }}
       </span>
-      <ToggleSwitch v-model="counted" label="Count" :aria-label="`Count ${series.name}, ${where}`" />
+      <ToggleSwitch v-model="counted" size="sm" :aria-label="`Include ${series.name}, ${where}, in the totals`" />
     </h2>
     <SeriesRow v-for="row in rows" :key="row" :series="series" :row="row" />
   </section>

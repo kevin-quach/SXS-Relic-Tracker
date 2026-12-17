@@ -17,7 +17,7 @@
  * How a box is matched: a relic row ("m", "l") takes the series' relics of the row's quality whose effect
  * is the box's stat, in id order (only for series with one pool: shared series only hold the shared sets). A set row ("ms", "l3", ...) takes the sets of the row's quality whose
  * relics come from exactly the series' pools and whose bonus for that row is the box's stat.
- * Your own colours, regions, notes and ids are never changed.
+ * Your own regions, notes and ids are never changed.
  */
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +49,8 @@ const ROWS = {
   ls: { quality: 'Orange', bonus: 'FullCollected' },
   l3: { quality: 'Orange', bonus: 'FullThreeStar' },
   la: { quality: 'Orange', bonus: 'FullMaxStar' },
+  e: { quality: 'Purple' },
+  e3: { quality: 'Purple', bonus: 'FullThreeStar' },
 };
 const BONUS_LABELS = { FullCollected: 'Complete set', FullThreeStar: '3-star', FullMaxStar: 'Awakened' };
 
@@ -98,7 +100,7 @@ for (const [id, pool] of Object.entries(wiki.pools).sort((a, b) => a[1].o - b[1]
   let sid = initials;
   for (let i = 2; usedIds.has(sid); i++) sid = `${initials}${i}`;
   usedIds.add(sid);
-  series.push({ id: sid, name: pool.n, region: region?.id ?? slug(regionName ?? 'unknown'), pools: [+id], color: region?.color ?? '#888888', rows: [], counts: {} });
+  series.push({ id: sid, name: pool.n, region: region?.id ?? slug(regionName ?? 'unknown'), pools: [+id], rows: [], counts: {} });
   diffs.push(`added series "${pool.n}" (id ${sid})`);
 }
 

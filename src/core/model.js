@@ -120,15 +120,11 @@ export function computeTotals(data, state) {
 /**
  * The rows to show for a series.
  * Set bonus rows are hidden while set bonuses are off. Apart from that, in edit mode every row
- * shows. Otherwise rows with no boxes are hidden, and with "missing only" so are rows that are
- * left out of the totals or fully ticked.
+ * shows; otherwise rows with no boxes are hidden.
  */
-export function visibleRows(data, state, series, { editMode = false, missingOnly = false } = {}) {
+export function visibleRows(data, state, series, { editMode = false } = {}) {
   return rowsOf(data, series).filter((r) => {
     if (!state.sb && isSetRow(data, r)) return false;
-    if (editMode) return true;
-    const ks = tickKeys(data, state, series, r);
-    if (!ks.length) return false;
-    return !(missingOnly && (!isIncluded(data, state, series, r) || ks.every((k) => state.on[k])));
+    return editMode || tickKeys(data, state, series, r).length > 0;
   });
 }

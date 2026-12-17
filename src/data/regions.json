@@ -1,10 +1,28 @@
 [
-  { "id": "verdantglade", "name": "Verdantglade", "icon": "tree", "color": "#38761d" },
-  { "id": "cinder-ridge", "name": "Cinder Ridge", "icon": "mountain", "color": "#8a6500" },
-  { "id": "aqualis", "name": "Aqualis", "icon": "water", "color": "#1155cc" },
-  { "id": "loong-haven", "name": "Loong Haven", "icon": "dragon", "color": "#38761d" },
-  { "id": "aethyris", "name": "Aethyris", "icon": "circle-half-stroke", "color": "#0b5394" },
-  { "id": "harpadia", "name": "Harpadia", "icon": "masks-theater", "color": "#674ea7" },
-  { "id": "ignis", "name": "Ignis", "icon": "fire", "color": "#a61c00" },
-  { "id": "aeperis", "name": "Aeperis", "icon": "gem", "color": "#741b47" }
+  { "id": "verdantglade", "name": "Verdantglade", "color": "#38761d" },
+  { "id": "cinder-ridge", "name": "Cinder Ridge", "color": "#8a6500" },
+  {
+    "id": "aqualis",
+    "name": "Aqualis",
+    "color": "#2a1c68",
+    "background": "Moonlit_Shrine_of_Spirit_Flames.webp",
+    "backgroundPosition": "center 40%"
+  },
+  {
+    "id": "loong-haven",
+    "name": "Loong Haven",
+    "color": "#0f4d55",
+    "background": "Ethereal_Mountain_Heaven_with_Cranes.webp",
+    "backgroundPosition": "center 35%"
+  },
+  {
+    "id": "aethyris",
+    "name": "Aethyris",
+    "color": "#2f2f7e",
+    "background": "Celeste_Temple_Among_Floating_Isles.webp",
+    "backgroundPosition": "center 45%"
+  },
+  { "id": "harpadia", "name": "Harpadia", "color": "#674ea7" },
+  { "id": "ignis", "name": "Ignis", "color": "#a61c00" },
+  { "id": "aeperis", "name": "Aeperis", "color": "#741b47" }
 ]

@@ -50,7 +50,6 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
       class="card fixed z-30 flex gap-1 p-1.5"
       :class="wide ? 'top-1/2 left-4 -translate-y-1/2 flex-col' : 'bottom-4 left-1/2 -translate-x-1/2 flex-row'"
     >
-      <IconButton icon="rotate-left" label="Undo" :tooltip="tip" :disabled="!store.canUndo" @click="store.undo()" />
       <IconButton
         icon="layer-group"
         :label="store.state.sb ? 'Set bonuses on' : 'Set bonuses off'"
@@ -58,7 +57,13 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         :tooltip="tip"
         @click="store.toggleSetBonuses()"
       />
-      <IconButton icon="filter" label="Missing only" :pressed="store.missingOnly" :tooltip="tip" @click="store.toggleMissingOnly()" />
+      <IconButton
+        icon="filter"
+        label="Hide disabled relic series"
+        :pressed="store.hideDisabled"
+        :tooltip="tip"
+        @click="store.toggleHideDisabled()"
+      />
       <IconButton icon="file-export" label="Export / import" :tooltip="tip" @click="openExport" />
       <IconButton icon="sliders" label="Settings" :tooltip="tip" @click="store.settingsOpen = true" />
       <IconButton icon="arrow-up" label="Back to top" :tooltip="tip" @click="toTop" />

@@ -1,21 +1,46 @@
 <script setup>
-/** Heading above the series of one region (or of two regions, for shared series). */
-defineProps({ regions: { type: Array, required: true } });
+/**
+ * Banner above the relic series of one region (or of two regions, for shared series): the region's solid
+ * colour, with its background picture (regions.json "background", a file in public/backgrounds/) fading
+ * into it from the right. A region without a picture shows just the colour.
+ * Its switch turns every relic series under the banner on or off (v-model:counted: on while any is on).
+ */
+import { computed } from 'vue';
+import ToggleSwitch from '../ui/ToggleSwitch.vue';
+import { backgroundUrl, regionWithPicture } from '../../data/index.js';
+
+const props = defineProps({ regions: { type: Array, required: true } });
+const counted = defineModel('counted', { type: Boolean, default: true });
+
+const name = computed(() => props.regions.map((r) => r.name).join(' + '));
+const fill = computed(() => {
+  const colors = props.regions.map((r) => r.color).filter(Boolean);
+  return colors.length > 1 ? `linear-gradient(90deg, ${colors.join(', ')})` : colors[0] || 'var(--color-raised)';
+});
+const pic = computed(() => regionWithPicture(props.regions));
 </script>
 
 <template>
-  <h2 class="mt-9 mb-1 flex items-center gap-3 first:mt-5">
-    <span class="flex shrink-0 -space-x-1.5">
-      <span
-        v-for="r in regions"
-        :key="r.id"
-        class="flex size-9 items-center justify-center rounded-full border-2 border-ground text-white shadow-sm"
-        :style="{ background: r.color }"
-      >
-        <FaIcon :icon="r.icon" class="text-[15px]" />
-      </span>
+  <h2
+    class="relative mt-9 mb-1 flex h-20 items-center overflow-hidden rounded-[var(--radius-card)] px-5 shadow-card first:mt-5 sm:h-24 sm:px-6"
+    :style="{ background: fill }"
+  >
+    <img
+      v-if="pic"
+      :src="backgroundUrl(pic.background)"
+      alt=""
+      loading="lazy"
+      class="absolute inset-y-0 right-0 h-full w-full object-cover [mask-image:linear-gradient(to_right,transparent_25%,#000_75%)] sm:w-4/5 sm:[mask-image:linear-gradient(to_right,transparent,#000_55%)]"
+      :style="{ objectPosition: pic.backgroundPosition || 'center' }"
+    />
+    <span class="relative text-2xl tracking-tight text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.45)] sm:text-[1.75rem]">
+      {{ name }}
     </span>
-    <span class="text-2xl tracking-tight">{{ regions.map((r) => r.name).join(' + ') }}</span>
-    <span class="ml-2 h-px flex-1 bg-line" aria-hidden="true" />
+    <ToggleSwitch
+      v-model="counted"
+      on-dark
+      :aria-label="`Include every relic series in ${name} in the totals`"
+      class="relative ml-auto rounded-full bg-black/30 px-1.5 backdrop-blur-sm"
+    />
   </h2>
 </template>
