@@ -5,14 +5,23 @@ import { defaultState } from './model.js';
 
 const alt = (xs) => xs.join('|');
 
-/** Patterns for the keys of edited counts (`n`) and edited values (`v`), built from the data. */
+/** Patterns for the keys of edited counts (`n`), edited values (`v`) and stars (`st`), built from the data. */
 export function keyPatterns(data) {
   const keys = (kind) => alt(data.rowTypes.filter((r) => !kind || r.kind === kind).map((r) => r.key));
   const stats = alt(data.stats.map((s) => s.key));
   return {
     count: new RegExp(`^[a-z0-9]+-(${keys()})-(${stats})$`),
-    value: new RegExp(`^(${keys('relic')})-(${stats})$|^s-(${keys('set')})$`),
+    value: new RegExp(`^(${keys()})-(${stats})$`),
+    star: new RegExp(`^[a-z0-9]+-(${keys('relic')})-(${stats})-\\d+$`),
   };
+}
+
+/** Star levels: keep whole numbers from 1 to the max, on known relic box keys. */
+export function pickStars(data, o, re = keyPatterns(data).star) {
+  const max = data.stars.length - 1;
+  return Object.fromEntries(
+    Object.entries(pickNumbers(o, re)).filter(([, v]) => Number.isInteger(v) && v >= 1 && v <= max),
+  );
 }
 
 /** Keep only entries whose key matches and whose value is a finite number or null. */
@@ -26,7 +35,7 @@ const toSet = (list, ok) => Object.fromEntries((Array.isArray(list) ? list : [])
 
 /** State → plain JSON-safe object (lists instead of `{ key: 1 }` maps). */
 export function serialize(s) {
-  return { on: Object.keys(s.on).sort(), n: s.n, v: s.v, x: Object.keys(s.x).sort(), sb: s.sb };
+  return { on: Object.keys(s.on).sort(), n: s.n, v: s.v, st: s.st, x: Object.keys(s.x).sort(), sb: s.sb };
 }
 
 /** Saved object → clean state. Anything unrecognised is dropped; missing fields use the defaults. */
@@ -34,10 +43,12 @@ export function deserialize(data, d) {
   const base = defaultState(data);
   if (!d || typeof d !== 'object') return base;
   const re = keyPatterns(data);
+  const on = toSet(d.on, (k) => typeof k === 'string');
   return {
-    on: toSet(d.on, (k) => typeof k === 'string'),
+    on,
     n: pickNumbers(d.n, re.count),
     v: pickNumbers(d.v, re.value),
+    st: Object.fromEntries(Object.entries(pickStars(data, d.st, re.star)).filter(([k]) => on[k])),
     x: Array.isArray(d.x) ? toSet(d.x, (k) => k in data.seriesById) : base.x,
     sb: typeof d.sb === 'boolean' ? d.sb : base.sb,
   };

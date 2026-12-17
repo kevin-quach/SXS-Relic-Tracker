@@ -12,8 +12,11 @@ import {
   defaultState,
   isIncluded,
   rate as rateOf,
+  starMultiplier,
+  starOf,
   tickKeys,
   toCount,
+  toStar,
   toValue,
   valueKey,
   visibleRows,
@@ -48,6 +51,10 @@ export const useTrackerStore = defineStore('tracker', () => {
   const count = (seriesId, row, stat) => countOf(state.value, series(seriesId), row, stat);
   const rate = (row, stat) => rateOf(data, state.value, row, stat);
   const isTicked = (key) => !!state.value.on[key];
+  /** Star level of a ticked relic box (0 when none or not ticked). */
+  const star = (key) => starOf(data, state.value, key);
+  /** The % a relic row's box adds at a star level. */
+  const valueAt = (row, stat, s) => (rate(row, stat) ?? 0) * starMultiplier(data, s);
   const isExcluded = (seriesId) => !!state.value.x[seriesId];
   const rowIncluded = (seriesId, row) => isIncluded(data, state.value, series(seriesId), row);
   const rowsToShow = (seriesId) =>
@@ -95,7 +102,22 @@ export const useTrackerStore = defineStore('tracker', () => {
   function setTick(key, on) {
     change((s) => {
       if (on) s.on[key] = 1;
-      else delete s.on[key];
+      else {
+        delete s.on[key];
+        delete s.st[key];
+      }
+    });
+  }
+
+  /** Sets a relic's star level. Any level above 0 also ticks it, since you own it. */
+  function setStar(key, raw) {
+    const n = toStar(data, raw);
+    if (n === star(key) && (n === 0 || state.value.on[key])) return;
+    change((s) => {
+      if (n > 0) {
+        s.st[key] = n;
+        s.on[key] = 1;
+      } else delete s.st[key];
     });
   }
 
@@ -103,7 +125,15 @@ export const useTrackerStore = defineStore('tracker', () => {
   function toggleRow(seriesId, row) {
     const keys = tickKeys(data, state.value, series(seriesId), row);
     const on = !keys.every((k) => state.value.on[k]);
-    change((s) => keys.forEach((k) => (on ? (s.on[k] = 1) : delete s.on[k])));
+    change((s) =>
+      keys.forEach((k) => {
+        if (on) s.on[k] = 1;
+        else {
+          delete s.on[k];
+          delete s.st[k];
+        }
+      }),
+    );
   }
 
   function setCount(seriesId, row, stat, raw) {
@@ -116,7 +146,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   function setValue(row, stat, raw) {
     const v = toValue(raw);
     change((s) => {
-      s.v[valueKey(data, row, stat)] = v;
+      s.v[valueKey(row, stat)] = v;
     });
   }
 
@@ -145,6 +175,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     if (!hasTicks.value) return;
     await change((s) => {
       s.on = {};
+      s.st = {};
     });
     saveStatus.value = 'Ticks cleared. Undo brings them back.';
   }
@@ -195,11 +226,14 @@ export const useTrackerStore = defineStore('tracker', () => {
     count,
     rate,
     isTicked,
+    star,
+    valueAt,
     isExcluded,
     rowIncluded,
     rowsToShow,
     init,
     setTick,
+    setStar,
     toggleRow,
     setCount,
     setValue,

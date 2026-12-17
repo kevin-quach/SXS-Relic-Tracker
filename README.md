@@ -44,7 +44,8 @@ Other commands:
 | `npm run preview` | Serves the built `dist/` at http://localhost:4173 so you can check it |
 | `npm test` | Runs the unit tests once |
 | `npm run test:watch` | Reruns the tests as you edit |
-| `npm run import:relics` | Updates relic names, details and icons from Purrwikimania (see [Relic data and icons](#relic-data-and-icons)) |
+| `npm run import:relics` | Syncs series, box counts, default values, relic details and icons with Purrwikimania (see [Game data comes from the wiki](#game-data-comes-from-the-wiki)) |
+| `npm run import:relics -- --check` | Only reports where our data differs from the wiki |
 
 **Recommended for VS Code:** the *Vue (Official)* extension, plus the *Vue.js devtools* browser extension for inspecting the store while the app runs.
 
@@ -85,19 +86,19 @@ src/
   components/        Vue components. They read the store and call its actions; no logic.
     layout/          SiteHeader (logo + main nav), ThemeToggle, SiteFooter, PageHeader
     relic-stats/     ToolBar, QuickToolbar, ExportPanel, TotalsBar, StatTotal, SeriesList,
-                     RegionHeading, SeriesGroup, SeriesRow, StatCell, RelicTick, RelicTooltip,
+                     RegionHeading, SeriesGroup, SeriesRow, StatCell, RelicTick, RelicPopover,
                      SettingsDrawer, StatValueInput
     ui/              BaseButton, IconButton, ToggleSwitch, TickBox, NumberInput, SideDrawer, WipBadge
 
   composables/     useTheme (light/dark), useInView (is an element on screen),
                    usePersistentRef (a small preference saved in localStorage),
-                   useRelicTip (the one relic tooltip on the page)
+                   useRelicTip (the one relic popover on the page)
   icons.js         the Font Awesome icons the site uses (only these are bundled)
   css/app.css      Tailwind import, design tokens (colours, fonts), small component styles
 public/
   relics/          relic icons, <relic id>.webp (downloaded by the import script)
 scripts/
-  import-relics.mjs  fetches relic data and icons from Purrwikimania (npm run import:relics)
+  import-relics.mjs  syncs game data and icons with Purrwikimania (npm run import:relics)
 tests/             Vitest unit tests for core/ and the relic data
 ```
 
@@ -111,7 +112,8 @@ Progress is one object (see `TrackerState` in `src/core/model.js`):
 | --- | --- | --- |
 | `on` | ticked boxes | `series-row-stat-index`, e.g. `syl-m-cr-0` |
 | `n` | edited box counts | `series-row-stat` |
-| `v` | edited stat values | `row-stat` for relic rows (`m-cr`), `s-row` for set rows (`s-ms`) |
+| `v` | edited stat values | `row-stat`, e.g. `m-cr`, `l3-db` |
+| `st` | star level of ticked relics: 1–5, 6 = awakened (0★ is left out) | same as `on` |
 | `x` | series left out of the totals | series id |
 | `sb` | whether set bonuses count | |
 
@@ -134,15 +136,18 @@ It's saved in localStorage under the key `relic-tracker`.
 3. If the page needs its own data or state, give it its own folder under `components/` and, if needed, its own store in `stores/`, following the relic-stats pattern.
 
 ### Add a relic series
-Add an entry to `src/data/series.json`:
+Usually nothing to do: when the wiki has a series that `series.json` doesn't, `npm run import:relics` adds it (id from its initials, region matched by name, colour from the region). If its region is new, add it to `regions.json` first (see below). Afterwards you can change its `id` (before anyone ticks it), `color` or `note`; the import keeps those.
+
+An entry in `src/data/series.json` looks like this:
 
 ```json
 {
-  "id": "new1",
-  "name": "New Series",
-  "region": "harpadia",
-  "color": "#674ea7",
-  "rows": ["m", "ms", "m3", "ma", "l", "ls", "l3", "la"],
+  "id": "fw",
+  "name": "Frostfire Waltz",
+  "region": "ignis",
+  "pools": [71],
+  "color": "#a61c00",
+  "rows": ["m", "ms", "m3", "ma", "l", "l3", "la"],
   "counts": {
     "m":  { "cr": 1, "db": 2 },
     "l3": { "bl": 2 }
@@ -154,25 +159,36 @@ Add an entry to `src/data/series.json`:
 - `region`: a region `id` from `regions.json`. For a series shared by two regions use a list, e.g. `["aqualis", "loong-haven"]`. Series that are next to each other in the file and share a region appear under one heading.
 - `note` (optional): a short line shown next to the name, e.g. `"Shared with Celestial Crafts"`.
 - `color`: the bar beside the series name; any CSS background, including a `linear-gradient(...)`.
-- `rows`: which row types the series shows. They always display in `row-types.json` order.
-- `pools`: the game's relic pool id(s) for the series, used by the relic import to find its relics and sets (see the `pools` list in Purrwikimania's `relics.json`, e.g. `11` is Sylvan Relics). Shared set series list both pools, e.g. `[11, 21]`. Leave it out and the boxes stay plain checkboxes.
-- `counts`: boxes per row per stat. Leave out zeros. With `pools` set, `npm run import:relics -- --sync-counts` fills these in from the wiki.
+- `pools`: the game's relic pool id(s), which tie the series to the wiki (see `pools` in Purrwikimania's `relics.json`, e.g. `11` is Sylvan Relics). A shared set series lists both pools, e.g. `[11, 21]`, and holds only the sets made of relics from both.
+- `name`, `rows`, `counts`: **set by the import from the wiki**; don't edit them by hand. A series with one pool takes the pool's name; a shared series keeps its own.
 
-Then run `npm run import:relics` to bind its relics and download their icons. Existing progress and export codes keep working.
+Existing progress and export codes keep working.
 
-### Relic data and icons
-Each box shows the relic (or, on set rows, the set's four relics) it stands for, greyed out until ticked. Hovering or focusing it shows the name, quality, element, effect at level 1, set and source; a set shows its relics and all three bonuses, with the row's bonus highlighted.
+### Game data comes from the wiki
+[Purrwikimania's relic gallery](https://www.purrwikimania.com/relics) is the source of truth. `scripts/import-relics.mjs` reads its relic data and makes ours match:
 
-This comes from [Purrwikimania's relic gallery](https://www.purrwikimania.com/relics): `scripts/import-relics.mjs` downloads its relic data, writes `src/data/relics.json`, and saves the icons to `public/relics/`. Re-run it after a game update:
+- `series.json`: adds missing series, and sets each series' name, rows and box counts
+- `defaults.json`: the default % of every row and stat (`statValues`), at level 1 with no stars
+- `relics.json` (generated): the relic or set behind each box, its details, and the star multipliers
+- `public/relics/`: the icons
+
+Run it after a game update, and check what changed in its output:
 
 | Command | What it does |
 | --- | --- |
-| `npm run import:relics` | Rebinds every box and downloads icons that aren't saved yet |
-| `npm run import:relics -- --sync-counts` | Also corrects box counts in `series.json` to match the wiki |
-| `npm run import:relics -- --refresh` | Downloads every icon again |
+| `npm run import:relics` | Syncs everything above, and downloads icons that aren't saved yet |
+| `npm run import:relics -- --check` | Changes nothing; lists every difference (exit code 1 if there are any) |
+| `npm run import:relics -- --refresh` | Also downloads every icon again |
 | `npm run import:relics -- --all-images` | Also downloads icons of relics the tracker doesn't use (all ~1,400) |
 
-How a box is matched: a relic row (Mythic, Legendary) takes the relics of that quality from the series' pools whose effect is the box's stat. A set row takes the sets of that quality whose relics come from exactly the series' pools and whose bonus for that row (complete, 3-star, awakened) is the box's stat. Within a cell they're in game id order. Relics and sets that match no box (other stats, regions the tracker doesn't cover yet) are left out. The script prints any cell whose box count differs from the wiki. The maps from stat keys and row types to the game's names (`STAT_PROPS`, `ROWS`) are at the top of the script; add to them when adding a stat or row type.
+`npm test` fails if `series.json` or the default values drift from `relics.json`, so a hand edit gets caught; re-run the import to fix it.
+
+How a box is matched: a relic row (Mythic, Legendary) takes the relics of that quality from the series' pool whose effect is the box's stat (shared series have no relic rows). A set row takes the sets of that quality whose relics come from exactly the series' pools and whose bonus for that row (complete, 3-star, awakened) is the box's stat. Within a cell they're in game id order. Relics and sets with other stats (ATK, DEF, HP, SPD) are left out, which is why there's no legendary Complete set row. The maps from stat keys and row types to the game's names (`STAT_PROPS`, `ROWS`) are at the top of the script.
+
+### Relic boxes, stars and the popover
+Each box shows the relic it stands for (on set rows, the set's four relics), greyed out until ticked. Hovering or focusing one opens a popover; on touch screens, tap the box. For a relic it shows the name, quality, element, effect, set and source, plus a **star picker** (0★–5★, AWK = awakened). Choosing a star ticks the relic. With a relic box focused, keys 0–6 set its stars too. For a set it shows its relics and all three bonuses, with the row's bonus highlighted.
+
+Stars multiply a relic's value as in the game: ×1.2, ×1.4, ×1.6, ×1.8, ×2 for 1–5★ and ×4 awakened (from the wiki). A ticked relic with stars takes its tier's colour (`--color-star-1` … `--color-star-6` in `app.css`) and a star badge. The totals bar shows the 0★ total, with the extra from stars beside it in green (`+3%`). Unticking a relic clears its stars. Stars only apply to relic rows; set bonuses don't have stars.
 
 A box with no relic bound, for example one added with Edit box counts, shows as a plain checkbox.
 
@@ -189,7 +205,7 @@ Edit `src/data/regions.json`:
 `<FaIcon icon="sliders" />` works in any component. Register new icons in `src/icons.js` as above. For an icon-only button with a hover tooltip, use `<IconButton icon="…" label="…" />` from `components/ui/`.
 
 ### Change how many boxes a cell has
-Edit `counts` in `series.json` (or let `npm run import:relics -- --sync-counts` do it). Ticks saved in the browser keep working. An export code made before the change still loads, but skips that one series and says so.
+Box counts come from the wiki (`npm run import:relics`). To try something different locally, turn on **Edit box counts** in Settings; that's saved per browser and doesn't touch `series.json`. Ticks saved in the browser keep working. An export code made before the change still loads, but skips that one series and says so.
 
 ### Change the defaults
 Everything a first-time visitor (or anyone without saved progress) starts with is in `src/data/defaults.json`:
@@ -200,31 +216,30 @@ Everything a first-time visitor (or anyone without saved progress) starts with i
   "excludedSeries": [],        // series ids left out of the totals, e.g. ["vc", "ac"]
   "missingOnly": false,        // start with "Missing only" on
   "editMode": false,           // start with "Edit counts" on
-  "statValues": {
-    "relic": { "m": { "cr": 5, … }, "l": { … } },   // % per relic, per stat
-    "set":   { "ms": 1.2, … }                          // % per set bonus
+  "statValues": {               // % one box adds, per row type, per stat (set by the import)
+    "m":  { "cr": 5, "cd": 7.5, … },
+    "l3": { "cr": 0.8, "db": 0.4, … }
   }
 }
 ```
 
-(JSON has no comments; they are only here to explain.) Use `null` in `statValues` for "no value yet", shown with a dashed outline. Rebuild (`npm run build`) after editing; `npm run dev` picks changes up straight away.
+(JSON has no comments; they are only here to explain.) `statValues` is overwritten by `npm run import:relics`, since the wiki's values are the reference; visitors can still change them in Settings. `null` means "no value", shown with a dashed outline. Rebuild (`npm run build`) after editing; `npm run dev` picks changes up straight away.
 
 Saved progress wins over the defaults: values a visitor typed in, their Count switches and their Set bonuses setting stay as they are. The new default values apply to every stat value they haven't edited.
 
 ### Add a stat column
 1. Add `{ "key": "xx", "label": "New stat" }` to `src/data/stats.json`. The key is two lowercase letters, never changed later.
-2. Add a default for it under each relic row in `statValues.relic` in `defaults.json`.
-3. Add counts for it in `series.json` where relevant.
-4. Map its key to the game's property name in `STAT_PROPS` in `scripts/import-relics.mjs`, then run `npm run import:relics`.
+2. Map its key to the game's property name in `STAT_PROPS` in `scripts/import-relics.mjs`.
+3. Run `npm run import:relics`: it fills in the counts and default values.
 
 It shows up automatically in the totals bar, in every row that has boxes for it, and in Settings. Adding a stat changes the box order inside a series, so export codes made earlier will skip series that gained boxes for it.
 
 ### Add a row type
 Add to `src/data/row-types.json`:
-- `"kind": "relic"`: values are set per stat, like Mythic. Also add an entry under `statValues.relic` in `defaults.json` and a `valueLabel`, such as "Each epic relic".
-- `"kind": "set"`: one value for the whole row. Add it under `statValues.set` in `defaults.json`.
+- `"kind": "relic"`: one box per relic, like Mythic; can have stars. Give it a `valueLabel` for Settings, such as "Each epic relic".
+- `"kind": "set"`: one box per set bonus.
 
-`tone` picks the row background. It must be one of the `--color-tone-*` tokens in `src/css/app.css` (add a new token there and in the `TONES` map in `SeriesRow.vue` if needed). Then list the key in the `rows` of the series that have it. To bind relics to it, add it to `ROWS` in `scripts/import-relics.mjs` (its quality, and the set bonus for set rows) and run `npm run import:relics`.
+`tone` picks the row background. It must be one of the `--color-tone-*` tokens in `src/css/app.css` (add a new token there and in the `TONES` map in `SeriesRow.vue` if needed). Then add it to `ROWS` in `scripts/import-relics.mjs` (its game quality, and the set bonus for set rows) and run `npm run import:relics`, which adds it to the series that have it and sets its values.
 
 ### Add a feature
 1. **Logic:** write a pure function in `src/core/` and a test for it in `tests/`.

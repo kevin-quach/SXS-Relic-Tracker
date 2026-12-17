@@ -7,7 +7,8 @@
  * @typedef {Object} TrackerState
  * @property {Record<string, 1>} on   ticked boxes, keyed `${series}-${row}-${stat}-${index}`
  * @property {Record<string, number>} n   edited counts, keyed `${series}-${row}-${stat}`
- * @property {Record<string, number|null>} v   edited stat values, keyed `${row}-${stat}` (relic rows) or `s-${row}` (set rows)
+ * @property {Record<string, number|null>} v   edited stat values, keyed `${row}-${stat}`
+ * @property {Record<string, number>} st   star level of ticked relics (1–5, 6 = awakened), keyed like `on`; 0★ is left out
  * @property {Record<string, 1>} x   series left out of the totals, keyed by series id
  * @property {boolean} sb   whether set bonuses count
  */
@@ -19,6 +20,7 @@ export const defaultState = (data) => ({
   on: {},
   n: {},
   v: {},
+  st: {},
   x: Object.fromEntries((data.defaults.excludedSeries || []).filter((id) => id in data.seriesById).map((id) => [id, 1])),
   sb: data.defaults.setBonuses !== false,
 });
@@ -35,7 +37,19 @@ export const isSetRow = (data, rowKey) => data.rowType[rowKey]?.kind === 'set';
 export const rowsOf = (data, series) => data.rowTypes.filter((r) => series.rows.includes(r.key)).map((r) => r.key);
 
 export const cellKey = (seriesId, rowKey, statKey) => `${seriesId}-${rowKey}-${statKey}`;
-export const valueKey = (data, rowKey, statKey) => (isSetRow(data, rowKey) ? `s-${rowKey}` : `${rowKey}-${statKey}`);
+export const valueKey = (rowKey, statKey) => `${rowKey}-${statKey}`;
+
+/** The highest star level: awakened. */
+export const maxStar = (data) => data.stars.length - 1;
+
+/** Clamp anything to a whole star level between 0 and maxStar. */
+export const toStar = (data, x) => Math.min(maxStar(data), Math.max(0, Math.floor(+x) || 0));
+
+/** How much a relic's value is multiplied by at a star level (1 at 0★). */
+export const starMultiplier = (data, star) => data.stars[toStar(data, star)] ?? 1;
+
+/** The star level of a box (0 for none, for set rows, and for boxes that aren't ticked). */
+export const starOf = (data, state, key) => (state.on[key] ? toStar(data, state.st[key]) : 0);
 
 /** How many boxes a cell has: the edited count if there is one, else the default from series.json. */
 export function count(state, series, rowKey, statKey) {
@@ -45,10 +59,9 @@ export function count(state, series, rowKey, statKey) {
 
 /** The % one box in this row adds to this stat, or null if no value has been set. */
 export function rate(data, state, rowKey, statKey) {
-  const k = valueKey(data, rowKey, statKey);
+  const k = valueKey(rowKey, statKey);
   if (k in state.v) return toValue(state.v[k]);
-  const d = isSetRow(data, rowKey) ? data.values.set[rowKey] : data.values.relic[rowKey]?.[statKey];
-  return d ?? null;
+  return data.values[rowKey]?.[statKey] ?? null;
 }
 
 /** Tick keys for one row, in stat then index order. */
@@ -72,10 +85,12 @@ export const isIncluded = (data, state, series, rowKey) => !state.x[series.id] &
 
 /**
  * Totals per stat and progress per series.
- * @returns {{ stats: Record<string, { obtained: number, total: number }>, series: Record<string, { have: number, total: number }> }}
+ *   obtained / total  the % from ticked boxes / all boxes, at 0★
+ *   bonus             the extra % that ticked relics' stars add on top of obtained
+ * @returns {{ stats: Record<string, { obtained: number, total: number, bonus: number }>, series: Record<string, { have: number, total: number }> }}
  */
 export function computeTotals(data, state) {
-  const stats = Object.fromEntries(data.stats.map((s) => [s.key, { obtained: 0, total: 0 }]));
+  const stats = Object.fromEntries(data.stats.map((s) => [s.key, { obtained: 0, total: 0, bonus: 0 }]));
   const series = {};
   for (const g of data.series) {
     let have = 0;
@@ -85,8 +100,11 @@ export function computeTotals(data, state) {
       for (const { key: s } of data.stats) {
         const c = count(state, g, r, s);
         const v = rate(data, state, r, s) || 0;
+        const relicRow = !isSetRow(data, r);
         for (let j = 0; j < c; j++) {
-          const y = state.on[`${cellKey(g.id, r, s)}-${j}`] ? 1 : 0;
+          const k = `${cellKey(g.id, r, s)}-${j}`;
+          const y = state.on[k] ? 1 : 0;
+          if (y && relicRow && state.st[k]) stats[s].bonus += v * (starMultiplier(data, state.st[k]) - 1);
           stats[s].obtained += y * v;
           stats[s].total += v;
           have += y;

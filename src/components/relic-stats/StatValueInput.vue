@@ -5,7 +5,7 @@ import { useTrackerStore } from '../../stores/tracker.js';
 
 const props = defineProps({
   row: { type: String, required: true },
-  stat: { type: String, default: null },
+  stat: { type: String, required: true },
   label: { type: String, required: true },
 });
 const store = useTrackerStore();

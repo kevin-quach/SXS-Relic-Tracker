@@ -5,14 +5,14 @@
  *
  * payload = {
  *   t:  { [seriesId]: "<base64 bitmap>.<layout hash>" }   only series with at least one tick
- *   n?: edited counts, v?: edited values, x?: series left out, sb?: set bonuses on/off
+ *   n?: edited counts, v?: edited values, st?: star levels, x?: series left out, sb?: set bonuses on/off
  * }
  *
  * Each series has its own bitmap plus a hash of its box layout, so adding a series, row or stat
  * never breaks existing codes. If one series' boxes changed since a code was made, only that
  * series is skipped on import, and its name is reported.
  */
-import { keyPatterns, pickNumbers } from './state.js';
+import { keyPatterns, pickNumbers, pickStars } from './state.js';
 import { defaultState, seriesKeys } from './model.js';
 
 export const PREFIX = 'RELIC';
@@ -42,6 +42,7 @@ export function encode(data, state) {
     t,
     ...(Object.keys(state.n).length && { n: state.n }),
     ...(Object.keys(state.v).length && { v: state.v }),
+    ...(Object.keys(state.st).length && { st: state.st }),
     ...(x.length && { x }),
     sb: state.sb,
   };
@@ -63,6 +64,7 @@ export function decode(text, data) {
       on: {},
       n: pickNumbers(q.n, re.count),
       v: pickNumbers(q.v, re.value),
+      st: {},
       x: Object.fromEntries((Array.isArray(q.x) ? q.x : []).filter((id) => id in data.seriesById).map((id) => [id, 1])),
       sb: typeof q.sb === 'boolean' ? q.sb : defaultState(data).sb,
     };
@@ -78,6 +80,8 @@ export function decode(text, data) {
       const u = fromBase64(bits);
       keys.forEach((k, i) => (u[i >> 3] >> (i & 7)) & 1 && (state.on[k] = 1));
     }
+    // Stars only for boxes that were loaded as ticked.
+    state.st = Object.fromEntries(Object.entries(pickStars(data, q.st, re.star)).filter(([k]) => state.on[k]));
     return { state, skipped };
   } catch {
     return null;

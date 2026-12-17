@@ -48,9 +48,9 @@ const tickLabel = (j) => {
           v-if="item"
           :item="item"
           :row="rowType"
-          :model-value="store.isTicked(`${id}-${j}`)"
+          :stat="stat"
+          :tick-key="`${id}-${j}`"
           :label="tickLabel(j)"
-          @update:model-value="store.setTick(`${id}-${j}`, $event)"
         />
         <TickBox
           v-else

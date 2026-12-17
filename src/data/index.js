@@ -14,12 +14,12 @@
  * @typedef {{ key: string, label: string, fullName: string, kind: 'relic'|'set', tone: string, valueLabel?: string }} RowType
  * @typedef {{ id: string, name: string, icon: string, color: string }} Region
  * @typedef {{ id: string, name: string, region: string|string[], pools?: number[], note?: string, color: string, rows: string[], counts: Record<string, Record<string, number>> }} Series
- * @typedef {{ name: string, quality: string, element: string, elementStat: string, effect: string, set: string, from: string }} Relic
+ * @typedef {{ name: string, quality: string, element: string, elementStat: { name: string, value: number, unit: string } | null, effect: string, set: string, from: string }} Relic
  * @typedef {{ name: string, quality: string, element: string, relics: string[], bonuses: { label: string, effect: string }[] }} RelicSet
- * @typedef {{ relics: Record<string, Relic>, sets: Record<string, RelicSet>, cells: Record<string, Record<string, Record<string, string[]>>> }} RelicData
- * @typedef {{ relic: Record<string, Record<string, number|null>>, set: Record<string, number|null> }} StatValues
+ * @typedef {{ stars: number[], values: StatValues, relics: Record<string, Relic>, sets: Record<string, RelicSet>, cells: Record<string, Record<string, Record<string, string[]>>> }} RelicData
+ * @typedef {Record<string, Record<string, number|null>>} StatValues   the % per row type per stat, e.g. values.m.cr
  * @typedef {{ setBonuses: boolean, excludedSeries: string[], missingOnly: boolean, editMode: boolean, statValues: StatValues }} Defaults
- * @typedef {{ stats: Stat[], rowTypes: RowType[], defaults: Defaults, values: StatValues, series: Series[], regions: Region[], regionById: Record<string, Region>, rowType: Record<string, RowType>, seriesById: Record<string, Series>, relics: RelicData }} TrackerData
+ * @typedef {{ stats: Stat[], rowTypes: RowType[], defaults: Defaults, values: StatValues, series: Series[], regions: Region[], regionById: Record<string, Region>, rowType: Record<string, RowType>, seriesById: Record<string, Series>, relics: RelicData, stars: number[] }} TrackerData
  */
 import stats from './stats.json';
 import rowTypes from './row-types.json';
@@ -44,6 +44,8 @@ export function buildData({ stats, rowTypes, defaults, series, regions = [], rel
     rowType: Object.fromEntries(rowTypes.map((r) => [r.key, r])),
     seriesById: Object.fromEntries(series.map((s) => [s.id, s])),
     relics,
+    // Value multiplier per star level, index 0 = no stars, last = awakened.
+    stars: relics.stars?.length ? relics.stars : [1],
   };
 }
 

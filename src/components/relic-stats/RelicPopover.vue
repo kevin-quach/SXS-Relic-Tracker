@@ -1,0 +1,150 @@
+<script setup>
+/**
+ * The details card for the relic or set under the pointer (or focused). Place once per page.
+ * For a relic it has a star picker: choosing a star ticks the relic and adds the star bonus to the totals.
+ */
+import { computed, nextTick, ref, watch } from 'vue';
+import { data, relicIcon } from '../../data/index.js';
+import { useRelicTip } from '../../composables/useRelicTip.js';
+import { useTrackerStore } from '../../stores/tracker.js';
+import { percent } from '../../core/format.js';
+
+const store = useTrackerStore();
+const { tip, keep, hideSoon } = useRelicTip();
+const card = ref(null);
+const pos = ref({ left: 0, top: 0 });
+
+const QUALITY = { Mythic: 'text-mythic', Legendary: 'text-legendary' };
+const item = computed(() => tip.value?.item);
+const relicName = (id) => data.relics.relics[id]?.name ?? '';
+
+const max = data.stars.length - 1;
+const levels = Array.from({ length: max + 1 }, (_, n) => n);
+const starLabel = (n) => (n === max ? 'Awakened' : n === 0 ? 'No stars' : `${n} star${n > 1 ? 's' : ''}`);
+
+const star = computed(() => (tip.value ? store.star(tip.value.key) : 0));
+const ticked = computed(() => tip.value && store.isTicked(tip.value.key));
+const base = computed(() => (tip.value ? store.rate(tip.value.row.key, tip.value.stat.key) : null));
+const value = computed(() => (tip.value ? store.valueAt(tip.value.row.key, tip.value.stat.key, star.value) : 0));
+const element = computed(() => {
+  const e = item.value?.relic?.elementStat;
+  if (!e) return '';
+  const v = Math.floor(e.value * (data.stars[star.value] ?? 1) * 100) / 100;
+  return `${e.name} ${v}${e.unit}`;
+});
+
+// Above the box if it fits, otherwise below; kept inside the window.
+async function place() {
+  const t = tip.value;
+  await nextTick();
+  const el = card.value;
+  if (!t || !el) return;
+  const gap = 8;
+  const { width, height } = el.getBoundingClientRect();
+  const left = Math.min(Math.max(gap, t.rect.left + t.rect.width / 2 - width / 2), window.innerWidth - width - gap);
+  const above = t.rect.top - height - gap;
+  pos.value = { left, top: above >= gap ? above : Math.min(t.rect.bottom + gap, window.innerHeight - height - gap) };
+}
+watch(tip, place);
+</script>
+
+<template>
+  <Teleport to="body">
+    <div
+      v-if="item"
+      ref="card"
+      role="dialog"
+      data-relic-popover
+      :aria-label="item.kind === 'relic' ? item.relic.name : item.set.name"
+      class="fixed z-50 w-72 max-w-[calc(100vw-16px)] rounded-xl border border-line bg-surface p-3 text-sm text-ink shadow-card"
+      :style="{ left: `${pos.left}px`, top: `${pos.top}px` }"
+      @mouseenter="keep()"
+      @mouseleave="hideSoon()"
+      @focusin="keep()"
+      @focusout="hideSoon()"
+    >
+      <template v-if="item.kind === 'relic'">
+        <div class="flex gap-3">
+          <img :src="relicIcon(item.id)" alt="" width="64" height="55" class="h-12 w-14 shrink-0 object-contain" />
+          <div class="min-w-0">
+            <p class="font-display text-base leading-tight font-semibold">{{ item.relic.name }}</p>
+            <p class="mt-0.5 text-xs font-semibold" :class="QUALITY[item.relic.quality]">
+              {{ item.relic.quality }} · {{ item.relic.element }}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <p class="mb-1.5 text-xs font-semibold text-muted">Stars</p>
+          <div class="flex gap-1" role="group" aria-label="Stars">
+            <button
+              v-for="n in levels"
+              :key="n"
+              type="button"
+              :aria-label="starLabel(n)"
+              :title="starLabel(n)"
+              :aria-pressed="String(ticked && star === n)"
+              class="flex h-8 flex-1 items-center justify-center rounded-md border font-mono text-xs font-semibold transition-colors"
+              :class="ticked && star === n ? 'text-surface' : 'border-line text-muted hover:border-line-strong hover:text-ink'"
+              :style="
+                ticked && star === n
+                  ? { background: n ? `var(--color-star-${n})` : 'var(--color-gold)', borderColor: 'transparent' }
+                  : null
+              "
+              @click="store.setStar(tip.key, n)"
+            >
+              <template v-if="n === max">AWK</template>
+              <template v-else>{{ n }}<FaIcon v-if="n" icon="star" class="ml-px text-[8px]" /></template>
+            </button>
+          </div>
+        </div>
+
+        <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
+          <dt class="text-muted">Effect</dt>
+          <dd class="font-semibold">
+            <template v-if="base != null">
+              {{ tip.stat.label }} +{{ percent(value) }}
+              <span v-if="star" class="font-mono text-xs text-good">(+{{ percent(value - base) }})</span>
+            </template>
+            <template v-else>{{ item.relic.effect }}</template>
+          </dd>
+          <template v-if="element">
+            <dt class="text-muted">Element</dt>
+            <dd>{{ element }}</dd>
+          </template>
+          <template v-if="item.relic.set">
+            <dt class="text-muted">Set</dt>
+            <dd>{{ item.relic.set }}</dd>
+          </template>
+          <template v-if="item.relic.from">
+            <dt class="text-muted">From</dt>
+            <dd>{{ item.relic.from }}</dd>
+          </template>
+        </dl>
+        <p class="mt-2 text-xs text-faint">
+          Level 1, {{ starLabel(star).toLowerCase() }}. Choosing a star ticks the relic. Keys 0–{{ max }} work on a
+          focused relic.
+        </p>
+      </template>
+
+      <template v-else>
+        <p class="font-display text-base leading-tight font-semibold">{{ item.set.name }}</p>
+        <p class="mt-0.5 text-xs font-semibold" :class="QUALITY[item.set.quality]">
+          {{ item.set.quality }} set · {{ item.set.element }}
+        </p>
+        <ul class="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5">
+          <li v-for="id in item.set.relics" :key="id" class="flex min-w-0 items-center gap-1.5 text-xs">
+            <img :src="relicIcon(id)" alt="" width="64" height="55" class="h-6 w-7 shrink-0 object-contain" />
+            <span class="truncate">{{ relicName(id) }}</span>
+          </li>
+        </ul>
+        <dl class="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
+          <template v-for="b in item.set.bonuses" :key="b.label">
+            <dt :class="b.label === tip.row.label ? 'font-semibold text-gold' : 'text-muted'">{{ b.label }}</dt>
+            <dd :class="{ 'font-semibold text-gold': b.label === tip.row.label }">{{ b.effect }}</dd>
+          </template>
+        </dl>
+      </template>
+    </div>
+  </Teleport>
+</template>

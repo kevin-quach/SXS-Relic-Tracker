@@ -12,9 +12,17 @@ const width = computed(() => (has.value ? (t.value.obtained / t.value.total) * 1
 </script>
 
 <template>
-  <div class="leading-tight whitespace-nowrap" :title="has ? `${percent(t.obtained)} of ${percent(t.total)}` : undefined">
+  <div
+    class="leading-tight whitespace-nowrap"
+    :title="has ? `${percent(t.obtained)} of ${percent(t.total)}${t.bonus > 0 ? `, +${percent(t.bonus)} from stars` : ''}` : undefined"
+  >
     <h3 class="truncate font-sans text-[12.5px] font-semibold text-muted">{{ stat.label }}</h3>
-    <b class="block font-display text-lg font-semibold text-ink lg:text-xl">{{ has ? percent(t.obtained) : '–' }}</b>
+    <p class="flex items-baseline gap-1.5">
+      <b class="font-display text-lg font-semibold text-ink lg:text-xl">{{ has ? percent(t.obtained) : '–' }}</b>
+      <span v-if="t.bonus > 0" class="font-mono text-xs font-semibold text-good" :title="`${percent(t.bonus)} from relic stars`">
+        +{{ percent(t.bonus) }}
+      </span>
+    </p>
     <span class="block font-mono text-[11px] text-muted">
       {{ has ? `${percent(t.total - t.obtained)} left` : 'no value' }}
     </span>

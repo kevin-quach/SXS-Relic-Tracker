@@ -1,17 +1,23 @@
 /**
- * Imports relic names, details and icons from Purrwikimania (https://www.purrwikimania.com/relics)
- * and binds them to the tick boxes in src/data/series.json.
+ * Syncs the tracker's game data with Purrwikimania (https://www.purrwikimania.com/relics), which is the
+ * source of truth, and binds a relic or set to every box.
  *
- *   npm run import:relics                 writes src/data/relics.json, downloads missing icons
- *   npm run import:relics -- --all-images also downloads icons of relics the tracker doesn't use
- *   npm run import:relics -- --refresh    downloads every icon again, even ones already saved
- *   npm run import:relics -- --sync-counts  also sets the box counts in series.json to what the wiki has
+ *   npm run import:relics                  sync: updates series.json, defaults.json (stat values) and
+ *                                          relics.json, adds series the wiki has and we don't, downloads icons
+ *   npm run import:relics -- --check       only reports where our data differs from the wiki (exit code 1 if it does)
+ *   npm run import:relics -- --all-images  also downloads icons of relics the tracker doesn't use
+ *   npm run import:relics -- --refresh     downloads every icon again, even ones already saved
  *
- * How a box is matched: each series lists its relic pools in series.json ("pools", the game's pool ids,
- * see POOLS below). A relic row ("m", "l") takes that pool's relics of the row's quality whose effect is the
- * box's stat, in id order. A set row ("ms", "l3", ...) takes the sets of the row's quality whose relics all
- * come from exactly those pools and whose bonus for that row is the box's stat. Relics and sets that match
- * no box are left out. Counts that differ from series.json are reported (or fixed, with --sync-counts).
+ * What it syncs, per series (matched to the wiki by "pools", the game's relic pool ids):
+ *   name     the pool's name (series with one pool; shared set series keep their own name)
+ *   rows     the row types that have at least one relic or set
+ *   counts   how many relics / sets each row has per stat
+ * and the default % of every row and stat (defaults.json statValues), at level 1 with no stars.
+ *
+ * How a box is matched: a relic row ("m", "l") takes the series' relics of the row's quality whose effect
+ * is the box's stat, in id order (only for series with one pool: shared series only hold the shared sets). A set row ("ms", "l3", ...) takes the sets of the row's quality whose
+ * relics come from exactly the series' pools and whose bonus for that row is the box's stat.
+ * Your own colours, regions, notes and ids are never changed.
  */
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 const SITE = 'https://www.purrwikimania.com';
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const args = new Set(process.argv.slice(2));
+const CHECK = args.has('--check');
 
 // The game's property names for the tracker's stat keys (src/data/stats.json).
 const STAT_PROPS = {
@@ -46,6 +53,15 @@ const ROWS = {
 const BONUS_LABELS = { FullCollected: 'Complete set', FullThreeStar: '3-star', FullMaxStar: 'Awakened' };
 
 const exists = (p) => access(p).then(() => true, () => false);
+const readJson = async (p) => JSON.parse(await readFile(root(p), 'utf8'));
+const writeJson = (p, v) => writeFile(root(p), JSON.stringify(v, null, 2) + '\n');
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const mostCommon = (xs) => {
+  const n = new Map();
+  for (const x of xs) n.set(x, (n.get(x) || 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1])[0]?.[0];
+};
 async function get(url, as = 'json') {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}: ${url}`);
@@ -53,26 +69,51 @@ async function get(url, as = 'json') {
 }
 
 const wiki = await get(`${SITE}/assets/relics.json`);
-const series = JSON.parse(await readFile(root('src/data/series.json'), 'utf8'));
+const series = await readJson('src/data/series.json');
+const defaults = await readJson('src/data/defaults.json');
+const regions = await readJson('src/data/regions.json');
 
 const propName = (p) => wiki.props[p]?.name ?? p;
 // A property's value as shown in game: percentages are stored ×100.
-const show = (p, raw) => (wiki.props[p]?.pct ? `${+(raw / 100).toFixed(2)}%` : `${raw}`);
+const pct = (raw) => +(raw / 100).toFixed(2);
+const show = (p, raw) => (wiki.props[p]?.pct ? `${pct(raw)}%` : `${raw}`);
+const amount = (p, raw) => (wiki.props[p]?.pct ? { value: pct(raw), unit: '%' } : { value: raw, unit: '' });
 const relicById = new Map(wiki.relics.map((r) => [r.id, r]));
 const poolsOfSet = (set) => [...new Set(set.r.map((id) => relicById.get(id)?.pool))].sort((a, b) => a - b);
 const samePools = (a, b) => a.length === b.length && a.every((p, i) => p === b[i]);
+const tracked = (r) => r.pool && r.ep[0] && Object.values(STAT_PROPS).includes(r.ep[0]);
 
-/** The details shown for a relic, at level 1 with no stars. */
+const diffs = [];
+const warnings = [];
+
+// ── Series the wiki has and we don't ────────────────────────────────────
+const known = new Set(series.flatMap((s) => s.pools || []));
+const usedIds = new Set(series.map((s) => s.id));
+for (const [id, pool] of Object.entries(wiki.pools).sort((a, b) => a[1].o - b[1].o)) {
+  if (known.has(+id)) continue;
+  const regionName = wiki.maps[pool.map];
+  const region = regions.find((r) => r.name.toLowerCase() === regionName?.toLowerCase());
+  if (!region) warnings.push(`region "${regionName}" is not in regions.json; add it, then run again`);
+  const initials = slug(pool.n).split('-').map((w) => w[0]).join('');
+  let sid = initials;
+  for (let i = 2; usedIds.has(sid); i++) sid = `${initials}${i}`;
+  usedIds.add(sid);
+  series.push({ id: sid, name: pool.n, region: region?.id ?? slug(regionName ?? 'unknown'), pools: [+id], color: region?.color ?? '#888888', rows: [], counts: {} });
+  diffs.push(`added series "${pool.n}" (id ${sid})`);
+}
+
+// ── Details shown in the tooltip ─────────────────────────────────────────
+/** A relic, at level 1 with no stars. */
 function relicInfo(r) {
   const level1 = wiki.curves[r.cv]?.['1'] ?? {};
-  const effect = r.ep[0] ? `${propName(r.ep[0])} +${show(r.ep[0], level1[r.ep[0]] ?? 0)}` : '';
   const set = wiki.sets.find((s) => s.id === r.set);
   return {
     name: r.n,
     quality: wiki.qualName[r.q],
     element: wiki.elName[r.el],
-    elementStat: r.sp[0] ? `${propName(r.sp[0])} ${show(r.sp[0], level1[r.sp[0]] ?? 0)}` : '',
-    effect,
+    // Unscaled numbers so the page can apply stars: { name, value, unit }.
+    elementStat: r.sp[0] ? { name: propName(r.sp[0]), ...amount(r.sp[0], level1[r.sp[0]] ?? 0) } : null,
+    effect: r.ep[0] ? `${propName(r.ep[0])} +${show(r.ep[0], level1[r.ep[0]] ?? 0)}` : '',
     set: set?.n ?? '',
     from: [wiki.maps[wiki.pools[r.pool]?.map], wiki.pools[r.pool]?.n, r.reg && wiki.regions[r.reg] && `shards drop in ${wiki.regions[r.reg]}`]
       .filter(Boolean)
@@ -80,7 +121,7 @@ function relicInfo(r) {
   };
 }
 
-/** The details shown for a set: its relics and every bonus. */
+/** A set: its relics and every bonus. */
 function setInfo(s) {
   return {
     name: s.n,
@@ -94,42 +135,32 @@ function setInfo(s) {
   };
 }
 
-const out = { source: `${SITE}/relics`, version: wiki.v, relics: {}, sets: {}, cells: {} };
-const warnings = [];
-const synced = [];
+// ── Bind boxes, sync names, rows and counts ──────────────────────────────
+const out = { source: `${SITE}/relics`, version: wiki.v, stars: [], values: {}, relics: {}, sets: {}, cells: {} };
+const rowOrder = Object.keys(ROWS);
 
 for (const s of series) {
   const pools = [...(s.pools || [])].sort((a, b) => a - b);
   if (!pools.length) {
-    warnings.push(`${s.id}: no "pools" in series.json, skipped`);
+    warnings.push(`${s.id}: no "pools" in series.json, so it can't be checked`);
     continue;
   }
-  for (const row of s.rows) {
-    const game = ROWS[row];
-    if (!game) continue;
+  const counts = {};
+  for (const [row, game] of Object.entries(ROWS)) {
     for (const [stat, prop] of Object.entries(STAT_PROPS)) {
-      let ids;
-      if (game.bonus) {
-        ids = wiki.sets
-          .filter((x) => x.q === game.quality && samePools(poolsOfSet(x), pools))
-          .filter((x) => x.b.some(([cond, , props]) => cond === game.bonus && props.includes(prop)))
-          .map((x) => x.id);
-      } else {
-        ids = wiki.relics
-          .filter((r) => r.q === game.quality && pools.includes(r.pool) && r.ep[0] === prop)
-          .map((r) => r.id);
-      }
-      ids.sort((a, b) => a - b);
-      const expected = s.counts[row]?.[stat] ?? 0;
-      if (ids.length !== expected) {
-        if (args.has('--sync-counts')) {
-          const counts = (s.counts[row] ??= {});
-          if (ids.length) counts[stat] = ids.length;
-          else delete counts[stat];
-          synced.push(`${s.id} ${row} ${stat}: ${expected} → ${ids.length}`);
-        } else warnings.push(`${s.id} ${row} ${stat}: series.json has ${expected}, the wiki has ${ids.length}`);
-      }
+      const ids = (
+        game.bonus
+          ? wiki.sets
+              .filter((x) => x.q === game.quality && samePools(poolsOfSet(x), pools))
+              .filter((x) => x.b.some(([cond, , props]) => cond === game.bonus && props.includes(prop)))
+          : pools.length > 1
+            ? []
+            : wiki.relics.filter((r) => r.q === game.quality && r.pool === pools[0] && r.ep[0] === prop)
+      )
+        .map((x) => x.id)
+        .sort((a, b) => a - b);
       if (!ids.length) continue;
+      (counts[row] ??= {})[stat] = ids.length;
       ((out.cells[s.id] ??= {})[row] ??= {})[stat] = ids.map(String);
       for (const id of ids) {
         if (game.bonus) {
@@ -140,12 +171,73 @@ for (const s of series) {
       }
     }
   }
+  const rows = rowOrder.filter((r) => counts[r]);
+  const name = pools.length === 1 ? wiki.pools[pools[0]]?.n ?? s.name : s.name;
+
+  if (name !== s.name) diffs.push(`${s.id}: name "${s.name}" → "${name}"`);
+  if (!same(rows, s.rows)) diffs.push(`${s.id}: rows [${s.rows}] → [${rows}]`);
+  for (const row of new Set([...Object.keys(s.counts), ...rows])) {
+    for (const stat of Object.keys(STAT_PROPS)) {
+      const a = s.counts[row]?.[stat] ?? 0;
+      const b = counts[row]?.[stat] ?? 0;
+      if (a !== b) diffs.push(`${s.id}: ${row} ${stat} count ${a} → ${b}`);
+    }
+  }
+  // Ordered like row-types / stats, so the file stays readable.
+  s.name = name;
+  s.rows = rows;
+  s.counts = Object.fromEntries(rows.map((r) => [r, Object.fromEntries(Object.keys(STAT_PROPS).filter((k) => counts[r][k]).map((k) => [k, counts[r][k]]))]));
 }
 
-await writeFile(root('src/data/relics.json'), JSON.stringify(out, null, 2) + '\n');
-if (synced.length) await writeFile(root('src/data/series.json'), JSON.stringify(series, null, 2) + '\n');
+// ── Default % per row and stat, at level 1 with no stars ─────────────────
+for (const [row, game] of Object.entries(ROWS)) {
+  const values = {};
+  if (game.bonus) {
+    const suit = mostCommon(wiki.sets.filter((x) => x.q === game.quality).flatMap((x) => x.b.filter(([c]) => c === game.bonus).map(([, code]) => code)));
+    for (const [stat, prop] of Object.entries(STAT_PROPS)) values[stat] = wiki.suit[suit]?.[prop] != null ? pct(wiki.suit[suit][prop]) : null;
+  } else {
+    const relics = wiki.relics.filter((r) => r.q === game.quality && tracked(r));
+    const curve = mostCommon(relics.map((r) => r.cv));
+    if (new Set(relics.map((r) => r.cv)).size > 1) warnings.push(`${row}: relics use more than one value curve; using ${curve}`);
+    for (const [stat, prop] of Object.entries(STAT_PROPS)) {
+      const raw = wiki.curves[curve]?.['1']?.[prop];
+      values[stat] = raw != null ? pct(raw) : null;
+    }
+  }
+  out.values[row] = values;
+}
+for (const row of rowOrder) {
+  for (const stat of Object.keys(STAT_PROPS)) {
+    const a = defaults.statValues?.[row]?.[stat] ?? null;
+    const b = out.values[row][stat];
+    if (a !== b) diffs.push(`default value ${row} ${stat}: ${a} → ${b}`);
+  }
+}
 
-// Icons
+// ── Star multipliers (0★ … 5★, then awakened) ────────────────────────────
+const starCode = mostCommon(wiki.relics.filter(tracked).map((r) => r.sc));
+const starTable = wiki.star[starCode] ?? {};
+out.stars = Object.keys(starTable)
+  .map(Number)
+  .sort((a, b) => a - b)
+  .map((n) => (starTable[n][STAT_PROPS.cr] ?? 10000) / 10000);
+for (const [stat, prop] of Object.entries(STAT_PROPS)) {
+  const own = Object.keys(starTable).sort((a, b) => a - b).map((n) => (starTable[n][prop] ?? 10000) / 10000);
+  if (out.values.m[stat] != null && !same(own, out.stars)) warnings.push(`stars: ${stat} scales differently from crit rate`);
+}
+
+// ── Write ────────────────────────────────────────────────────────────────
+if (CHECK) {
+  console.log(diffs.length ? `Our data differs from the wiki (${wiki.v}) in ${diffs.length} place(s):\n  ${diffs.join('\n  ')}` : `Our data matches the wiki (${wiki.v}).`);
+  if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ${warnings.join('\n  ')}`);
+  process.exit(diffs.length ? 1 : 0);
+}
+
+defaults.statValues = out.values;
+await writeJson('src/data/series.json', series);
+await writeJson('src/data/defaults.json', defaults);
+await writeJson('src/data/relics.json', out);
+
 const dir = root('public/relics');
 await mkdir(dir, { recursive: true });
 const wanted = args.has('--all-images') ? wiki.relics.filter((r) => r.img).map((r) => r.id) : Object.keys(out.relics);
@@ -162,7 +254,7 @@ for (const id of wanted) {
 }
 
 const boxes = Object.values(out.cells).flatMap((rows) => Object.values(rows).flatMap((c) => Object.values(c))).flat().length;
-console.log(`Wiki data ${wiki.v}: bound ${boxes} boxes to ${Object.keys(out.sets).length} sets and ${Object.keys(out.relics).length} relics.`);
-console.log(`Icons: ${downloaded} downloaded to public/relics/, ${wanted.length - downloaded} already there or failed.`);
-if (synced.length) console.log(`\nUpdated ${synced.length} count(s) in series.json:\n  ${synced.join('\n  ')}`);
+console.log(`Synced with wiki data ${wiki.v}: ${series.length} series, ${boxes} boxes, ${Object.keys(out.sets).length} sets, ${Object.keys(out.relics).length} relics.`);
+console.log(`Icons: ${downloaded} downloaded to public/relics/ (${wanted.length} in use).`);
+if (diffs.length) console.log(`\nChanged ${diffs.length} thing(s) to match the wiki:\n  ${diffs.join('\n  ')}`);
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ${warnings.join('\n  ')}`);

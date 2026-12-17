@@ -10,7 +10,6 @@
     "rows": [
       "m",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -80,7 +79,6 @@
     "rows": [
       "m",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -116,8 +114,6 @@
     "color": "#1155cc",
     "rows": [
       "m",
-      "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -125,7 +121,6 @@
       "m": {
         "ac": 1
       },
-      "l": {},
       "l3": {
         "cr": 2,
         "cs": 1,
@@ -183,8 +178,10 @@
     "color": "#38761d",
     "rows": [
       "m",
+      "ms",
+      "m3",
+      "ma",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -195,6 +192,16 @@
         "ac": 1,
         "bl": 1,
         "db": 1,
+        "dr": 2
+      },
+      "ms": {
+        "cr": 1,
+        "bl": 1
+      },
+      "m3": {
+        "db": 2
+      },
+      "ma": {
         "dr": 2
       },
       "l": {
@@ -230,7 +237,6 @@
       "m3",
       "ma",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -288,7 +294,6 @@
       "m3",
       "ma",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -343,7 +348,6 @@
       "m3",
       "ma",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -387,7 +391,7 @@
   },
   {
     "id": "azu",
-    "name": "Azure Tenet",
+    "name": "Gloomlit Tenet",
     "region": "aethyris",
     "pools": [
       53
@@ -399,7 +403,6 @@
       "m3",
       "ma",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -456,7 +459,6 @@
       "m3",
       "ma",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -501,7 +503,7 @@
   },
   {
     "id": "abs",
-    "name": "Absurdist Farce",
+    "name": "Absurd Comedy",
     "region": "harpadia",
     "pools": [
       62
@@ -513,7 +515,6 @@
       "m3",
       "ma",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -559,7 +560,7 @@
   },
   {
     "id": "h3",
-    "name": "Wonderland Reverie",
+    "name": "Wondrous Musing",
     "region": "harpadia",
     "pools": [
       63
@@ -571,7 +572,6 @@
       "m3",
       "ma",
       "l",
-      "ls",
       "l3",
       "la"
     ],
@@ -602,6 +602,347 @@
         "cd": 1,
         "ac": 1,
         "be": 1
+      },
+      "l3": {
+        "cr": 1,
+        "ac": 2,
+        "bl": 1,
+        "dr": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "fw",
+    "name": "Frostfire Waltz",
+    "region": "ignis",
+    "pools": [
+      71
+    ],
+    "color": "#a61c00",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "ac": 1,
+        "bl": 2,
+        "db": 1,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 1,
+        "ac": 2,
+        "bl": 2
+      },
+      "m3": {
+        "db": 3,
+        "dr": 2
+      },
+      "ma": {
+        "db": 2,
+        "dr": 3
+      },
+      "l": {
+        "cs": 3,
+        "bl": 1,
+        "db": 1
+      },
+      "l3": {
+        "cs": 2,
+        "db": 1,
+        "dr": 2
+      },
+      "la": {
+        "db": 2,
+        "dr": 3
+      }
+    }
+  },
+  {
+    "id": "fr",
+    "name": "Frostfire Rhapsody",
+    "region": "ignis",
+    "pools": [
+      72
+    ],
+    "color": "#a61c00",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cs": 1,
+        "be": 2,
+        "db": 3,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 2
+      },
+      "m3": {
+        "db": 4,
+        "dr": 1
+      },
+      "ma": {
+        "db": 1,
+        "dr": 4
+      },
+      "l": {
+        "cr": 1,
+        "cd": 1,
+        "be": 1,
+        "db": 1
+      },
+      "l3": {
+        "cr": 1,
+        "bl": 1,
+        "db": 2,
+        "hb": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "ea",
+    "name": "Equilibrium Axiom",
+    "region": "ignis",
+    "pools": [
+      73
+    ],
+    "color": "#a61c00",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cd": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 2,
+        "ac": 2
+      },
+      "m3": {
+        "db": 1,
+        "dr": 4
+      },
+      "ma": {
+        "db": 4,
+        "dr": 1
+      },
+      "l": {
+        "cr": 1,
+        "ac": 1,
+        "dr": 2
+      },
+      "l3": {
+        "cr": 1,
+        "ac": 2,
+        "bl": 1,
+        "dr": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "pr",
+    "name": "Prismatic Radiance",
+    "region": "aeperis",
+    "pools": [
+      81
+    ],
+    "color": "#741b47",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "be": 1,
+        "db": 2,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 1,
+        "ac": 2,
+        "bl": 2
+      },
+      "m3": {
+        "db": 3,
+        "dr": 2
+      },
+      "ma": {
+        "db": 2,
+        "dr": 3
+      },
+      "l": {
+        "cr": 1,
+        "cs": 1,
+        "bl": 1,
+        "db": 1,
+        "dr": 1
+      },
+      "l3": {
+        "cs": 2,
+        "db": 1,
+        "dr": 2
+      },
+      "la": {
+        "db": 2,
+        "dr": 3
+      }
+    }
+  },
+  {
+    "id": "ec",
+    "name": "Everlasting Covenant",
+    "region": "aeperis",
+    "pools": [
+      82
+    ],
+    "color": "#741b47",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cs": 1,
+        "bl": 1,
+        "be": 1,
+        "db": 1,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 2
+      },
+      "m3": {
+        "db": 4,
+        "dr": 1
+      },
+      "ma": {
+        "db": 1,
+        "dr": 4
+      },
+      "l": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1
+      },
+      "l3": {
+        "cr": 1,
+        "bl": 1,
+        "db": 2,
+        "hb": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "hv",
+    "name": "Hallowed Verses",
+    "region": "aeperis",
+    "pools": [
+      83
+    ],
+    "color": "#741b47",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cd": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1,
+        "db": 1,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 2,
+        "ac": 2
+      },
+      "m3": {
+        "db": 1,
+        "dr": 4
+      },
+      "ma": {
+        "db": 4,
+        "dr": 1
+      },
+      "l": {
+        "cd": 1,
+        "ac": 1,
+        "be": 1,
+        "db": 1,
+        "dr": 1
       },
       "l3": {
         "cr": 1,

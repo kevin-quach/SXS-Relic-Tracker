@@ -3,16 +3,32 @@ import { existsSync } from 'node:fs';
 import { data, boxItem } from '../src/data/index.js';
 
 describe('relic data (src/data/relics.json)', () => {
-  it('binds no more relics or sets to a cell than it has boxes', () => {
-    for (const [seriesId, rows] of Object.entries(data.relics.cells)) {
-      const series = data.seriesById[seriesId];
-      expect(series, `unknown series ${seriesId}`).toBeTruthy();
-      for (const [row, stats] of Object.entries(rows)) {
-        for (const [stat, ids] of Object.entries(stats)) {
-          expect(ids.length, `${seriesId} ${row} ${stat}`).toBeLessThanOrEqual(series.counts[row]?.[stat] ?? 0);
-        }
-      }
+  // The wiki is the source of truth: `npm run import:relics` keeps these in step. If one fails,
+  // series.json or defaults.json was edited by hand; re-run the import.
+  it('has exactly one relic or set per box, as the wiki does', () => {
+    for (const s of data.series) {
+      const cells = data.relics.cells[s.id] ?? {};
+      const fromWiki = Object.fromEntries(
+        Object.entries(cells).map(([row, stats]) => [row, Object.fromEntries(Object.entries(stats).map(([k, ids]) => [k, ids.length]))]),
+      );
+      expect(s.counts, `${s.name} counts`).toEqual(fromWiki);
+      expect(s.rows, `${s.name} rows`).toEqual(Object.keys(fromWiki));
     }
+    for (const id of Object.keys(data.relics.cells)) expect(data.seriesById[id], `unknown series ${id}`).toBeTruthy();
+  });
+
+  it('uses the wiki values as the default %', () => {
+    expect(data.values).toEqual(data.relics.values);
+  });
+
+  it('has a star multiplier for every level, rising, with 1 at no stars', () => {
+    expect(data.stars[0]).toBe(1);
+    expect(data.stars.length).toBeGreaterThan(1);
+    data.stars.slice(1).forEach((m, i) => expect(m).toBeGreaterThan(data.stars[i]));
+  });
+
+  it('puts every series in a known region', () => {
+    for (const s of data.series) for (const r of [].concat(s.region)) expect(data.regionById[r], `${s.id} region ${r}`).toBeTruthy();
   });
 
   it('has details and an icon for everything it binds', () => {

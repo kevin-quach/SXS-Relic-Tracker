@@ -8,20 +8,23 @@ const sample = () => ({
   ...defaultState(data),
   on: { 'syl-m-cr-0': 1, 'syl-m-cr-2': 1, 'eth-l3-bl-1': 1, 'h3-la-dr-1': 1 },
   n: { 'syl-m-cr': 3, 'uki-l-db': 2 },
-  v: { 'm-hb': 1.5, 's-ms': null },
+  v: { 'm-hb': 1.5, 'ms-cr': null },
+  st: { 'syl-m-cr-2': 3, 'eth-l3-bl-1': 2 },
   x: { vc: 1 },
   sb: false,
 });
 
 describe('export codes', () => {
+  // Stars are kept for ticked relic boxes only, so the set-row star in sample() is dropped.
+  const loaded = () => ({ ...sample(), st: { 'syl-m-cr-2': 3 } });
   it('round-trip', () => {
     const code = encode(data, sample());
     expect(code.startsWith('RELIC.')).toBe(true);
-    expect(decode(code, data)).toEqual({ state: sample(), skipped: [] });
+    expect(decode(code, data)).toEqual({ state: loaded(), skipped: [] });
   });
   it('ignore whitespace from copy and paste', () => {
     const code = encode(data, sample());
-    expect(decode(`  ${code.slice(0, 20)}\n${code.slice(20)} `, data).state).toEqual(sample());
+    expect(decode(`  ${code.slice(0, 20)}\n${code.slice(20)} `, data).state).toEqual(loaded());
   });
   it('still load after a series is added', () => {
     const s = { ...defaultState(fixtureData()), on: { 'one-m-aa-1': 1, 'two-m-aa-0': 1 } };

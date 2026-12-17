@@ -4,5 +4,7 @@
   { "id": "aqualis", "name": "Aqualis", "icon": "water", "color": "#1155cc" },
   { "id": "loong-haven", "name": "Loong Haven", "icon": "dragon", "color": "#38761d" },
   { "id": "aethyris", "name": "Aethyris", "icon": "circle-half-stroke", "color": "#0b5394" },
-  { "id": "harpadia", "name": "Harpadia", "icon": "masks-theater", "color": "#674ea7" }
+  { "id": "harpadia", "name": "Harpadia", "icon": "masks-theater", "color": "#674ea7" },
+  { "id": "ignis", "name": "Ignis", "icon": "fire", "color": "#a61c00" },
+  { "id": "aeperis", "name": "Aeperis", "icon": "gem", "color": "#741b47" }
 ]

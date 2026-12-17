@@ -35,6 +35,9 @@
   --color-mythic: light-dark(#c9a227, #e8cc5a);
   --color-legendary: light-dark(#c2762a, #e6a054);
 
+  /* Star bonus in the totals */
+  --color-good: light-dark(#2e7d32, #74d37f);
+
   /* Row backgrounds (row-types.json "tone"): 1 = relic row, 2 = set bonus rows. */
   --color-tone-m1: color-mix(in oklab, var(--color-mythic) 16%, var(--color-surface));
   --color-tone-m2: color-mix(in oklab, var(--color-mythic) 6%, var(--color-surface));
@@ -43,6 +46,17 @@
 
   --shadow-card: 0 1px 2px light-dark(#1b1d2c0f, #0006), 0 8px 24px light-dark(#1b1d2c0d, #00000047);
   --radius-card: 14px;
+}
+
+/* Ticked relics by star level (0★ uses gold, 6 = awakened). Used from inline styles, so "static" makes
+   Tailwind always output them (it otherwise drops theme colours no class uses). */
+@theme static {
+  --color-star-1: light-dark(#2e8b57, #6fcf97);
+  --color-star-2: light-dark(#2563c9, #7aa7ff);
+  --color-star-3: light-dark(#7c3aed, #b69bff);
+  --color-star-4: light-dark(#c0267a, #f07ab8);
+  --color-star-5: light-dark(#d9480f, #ff9a5c);
+  --color-star-6: light-dark(#c4122f, #ff5c74);
 }
 
 /* Centred page column. */

@@ -13,7 +13,7 @@ export const fixtureData = (extraSeries = [], defaults = {}) =>
       excludedSeries: [],
       missingOnly: false,
       editMode: false,
-      statValues: { relic: { m: { aa: 10, bb: null } }, set: { ms: 2 } },
+      statValues: { m: { aa: 10, bb: null }, ms: { aa: 2, bb: 2 } },
       ...defaults,
     },
     series: [
@@ -21,4 +21,6 @@ export const fixtureData = (extraSeries = [], defaults = {}) =>
       { id: 'two', name: 'Two', region: 'r', color: '#000', rows: ['m'], counts: { m: { aa: 1 } } },
       ...extraSeries,
     ],
+    // ×1 at 0★, ×1.5 at 1★, ×3 at 2★ (awakened)
+    relics: { stars: [1, 1.5, 3], values: {}, relics: {}, sets: {}, cells: {} },
   });
