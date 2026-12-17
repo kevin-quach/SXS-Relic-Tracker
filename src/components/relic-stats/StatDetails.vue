@@ -9,7 +9,7 @@ import CenterModal from '../ui/CenterModal.vue';
 import QualityBadge from '../ui/QualityBadge.vue';
 import TickBox from '../ui/TickBox.vue';
 import RelicTick from './RelicTick.vue';
-import { boxItem } from '../../data/index.js';
+import { QUALITY_COLORS, boxItem } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
@@ -27,7 +27,28 @@ const t = computed(() => stat.value && store.totals.stats[stat.value.key]);
 const rows = computed(() => (stat.value ? store.breakdown(stat.value.key) : []));
 const have = computed(() => rows.value.reduce((n, r) => n + r.have, 0));
 const boxes = computed(() => rows.value.reduce((n, r) => n + r.boxes.length, 0));
-const done = computed(() => (t.value?.total ? (t.value.obtained / t.value.total) * 100 : 0));
+
+// The progress bar, split by where the obtained % comes from: mythic, legendary and epic relics (in their badge
+// colours) and set bonuses (grey). Each segment's width is its share of the stat's total, so together they fill
+// as much of the bar as is obtained (at 0★, like the totals).
+const SETS = { color: '#a4a8b9', text: '#262938' };
+const segments = computed(() => {
+  if (!t.value?.total) return [];
+  const sum = (keep) => rows.value.filter((r) => keep(store.data.rowType[r.row])).reduce((n, r) => n + r.obtained, 0);
+  const parts = ['Mythic', 'Legendary', 'Epic'].map((q) => ({
+    key: q,
+    label: `${q} relics`,
+    value: sum((rt) => rt.kind === 'relic' && rt.quality === q),
+    ...QUALITY_COLORS[q],
+  }));
+  parts.push({ key: 'sets', label: 'Set bonuses', value: sum((rt) => rt.kind === 'set'), ...SETS });
+  return parts.filter((s) => s.value > 0).map((s) => ({ ...s, width: (s.value / t.value.total) * 100 }));
+});
+const barLabel = computed(() =>
+  segments.value.length
+    ? `${percent(t.value.obtained)} of ${percent(t.value.total)}: ${segments.value.map((s) => `${s.label} ${percent(s.value)}`).join(', ')}`
+    : `None of ${percent(t.value?.total ?? 0)} yet`,
+);
 
 // Rows grouped by quality, in row-types order: Mythic relics, then its sets, then Legendary…
 const groups = computed(() => {
@@ -65,8 +86,46 @@ function label(row, b, item) {
         <b class="font-display text-3xl font-semibold">{{ t.total ? percent(t.obtained) : '–' }}</b>
         <span v-if="t.bonus > 0" class="font-mono text-sm font-semibold text-good">+{{ percent(t.bonus) }} from stars</span>
       </p>
-      <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-raised">
-        <i class="block h-full rounded-full bg-accent-rail" :style="{ width: `${done}%` }" />
+      <!-- Hover (or keyboard focus) grows the bar to show each segment's % where it fits, and opens a legend
+           under it with every part, so narrow segments are covered too. -->
+      <div
+        tabindex="0"
+        role="img"
+        :aria-label="barLabel"
+        data-stat-bar
+        class="group/bar mt-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
+        <div
+          class="flex h-1.5 overflow-hidden rounded-full bg-raised transition-[height] duration-200 group-hover/bar:h-6 group-focus-visible/bar:h-6"
+        >
+          <span
+            v-for="s in segments"
+            :key="s.key"
+            :data-segment="s.key"
+            class="@container flex min-w-0 items-center justify-center overflow-hidden transition-[width] duration-300 not-last:border-r not-last:border-surface/70"
+            :style="{ width: `${s.width}%`, background: s.color, color: s.text }"
+            :title="`${s.label}: ${percent(s.value)}`"
+          >
+            <span
+              class="hidden truncate px-0.5 font-mono text-[11px] leading-none font-semibold opacity-0 transition-opacity duration-200 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100 @min-[1.5rem]:block"
+            >
+              {{ percent(s.value) }}
+            </span>
+          </span>
+        </div>
+        <ul
+          v-if="segments.length"
+          data-stat-legend
+          class="grid grid-rows-[0fr] gap-x-4 overflow-hidden font-mono text-xs opacity-0 transition-all duration-200 group-hover/bar:mt-2 group-hover/bar:grid-rows-[1fr] group-hover/bar:opacity-100 group-focus-visible/bar:mt-2 group-focus-visible/bar:grid-rows-[1fr] group-focus-visible/bar:opacity-100"
+        >
+          <li class="flex min-h-0 flex-wrap gap-x-4 gap-y-1">
+            <span v-for="s in segments" :key="s.key" class="flex items-center gap-1.5">
+              <i class="size-2.5 rounded-sm" :style="{ background: s.color }" />
+              <span class="text-muted">{{ s.label }}</span>
+              <b class="font-semibold text-ink">{{ percent(s.value) }}</b>
+            </span>
+          </li>
+        </ul>
       </div>
       <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted">
         <span>{{ percent(t.obtained) }} of {{ percent(t.total) }}</span>

@@ -25,6 +25,7 @@ import {
   faSliders,
   faStar,
   faSun,
+  faTriangleExclamation,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 
@@ -50,5 +51,6 @@ library.add(
   faSliders,
   faStar,
   faSun,
+  faTriangleExclamation,
   faXmark,
 );

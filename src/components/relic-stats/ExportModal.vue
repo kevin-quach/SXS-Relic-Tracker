@@ -1,17 +1,25 @@
 <script setup>
-/** Export / import as a centred modal: copy your progress code, or paste one to load it. */
+/**
+ * Export / import as a centred modal: copy your progress code, or paste one to load it. Loading over progress
+ * you already have asks first, right there: a warning under the code, and Load code becomes Cancel / Go ahead!
+ * A finished import closes the modal and shows an "Import Complete" toast.
+ */
 import { ref, watch } from 'vue';
 import BaseButton from '../ui/BaseButton.vue';
 import CenterModal from '../ui/CenterModal.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { PREFIX } from '../../core/codec.js';
+import { useToast } from '../../composables/useToast.js';
 
 const store = useTrackerStore();
+const { toast } = useToast();
 const out = ref(null);
 const input = ref('');
 const copyMsg = ref('');
 const DEFAULT_LOAD_MSG = 'Replaces the current ticks and settings.';
 const loadMsg = ref(DEFAULT_LOAD_MSG);
+// A checked code waiting for "Go ahead!" (only when it would replace progress you have), or null.
+const pending = ref(null);
 
 // Each time it opens, start without the last time's messages.
 watch(
@@ -20,8 +28,11 @@ watch(
     if (!open) return;
     copyMsg.value = '';
     loadMsg.value = DEFAULT_LOAD_MSG;
+    pending.value = null;
   },
 );
+// Editing the code takes back a question about the old one.
+watch(input, () => (pending.value = null));
 
 async function copy() {
   try {
@@ -35,11 +46,21 @@ async function copy() {
 }
 
 function load() {
-  const res = store.importCode(input.value, () =>
-    window.confirm('Loading this code replaces your current ticks and stars. This can’t be undone. Continue?'),
-  );
-  loadMsg.value = res.message;
-  if (res.ok) input.value = '';
+  const res = store.checkCode(input.value);
+  if (!res.ok) return (loadMsg.value = res.message);
+  if (store.hasTicks) pending.value = res.code;
+  else apply(res.code);
+}
+function apply(code) {
+  pending.value = null;
+  const detail = store.loadCode(code);
+  input.value = '';
+  store.exportOpen = false;
+  toast({ title: 'Import Complete', detail });
+}
+function cancel() {
+  pending.value = null;
+  loadMsg.value = 'Nothing was changed.';
 }
 
 const field =
@@ -68,9 +89,23 @@ const field =
           :placeholder="`Paste a code that starts with ${PREFIX}`"
           :class="field"
         />
+        <p
+          v-if="pending"
+          role="alert"
+          class="mb-3 flex gap-2 rounded-lg border border-warn/40 bg-warn-wash px-3 py-2 text-sm text-warn"
+        >
+          <FaIcon icon="triangle-exclamation" class="mt-0.5 shrink-0" />
+          <span>This replaces your current ticks, stars and settings with the ones in this code. It can’t be undone.</span>
+        </p>
         <div class="flex flex-wrap items-center gap-3">
-          <BaseButton variant="primary" @click="load">Load code</BaseButton>
-          <span role="status" class="text-sm text-muted">{{ loadMsg }}</span>
+          <template v-if="pending">
+            <BaseButton @click="cancel">Cancel</BaseButton>
+            <BaseButton variant="danger" @click="apply(pending)">Go ahead!</BaseButton>
+          </template>
+          <template v-else>
+            <BaseButton variant="primary" @click="load">Load code</BaseButton>
+            <span role="status" class="text-sm text-muted">{{ loadMsg }}</span>
+          </template>
         </div>
       </div>
     </div>

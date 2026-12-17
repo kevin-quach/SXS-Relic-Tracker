@@ -1,6 +1,7 @@
 <script setup>
 import SiteHeader from './components/layout/SiteHeader.vue';
 import SiteFooter from './components/layout/SiteFooter.vue';
+import ToastHost from './components/ui/ToastHost.vue';
 </script>
 
 <template>
@@ -8,5 +9,6 @@ import SiteFooter from './components/layout/SiteFooter.vue';
     <SiteHeader />
     <RouterView class="flex-1" />
     <SiteFooter />
+    <ToastHost />
   </div>
 </template>

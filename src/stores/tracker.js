@@ -210,20 +210,24 @@ export const useTrackerStore = defineStore('tracker', () => {
   }
 
   /**
-   * Loads an export code, replacing the current progress. With progress to lose, `confirmReplace()` is asked
-   * first (once the code is known to be valid); returning false changes nothing.
-   * @returns {{ ok: boolean, message: string }}
+   * Importing, in two steps so the page can ask first: checkCode() reads an export code without changing
+   * anything; loadCode() then replaces the current progress with it.
+   * @returns {{ ok: false, message: string } | { ok: true, code: ReturnType<typeof decode> }}
    */
-  function importCode(text, confirmReplace = () => true) {
+  function checkCode(text) {
     if (!String(text).trim()) return { ok: false, message: 'Paste a code first.' };
-    const res = decode(text, data);
-    if (!res) return { ok: false, message: 'That code is incomplete or not from this tracker. Nothing was changed.' };
-    if (hasTicks.value && !confirmReplace()) return { ok: false, message: 'Nothing was changed.' };
-    change((s) => Object.assign(s, res.state));
-    const n = Object.keys(res.state.on).length;
+    const code = decode(text, data);
+    if (!code) return { ok: false, message: 'That code is incomplete or not from this tracker. Nothing was changed.' };
+    return { ok: true, code };
+  }
+
+  /** Replaces the current progress with a code from checkCode(). @returns {string} what happened */
+  function loadCode(code) {
+    change((s) => Object.assign(s, code.state));
+    const n = Object.keys(code.state.on).length;
     let message = `Loaded ${n} ${n === 1 ? 'tick' : 'ticks'}.`;
-    if (res.skipped.length) message += ` These series have changed since the code was made, so their ticks were skipped: ${res.skipped.join(', ')}.`;
-    return { ok: true, message };
+    if (code.skipped.length) message += ` These series have changed since the code was made, so their ticks were skipped: ${code.skipped.join(', ')}.`;
+    return message;
   }
 
   function toggleEditMode() {
@@ -267,7 +271,8 @@ export const useTrackerStore = defineStore('tracker', () => {
     toggleHideDisabled,
     toggleSetBonuses,
     resetProgress,
-    importCode,
+    checkCode,
+    loadCode,
     toggleEditMode,
   };
 });

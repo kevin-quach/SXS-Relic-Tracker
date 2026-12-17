@@ -1,0 +1,75 @@
+<script setup>
+/**
+ * Shows the toasts from useToast(). Mounted once in App.vue.
+ * It's a manual popover so it sits in the top layer, above open modals.
+ * The top layer stacks by opening order, so it's raised again whenever a
+ * toast is added or a modal opens while toasts are up.
+ */
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useToast } from '../../composables/useToast.js';
+
+const { toasts, dismiss } = useToast();
+const host = ref(null);
+
+function raise() {
+  const el = host.value;
+  if (!el?.showPopover) return;
+  if (el.matches(':popover-open')) el.hidePopover();
+  el.showPopover();
+}
+
+watch(
+  () => toasts.value.length,
+  (n, old) => {
+    if (n > (old ?? 0)) raise();
+    else if (!n && host.value?.matches(':popover-open')) host.value.hidePopover();
+  },
+);
+
+// A modal (<dialog>) opening goes on top of the toasts: put them back above it.
+function onToggle(e) {
+  if (e.newState === 'open' && e.target !== host.value && toasts.value.length) raise();
+}
+onMounted(() => document.addEventListener('toggle', onToggle, true));
+onBeforeUnmount(() => document.removeEventListener('toggle', onToggle, true));
+</script>
+
+<template>
+  <div
+    ref="host"
+    popover="manual"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed inset-x-3 top-3 m-0 ml-auto flex w-auto max-w-sm flex-col gap-2 overflow-visible border-0 bg-transparent p-0 sm:inset-x-auto sm:right-4 sm:top-4 sm:w-full"
+  >
+    <TransitionGroup
+      enter-from-class="translate-x-4 opacity-0"
+      leave-to-class="translate-x-4 opacity-0"
+      enter-active-class="transition duration-200 ease-out motion-reduce:transition-none"
+      leave-active-class="transition duration-200 ease-in motion-reduce:transition-none"
+    >
+      <div
+        v-for="t in toasts"
+        :key="t.id"
+        data-toast
+        class="pointer-events-auto flex items-start gap-3 rounded-xl border border-line bg-surface p-3 pr-2 text-ink shadow-card"
+      >
+        <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-rail text-white">
+          <FaIcon icon="check" class="text-xs" />
+        </span>
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold">{{ t.title }}</p>
+          <p v-if="t.detail" class="text-sm text-muted">{{ t.detail }}</p>
+        </div>
+        <button
+          type="button"
+          class="grid size-7 shrink-0 place-items-center rounded-md text-muted hover:bg-line/50 hover:text-ink"
+          aria-label="Dismiss"
+          @click="dismiss(t.id)"
+        >
+          <FaIcon icon="xmark" />
+        </button>
+      </div>
+    </TransitionGroup>
+  </div>
+</template>
