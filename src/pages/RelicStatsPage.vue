@@ -2,6 +2,7 @@
 import PageHeader from '../components/layout/PageHeader.vue';
 import ToolBar from '../components/relic-stats/ToolBar.vue';
 import ExportModal from '../components/relic-stats/ExportModal.vue';
+import ResetModal from '../components/relic-stats/ResetModal.vue';
 import TotalsBar from '../components/relic-stats/TotalsBar.vue';
 import StatDetails from '../components/relic-stats/StatDetails.vue';
 import SeriesList from '../components/relic-stats/SeriesList.vue';
@@ -50,6 +51,7 @@ watch(admin, (on) => {
     <AdminLogin @unlocked="store.settingsOpen = true" />
     <StatDetails />
     <ExportModal />
+    <ResetModal />
     <QuickToolbar :show="!toolbarInView" />
     <RelicPopover />
   </main>

@@ -3,7 +3,7 @@
  * The details card for the relic or set under the pointer (or focused). Place once per page.
  * For a relic it has a star picker: choosing a star ticks the relic and adds the star bonus to the totals.
  * Behind the content, the relic series' region picture (if any) shows faintly at the top, fading out by
- * about half the card's height.
+ * about 58% of the card's height.
  */
 import { computed, nextTick, ref, watch } from 'vue';
 import { backgroundUrl, data, regionsOf, qualityGlow, bannerPicture, relicIcon } from '../../data/index.js';
@@ -99,7 +99,7 @@ watch(tip, place);
       <!-- The picture is moved up by 30% of the card's height; the fade stays where it is on the card. -->
       <div
         v-if="pic"
-        class="pointer-events-none absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom,#000,transparent_50%)]"
+        class="pointer-events-none absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom,#000,transparent_58%)]"
       >
         <img
           :src="backgroundUrl(pic.background)"

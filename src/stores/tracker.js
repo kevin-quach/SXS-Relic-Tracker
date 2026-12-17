@@ -34,6 +34,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   // View flags: not saved. Starting values come from defaults.json.
   const editMode = ref(!!data.defaults.editMode);
   const exportOpen = ref(false);
+  const resetOpen = ref(false); // the Reset confirmation (ResetModal.vue)
   const settingsOpen = ref(false);
   // The stat whose details modal is open (a stat key), or null.
   const openStat = ref(null);
@@ -193,10 +194,10 @@ export const useTrackerStore = defineStore('tracker', () => {
   /**
    * Back to the start, like a new server: clears every tick and star, turns set bonuses on (as in
    * defaults.json), switches on only the start regions' relic series and folds away the other regions.
-   * Edited box counts and stat values stay. `confirmReset()` is asked first; returning false changes nothing.
+   * Edited box counts and stat values stay. The toolbars ask first (ResetModal.vue).
    */
-  async function resetProgress(confirmReset = () => true) {
-    if (!canReset.value || !confirmReset()) return;
+  async function resetProgress() {
+    if (!canReset.value) return;
     const start = defaultState(data);
     hiddenRegions.value = startHiddenRegions(data);
     await change((s) => {
@@ -234,6 +235,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     state,
     editMode,
     exportOpen,
+    resetOpen,
     settingsOpen,
     openStat,
     saveStatus,

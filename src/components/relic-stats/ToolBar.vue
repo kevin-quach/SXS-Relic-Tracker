@@ -3,7 +3,7 @@ import BaseButton from '../ui/BaseButton.vue';
 import HoverTip from '../ui/HoverTip.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
-import { confirmReset, startRegionsText } from './reset.js';
+import { startRegionsText } from './reset.js';
 
 const store = useTrackerStore();
 const { active: admin } = useAdmin();
@@ -41,7 +41,7 @@ const TIPS = {
       </BaseButton>
     </HoverTip>
     <HoverTip id="reset-tip" title="Reset" :text="TIPS.reset">
-      <BaseButton :disabled="!store.canReset" aria-describedby="reset-tip" @click="store.resetProgress(confirmReset)">
+      <BaseButton :disabled="!store.canReset" aria-haspopup="dialog" aria-describedby="reset-tip" @click="store.resetOpen = true">
         <FaIcon icon="rotate-left" class="text-[13px]" />
         Reset
       </BaseButton>
