@@ -16,7 +16,8 @@ import QualityBadge from '../ui/QualityBadge.vue';
 const store = useTrackerStore();
 const { tip, keep, hideSoon } = useRelicTip();
 const card = ref(null);
-const pos = ref({ left: 0, top: 0 });
+// `below`: the card sits under the box, so its arrow points up. `arrow`: the arrow's centre, from the card's left.
+const pos = ref({ left: 0, top: 0, below: false, arrow: 0 });
 
 const item = computed(() => tip.value?.item);
 const relicName = (id) => data.relics.relics[id]?.name ?? '';
@@ -43,17 +44,25 @@ const element = computed(() => {
   return `${name} ${v}${e.unit}`;
 });
 
-// Above the box if it fits, otherwise below; kept inside the window.
+// Above the box if it fits, otherwise below; kept inside the window. The arrow points at the box's centre,
+// kept clear of the card's rounded corners.
 async function place() {
   const t = tip.value;
   await nextTick();
   const el = card.value;
   if (!t || !el) return;
-  const gap = 8;
+  const gap = 10;
   const { width, height } = el.getBoundingClientRect();
-  const left = Math.min(Math.max(gap, t.rect.left + t.rect.width / 2 - width / 2), window.innerWidth - width - gap);
+  const centre = t.rect.left + t.rect.width / 2;
+  const left = Math.min(Math.max(8, centre - width / 2), window.innerWidth - width - 8);
   const above = t.rect.top - height - gap;
-  pos.value = { left, top: above >= gap ? above : Math.min(t.rect.bottom + gap, window.innerHeight - height - gap) };
+  const below = above < 8;
+  pos.value = {
+    left,
+    top: below ? Math.min(t.rect.bottom + gap, window.innerHeight - height - 8) : above,
+    below,
+    arrow: Math.min(Math.max(20, centre - left), width - 20),
+  };
 }
 watch(tip, place);
 </script>
@@ -66,13 +75,27 @@ watch(tip, place);
       role="dialog"
       data-relic-popover
       :aria-label="item.kind === 'relic' ? item.relic.name : item.set.name"
-      class="fixed z-50 w-80 max-w-[calc(100vw-16px)] overflow-hidden rounded-xl border border-line bg-surface p-4 text-sm text-ink shadow-card"
+      class="fixed z-50 w-80 max-w-[calc(100vw-16px)] text-sm text-ink"
       :style="{ left: `${pos.left}px`, top: `${pos.top}px` }"
       @mouseenter="keep()"
       @mouseleave="hideSoon()"
       @focusin="keep()"
       @focusout="hideSoon()"
     >
+      <!-- The arrow pointing at the box. Its base overlaps the card's border by 1px to hide that bit of border. -->
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="9"
+        viewBox="0 0 18 9"
+        data-popover-arrow
+        class="absolute z-10 -translate-x-1/2 overflow-visible fill-surface stroke-line"
+        :class="pos.below ? 'bottom-[calc(100%-1px)]' : 'top-[calc(100%-1px)] rotate-180'"
+        :style="{ left: `${pos.arrow}px` }"
+      >
+        <path d="M0 9.5 L9 0.5 L18 9.5" stroke-width="1" stroke-linejoin="round" />
+      </svg>
+      <div class="relative overflow-hidden rounded-xl border border-line bg-surface p-4 shadow-card">
       <!-- The picture is moved up by 30% of the card's height; the fade stays where it is on the card. -->
       <div
         v-if="pic"
@@ -153,7 +176,7 @@ watch(tip, place);
             </template>
           </dl>
           <p class="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-faint">
-            Level 1, {{ starLabel(star).toLowerCase() }}. Choosing a star ticks the relic. Keys <span class="whitespace-nowrap">0–{{ max }}</span> work on a
+            Level 1, {{ starLabel(star).toLowerCase() }}. Choosing a star ticks the relic; choosing 0 again unticks it. Keys <span class="whitespace-nowrap">0–{{ max }}</span> work on a
             focused relic.
           </p>
         </template>
@@ -180,7 +203,8 @@ watch(tip, place);
             </template>
           </dl>
         </template>
-      </div>
+      </div><!-- content -->
+      </div><!-- card -->
     </div>
   </Teleport>
 </template>

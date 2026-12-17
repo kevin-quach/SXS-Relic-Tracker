@@ -9,8 +9,8 @@ import { regionsOf } from '../../data/index.js';
 const store = useTrackerStore();
 
 // Consecutive relic series of the same region(s) go under one banner. The banner always shows (even with
-// "Hide disabled" on, or its relic series folded away by its show/hide button), unless none of its relic
-// series has anything to show at all.
+// its relic series folded away by its show/hide button), unless none of its relic series has anything to
+// show at all.
 const sections = computed(() => {
   const out = [];
   for (const series of store.data.series) {
@@ -19,12 +19,13 @@ const sections = computed(() => {
       out.push({ region, regions: regionsOf(store.data, series), hidden: store.isRegionHidden(region), any: false, groups: [] });
     const sec = out.at(-1);
     // A relic series can show when it has rows to show, or when it is switched off (so it can be switched
-    // on again). It does show unless "Hide disabled" hides it or its region is folded away.
+    // on again). It does show unless its region is folded away. With "Hide disabled" on, a switched-off
+    // relic series shows only its header (name and switch), so it can be switched back on.
     const off = store.isExcluded(series.id);
     const rows = store.rowsToShow(series.id);
     if (!off && !rows.length) continue;
     sec.any = true;
-    if (!sec.hidden && !(off && store.hideDisabled)) sec.groups.push({ series, rows });
+    if (!sec.hidden) sec.groups.push({ series, rows: off && store.hideDisabled ? [] : rows });
   }
   return out.filter((sec) => sec.any).map((sec, i) => ({ ...sec, key: `${i}-${sec.region}` }));
 });

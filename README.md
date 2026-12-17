@@ -8,7 +8,7 @@ It builds to a static site, so it needs no server. Relic names, details and icon
 
 The game's terms (relic series, regions, sets, stars …) and how they map to the code are in the glossary in [CLAUDE.md](CLAUDE.md). A **relic series** is one gacha pool of relics, such as Sylvan Relics; the code calls it a "series".
 
-**Counting and hiding relic series:** each relic series card has a switch to leave it out of the totals. Each region banner has an eye button that hides or shows the relic series under it, without changing the totals. **Hide disabled** in the toolbar hides the relic series that are switched off (region banners stay); turn it off to bring them back.
+**Counting and hiding relic series:** each relic series card has a switch to leave it out of the totals. Each region banner has an eye button that hides or shows the relic series under it, without changing the totals. **Hide disabled** in the toolbar folds away the rows of relic series that are switched off: their card header (name and switch) and the region banners stay, so you can switch one back on from there.
 
 ## Stack
 
@@ -189,7 +189,7 @@ Run it after a game update, and check what changed in its output:
 How a box is matched: a relic row (Mythic, Legendary, Epic) takes the relics of that quality from the series' pool whose effect is the box's stat (shared series have no relic rows). A set row takes the sets of that quality whose relics come from exactly the series' pools and whose bonus for that row (complete, 3-star, awakened) is the box's stat. Within a cell they're in game id order. Relics and sets with other stats (ATK, DEF, HP, SPD) are left out, which is why there's no legendary Complete set row and epic sets only have a 3-star row. The maps from stat keys and row types to the game's names (`STAT_PROPS`, `ROWS`) are at the top of the script.
 
 ### Relic boxes, stars and the popover
-Each box shows the relic it stands for (on set rows, the set's four relics), greyed out until ticked. Hovering or focusing one opens a popover; on touch screens, tap the box. For a relic it shows the name, quality, element, effect, set and source, plus a **star picker** (0★–5★, AWK = awakened). Choosing a star ticks the relic. With a relic box focused, keys 0–6 set its stars too. For a set it shows its relics and all three bonuses, with the row's bonus highlighted.
+Each box shows the relic it stands for (on set rows, the set's four relics), greyed out until ticked. Hovering or focusing one opens a popover; on touch screens, tap the box. For a relic it shows the name, quality, element, effect, set and source, plus a **star picker** (0★–5★, AWK = awakened). Choosing a star ticks the relic; choosing 0 on a relic that is already ticked at 0★ unticks it. With a relic box focused, keys 0–6 set its stars too. For a set it shows its relics and all three bonuses, with the row's bonus highlighted.
 
 Stars multiply a relic's value as in the game: ×1.2, ×1.4, ×1.6, ×1.8, ×2 for 1–5★ and ×4 awakened (from the wiki). A ticked relic with stars takes its tier's colour (`--star-0` … `--star-6` in `app.css`: grey, then blue, purple, orange, yellow and red like the game's rarities, and a holographic gradient when awakened) and a star badge. The totals bar shows the 0★ total, with the extra from stars beside it in green (`+3%`). Unticking a relic clears its stars. Stars only apply to relic rows; set bonuses don't have stars.
 

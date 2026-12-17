@@ -33,7 +33,8 @@ export const useTrackerStore = defineStore('tracker', () => {
   const editMode = ref(!!data.defaults.editMode);
   const exportOpen = ref(false);
   const settingsOpen = ref(false);
-  // "Hide disabled": hides relic series that are switched off. A preference, remembered per browser.
+  // "Hide disabled": folds away the rows of relic series that are switched off (their header stays, to switch
+  // them back on). A preference, remembered per browser.
   const hideDisabled = usePersistentRef('hide-disabled-series', false);
   // Region banners whose relic series are folded away (by banner key, e.g. "aqualis+loong-haven").
   // A view preference like hideDisabled: remembered per browser, not part of progress or export codes.
@@ -106,15 +107,19 @@ export const useTrackerStore = defineStore('tracker', () => {
     });
   }
 
-  /** Sets a relic's star level. Any level above 0 also ticks it, since you own it. */
+  /**
+   * Sets a relic's star level, and ticks it, since you own it. Choosing 0 on a relic already ticked at 0★
+   * unticks it, so 0 works as an on/off for a relic without stars.
+   */
   function setStar(key, raw) {
     const n = toStar(data, raw);
-    if (n === star(key) && (n === 0 || state.value.on[key])) return;
+    const on = !!state.value.on[key];
+    if (n === 0 && on && !star(key)) return setTick(key, false);
+    if (on && n === star(key)) return;
     change((s) => {
-      if (n > 0) {
-        s.st[key] = n;
-        s.on[key] = 1;
-      } else delete s.st[key];
+      s.on[key] = 1;
+      if (n > 0) s.st[key] = n;
+      else delete s.st[key];
     });
   }
 
