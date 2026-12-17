@@ -45,7 +45,7 @@ const groups = computed(() =>
         <h3 class="eyebrow">Stat values</h3>
         <button
           type="button"
-          class="text-sm font-medium text-blue underline-offset-2 hover:underline disabled:text-faint disabled:no-underline"
+          class="text-sm font-medium text-accent underline-offset-2 hover:underline disabled:text-faint disabled:no-underline"
           :disabled="!store.hasEditedValues"
           @click="store.resetValues()"
         >

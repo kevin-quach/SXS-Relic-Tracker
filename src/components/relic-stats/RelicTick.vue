@@ -5,7 +5,7 @@
  * Hover or focus opens RelicPopover, where stars are set. With the box focused, keys 0–6 set stars too.
  */
 import { computed } from 'vue';
-import { relicIcon } from '../../data/index.js';
+import { qualityGlow, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
@@ -21,7 +21,8 @@ const { show, hideSoon } = useRelicTip();
 
 const ticked = computed(() => store.isTicked(props.tickKey));
 const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tickKey) : 0));
-const tier = computed(() => (star.value ? `var(--color-star-${star.value})` : 'var(--color-gold)'));
+const tier = computed(() => (star.value ? `var(--color-star-${star.value})` : 'var(--color-accent)'));
+const glow = computed(() => qualityGlow(props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
 const awakened = computed(() => star.value === store.data.stars.length - 1);
 
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
@@ -37,8 +38,8 @@ function onKey(e) {
 
 <template>
   <label
-    class="relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold"
-    :class="ticked ? '' : 'border-line-strong bg-surface hover:border-gold-rail'"
+    class="relative isolate flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+    :class="ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail'"
     :style="
       ticked
         ? {
@@ -53,6 +54,12 @@ function onKey(e) {
     @mouseleave="hideSoon()"
     @click="open($event.currentTarget)"
   >
+    <span
+      class="pointer-events-none absolute inset-0 -z-10 rounded-lg transition-opacity"
+      :class="ticked ? 'opacity-100' : 'opacity-30'"
+      :style="{ background: glow }"
+      aria-hidden="true"
+    />
     <input
       :checked="ticked"
       type="checkbox"

@@ -3,7 +3,7 @@
 defineProps({
   label: { type: String, default: '' },
   ariaLabel: { type: String, default: undefined },
-  /** White label, for use on a dark or coloured background (e.g. a region banner). */
+  /** Black-and-white switch and white label, for a dark or coloured background (e.g. a region banner). */
   onDark: { type: Boolean, default: false },
   /** "sm" is 70% of the normal size. */
   size: { type: String, default: 'md' },
@@ -21,7 +21,7 @@ const model = defineModel({ type: Boolean, default: false });
       type="checkbox"
       role="switch"
       class="switch"
-      :class="{ 'not-checked:bg-white/35!': onDark, 'switch-sm': size === 'sm' }"
+      :class="{ 'switch-on-dark': onDark, 'switch-sm': size === 'sm' }"
       :aria-label="ariaLabel"
       :title="label ? undefined : ariaLabel"
     />

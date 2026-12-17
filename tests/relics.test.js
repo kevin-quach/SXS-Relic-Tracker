@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { data, boxItem } from '../src/data/index.js';
+import banners from '../src/data/banners.json';
 
 describe('relic data (src/data/relics.json)', () => {
   // The wiki is the source of truth: `npm run import:relics` keeps these in step. If one fails,
@@ -29,6 +30,15 @@ describe('relic data (src/data/relics.json)', () => {
 
   it('puts every series in a known region', () => {
     for (const s of data.series) for (const r of [].concat(s.region)) expect(data.regionById[r], `${s.id} region ${r}`).toBeTruthy();
+  });
+
+  it('has banner pictures only for known regions, and their files exist', () => {
+    for (const b of banners) {
+      for (const r of b.regions) expect(data.regionById[r], `banners.json region ${r}`).toBeTruthy();
+      expect(existsSync(`public/backgrounds/${b.background}`), b.background).toBe(true);
+    }
+    for (const r of data.regions.filter((r) => r.background))
+      expect(existsSync(`public/backgrounds/${r.background}`), r.background).toBe(true);
   });
 
   it('has details and an icon for everything it binds', () => {

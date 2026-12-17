@@ -12998,7 +12998,6 @@
     "60000": {
       "name": "Elysian Radiance",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "61001",
         "61002",
@@ -13023,7 +13022,6 @@
     "60001": {
       "name": "Eternal Darkness",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "61102",
         "61104",
@@ -13048,7 +13046,6 @@
     "60002": {
       "name": "Wind of Unchained Horizons",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "61202",
         "61203",
@@ -13073,7 +13070,6 @@
     "60003": {
       "name": "Spring of Life's Flux",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "61301",
         "61302",
@@ -13098,7 +13094,6 @@
     "60004": {
       "name": "Pyre of Dooming World",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "61402",
         "61403",
@@ -13123,7 +13118,6 @@
     "60010": {
       "name": "Omnipresent Light",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "61003",
         "61004",
@@ -13148,7 +13142,6 @@
     "60011": {
       "name": "Endless Cycle",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "61101",
         "61103",
@@ -13173,7 +13166,6 @@
     "60012": {
       "name": "Zephyr Ascendant",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "61201",
         "61204",
@@ -13198,7 +13190,6 @@
     "60013": {
       "name": "Solaris Tide",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "61303",
         "61305",
@@ -13223,7 +13214,6 @@
     "60014": {
       "name": "Cosmic Forge",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "61401",
         "61404",
@@ -13248,7 +13238,6 @@
     "60015": {
       "name": "Primordial Dawn",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "61014",
         "61214",
@@ -13273,7 +13262,6 @@
     "60016": {
       "name": "The Wilds",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "61115",
         "61215",
@@ -13298,7 +13286,6 @@
     "60100": {
       "name": "Supreme Dominion",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "61513",
         "61514",
@@ -13323,7 +13310,6 @@
     "60101": {
       "name": "Requiem of Endless Night",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "61601",
         "61602",
@@ -13348,7 +13334,6 @@
     "60102": {
       "name": "Ode to Zephyr",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "61713",
         "61714",
@@ -13373,7 +13358,6 @@
     "60103": {
       "name": "Idle Afternoon",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "61801",
         "61802",
@@ -13398,7 +13382,6 @@
     "60104": {
       "name": "Ember Waltz",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "61905",
         "61906",
@@ -13423,7 +13406,6 @@
     "60120": {
       "name": "Fleeting Memories",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "62005",
         "62006",
@@ -13448,7 +13430,6 @@
     "60121": {
       "name": "Nocturne's Cadence",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "62113",
         "62114",
@@ -13473,7 +13454,6 @@
     "60122": {
       "name": "Predator or Prey",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "62201",
         "62202",
@@ -13498,7 +13478,6 @@
     "60123": {
       "name": "Pristine Waters",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "62309",
         "62310",
@@ -13523,7 +13502,6 @@
     "60124": {
       "name": "Fiery Heartbeat",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "62405",
         "62406",
@@ -13548,7 +13526,6 @@
     "60200": {
       "name": "Solar Embrace",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "61501",
         "61502",
@@ -13573,7 +13550,6 @@
     "60201": {
       "name": "Arcane Supremacy",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "61605",
         "61606",
@@ -13598,7 +13574,6 @@
     "60202": {
       "name": "I Am the Storm",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "61705",
         "61706",
@@ -13623,7 +13598,6 @@
     "60203": {
       "name": "Reflection in Waters",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "61805",
         "61806",
@@ -13648,7 +13622,6 @@
     "60204": {
       "name": "Volcanic Fury",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "61913",
         "61914",
@@ -13673,7 +13646,6 @@
     "60220": {
       "name": "Fractured Luminary",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "62013",
         "62014",
@@ -13698,7 +13670,6 @@
     "60221": {
       "name": "Unveiled Mystery",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "62101",
         "62102",
@@ -13723,7 +13694,6 @@
     "60222": {
       "name": "Howling Gale",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "62209",
         "62210",
@@ -13748,7 +13718,6 @@
     "60223": {
       "name": "Dune Sail",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "62305",
         "62306",
@@ -13773,7 +13742,6 @@
     "60224": {
       "name": "Faint Ember Glow",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "62401",
         "62402",
@@ -13798,7 +13766,6 @@
     "60300": {
       "name": "Raijin's Light",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "61505",
         "61506",
@@ -13823,7 +13790,6 @@
     "60301": {
       "name": "Hyakki Yagyo",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "61609",
         "61610",
@@ -13848,7 +13814,6 @@
     "60302": {
       "name": "Crescent Breeze",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "61701",
         "61702",
@@ -13873,7 +13838,6 @@
     "60303": {
       "name": "Surging Dust",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "61809",
         "61810",
@@ -13898,7 +13862,6 @@
     "60304": {
       "name": "Lotus Flame",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "61901",
         "61902",
@@ -13923,7 +13886,6 @@
     "60320": {
       "name": "Mind's Eye",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "62001",
         "62002",
@@ -13948,7 +13910,6 @@
     "60321": {
       "name": "Enigma",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "62105",
         "62106",
@@ -13973,7 +13934,6 @@
     "60322": {
       "name": "Whirling Leaves",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "62205",
         "62206",
@@ -13998,7 +13958,6 @@
     "60323": {
       "name": "Golden Surge",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "62301",
         "62302",
@@ -14023,7 +13982,6 @@
     "60324": {
       "name": "Realm of Shiranui",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "62409",
         "62410",
@@ -14048,7 +14006,6 @@
     "60400": {
       "name": "Ethereal Path",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "61509",
         "61510",
@@ -14073,7 +14030,6 @@
     "60401": {
       "name": "Lone Star of Fate",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "61613",
         "61614",
@@ -14098,7 +14054,6 @@
     "60402": {
       "name": "Myriad Phenomena",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "61709",
         "61710",
@@ -14123,7 +14078,6 @@
     "60403": {
       "name": "Universal Nectar",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "61813",
         "61814",
@@ -14148,7 +14102,6 @@
     "60404": {
       "name": "Auspice Sovereigns",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "61909",
         "61910",
@@ -14173,7 +14126,6 @@
     "60420": {
       "name": "Dawning White",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "62009",
         "62010",
@@ -14198,7 +14150,6 @@
     "60421": {
       "name": "Illusory Ascension",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "62109",
         "62110",
@@ -14223,7 +14174,6 @@
     "60422": {
       "name": "Endless Romance",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "62213",
         "62214",
@@ -14248,7 +14198,6 @@
     "60423": {
       "name": "Formless Waters",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "62313",
         "62314",
@@ -14273,7 +14222,6 @@
     "60424": {
       "name": "Eternal Flame",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "62413",
         "62414",
@@ -14298,7 +14246,6 @@
     "68300": {
       "name": "Enlightened Light",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71000",
         "71001",
@@ -14323,7 +14270,6 @@
     "68301": {
       "name": "Abyss Dominion",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71200",
         "71201",
@@ -14348,7 +14294,6 @@
     "68302": {
       "name": "Primal Gale",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71400",
         "71401",
@@ -14373,7 +14318,6 @@
     "68303": {
       "name": "Genesis Tide",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71600",
         "71601",
@@ -14398,7 +14342,6 @@
     "68304": {
       "name": "Cinder Cataclysm",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71800",
         "71801",
@@ -14423,7 +14366,6 @@
     "68305": {
       "name": "Sacred Dawnlight",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71004",
         "71005",
@@ -14448,7 +14390,6 @@
     "68306": {
       "name": "Wail of the Deep",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71204",
         "71205",
@@ -14473,7 +14414,6 @@
     "68307": {
       "name": "Hushed Tempest",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71404",
         "71405",
@@ -14498,7 +14438,6 @@
     "68308": {
       "name": "Abyssal Lord",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71604",
         "71605",
@@ -14523,7 +14462,6 @@
     "68309": {
       "name": "Skyfire Baptism",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71804",
         "71805",
@@ -14548,7 +14486,6 @@
     "68310": {
       "name": "Infinite Radiance",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71008",
         "71009",
@@ -14573,7 +14510,6 @@
     "68311": {
       "name": "Evernight Cry",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71208",
         "71209",
@@ -14598,7 +14534,6 @@
     "68312": {
       "name": "Skywind Hunt",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71408",
         "71409",
@@ -14623,7 +14558,6 @@
     "68313": {
       "name": "Ocean's Origin",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71608",
         "71609",
@@ -14648,7 +14582,6 @@
     "68314": {
       "name": "Wrath of the Sky",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71808",
         "71809",
@@ -14673,7 +14606,6 @@
     "68315": {
       "name": "Fate's Radiance",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71012",
         "71013",
@@ -14698,7 +14630,6 @@
     "68316": {
       "name": "Night's Lament",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71212",
         "71213",
@@ -14723,7 +14654,6 @@
     "68317": {
       "name": "Halt of the Gale",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71412",
         "71413",
@@ -14748,7 +14678,6 @@
     "68318": {
       "name": "Moon in Water",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71612",
         "71613",
@@ -14773,7 +14702,6 @@
     "68319": {
       "name": "Pantheon's Twilight",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71812",
         "71813",
@@ -14798,7 +14726,6 @@
     "68320": {
       "name": "Fateful Surprise",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71016",
         "71017",
@@ -14823,7 +14750,6 @@
     "68321": {
       "name": "Nightmares Linger",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71216",
         "71217",
@@ -14848,7 +14774,6 @@
     "68322": {
       "name": "Wind of Departure",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71416",
         "71417",
@@ -14873,7 +14798,6 @@
     "68323": {
       "name": "Uncharted Depths",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71616",
         "71617",
@@ -14898,7 +14822,6 @@
     "68324": {
       "name": "The Distant Flame",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71816",
         "71817",
@@ -14923,7 +14846,6 @@
     "68325": {
       "name": "Prismatic Trail",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71020",
         "71021",
@@ -14948,7 +14870,6 @@
     "68326": {
       "name": "Evernight Defiance",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71220",
         "71221",
@@ -14973,7 +14894,6 @@
     "68327": {
       "name": "Before Fate Departs",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71420",
         "71421",
@@ -14998,7 +14918,6 @@
     "68328": {
       "name": "The Sea That Lingers",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71620",
         "71621",
@@ -15023,7 +14942,6 @@
     "68329": {
       "name": "Amber Afterglow",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71820",
         "71821",
@@ -15048,7 +14966,6 @@
     "68330": {
       "name": "Sunspill Chalice",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71024",
         "71025",
@@ -15073,7 +14990,6 @@
     "68331": {
       "name": "Abyssal Nocturne",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71224",
         "71225",
@@ -15098,7 +15014,6 @@
     "68332": {
       "name": "Wanderwind Ballad",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71424",
         "71425",
@@ -15123,7 +15038,6 @@
     "68333": {
       "name": "Skybound Tides",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71624",
         "71625",
@@ -15148,7 +15062,6 @@
     "68334": {
       "name": "Mirth Ablaze",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71824",
         "71825",
@@ -15173,7 +15086,6 @@
     "68335": {
       "name": "Dawn's Absolution",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71028",
         "71029",
@@ -15198,7 +15110,6 @@
     "68336": {
       "name": "Eternal Damnation",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71228",
         "71229",
@@ -15223,7 +15134,6 @@
     "68337": {
       "name": "Vernal Anthem",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71428",
         "71429",
@@ -15248,7 +15158,6 @@
     "68338": {
       "name": "Frostwyrm Aegis",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71628",
         "71629",
@@ -15273,7 +15182,6 @@
     "68339": {
       "name": "Heartfire Banquet",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71828",
         "71829",
@@ -15298,7 +15206,6 @@
     "68340": {
       "name": "Temporal Grace",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71032",
         "71033",
@@ -15323,7 +15230,6 @@
     "68341": {
       "name": "Underlord's Favor",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71232",
         "71233",
@@ -15348,7 +15254,6 @@
     "68342": {
       "name": "Zephyr's Relic",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71432",
         "71433",
@@ -15373,7 +15278,6 @@
     "68343": {
       "name": "Frostnight Dream",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71632",
         "71633",
@@ -15398,7 +15302,6 @@
     "68344": {
       "name": "Infernal Trove",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71832",
         "71833",
@@ -15423,7 +15326,6 @@
     "68345": {
       "name": "Radiant Vow",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71036",
         "71037",
@@ -15448,7 +15350,6 @@
     "68346": {
       "name": "Final Revelry",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71236",
         "71237",
@@ -15473,7 +15374,6 @@
     "68347": {
       "name": "Dawn's Revival",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71436",
         "71437",
@@ -15498,7 +15398,6 @@
     "68348": {
       "name": "Absolute Stillness",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71636",
         "71637",
@@ -15523,7 +15422,6 @@
     "68349": {
       "name": "Infernal Abyss",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71836",
         "71837",
@@ -15548,7 +15446,6 @@
     "68350": {
       "name": "Prismatic Legacy",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71040",
         "71041",
@@ -15573,7 +15470,6 @@
     "68351": {
       "name": "Evernight Dominion",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71240",
         "71241",
@@ -15598,7 +15494,6 @@
     "68352": {
       "name": "Dawnwind Aegis",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71440",
         "71441",
@@ -15623,7 +15518,6 @@
     "68353": {
       "name": "Abyssal Reign",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71640",
         "71641",
@@ -15648,7 +15542,6 @@
     "68354": {
       "name": "Hellfire Conquest",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71840",
         "71841",
@@ -15673,7 +15566,6 @@
     "68355": {
       "name": "Sylvan Halo",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71044",
         "71045",
@@ -15698,7 +15590,6 @@
     "68356": {
       "name": "Midnight Silhouette",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71244",
         "71245",
@@ -15723,7 +15614,6 @@
     "68357": {
       "name": "Windborne Echo",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71444",
         "71445",
@@ -15748,7 +15638,6 @@
     "68358": {
       "name": "Harvest Jubilee",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71644",
         "71645",
@@ -15773,7 +15662,6 @@
     "68359": {
       "name": "Blazeborn Vanguard",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71844",
         "71845",
@@ -15798,7 +15686,6 @@
     "68360": {
       "name": "Divine Repose",
       "quality": "Mythic",
-      "element": "Light",
       "relics": [
         "71048",
         "71049",
@@ -15823,7 +15710,6 @@
     "68361": {
       "name": "Umbral Weaver",
       "quality": "Mythic",
-      "element": "Dark",
       "relics": [
         "71248",
         "71249",
@@ -15848,7 +15734,6 @@
     "68362": {
       "name": "Divineforged Gale",
       "quality": "Mythic",
-      "element": "Wind",
       "relics": [
         "71448",
         "71449",
@@ -15873,7 +15758,6 @@
     "68363": {
       "name": "Ripple Chimes",
       "quality": "Mythic",
-      "element": "Water",
       "relics": [
         "71648",
         "71649",
@@ -15898,7 +15782,6 @@
     "68364": {
       "name": "Firstflame Pact",
       "quality": "Mythic",
-      "element": "Fire",
       "relics": [
         "71848",
         "71849",
@@ -15923,7 +15806,6 @@
     "68600": {
       "name": "Heaven's Ingenium",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72000",
         "72001",
@@ -15948,7 +15830,6 @@
     "68601": {
       "name": "Necrocraft",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72200",
         "72201",
@@ -15973,7 +15854,6 @@
     "68602": {
       "name": "Carefree Bliss",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72400",
         "72401",
@@ -15998,7 +15878,6 @@
     "68603": {
       "name": "Fluid Insight",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72600",
         "72601",
@@ -16023,7 +15902,6 @@
     "68604": {
       "name": "Blaze Breaker",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72800",
         "72801",
@@ -16048,7 +15926,6 @@
     "68605": {
       "name": "Radiant Singularity",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72004",
         "72005",
@@ -16073,7 +15950,6 @@
     "68606": {
       "name": "Drown in Shadows",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72204",
         "72205",
@@ -16098,7 +15974,6 @@
     "68607": {
       "name": "Grieving Gale",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72404",
         "72405",
@@ -16123,7 +15998,6 @@
     "68608": {
       "name": "Oceanic Hymn",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72604",
         "72605",
@@ -16148,7 +16022,6 @@
     "68609": {
       "name": "Crowned in Flames",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72804",
         "72805",
@@ -16173,7 +16046,6 @@
     "68610": {
       "name": "Regal Glory",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72008",
         "72009",
@@ -16198,7 +16070,6 @@
     "68611": {
       "name": "Hell's Howl",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72208",
         "72209",
@@ -16223,7 +16094,6 @@
     "68612": {
       "name": "Wind Tamer",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72408",
         "72409",
@@ -16248,7 +16118,6 @@
     "68613": {
       "name": "Glacial Legacy",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72608",
         "72609",
@@ -16273,7 +16142,6 @@
     "68614": {
       "name": "Firethief's Retribution",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72808",
         "72809",
@@ -16298,7 +16166,6 @@
     "68615": {
       "name": "Gate of Starlight",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72012",
         "72013",
@@ -16323,7 +16190,6 @@
     "68616": {
       "name": "Roar of the Night",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72212",
         "72213",
@@ -16348,7 +16214,6 @@
     "68617": {
       "name": "Windbreaker's Dance",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72412",
         "72413",
@@ -16373,7 +16238,6 @@
     "68618": {
       "name": "Azure Wrath",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72612",
         "72613",
@@ -16398,7 +16262,6 @@
     "68619": {
       "name": "Warfire Dance",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72812",
         "72813",
@@ -16423,7 +16286,6 @@
     "68620": {
       "name": "Cloudlit Reverie",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72016",
         "72017",
@@ -16448,7 +16310,6 @@
     "68621": {
       "name": "Drowned in Night",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72216",
         "72217",
@@ -16473,7 +16334,6 @@
     "68622": {
       "name": "Skyward Prelude",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72416",
         "72417",
@@ -16498,7 +16358,6 @@
     "68623": {
       "name": "Sea Collection",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72616",
         "72617",
@@ -16523,7 +16382,6 @@
     "68624": {
       "name": "Blooming Sparks",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72816",
         "72817",
@@ -16548,7 +16406,6 @@
     "68625": {
       "name": "Measure of Time",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72020",
         "72021",
@@ -16573,7 +16430,6 @@
     "68626": {
       "name": "Fool's Prowl",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72220",
         "72221",
@@ -16598,7 +16454,6 @@
     "68627": {
       "name": "Fleeting Years",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72420",
         "72421",
@@ -16623,7 +16478,6 @@
     "68628": {
       "name": "Star Ferry",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72620",
         "72621",
@@ -16648,7 +16502,6 @@
     "68629": {
       "name": "Ember Reprise",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72820",
         "72821",
@@ -16673,7 +16526,6 @@
     "68630": {
       "name": "Timeless Ink",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72024",
         "72025",
@@ -16698,7 +16550,6 @@
     "68631": {
       "name": "A Hopeless Call",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72224",
         "72225",
@@ -16723,7 +16574,6 @@
     "68632": {
       "name": "Azure Vigil",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72424",
         "72425",
@@ -16748,7 +16598,6 @@
     "68633": {
       "name": "Untethered Drift",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72624",
         "72625",
@@ -16773,7 +16622,6 @@
     "68634": {
       "name": "Prismatic Whimsy",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72824",
         "72825",
@@ -16798,7 +16646,6 @@
     "68635": {
       "name": "Heavenly Ward",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72028",
         "72029",
@@ -16823,7 +16670,6 @@
     "68636": {
       "name": "King's Demise",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72228",
         "72229",
@@ -16848,7 +16694,6 @@
     "68637": {
       "name": "Rebirth's Promise",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72428",
         "72429",
@@ -16873,7 +16718,6 @@
     "68638": {
       "name": "Glacial Undertow",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72628",
         "72629",
@@ -16898,7 +16742,6 @@
     "68639": {
       "name": "Thunderous Forge",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72828",
         "72829",
@@ -16923,7 +16766,6 @@
     "68640": {
       "name": "Festive Hymns",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72032",
         "72033",
@@ -16948,7 +16790,6 @@
     "68641": {
       "name": "Nocturnal Thorns",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72232",
         "72233",
@@ -16973,7 +16814,6 @@
     "68642": {
       "name": "Howling Tempest",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72432",
         "72433",
@@ -16998,7 +16838,6 @@
     "68643": {
       "name": "Frostbound Shadows",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72632",
         "72633",
@@ -17023,7 +16862,6 @@
     "68644": {
       "name": "Molten Creation",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72832",
         "72833",
@@ -17048,7 +16886,6 @@
     "68645": {
       "name": "Astral Pride",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72036",
         "72037",
@@ -17073,7 +16910,6 @@
     "68646": {
       "name": "Abyssal Offering",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72236",
         "72237",
@@ -17098,7 +16934,6 @@
     "68647": {
       "name": "Tempest's Call",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72436",
         "72437",
@@ -17123,7 +16958,6 @@
     "68648": {
       "name": "Abyssal Surge",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72636",
         "72637",
@@ -17148,7 +16982,6 @@
     "68649": {
       "name": "Divine Transmutation",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72836",
         "72837",
@@ -17173,7 +17006,6 @@
     "68650": {
       "name": "Masterwork Gleam",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72040",
         "72041",
@@ -17198,7 +17030,6 @@
     "68651": {
       "name": "Silent Fade",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72240",
         "72241",
@@ -17223,7 +17054,6 @@
     "68652": {
       "name": "Dreamwind Flight",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72440",
         "72441",
@@ -17248,7 +17078,6 @@
     "68653": {
       "name": "Sevensea Sovereign",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72640",
         "72641",
@@ -17273,7 +17102,6 @@
     "68654": {
       "name": "Flamechaser Creed",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72840",
         "72841",
@@ -17298,7 +17126,6 @@
     "68655": {
       "name": "Luminous Lore",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72044",
         "72045",
@@ -17323,7 +17150,6 @@
     "68656": {
       "name": "Dusk Sentinel",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72244",
         "72245",
@@ -17348,7 +17174,6 @@
     "68657": {
       "name": "Verdant Wayfarer",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72444",
         "72445",
@@ -17373,7 +17198,6 @@
     "68658": {
       "name": "Oceanborn Artistry",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72644",
         "72645",
@@ -17398,7 +17222,6 @@
     "68659": {
       "name": "First Horizon",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72844",
         "72845",
@@ -17423,7 +17246,6 @@
     "68660": {
       "name": "Luminous Sigil",
       "quality": "Legendary",
-      "element": "Light",
       "relics": [
         "72048",
         "72049",
@@ -17448,7 +17270,6 @@
     "68661": {
       "name": "Starlit Reverie",
       "quality": "Legendary",
-      "element": "Dark",
       "relics": [
         "72248",
         "72249",
@@ -17473,7 +17294,6 @@
     "68662": {
       "name": "Zephyr Devotion",
       "quality": "Legendary",
-      "element": "Wind",
       "relics": [
         "72448",
         "72449",
@@ -17498,7 +17318,6 @@
     "68663": {
       "name": "Tidal Dancer",
       "quality": "Legendary",
-      "element": "Water",
       "relics": [
         "72648",
         "72649",
@@ -17523,7 +17342,6 @@
     "68664": {
       "name": "Forged Elegance",
       "quality": "Legendary",
-      "element": "Fire",
       "relics": [
         "72848",
         "72849",
@@ -17548,7 +17366,6 @@
     "68900": {
       "name": "Ephemeral Splendor",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73000",
         "73001",
@@ -17573,7 +17390,6 @@
     "68901": {
       "name": "Nocturnal Hunt",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73200",
         "73201",
@@ -17598,7 +17414,6 @@
     "68902": {
       "name": "Reverie in the Clouds",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73400",
         "73401",
@@ -17623,7 +17438,6 @@
     "68903": {
       "name": "Time's Delight",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73600",
         "73601",
@@ -17648,7 +17462,6 @@
     "68904": {
       "name": "Worldly Moment",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73800",
         "73801",
@@ -17673,7 +17486,6 @@
     "68905": {
       "name": "Blooming Light",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73004",
         "73005",
@@ -17698,7 +17510,6 @@
     "68906": {
       "name": "Dance in Shadows",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73204",
         "73205",
@@ -17723,7 +17534,6 @@
     "68907": {
       "name": "Windborne Epic",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73404",
         "73405",
@@ -17748,7 +17558,6 @@
     "68908": {
       "name": "Rolling Waves",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73604",
         "73605",
@@ -17773,7 +17582,6 @@
     "68909": {
       "name": "Inferno of Heaven",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73804",
         "73805",
@@ -17798,7 +17606,6 @@
     "68910": {
       "name": "Creator's Light",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73008",
         "73009",
@@ -17823,7 +17630,6 @@
     "68911": {
       "name": "Art of Shadows",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73208",
         "73209",
@@ -17848,7 +17654,6 @@
     "68912": {
       "name": "Ballad of the Wind",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73408",
         "73409",
@@ -17873,7 +17678,6 @@
     "68913": {
       "name": "Ocean's Favor",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73608",
         "73609",
@@ -17898,7 +17702,6 @@
     "68914": {
       "name": "Turmoil's Blaze",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73808",
         "73809",
@@ -17923,7 +17726,6 @@
     "68915": {
       "name": "Shining Flow",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73012",
         "73013",
@@ -17948,7 +17750,6 @@
     "68916": {
       "name": "Midnight Silence",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73212",
         "73213",
@@ -17973,7 +17774,6 @@
     "68917": {
       "name": "Breezy Lullaby",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73412",
         "73413",
@@ -17998,7 +17798,6 @@
     "68918": {
       "name": "Rushing Tide",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73612",
         "73613",
@@ -18023,7 +17822,6 @@
     "68919": {
       "name": "Crimson Art",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73812",
         "73813",
@@ -18048,7 +17846,6 @@
     "68920": {
       "name": "Echoed Pages",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73016",
         "73017",
@@ -18073,7 +17870,6 @@
     "68921": {
       "name": "Ordinary Wonders",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73216",
         "73217",
@@ -18098,7 +17894,6 @@
     "68922": {
       "name": "Curious Gazes",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73416",
         "73417",
@@ -18123,7 +17918,6 @@
     "68923": {
       "name": "Sunken Thoughts",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73616",
         "73617",
@@ -18148,7 +17942,6 @@
     "68924": {
       "name": "Ember of Feeling",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73816",
         "73817",
@@ -18173,7 +17966,6 @@
     "68925": {
       "name": "Lingering Echoes",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73020",
         "73021",
@@ -18198,7 +17990,6 @@
     "68926": {
       "name": "Monstrous Bargain",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73220",
         "73221",
@@ -18223,7 +18014,6 @@
     "68927": {
       "name": "Sailborne Dreams",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73420",
         "73421",
@@ -18248,7 +18038,6 @@
     "68928": {
       "name": "Raindrop Refrain",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73620",
         "73621",
@@ -18273,7 +18062,6 @@
     "68929": {
       "name": "Withered Warmth",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73820",
         "73821",
@@ -18298,7 +18086,6 @@
     "68930": {
       "name": "Unbidden Wonder",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73024",
         "73025",
@@ -18323,7 +18110,6 @@
     "68931": {
       "name": "Restless Ambition",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73224",
         "73225",
@@ -18348,7 +18134,6 @@
     "68932": {
       "name": "Ordinary Physics",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73424",
         "73425",
@@ -18373,7 +18158,6 @@
     "68933": {
       "name": "Invisible Flows",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73624",
         "73625",
@@ -18398,7 +18182,6 @@
     "68934": {
       "name": "Glamour Parade",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73824",
         "73825",
@@ -18423,7 +18206,6 @@
     "68935": {
       "name": "Faithful Bliss",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73028",
         "73029",
@@ -18448,7 +18230,6 @@
     "68936": {
       "name": "Bitter Penance",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73228",
         "73229",
@@ -18473,7 +18254,6 @@
     "68937": {
       "name": "Airy Delight",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73428",
         "73429",
@@ -18498,7 +18278,6 @@
     "68938": {
       "name": "Glacial Sorrow",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73628",
         "73629",
@@ -18523,7 +18302,6 @@
     "68939": {
       "name": "Blazing Resolve",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73828",
         "73829",
@@ -18548,7 +18326,6 @@
     "68940": {
       "name": "Solar Boon",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73032",
         "73033",
@@ -18573,7 +18350,6 @@
     "68941": {
       "name": "Profound Path",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73232",
         "73233",
@@ -18598,7 +18374,6 @@
     "68942": {
       "name": "Zephyr Plume",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73432",
         "73433",
@@ -18623,7 +18398,6 @@
     "68943": {
       "name": "Nomadic Winds",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73632",
         "73633",
@@ -18648,7 +18422,6 @@
     "68944": {
       "name": "Forgemark",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73832",
         "73833",
@@ -18673,7 +18446,6 @@
     "68945": {
       "name": "Radiant Epiphany",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73036",
         "73037",
@@ -18698,7 +18470,6 @@
     "68946": {
       "name": "Inverted Enigma",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73236",
         "73237",
@@ -18723,7 +18494,6 @@
     "68947": {
       "name": "Vigil of Life",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73436",
         "73437",
@@ -18748,7 +18518,6 @@
     "68948": {
       "name": "Expedition Overture",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73636",
         "73637",
@@ -18773,7 +18542,6 @@
     "68949": {
       "name": "Ash Rebirth",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73836",
         "73837",
@@ -18798,7 +18566,6 @@
     "68950": {
       "name": "Treasured Finds",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73040",
         "73041",
@@ -18823,7 +18590,6 @@
     "68951": {
       "name": "Midnight Edge",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73240",
         "73241",
@@ -18848,7 +18614,6 @@
     "68952": {
       "name": "Sylvan Zephyr",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73440",
         "73441",
@@ -18873,7 +18638,6 @@
     "68953": {
       "name": "Tidewrought Craft",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73640",
         "73641",
@@ -18898,7 +18662,6 @@
     "68954": {
       "name": "Ember Prospector",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73840",
         "73841",
@@ -18923,7 +18686,6 @@
     "68955": {
       "name": "Tranquil Charms",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73044",
         "73045",
@@ -18948,7 +18710,6 @@
     "68956": {
       "name": "Buried Ages",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73244",
         "73245",
@@ -18973,7 +18734,6 @@
     "68957": {
       "name": "Windswept Nomad",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73444",
         "73445",
@@ -18998,7 +18758,6 @@
     "68958": {
       "name": "Artisan Marvel",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73644",
         "73645",
@@ -19023,7 +18782,6 @@
     "68959": {
       "name": "Ember Temper",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73844",
         "73845",
@@ -19048,7 +18806,6 @@
     "68960": {
       "name": "Dawn Seeker",
       "quality": "Epic",
-      "element": "Light",
       "relics": [
         "73048",
         "73049",
@@ -19073,7 +18830,6 @@
     "68961": {
       "name": "Outlaw Legacy",
       "quality": "Epic",
-      "element": "Dark",
       "relics": [
         "73248",
         "73249",
@@ -19098,7 +18854,6 @@
     "68962": {
       "name": "Picnic Bliss",
       "quality": "Epic",
-      "element": "Wind",
       "relics": [
         "73448",
         "73449",
@@ -19123,7 +18878,6 @@
     "68963": {
       "name": "Wellspring Renewal",
       "quality": "Epic",
-      "element": "Water",
       "relics": [
         "73648",
         "73649",
@@ -19148,7 +18902,6 @@
     "68964": {
       "name": "Ember Artistry",
       "quality": "Epic",
-      "element": "Fire",
       "relics": [
         "73848",
         "73849",

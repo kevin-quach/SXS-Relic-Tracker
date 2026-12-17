@@ -6,24 +6,24 @@
  * about half the card's height.
  */
 import { computed, nextTick, ref, watch } from 'vue';
-import { backgroundUrl, data, regionsOf, regionWithPicture, relicIcon } from '../../data/index.js';
+import { backgroundUrl, data, regionsOf, qualityGlow, bannerPicture, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
 import ElementIcon from '../ui/ElementIcon.vue';
+import QualityBadge from '../ui/QualityBadge.vue';
 
 const store = useTrackerStore();
 const { tip, keep, hideSoon } = useRelicTip();
 const card = ref(null);
 const pos = ref({ left: 0, top: 0 });
 
-const QUALITY = { Mythic: 'text-mythic', Legendary: 'text-legendary', Epic: 'text-epic' };
 const item = computed(() => tip.value?.item);
 const relicName = (id) => data.relics.relics[id]?.name ?? '';
 // The box's relic series is the first part of its tick key (`syl-m-cr-0`).
 const pic = computed(() => {
   const series = tip.value && data.seriesById[tip.value.key.split('-')[0]];
-  return series && regionWithPicture(regionsOf(data, series));
+  return series && bannerPicture(regionsOf(data, series));
 });
 
 const max = data.stars.length - 1;
@@ -73,21 +73,34 @@ watch(tip, place);
       @focusin="keep()"
       @focusout="hideSoon()"
     >
-      <img
+      <!-- The picture is moved up by 30% of the card's height; the fade stays where it is on the card. -->
+      <div
         v-if="pic"
-        :src="backgroundUrl(pic.background)"
-        alt=""
-        class="pointer-events-none absolute inset-0 size-full object-cover opacity-20 [mask-image:linear-gradient(to_bottom,#000,transparent_50%)]"
-        :style="{ objectPosition: pic.backgroundPosition || 'center' }"
-      />
+        class="pointer-events-none absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom,#000,transparent_50%)]"
+      >
+        <img
+          :src="backgroundUrl(pic.background)"
+          alt=""
+          class="size-full -translate-y-[30%] object-cover"
+          :style="{ objectPosition: pic.backgroundPosition || 'center' }"
+        />
+      </div>
       <div class="relative">
         <template v-if="item.kind === 'relic'">
           <div class="flex gap-3">
-            <img :src="relicIcon(item.id)" alt="" width="64" height="55" class="h-12 w-14 shrink-0 object-contain" />
+            <img
+              :src="relicIcon(item.id)"
+              alt=""
+              width="64"
+              height="55"
+              class="h-12 w-14 shrink-0 object-contain"
+              :style="{ background: qualityGlow(item.relic.quality) }"
+            />
             <div class="min-w-0">
               <p class="font-display text-base leading-tight font-semibold">{{ item.relic.name }}</p>
-              <p class="mt-0.5 flex items-center gap-1 text-xs font-semibold" :class="QUALITY[item.relic.quality]">
-                {{ item.relic.quality }} <ElementIcon :element="item.relic.element" />
+              <p class="mt-1 flex items-center gap-1.5">
+                <QualityBadge :quality="item.relic.quality" />
+                <ElementIcon :element="item.relic.element" />
               </p>
             </div>
           </div>
@@ -106,7 +119,7 @@ watch(tip, place);
                 :class="ticked && star === n ? 'text-surface' : 'border-line text-muted hover:border-line-strong hover:text-ink'"
                 :style="
                   ticked && star === n
-                    ? { background: n ? `var(--color-star-${n})` : 'var(--color-gold)', borderColor: 'transparent' }
+                    ? { background: n ? `var(--color-star-${n})` : 'var(--color-accent)', borderColor: 'transparent' }
                     : null
                 "
                 @click="store.setStar(tip.key, n)"
@@ -147,19 +160,23 @@ watch(tip, place);
 
         <template v-else>
           <p class="font-display text-base leading-tight font-semibold">{{ item.set.name }}</p>
-          <p class="mt-0.5 flex items-center gap-1 text-xs font-semibold" :class="QUALITY[item.set.quality]">
-            {{ item.set.quality }} set <ElementIcon :element="item.set.element" />
+          <p class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-muted">
+            <QualityBadge :quality="item.set.quality" />
+            <FaIcon icon="layer-group" class="text-[13px]" aria-hidden="true" />
+            Set
           </p>
           <ul class="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5">
             <li v-for="id in item.set.relics" :key="id" class="flex min-w-0 items-center gap-1.5 text-xs">
-              <img :src="relicIcon(id)" alt="" width="64" height="55" class="h-6 w-7 shrink-0 object-contain" />
+              <img :src="relicIcon(id)" alt="" width="64" height="55" class="h-6 w-7 shrink-0 object-contain"
+                :style="{ background: qualityGlow(item.set.quality, 49) }"
+              />
               <span class="truncate">{{ relicName(id) }}</span>
             </li>
           </ul>
           <dl class="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
             <template v-for="b in item.set.bonuses" :key="b.label">
-              <dt :class="b.label === tip.row.label ? 'font-semibold text-gold' : 'text-muted'">{{ b.label }}</dt>
-              <dd :class="{ 'font-semibold text-gold': b.label === tip.row.label }">{{ b.effect }}</dd>
+              <dt :class="b.label === tip.row.label ? 'font-semibold text-accent' : 'text-muted'">{{ b.label }}</dt>
+              <dd :class="{ 'font-semibold text-accent': b.label === tip.row.label }">{{ b.effect }}</dd>
             </template>
           </dl>
         </template>

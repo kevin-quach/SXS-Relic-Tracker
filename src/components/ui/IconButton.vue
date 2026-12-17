@@ -22,7 +22,7 @@ defineProps({
       :aria-label="label"
       :aria-pressed="pressed === undefined ? undefined : String(pressed)"
       class="flex size-10 items-center justify-center rounded-full transition-colors disabled:cursor-default disabled:opacity-40"
-      :class="pressed ? 'bg-gold-wash text-gold ring-1 ring-gold-rail' : 'text-muted hover:enabled:bg-raised hover:enabled:text-ink'"
+      :class="pressed ? 'bg-accent-wash text-accent ring-1 ring-accent-rail' : 'text-muted hover:enabled:bg-raised hover:enabled:text-ink'"
     >
       <FaIcon :icon="icon" class="text-[15px]" />
     </button>

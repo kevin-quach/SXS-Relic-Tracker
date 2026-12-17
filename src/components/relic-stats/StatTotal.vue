@@ -28,7 +28,7 @@ const width = computed(() => (has.value ? (t.value.obtained / t.value.total) * 1
     </span>
     <span class="hidden font-mono text-[11px] text-faint sm:block">{{ has ? `of ${percent(t.total)}` : '\u00a0' }}</span>
     <div class="mt-1.5 h-1 overflow-hidden rounded-full bg-raised">
-      <i class="block h-full rounded-full bg-gold-rail transition-[width] duration-300" :style="{ width }" />
+      <i class="block h-full rounded-full bg-accent-rail transition-[width] duration-300" :style="{ width }" />
     </div>
   </div>
 </template>

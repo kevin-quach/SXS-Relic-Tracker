@@ -33,7 +33,7 @@ const done = computed(() => p.value.total > 0 && p.value.have === p.value.total)
       <span v-if="series.note" class="font-sans text-sm font-medium text-muted">{{ series.note }}</span>
       <span
         class="ml-auto rounded-full px-2 py-0.5 font-mono text-xs font-medium"
-        :class="done ? 'bg-gold-wash text-gold' : 'text-muted'"
+        :class="done ? 'bg-accent-wash text-accent' : 'text-muted'"
       >
         {{ progress }}
       </span>

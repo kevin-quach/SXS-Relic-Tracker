@@ -12,7 +12,7 @@ const links = routes.filter((r) => r.meta?.nav);
       <RouterLink to="/" class="mr-auto flex items-center gap-2.5 font-display text-xl font-semibold text-ink sm:mr-0">
         <svg viewBox="0 0 32 32" class="size-7" aria-hidden="true">
           <rect width="32" height="32" rx="8" class="fill-ink" />
-          <path d="M16 6l8.5 8.5L16 26 7.5 14.5z" class="fill-gold-rail" />
+          <path d="M16 6l8.5 8.5L16 26 7.5 14.5z" class="fill-accent-rail" />
           <path d="M7.5 14.5h17M16 6l-3.5 8.5L16 26l3.5-11.5z" fill="none" class="stroke-ink" stroke-width="1.3" />
         </svg>
         {{ SITE_NAME }}

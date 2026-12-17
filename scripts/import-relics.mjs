@@ -128,7 +128,6 @@ function setInfo(s) {
   return {
     name: s.n,
     quality: wiki.qualName[s.q],
-    element: wiki.elName[s.el],
     relics: s.r.map(String),
     bonuses: s.b.map(([cond, suit, props]) => ({
       label: BONUS_LABELS[cond] ?? cond,

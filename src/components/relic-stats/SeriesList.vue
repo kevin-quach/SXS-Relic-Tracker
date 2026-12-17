@@ -34,7 +34,7 @@ const sections = computed(() => {
     <div
       v-if="store.editMode"
       role="status"
-      class="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-blue/40 bg-blue-wash px-4 py-3 text-sm text-blue"
+      class="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-accent/40 bg-accent-wash px-4 py-3 text-sm text-accent"
     >
       <span class="flex-1">Editing box counts. Type how many boxes each cell should have (0–12).</span>
       <BaseButton variant="primary" @click="store.toggleEditMode()">Done</BaseButton>

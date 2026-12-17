@@ -68,7 +68,8 @@ src/
     row-types.json     the kinds of row (Mythic, Complete set, 3-star …), in display order
     defaults.json      what a new visitor starts with: settings + default % per relic and set bonus
     regions.json       the regions (Verdantglade, Cinder Ridge …) with their banner colour and picture
-    series.json        every relic series: name, region(s), game relic pools, colour, rows, box counts
+    banners.json       pictures for shared banners (two regions)
+    series.json        every relic series: name, region(s), game relic pools, rows, box counts
     relics.json        GENERATED: the relic or set behind each box, with its details (don't edit)
     index.js           loads the JSON and builds lookups
 
@@ -100,7 +101,7 @@ src/
   css/app.css      Tailwind import, design tokens (colours, fonts), small component styles
 public/
   relics/          relic icons, <relic id>.webp (downloaded by the import script)
-  backgrounds/     region banner pictures (named in regions.json)
+  backgrounds/     region banner pictures (named in regions.json and banners.json)
 scripts/
   import-relics.mjs  syncs game data and icons with Purrwikimania (npm run import:relics)
 tests/             Vitest unit tests for core/ and the relic data
@@ -213,7 +214,13 @@ Each region gets a banner above its series: the region's name in white on its so
 - `backgroundPosition` (optional): which part of the picture shows in the short, wide banner, as a CSS `object-position` (default `center`).
 - `color`: pick a dark tone from the picture's left side so the fade is seamless and the white name stays readable.
 
-A shared series' banner (e.g. "Aqualis + Loong Haven") blends the two colours and shows the first region's picture.
+A shared series' banner (e.g. "Aqualis + Loong Haven") blends the two colours. For its picture, add an entry to `src/data/banners.json` with the region ids, in any order:
+
+```json
+{ "regions": ["aqualis", "loong-haven"], "background": "Aqualis_and_Loong_Haven.webp", "backgroundPosition": "center 40%" }
+```
+
+Without one, it shows the first of its regions' pictures. The relic popover uses the same picture.
 
 ### Use an icon
 `<FaIcon icon="sliders" />` works in any component. Register new icons in `src/icons.js` as above. For an icon-only button with a hover tooltip, use `<IconButton icon="…" label="…" />` from `components/ui/`.
@@ -262,7 +269,7 @@ Add to `src/data/row-types.json`:
 Example: a "hide finished series" toggle would be a `hideDone` ref in the store, a check in `SeriesList.vue`'s `groups`, and a `BaseButton` with `:pressed` in `ToolBar.vue`.
 
 ### Restyle
-Colours and fonts are tokens in the `@theme` block of `src/css/app.css`: page structure (`ground`, `surface`, `raised`, `line`), text (`ink`, `muted`, `faint`), accents (`gold`, `blue`, `warn`) and rarities (`mythic`, `legendary`). Each is written as `light-dark(light, dark)`. The moon/sun button in the header switches theme and remembers the choice. Without a choice, the visitor's system setting applies.
+Colours and fonts are tokens in the `@theme` block of `src/css/app.css`: page structure (`ground`, `surface`, `raised`, `line`), text (`ink`, `muted`, `faint`), accents (`accent`, `warn`) and rarities (`mythic`, `legendary`). Each is written as `light-dark(light, dark)`. The moon/sun button in the header switches theme and remembers the choice. Without a choice, the visitor's system setting applies.
 
 Reusable looks are small utilities in the same file: `card` (white panel with border and shadow), `eyebrow` (small uppercase label) and `wrap` (centred page column).
 

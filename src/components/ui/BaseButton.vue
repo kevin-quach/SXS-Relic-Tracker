@@ -19,7 +19,7 @@ defineProps({
     class="inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors disabled:cursor-default disabled:opacity-45"
     :class="{
       'border border-line bg-surface text-ink hover:enabled:bg-raised': variant === 'chip' && !pressed,
-      'border border-gold-rail bg-gold-wash text-gold': variant === 'chip' && pressed,
+      'border border-accent-rail bg-accent-wash text-accent': variant === 'chip' && pressed,
       'bg-ink text-surface hover:enabled:opacity-90': variant === 'primary',
       'border border-warn/50 bg-surface text-warn hover:enabled:bg-warn-wash': variant === 'danger',
     }"
