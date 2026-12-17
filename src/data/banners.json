@@ -1,5 +1,10 @@
 [
   {
+    "regions": ["verdantglade", "cinder-ridge"],
+    "background": "Verdant_and_Cinder.webp",
+    "backgroundPosition": "center 45%"
+  },
+  {
     "regions": ["aqualis", "loong-haven"],
     "background": "Aqualis_and_Loong_Haven.webp",
     "backgroundPosition": "center 40%"

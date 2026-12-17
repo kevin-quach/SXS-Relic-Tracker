@@ -1,10 +1,22 @@
 [
-  { "id": "verdantglade", "name": "Verdantglade", "color": "#38761d" },
-  { "id": "cinder-ridge", "name": "Cinder Ridge", "color": "#8a6500" },
+  {
+    "id": "verdantglade",
+    "name": "Verdantglade",
+    "color": "#208d56",
+    "background": "Kanstein.webp",
+    "backgroundPosition": "center 40%"
+  },
+  {
+    "id": "cinder-ridge",
+    "name": "Cinder Ridge",
+    "color": "#8f654e",
+    "background": "CinderRidge.webp",
+    "backgroundPosition": "center 50%"
+  },
   {
     "id": "aqualis",
     "name": "Aqualis",
-    "color": "#2a1c68",
+    "color": "#2541c9",
     "background": "Moonlit_Shrine_of_Spirit_Flames.webp",
     "backgroundPosition": "center 40%"
   },
@@ -22,7 +34,13 @@
     "background": "Celeste_Temple_Among_Floating_Isles.webp",
     "backgroundPosition": "center 45%"
   },
-  { "id": "harpadia", "name": "Harpadia", "color": "#674ea7" },
-  { "id": "ignis", "name": "Ignis", "color": "#a61c00" },
-  { "id": "aeperis", "name": "Aeperis", "color": "#741b47" }
+  {
+    "id": "harpadia",
+    "name": "Harpadia",
+    "color": "#674ea7",
+    "background": "Hapardia_BG.webp",
+    "backgroundPosition": "center 45%"
+  },
+  { "id": "ignis", "name": "Ignis", "color": "#b13a25" },
+  { "id": "aeperis", "name": "Aeperis", "color": "#a6306b" }
 ]

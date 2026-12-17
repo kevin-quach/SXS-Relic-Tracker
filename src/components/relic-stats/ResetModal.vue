@@ -9,9 +9,6 @@ import { useTrackerStore } from '../../stores/tracker.js';
 import { startRegionsText } from './reset.js';
 
 const store = useTrackerStore();
-// A sticker from public/stickers/ (165×165, shown at 150px): faint, in the dialog's top-left corner behind the
-// title, spilling past the header into the body. The open dialog is the positioning frame (and clips it).
-const sticker = `${import.meta.env.BASE_URL}stickers/${encodeURIComponent("Akane - I'm Out.png")}`;
 
 async function reset() {
   store.resetOpen = false;
@@ -25,16 +22,6 @@ function exportFirst() {
 
 <template>
   <CenterModal v-model:open="store.resetOpen" title="Reset to a fresh start?" size="sm">
-    <template #header>
-      <img
-        :src="sticker"
-        alt=""
-        width="150"
-        height="150"
-        class="pointer-events-none absolute top-0 left-0 size-[150px] opacity-10"
-      />
-      <h2 class="relative text-2xl">Reset to a fresh start?</h2>
-    </template>
     <p class="text-sm">Goes back to the state of a fresh server:</p>
     <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
       <li>Clears every tick and star</li>

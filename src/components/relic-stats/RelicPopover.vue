@@ -139,7 +139,7 @@ watch(tip, place);
                 :title="starLabel(n)"
                 :aria-pressed="String(ticked && star === n)"
                 class="flex h-9 flex-1 items-center justify-center rounded-md border font-mono text-xs font-semibold transition-colors"
-                :class="ticked && star === n ? '' : 'border-line text-muted hover:border-line-strong hover:text-ink'"
+                :class="ticked && star === n ? '' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
                 :style="
                   ticked && star === n
                     ? { background: n === max ? 'var(--star-holo)' : `var(--star-${n})`, color: `var(--star-${n}-ink)`, borderColor: 'transparent' }
