@@ -1,18 +1,23 @@
 <script setup>
 /**
  * Banner above the relic series of one region (or of two regions, for shared series): the region's solid
- * colour, with its background picture (regions.json "background", or banners.json for a shared banner; files in public/backgrounds/) fading
- * into it from the right. A region without a picture shows just the colour.
- * Its switch turns every relic series under the banner on or off (v-model:counted: on while any is on).
- * The switch is hidden until the banner is hovered (75%), and full strength when hovered itself or focused
- * by keyboard. Touch screens, which can't hover, always show it at 75%.
+ * colour, with its background picture (regions.json "background", or banners.json for a shared banner;
+ * files in public/backgrounds/) fading into it from the right. A region without a picture shows just the colour.
+ *
+ * Its show/hide (eye) button folds the relic series under the banner away or brings them back; it doesn't
+ * change the totals. While they're shown, the button is hidden until the banner is hovered (75%), and full
+ * strength when hovered itself or focused by keyboard. While they're hidden, it always shows, with "Hidden".
+ * Touch screens, which can't hover, always show it at 75%.
  */
 import { computed } from 'vue';
-import ToggleSwitch from '../ui/ToggleSwitch.vue';
 import { backgroundUrl, bannerPicture } from '../../data/index.js';
 
-const props = defineProps({ regions: { type: Array, required: true } });
-const counted = defineModel('counted', { type: Boolean, default: true });
+const props = defineProps({
+  regions: { type: Array, required: true },
+  /** Whether the relic series under the banner are folded away. */
+  hidden: { type: Boolean, default: false },
+});
+defineEmits(['toggle']);
 
 const name = computed(() => props.regions.map((r) => r.name).join(' + '));
 const fill = computed(() => {
@@ -20,6 +25,7 @@ const fill = computed(() => {
   return colors.length > 1 ? `linear-gradient(90deg, ${colors.join(', ')})` : colors[0] || 'var(--color-raised)';
 });
 const pic = computed(() => bannerPicture(props.regions));
+const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic series in ${name.value}`);
 </script>
 
 <template>
@@ -38,11 +44,17 @@ const pic = computed(() => bannerPicture(props.regions));
     <span class="relative text-2xl tracking-tight text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.45)] sm:text-[1.75rem]">
       {{ name }}
     </span>
-    <ToggleSwitch
-      v-model="counted"
-      on-dark
-      :aria-label="`Include every relic series in ${name} in the totals`"
-      class="relative ml-auto rounded-full bg-black/30 px-1.5 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-75 hover:opacity-100! has-[:focus-visible]:opacity-100! [@media(hover:none)]:opacity-75"
-    />
+    <button
+      type="button"
+      class="relative ml-auto flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-full bg-black/30 px-2.5 font-sans text-sm font-medium text-white backdrop-blur-sm transition-opacity hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      :class="hidden ? 'opacity-75' : 'opacity-0 group-hover:opacity-75 [@media(hover:none)]:opacity-75'"
+      :aria-label="action"
+      :aria-expanded="String(!hidden)"
+      :title="action"
+      @click="$emit('toggle')"
+    >
+      <span v-if="hidden" aria-hidden="true">Hidden</span>
+      <FaIcon :icon="hidden ? 'eye-slash' : 'eye'" />
+    </button>
   </h2>
 </template>

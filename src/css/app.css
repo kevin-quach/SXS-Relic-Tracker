@@ -49,15 +49,36 @@
   --radius-card: 14px;
 }
 
-/* Ticked relics by star level (0★ uses the accent, 6 = awakened). Used from inline styles, so "static" makes
-   Tailwind always output them (it otherwise drops theme colours no class uses). */
-@theme static {
-  --color-star-1: light-dark(#5a7d58, #9cc49a); /* sage */
-  --color-star-2: light-dark(#6a54a0, #b3a1e8); /* dusk violet */
-  --color-star-3: light-dark(#94497a, #df9cc4); /* plum */
-  --color-star-4: light-dark(#b3452c, #f0906c); /* ember */
-  --color-star-5: light-dark(#a8283f, #ff7a8e); /* crimson */
-  --color-star-6: light-dark(#8f6318, #e0b062); /* gold (awakened) */
+/*
+ * Ticked relics by star level, following the game's rarity ladder: 0★ grey, then blue, purple, orange,
+ * yellow, red, and a holographic gradient when awakened (6). Blue to yellow match the quality badges.
+ * --star-N is the colour, --star-N-ink the text on it (star badges, the popover's star buttons).
+ * Awakened also has --star-holo (the gradient) and --star-holo-wash (a pale version, for the box behind
+ * the icon); --star-6 is a solid stand-in for its glow. Used from inline styles in RelicTick and RelicPopover.
+ */
+:root {
+  --star-0: light-dark(#7b8096, #c3c7da);
+  --star-0-ink: light-dark(#fff, #171c38);
+  --star-1: #81b2f7;
+  --star-1-ink: #1f3a5e;
+  --star-2: #bf80f3;
+  --star-2-ink: #43176a;
+  --star-3: #e7915a;
+  --star-3-ink: #5a2a0b;
+  --star-4: #e8cc5a;
+  --star-4-ink: #4f3f02;
+  --star-5: #ee6a6a;
+  --star-5-ink: #4f0d0d;
+  --star-6: #e2b4f2;
+  --star-6-ink: #3a2457;
+  --star-holo: linear-gradient(135deg, #fff1a1, #ffc1e3 35%, #c9a4ff 65%, #a3efff);
+  --star-holo-wash: linear-gradient(
+    135deg,
+    color-mix(in oklab, #fff1a1 24%, var(--color-surface)),
+    color-mix(in oklab, #ffc1e3 24%, var(--color-surface)) 35%,
+    color-mix(in oklab, #c9a4ff 24%, var(--color-surface)) 65%,
+    color-mix(in oklab, #a3efff 24%, var(--color-surface))
+  );
 }
 
 /* Centred page column. */
@@ -190,20 +211,6 @@
   }
   .switch:checked::after {
     transform: translateX(calc(16px * var(--s)));
-  }
-  /* Black and white, for a coloured or picture background (region banners): on = white track, black knob. */
-  .switch-on-dark {
-    background: rgb(255 255 255 / 0.25);
-  }
-  .switch-on-dark::after {
-    background: #fff;
-  }
-  .switch-on-dark:checked {
-    background: #fff;
-  }
-  .switch-on-dark:checked::after {
-    background: #111;
-    box-shadow: none;
   }
 
   .number-field {

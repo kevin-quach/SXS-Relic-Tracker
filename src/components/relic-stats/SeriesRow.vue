@@ -31,7 +31,7 @@ const tone = computed(() => TONES[type.value.tone] || { row: '', label: '' });
     class="flex flex-col gap-2 border-b border-line px-4 py-2.5 last:border-b-0 sm:flex-row sm:items-start sm:gap-4"
     :class="[tone.row, { '[&>*]:opacity-40': !included }]"
   >
-    <span class="text-sm leading-tight sm:w-32 sm:shrink-0 sm:py-[7px]" :class="tone.label">
+    <span class="text-sm leading-tight sm:w-32 sm:shrink-0 sm:self-center" :class="tone.label">
       <QualityBadge v-if="tone.quality" :quality="tone.quality" :label="type.label" />
       <template v-else>{{ type.label }}</template>
     </span>

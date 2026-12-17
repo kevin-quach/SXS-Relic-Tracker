@@ -8,7 +8,7 @@ It builds to a static site, so it needs no server. Relic names, details and icon
 
 The game's terms (relic series, regions, sets, stars …) and how they map to the code are in the glossary in [CLAUDE.md](CLAUDE.md). A **relic series** is one gacha pool of relics, such as Sylvan Relics; the code calls it a "series".
 
-**Counting and hiding relic series:** each relic series card has a switch to leave it out of the totals, and each region banner has one that switches every relic series under it at once. **Hide disabled** in the toolbar hides the relic series that are switched off (and a region's banner when all of its are off); turn it off to bring them back.
+**Counting and hiding relic series:** each relic series card has a switch to leave it out of the totals. Each region banner has an eye button that hides or shows the relic series under it, without changing the totals. **Hide disabled** in the toolbar hides the relic series that are switched off (region banners stay); turn it off to bring them back.
 
 ## Stack
 
@@ -122,7 +122,7 @@ Progress is one object (see `TrackerState` in `src/core/model.js`):
 | `x` | relic series left out of the totals (their switch is off) | series id |
 | `sb` | whether set bonuses count | |
 
-View settings (`editMode`, `exportOpen`) live in the store and are not saved. `hideDisabled` ("Hide disabled") is a per-browser preference in localStorage (`hide-disabled-series`), not part of progress or export codes.
+View settings (`editMode`, `exportOpen`) live in the store and are not saved. `hideDisabled` ("Hide disabled") and `hiddenRegions` (region banners whose relic series are hidden with the eye button) are per-browser preferences in localStorage (`hide-disabled-series`, `hidden-regions`), not part of progress or export codes.
 
 It's saved in localStorage under the key `relic-tracker`.
 
@@ -191,7 +191,7 @@ How a box is matched: a relic row (Mythic, Legendary, Epic) takes the relics of 
 ### Relic boxes, stars and the popover
 Each box shows the relic it stands for (on set rows, the set's four relics), greyed out until ticked. Hovering or focusing one opens a popover; on touch screens, tap the box. For a relic it shows the name, quality, element, effect, set and source, plus a **star picker** (0★–5★, AWK = awakened). Choosing a star ticks the relic. With a relic box focused, keys 0–6 set its stars too. For a set it shows its relics and all three bonuses, with the row's bonus highlighted.
 
-Stars multiply a relic's value as in the game: ×1.2, ×1.4, ×1.6, ×1.8, ×2 for 1–5★ and ×4 awakened (from the wiki). A ticked relic with stars takes its tier's colour (`--color-star-1` … `--color-star-6` in `app.css`) and a star badge. The totals bar shows the 0★ total, with the extra from stars beside it in green (`+3%`). Unticking a relic clears its stars. Stars only apply to relic rows; set bonuses don't have stars.
+Stars multiply a relic's value as in the game: ×1.2, ×1.4, ×1.6, ×1.8, ×2 for 1–5★ and ×4 awakened (from the wiki). A ticked relic with stars takes its tier's colour (`--star-0` … `--star-6` in `app.css`: grey, then blue, purple, orange, yellow and red like the game's rarities, and a holographic gradient when awakened) and a star badge. The totals bar shows the 0★ total, with the extra from stars beside it in green (`+3%`). Unticking a relic clears its stars. Stars only apply to relic rows; set bonuses don't have stars.
 
 A box with no relic bound, for example one added with Edit box counts, shows as a plain checkbox.
 

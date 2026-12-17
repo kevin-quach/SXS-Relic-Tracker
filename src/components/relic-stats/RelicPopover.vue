@@ -66,7 +66,7 @@ watch(tip, place);
       role="dialog"
       data-relic-popover
       :aria-label="item.kind === 'relic' ? item.relic.name : item.set.name"
-      class="fixed z-50 w-72 max-w-[calc(100vw-16px)] overflow-hidden rounded-xl border border-line bg-surface p-3 text-sm text-ink shadow-card"
+      class="fixed z-50 w-80 max-w-[calc(100vw-16px)] overflow-hidden rounded-xl border border-line bg-surface p-4 text-sm text-ink shadow-card"
       :style="{ left: `${pos.left}px`, top: `${pos.top}px` }"
       @mouseenter="keep()"
       @mouseleave="hideSoon()"
@@ -87,27 +87,27 @@ watch(tip, place);
       </div>
       <div class="relative">
         <template v-if="item.kind === 'relic'">
-          <div class="flex gap-3">
+          <div class="flex items-center gap-3.5">
             <img
               :src="relicIcon(item.id)"
               alt=""
               width="64"
               height="55"
-              class="h-12 w-14 shrink-0 object-contain"
+              class="h-14 w-16 shrink-0 object-contain"
               :style="{ background: qualityGlow(item.relic.quality) }"
             />
             <div class="min-w-0">
-              <p class="font-display text-base leading-tight font-semibold">{{ item.relic.name }}</p>
-              <p class="mt-1 flex items-center gap-1.5">
+              <p class="font-display text-lg leading-tight font-semibold">{{ item.relic.name }}</p>
+              <p class="mt-1.5 flex items-center gap-1.5">
                 <QualityBadge :quality="item.relic.quality" />
                 <ElementIcon :element="item.relic.element" />
               </p>
             </div>
           </div>
 
-          <div class="mt-3">
-            <p class="mb-1.5 text-xs font-semibold text-muted">Stars</p>
-            <div class="flex gap-1" role="group" aria-label="Stars">
+          <div class="mt-4">
+            <p class="mb-2 text-xs font-semibold text-muted">Stars</p>
+            <div class="flex gap-1.5" role="group" aria-label="Stars">
               <button
                 v-for="n in levels"
                 :key="n"
@@ -115,11 +115,11 @@ watch(tip, place);
                 :aria-label="starLabel(n)"
                 :title="starLabel(n)"
                 :aria-pressed="String(ticked && star === n)"
-                class="flex h-8 flex-1 items-center justify-center rounded-md border font-mono text-xs font-semibold transition-colors"
-                :class="ticked && star === n ? 'text-surface' : 'border-line text-muted hover:border-line-strong hover:text-ink'"
+                class="flex h-9 flex-1 items-center justify-center rounded-md border font-mono text-xs font-semibold transition-colors"
+                :class="ticked && star === n ? '' : 'border-line text-muted hover:border-line-strong hover:text-ink'"
                 :style="
                   ticked && star === n
-                    ? { background: n ? `var(--color-star-${n})` : 'var(--color-accent)', borderColor: 'transparent' }
+                    ? { background: n === max ? 'var(--star-holo)' : `var(--star-${n})`, color: `var(--star-${n}-ink)`, borderColor: 'transparent' }
                     : null
                 "
                 @click="store.setStar(tip.key, n)"
@@ -130,7 +130,7 @@ watch(tip, place);
             </div>
           </div>
 
-          <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
+          <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
             <dt class="text-muted">Effect</dt>
             <dd class="font-semibold">
               <template v-if="base != null">
@@ -152,28 +152,28 @@ watch(tip, place);
               <dd>{{ item.relic.from }}</dd>
             </template>
           </dl>
-          <p class="mt-2 text-xs text-faint">
-            Level 1, {{ starLabel(star).toLowerCase() }}. Choosing a star ticks the relic. Keys 0–{{ max }} work on a
+          <p class="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-faint">
+            Level 1, {{ starLabel(star).toLowerCase() }}. Choosing a star ticks the relic. Keys <span class="whitespace-nowrap">0–{{ max }}</span> work on a
             focused relic.
           </p>
         </template>
 
         <template v-else>
-          <p class="font-display text-base leading-tight font-semibold">{{ item.set.name }}</p>
-          <p class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-muted">
+          <p class="font-display text-lg leading-tight font-semibold">{{ item.set.name }}</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted">
             <QualityBadge :quality="item.set.quality" />
             <FaIcon icon="layer-group" class="text-[13px]" aria-hidden="true" />
             Set
           </p>
-          <ul class="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5">
-            <li v-for="id in item.set.relics" :key="id" class="flex min-w-0 items-center gap-1.5 text-xs">
-              <img :src="relicIcon(id)" alt="" width="64" height="55" class="h-6 w-7 shrink-0 object-contain"
+          <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-2">
+            <li v-for="id in item.set.relics" :key="id" class="flex min-w-0 items-center gap-2 text-xs">
+              <img :src="relicIcon(id)" alt="" width="64" height="55" class="h-7 w-8 shrink-0 object-contain"
                 :style="{ background: qualityGlow(item.set.quality, 49) }"
               />
               <span class="truncate">{{ relicName(id) }}</span>
             </li>
           </ul>
-          <dl class="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
+          <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
             <template v-for="b in item.set.bonuses" :key="b.label">
               <dt :class="b.label === tip.row.label ? 'font-semibold text-accent' : 'text-muted'">{{ b.label }}</dt>
               <dd :class="{ 'font-semibold text-accent': b.label === tip.row.label }">{{ b.effect }}</dd>

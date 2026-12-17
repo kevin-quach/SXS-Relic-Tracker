@@ -1,7 +1,8 @@
 <script setup>
 /**
  * A box with a relic (or set) bound to it: shows the relic's icon, or the set's four icons.
- * Greyed out until ticked; a ticked relic with stars takes its star tier's colour and a star badge.
+ * Greyed out until ticked. A ticked box takes its star tier's colour (--star-N in app.css; grey at 0★) and a
+ * badge; an awakened relic gets the holographic gradient border, wash and badge.
  * Hover or focus opens RelicPopover, where stars are set. With the box focused, keys 0–6 set stars too.
  */
 import { computed } from 'vue';
@@ -21,9 +22,24 @@ const { show, hideSoon } = useRelicTip();
 
 const ticked = computed(() => store.isTicked(props.tickKey));
 const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tickKey) : 0));
-const tier = computed(() => (star.value ? `var(--color-star-${star.value})` : 'var(--color-accent)'));
 const glow = computed(() => qualityGlow(props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
 const awakened = computed(() => star.value === store.data.stars.length - 1);
+const tier = computed(() => `var(--star-${star.value})`);
+/** The badge's background: the tier colour, or the holographic gradient when awakened. */
+const paint = computed(() => (awakened.value ? 'var(--star-holo)' : tier.value));
+const boxStyle = computed(() => {
+  if (!ticked.value) return null;
+  if (awakened.value)
+    return {
+      borderColor: 'transparent',
+      background: 'var(--star-holo-wash) padding-box, var(--star-holo) border-box',
+      boxShadow: '0 0 10px color-mix(in oklab, var(--star-6) 75%, transparent)',
+    };
+  return {
+    borderColor: tier.value,
+    background: `color-mix(in oklab, ${tier.value} ${star.value ? 18 : 10}%, var(--color-surface))`,
+  };
+});
 
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
 const open = (el) => show(box(), el);
@@ -40,15 +56,7 @@ function onKey(e) {
   <label
     class="relative isolate flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
     :class="ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail'"
-    :style="
-      ticked
-        ? {
-            borderColor: tier,
-            background: `color-mix(in oklab, ${tier} ${star ? 16 : 10}%, var(--color-surface))`,
-            boxShadow: awakened ? `0 0 0 2px color-mix(in oklab, ${tier} 35%, transparent), 0 0 10px ${tier}` : null,
-          }
-        : null
-    "
+    :style="boxStyle"
     data-relic-box
     @mouseenter="open($event.currentTarget)"
     @mouseleave="hideSoon()"
@@ -94,8 +102,8 @@ function onKey(e) {
     </span>
     <span
       v-if="ticked"
-      class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center gap-px rounded-full px-1 font-mono text-[9px] leading-none font-semibold text-surface shadow-card"
-      :style="{ background: tier }"
+      class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center gap-px rounded-full px-1 font-mono text-[9px] leading-none font-semibold shadow-card"
+      :style="{ background: paint, color: `var(--star-${star}-ink)` }"
       aria-hidden="true"
     >
       <template v-if="awakened">AWK</template>

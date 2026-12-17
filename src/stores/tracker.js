@@ -35,6 +35,9 @@ export const useTrackerStore = defineStore('tracker', () => {
   const settingsOpen = ref(false);
   // "Hide disabled": hides relic series that are switched off. A preference, remembered per browser.
   const hideDisabled = usePersistentRef('hide-disabled-series', false);
+  // Region banners whose relic series are folded away (by banner key, e.g. "aqualis+loong-haven").
+  // A view preference like hideDisabled: remembered per browser, not part of progress or export codes.
+  const hiddenRegions = usePersistentRef('hidden-regions', []);
 
   const saveStatus = ref('');
   const storage = shallowRef(createStorage(data));
@@ -137,18 +140,21 @@ export const useTrackerStore = defineStore('tracker', () => {
     });
   }
 
+  /** Switches a relic series on (counted in the totals) or off. */
   function setSeriesCounted(seriesId, counted) {
-    setManyCounted([seriesId], counted);
+    change((s) => {
+      if (counted) delete s.x[seriesId];
+      else s.x[seriesId] = 1;
+    });
   }
 
-  /** Switches several relic series on or off at once, e.g. every series under a region banner. */
-  function setManyCounted(seriesIds, counted) {
-    change((s) => {
-      for (const id of seriesIds) {
-        if (counted) delete s.x[id];
-        else s.x[id] = 1;
-      }
-    });
+  const isRegionHidden = (key) => hiddenRegions.value.includes(key);
+
+  /** Folds away (or brings back) the relic series under a region banner. Doesn't change the totals. */
+  function toggleRegionHidden(key) {
+    hiddenRegions.value = isRegionHidden(key)
+      ? hiddenRegions.value.filter((k) => k !== key)
+      : [...hiddenRegions.value, key];
   }
 
   function toggleHideDisabled() {
@@ -218,8 +224,9 @@ export const useTrackerStore = defineStore('tracker', () => {
     setValue,
     resetValues,
     setSeriesCounted,
-    setManyCounted,
     hideDisabled,
+    isRegionHidden,
+    toggleRegionHidden,
     toggleHideDisabled,
     toggleSetBonuses,
     clearTicks,

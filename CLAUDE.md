@@ -13,7 +13,8 @@ A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the g
 - **Box / tick**: one relic or set bonus the player owns. Tick key: `series-row-stat-index`, e.g. `syl-m-cr-0`.
 - **Stars**: 0★–5★, then **awakened** (stored as 6). They multiply a relic's value: ×1.2, ×1.4, ×1.6, ×1.8, ×2 and ×4. Only relic rows have stars.
 - **Special stats**: the 9 stats tracked (`src/data/stats.json`): crit rate, crit DMG, crit RES, accuracy, block, block efficiency, DMG boost, DMG RES, healing boost. Not tracked: Effect Hit Rate, Effect RES, ATK/DEF/HP/SPD (flat or %), and element stats.
-- **Switch on a relic series card or region banner** (no visible label; stored as "counted"): whether a relic series (or all of a region's) adds to the totals; stored in state `x`. "Disabled" relic series are those switched off. "Hide disabled" in the toolbar hides them from the page.
+- **Switch on a relic series card** (no visible label; stored as "counted"): whether a relic series adds to the totals; stored in state `x`. "Disabled" relic series are those switched off. "Hide disabled" in the toolbar hides them from the page; region banners always stay.
+- **Eye button on a region banner**: hides or shows the relic series under that banner (view only, doesn't change the totals); remembered per browser in localStorage `hidden-regions`, not in progress or export codes.
 
 ## Data rules
 
