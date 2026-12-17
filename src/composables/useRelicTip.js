@@ -7,8 +7,11 @@ import { ref } from 'vue';
  * don't clip it.
  */
 const tip = ref(null); // { item, row, stat, key, el, rect } or null
+// Where the popover is drawn: the page body, or an open modal <dialog> (the page outside one is inert).
+const host = ref(null);
 
 let timer = 0;
+let quiet = false;
 let listening = false;
 
 function hide() {
@@ -50,13 +53,31 @@ export function useRelicTip() {
   }
   return {
     tip,
+    host,
     /** box: { item, row, stat, key }, el: the element to place the popover next to */
     show(box, el) {
+      if (quiet) return;
       keep();
       tip.value = { ...box, el, rect: el.getBoundingClientRect() };
     },
     hide,
     hideSoon,
+    /**
+     * Hides the popover and opens none until the page stops scrolling (for a jump, so the boxes scrolling
+     * under a still pointer don't open theirs).
+     */
+    quietWhileScrolling() {
+      hide();
+      quiet = true;
+      let done = 0;
+      const end = () => {
+        clearTimeout(done);
+        window.removeEventListener('scrollend', end);
+        quiet = false;
+      };
+      window.addEventListener('scrollend', end);
+      done = setTimeout(end, 1500); // in case there was nothing to scroll, or no scrollend event
+    },
     keep,
   };
 }

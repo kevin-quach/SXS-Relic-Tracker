@@ -8,13 +8,15 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import { backgroundUrl, data, regionsOf, qualityGlow, bannerPicture, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
+import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
 import ElementIcon from '../ui/ElementIcon.vue';
 import QualityBadge from '../ui/QualityBadge.vue';
 
 const store = useTrackerStore();
-const { tip, keep, hideSoon } = useRelicTip();
+const { tip, host, keep, hideSoon } = useRelicTip();
+const { goToSeries } = useSeriesJump();
 const card = ref(null);
 // `below`: the card sits under the box, so its arrow points up. `arrow`: the arrow's centre, from the card's left.
 const pos = ref({ left: 0, top: 0, below: false, arrow: 0 });
@@ -22,10 +24,8 @@ const pos = ref({ left: 0, top: 0, below: false, arrow: 0 });
 const item = computed(() => tip.value?.item);
 const relicName = (id) => data.relics.relics[id]?.name ?? '';
 // The box's relic series is the first part of its tick key (`syl-m-cr-0`).
-const pic = computed(() => {
-  const series = tip.value && data.seriesById[tip.value.key.split('-')[0]];
-  return series && bannerPicture(regionsOf(data, series));
-});
+const series = computed(() => tip.value && data.seriesById[tip.value.key.split('-')[0]]);
+const pic = computed(() => series.value && bannerPicture(regionsOf(data, series.value)));
 
 const max = data.stars.length - 1;
 const levels = Array.from({ length: max + 1 }, (_, n) => n);
@@ -68,7 +68,7 @@ watch(tip, place);
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport :to="host || 'body'">
     <div
       v-if="item"
       ref="card"
@@ -172,7 +172,17 @@ watch(tip, place);
             </template>
             <template v-if="item.relic.from">
               <dt class="text-muted">From</dt>
-              <dd>{{ item.relic.from }}</dd>
+              <dd>
+                <a
+                  v-if="series"
+                  :href="`#${seriesAnchor(series.id)}`"
+                  class="rounded-sm text-accent underline decoration-accent-rail underline-offset-2 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-accent"
+                  :title="`Go to ${series.name}`"
+                  @click.prevent="goToSeries(series.id)"
+                  >{{ item.relic.from }}</a
+                >
+                <template v-else>{{ item.relic.from }}</template>
+              </dd>
             </template>
           </dl>
           <p class="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-faint">

@@ -118,6 +118,36 @@ export function computeTotals(data, state) {
 }
 
 /**
+ * What makes up one stat's total, by row type (in row-types order): only rows that count toward the totals
+ * and have boxes for the stat. The figures add up to that stat's entry in computeTotals.
+ *   boxes   { series, key, j } for each box, in series order
+ *   have    how many of them are ticked
+ * @returns {{ row: string, boxes: { series: string, key: string, j: number }[], have: number, obtained: number, total: number, bonus: number }[]}
+ */
+export function statBreakdown(data, state, statKey) {
+  const rows = [];
+  for (const { key: r, kind } of data.rowTypes) {
+    const v = rate(data, state, r, statKey) || 0;
+    const out = { row: r, boxes: [], have: 0, obtained: 0, total: 0, bonus: 0 };
+    for (const g of data.series) {
+      if (!g.rows.includes(r) || !isIncluded(data, state, g, r)) continue;
+      const c = count(state, g, r, statKey);
+      for (let j = 0; j < c; j++) {
+        const key = `${cellKey(g.id, r, statKey)}-${j}`;
+        out.boxes.push({ series: g.id, key, j });
+        out.total += v;
+        if (!state.on[key]) continue;
+        out.have++;
+        out.obtained += v;
+        if (kind === 'relic' && state.st[key]) out.bonus += v * (starMultiplier(data, state.st[key]) - 1);
+      }
+    }
+    if (out.boxes.length) rows.push(out);
+  }
+  return rows;
+}
+
+/**
  * The rows to show for a series.
  * Set bonus rows are hidden while set bonuses are off. Apart from that, in edit mode every row
  * shows; otherwise rows with no boxes are hidden.

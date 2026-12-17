@@ -8,6 +8,7 @@ import { data } from '../data/index.js';
 import {
   cellKey,
   computeTotals,
+  statBreakdown,
   count as countOf,
   defaultState,
   isIncluded,
@@ -33,6 +34,8 @@ export const useTrackerStore = defineStore('tracker', () => {
   const editMode = ref(!!data.defaults.editMode);
   const exportOpen = ref(false);
   const settingsOpen = ref(false);
+  // The stat whose details modal is open (a stat key), or null.
+  const openStat = ref(null);
   // "Hide disabled": folds away the rows of relic series that are switched off (their header stays, to switch
   // them back on). A preference, remembered per browser.
   const hideDisabled = usePersistentRef('hide-disabled-series', false);
@@ -59,6 +62,8 @@ export const useTrackerStore = defineStore('tracker', () => {
   const valueAt = (row, stat, s) => (rate(row, stat) ?? 0) * starMultiplier(data, s);
   const isExcluded = (seriesId) => !!state.value.x[seriesId];
   const rowIncluded = (seriesId, row) => isIncluded(data, state.value, series(seriesId), row);
+  /** What makes up a stat's total, by row type: see statBreakdown in core/model.js. */
+  const breakdown = (stat) => statBreakdown(data, state.value, stat);
   const rowsToShow = (seriesId) =>
     visibleRows(data, state.value, series(seriesId), { editMode: editMode.value });
 
@@ -208,6 +213,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     editMode,
     exportOpen,
     settingsOpen,
+    openStat,
     saveStatus,
     storage,
     totals,
@@ -221,6 +227,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     valueAt,
     isExcluded,
     rowIncluded,
+    breakdown,
     rowsToShow,
     init,
     setTick,

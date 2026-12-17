@@ -91,12 +91,14 @@ src/
     layout/          SiteHeader (logo + main nav), ThemeToggle, SiteFooter, PageHeader
     relic-stats/     ToolBar, QuickToolbar, ExportPanel, TotalsBar, StatTotal, SeriesList,
                      RegionHeading, SeriesGroup, SeriesRow, StatCell, RelicTick, RelicPopover,
-                     SettingsDrawer, StatValueInput
-    ui/              BaseButton, IconButton, ToggleSwitch, TickBox, NumberInput, SideDrawer, WipBadge
+                     SettingsDrawer, StatValueInput, StatDetails
+    ui/              BaseButton, IconButton, ToggleSwitch, TickBox, NumberInput, SideDrawer, CenterModal,
+                     QualityBadge, ElementIcon, WipBadge
 
   composables/     useTheme (light/dark), useInView (is an element on screen),
                    usePersistentRef (a small preference saved in localStorage),
-                   useRelicTip (the one relic popover on the page)
+                   useRelicTip (the one relic popover on the page),
+                   useSeriesJump (the popover's "From" link to a relic series card)
   icons.js         the Font Awesome icons the site uses (only these are bundled)
   css/app.css      Tailwind import, design tokens (colours, fonts), small component styles
 public/
@@ -123,6 +125,10 @@ Progress is one object (see `TrackerState` in `src/core/model.js`):
 | `sb` | whether set bonuses count | |
 
 View settings (`editMode`, `exportOpen`) live in the store and are not saved. `hideDisabled` ("Hide disabled") and `hiddenRegions` (region banners whose relic series are hidden with the eye button) are per-browser preferences in localStorage (`hide-disabled-series`, `hidden-regions`), not part of progress or export codes. So are the stat totals card's condensed and hidden views (`totals-condensed`, `totals-hidden`), kept in `TotalsBar.vue`.
+
+Selecting a stat total opens its details (`StatDetails.vue`, open while the store's `openStat` is set): the figures, and every relic and set that counts toward it, grouped by quality and row type (`statBreakdown` in `core/model.js`). Its boxes are the same `RelicTick`s as the cards'. While a modal `<dialog>` is open the rest of the page is inert, so the relic popover is drawn inside the dialog instead (`host` in `useRelicTip`).
+
+The popover's "From" is a link to the relic's series card (element id `series-<id>`). `useSeriesJump` handles it: it shows the card's region if its eye button hid it, closes the stat details, scrolls the card in below the sticky totals, and makes it glow for 3 seconds (`series-flash` in `app.css`). Popovers stay closed until that scroll ends.
 
 It's saved in localStorage under the key `relic-tracker`.
 
@@ -258,6 +264,8 @@ It shows up automatically in the totals bar, in every row that has boxes for it,
 Add to `src/data/row-types.json`:
 - `"kind": "relic"`: one box per relic, like Mythic; can have stars. Give it a `valueLabel` for Settings, such as "Each epic relic".
 - `"kind": "set"`: one box per set bonus.
+
+`quality` (Mythic, Legendary or Epic) groups the row under its rarity in a stat's details.
 
 `tone` picks the row background. It must be one of the `--color-tone-*` tokens in `src/css/app.css` (add a new token there and in the `TONES` map in `SeriesRow.vue` if needed). Then add it to `ROWS` in `scripts/import-relics.mjs` (its game quality, and the set bonus for set rows) and run `npm run import:relics`, which adds it to the series that have it and sets its values.
 

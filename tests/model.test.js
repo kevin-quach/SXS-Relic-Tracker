@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, computeTotals, count, defaultState, rate, rowsOf, visibleRows } from '../src/core/model.js';
+import { allKeys, computeTotals, count, defaultState, rate, rowsOf, statBreakdown, visibleRows } from '../src/core/model.js';
 import { data } from '../src/data/index.js';
 import { fixtureData } from './helpers/fixture-data.js';
 
@@ -92,5 +92,34 @@ describe('visibleRows', () => {
     const s = { ...defaultState(fx), sb: false };
     expect(visibleRows(fx, s, one)).toEqual(['m']);
     expect(visibleRows(fx, s, one, { editMode: true })).toEqual(['m']);
+  });
+});
+
+describe('statBreakdown', () => {
+  it('lists the boxes of one stat by row, with figures that match computeTotals', () => {
+    const s = defaultState(fx);
+    s.on = { 'one-m-aa-1': 1, 'two-m-aa-0': 1, 'one-ms-aa-0': 1 };
+    s.st = { 'two-m-aa-0': 1 };
+    const rows = statBreakdown(fx, s, 'aa');
+    expect(rows.map((r) => r.row)).toEqual(['m', 'ms']);
+    expect(rows[0].boxes.map((b) => b.key)).toEqual(['one-m-aa-0', 'one-m-aa-1', 'two-m-aa-0']);
+    expect(rows[0]).toMatchObject({ have: 2, obtained: 20, total: 30, bonus: 5 });
+    expect(rows[1]).toMatchObject({ have: 1, obtained: 2, total: 2, bonus: 0 });
+    const t = computeTotals(fx, s).stats.aa;
+    const sum = (f) => rows.reduce((n, r) => n + r[f], 0);
+    expect({ obtained: sum('obtained'), total: sum('total'), bonus: sum('bonus') }).toEqual(t);
+  });
+  it('leaves out set bonuses when off, excluded series, and rows with no boxes', () => {
+    const rows = statBreakdown(fx, { ...defaultState(fx), sb: false, x: { two: 1 } }, 'aa');
+    expect(rows.map((r) => [r.row, r.boxes.length])).toEqual([['m', 2]]);
+    expect(statBreakdown(fx, defaultState(fx), 'zz')).toEqual([]);
+  });
+  it('matches computeTotals for every stat in the real data', () => {
+    const s = defaultState(data);
+    const t = computeTotals(data, s);
+    for (const { key } of data.stats) {
+      const total = statBreakdown(data, s, key).reduce((n, r) => n + r.total, 0);
+      expect(total).toBeCloseTo(t.stats[key].total, 6);
+    }
   });
 });

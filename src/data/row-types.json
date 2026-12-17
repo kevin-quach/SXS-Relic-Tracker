@@ -1,6 +1,7 @@
 [
   {
     "key": "m",
+    "quality": "Mythic",
     "label": "Mythic",
     "fullName": "Mythic",
     "kind": "relic",
@@ -9,6 +10,7 @@
   },
   {
     "key": "ms",
+    "quality": "Mythic",
     "label": "Complete set",
     "fullName": "Mythic complete set",
     "kind": "set",
@@ -16,6 +18,7 @@
   },
   {
     "key": "m3",
+    "quality": "Mythic",
     "label": "3-star",
     "fullName": "Mythic 3-star",
     "kind": "set",
@@ -23,6 +26,7 @@
   },
   {
     "key": "ma",
+    "quality": "Mythic",
     "label": "Awakened",
     "fullName": "Mythic awakened",
     "kind": "set",
@@ -30,6 +34,7 @@
   },
   {
     "key": "l",
+    "quality": "Legendary",
     "label": "Legendary",
     "fullName": "Legendary",
     "kind": "relic",
@@ -38,6 +43,7 @@
   },
   {
     "key": "ls",
+    "quality": "Legendary",
     "label": "Complete set",
     "fullName": "Legendary complete set",
     "kind": "set",
@@ -45,6 +51,7 @@
   },
   {
     "key": "l3",
+    "quality": "Legendary",
     "label": "3-star",
     "fullName": "Legendary 3-star",
     "kind": "set",
@@ -52,6 +59,7 @@
   },
   {
     "key": "la",
+    "quality": "Legendary",
     "label": "Awakened",
     "fullName": "Legendary awakened",
     "kind": "set",
@@ -59,6 +67,7 @@
   },
   {
     "key": "e",
+    "quality": "Epic",
     "label": "Epic",
     "fullName": "Epic",
     "kind": "relic",
@@ -67,6 +76,7 @@
   },
   {
     "key": "e3",
+    "quality": "Epic",
     "label": "3-star",
     "fullName": "Epic 3-star",
     "kind": "set",

@@ -4,12 +4,14 @@ import SeriesRow from './SeriesRow.vue';
 import ToggleSwitch from '../ui/ToggleSwitch.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { regionLabel } from '../../data/index.js';
+import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 
 const props = defineProps({
   series: { type: Object, required: true },
   rows: { type: Array, required: true },
 });
 const store = useTrackerStore();
+const { flashing } = useSeriesJump();
 
 const where = computed(() => regionLabel(store.data, props.series));
 const off = computed(() => store.isExcluded(props.series.id));
@@ -27,7 +29,7 @@ const done = computed(() => p.value.total > 0 && p.value.have === p.value.total)
 </script>
 
 <template>
-  <section class="card mt-3 overflow-hidden">
+  <section :id="seriesAnchor(series.id)" class="card mt-3 overflow-hidden" :class="{ 'series-flash': flashing === series.id }">
     <h2 class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3" :class="{ 'border-b border-line': rows.length }">
       <span class="text-xl" :class="{ 'text-muted': off }">{{ series.name }}</span>
       <span v-if="series.note" class="font-sans text-sm font-medium text-muted">{{ series.note }}</span>

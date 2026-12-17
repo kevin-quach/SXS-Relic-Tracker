@@ -1,0 +1,121 @@
+<script setup>
+/**
+ * The details of one stat's total (opened by clicking it in the totals card): the figures, then every relic
+ * and set behind it, grouped by quality and row type. The boxes work like the ones in the relic series cards:
+ * tick them, and hover for the popover (drawn inside this dialog while it's open).
+ */
+import { computed, ref, watch } from 'vue';
+import CenterModal from '../ui/CenterModal.vue';
+import QualityBadge from '../ui/QualityBadge.vue';
+import TickBox from '../ui/TickBox.vue';
+import RelicTick from './RelicTick.vue';
+import { boxItem } from '../../data/index.js';
+import { useRelicTip } from '../../composables/useRelicTip.js';
+import { useTrackerStore } from '../../stores/tracker.js';
+import { percent } from '../../core/format.js';
+
+const store = useTrackerStore();
+const { host, hide } = useRelicTip();
+const modal = ref(null);
+
+const open = computed({
+  get: () => !!store.openStat,
+  set: (v) => !v && (store.openStat = null),
+});
+const stat = computed(() => store.data.stats.find((s) => s.key === store.openStat));
+const t = computed(() => stat.value && store.totals.stats[stat.value.key]);
+const rows = computed(() => (stat.value ? store.breakdown(stat.value.key) : []));
+const have = computed(() => rows.value.reduce((n, r) => n + r.have, 0));
+const boxes = computed(() => rows.value.reduce((n, r) => n + r.boxes.length, 0));
+const done = computed(() => (t.value?.total ? (t.value.obtained / t.value.total) * 100 : 0));
+
+// Rows grouped by quality, in row-types order: Mythic relics, then its sets, then Legendary…
+const groups = computed(() => {
+  const out = [];
+  for (const r of rows.value) {
+    const rt = store.data.rowType[r.row];
+    let g = out.at(-1);
+    if (g?.quality !== rt.quality) out.push((g = { quality: rt.quality, rows: [] }));
+    g.rows.push({ ...r, type: rt });
+  }
+  return out;
+});
+const excluded = computed(() => store.data.series.filter((s) => store.isExcluded(s.id)).length);
+
+// The popover moves into the dialog while it's open, and closes with it.
+watch(open, (v) => {
+  hide();
+  host.value = v ? modal.value?.el : null;
+});
+
+const itemOf = (rowKey, b) => boxItem(store.data, b.series, rowKey, stat.value.key, b.j);
+function label(row, b, item) {
+  const series = store.data.seriesById[b.series];
+  const n = store.count(b.series, row.row, stat.value.key);
+  const name = item ? `${item.relic?.name ?? item.set.name}, ` : '';
+  return `${name}${series.name}, ${row.type.fullName}, ${stat.value.label} ${b.j + 1} of ${n}`;
+}
+</script>
+
+<template>
+  <CenterModal ref="modal" v-model:open="open" :title="stat ? `${stat.label} details` : 'Stat details'">
+    <template v-if="stat" #header>
+      <h2 class="text-2xl">{{ stat.label }}</h2>
+      <p class="mt-2 flex flex-wrap items-baseline gap-x-2">
+        <b class="font-display text-3xl font-semibold">{{ t.total ? percent(t.obtained) : '–' }}</b>
+        <span v-if="t.bonus > 0" class="font-mono text-sm font-semibold text-good">+{{ percent(t.bonus) }} from stars</span>
+      </p>
+      <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-raised">
+        <i class="block h-full rounded-full bg-accent-rail" :style="{ width: `${done}%` }" />
+      </div>
+      <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted">
+        <span>{{ percent(t.obtained) }} of {{ percent(t.total) }}</span>
+        <span>{{ percent(t.total - t.obtained) }} left</span>
+        <span>{{ have }} of {{ boxes }} ticked</span>
+      </p>
+    </template>
+
+    <template v-if="stat">
+      <p v-if="!groups.length" class="text-sm text-muted">No relics or sets add to {{ stat.label }} in the relic series that are switched on.</p>
+      <section v-for="g in groups" :key="g.quality" class="not-first:mt-6">
+        <h3 class="mb-3"><QualityBadge :quality="g.quality" /></h3>
+        <div class="space-y-4">
+          <div v-for="row in g.rows" :key="row.row">
+            <p class="mb-2 flex flex-wrap items-baseline gap-x-3 text-sm">
+              <span class="flex items-center gap-1.5 font-semibold">
+                <FaIcon v-if="row.type.kind === 'set'" icon="layer-group" class="text-[12px] text-muted" aria-hidden="true" />
+                {{ row.type.kind === 'set' ? row.type.label : 'Relics' }}
+              </span>
+              <span class="font-mono text-xs text-muted">
+                {{ row.have }}/{{ row.boxes.length }} · {{ percent(row.obtained) }} of {{ percent(row.total) }}
+              </span>
+              <span v-if="row.bonus > 0" class="font-mono text-xs font-semibold text-good">+{{ percent(row.bonus) }}</span>
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1.5 pr-1.5">
+              <template v-for="b in row.boxes" :key="b.key">
+                <RelicTick
+                  v-if="itemOf(row.row, b)"
+                  :item="itemOf(row.row, b)"
+                  :row="row.type"
+                  :stat="stat"
+                  :tick-key="b.key"
+                  :label="label(row, b, itemOf(row.row, b))"
+                />
+                <TickBox
+                  v-else
+                  :model-value="store.isTicked(b.key)"
+                  :label="label(row, b, null)"
+                  @update:model-value="store.setTick(b.key, $event)"
+                />
+              </template>
+            </div>
+          </div>
+        </div>
+      </section>
+      <p v-if="excluded || !store.state.sb" class="mt-6 border-t border-line pt-3 text-xs text-faint">
+        Only what counts toward the totals is shown<template v-if="excluded">: {{ excluded }} relic series switched off</template
+        ><template v-if="!store.state.sb">{{ excluded ? ', and' : ':' }} set bonuses off</template>.
+      </p>
+    </template>
+  </CenterModal>
+</template>

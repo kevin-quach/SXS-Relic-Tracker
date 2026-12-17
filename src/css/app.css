@@ -100,6 +100,24 @@
   color: var(--color-faint);
 }
 
+/* A relic series card glowing in the accent colour for a few seconds, after a "From" link jumps to it. */
+@keyframes series-flash {
+  0%,
+  100% {
+    box-shadow: var(--shadow-card), 0 0 0 0 transparent;
+  }
+  12%,
+  65% {
+    box-shadow:
+      var(--shadow-card),
+      0 0 0 2px var(--color-accent),
+      0 0 28px 6px color-mix(in oklab, var(--color-accent) 45%, transparent);
+  }
+}
+@utility series-flash {
+  animation: series-flash 3s ease-in-out;
+}
+
 /* White card with a soft border and shadow. */
 @utility card {
   background: var(--color-surface);

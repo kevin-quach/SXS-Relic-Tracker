@@ -9,12 +9,13 @@ A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the g
 - **Region**: a map (Verdantglade, Cinder Ridge, Aqualis, Loong Haven, Aethyris, Harpadia, Ignis, Aeperis). It has a banner above its relic series (`src/data/regions.json`).
 - **Relic**: one item in a relic series. Quality is **Mythic** (game code `Gold`), **Legendary** (`Orange`) or **Epic** (`Purple`). Its effect is the stat the tracker counts. It also has an element stat (Affinity/Aegis), which the tracker doesn't count.
 - **Relic set** (or just **set**): 4 relics. A set gives bonuses when **complete**, when all four are **3-star**, and when all four are **awakened**. These are the set rows: `ms`/`m3`/`ma` (mythic), `ls`/`l3`/`la` (legendary), `e3` (epic).
-- **Row type**: a row in a relic series card (`src/data/row-types.json`). `kind: "relic"` means one box per relic, and stars apply. `kind: "set"` means one box per set bonus.
+- **Row type**: a row in a relic series card (`src/data/row-types.json`). `kind: "relic"` means one box per relic, and stars apply. `kind: "set"` means one box per set bonus. `quality` is the rarity it's grouped under.
 - **Box / tick**: one relic or set bonus the player owns. Tick key: `series-row-stat-index`, e.g. `syl-m-cr-0`.
 - **Stars**: 0★–5★, then **awakened** (stored as 6). They multiply a relic's value: ×1.2, ×1.4, ×1.6, ×1.8, ×2 and ×4. Only relic rows have stars.
 - **Special stats**: the 9 stats tracked (`src/data/stats.json`): crit rate, crit DMG, crit RES, accuracy, block, block efficiency, DMG boost, DMG RES, healing boost. Not tracked: Effect Hit Rate, Effect RES, ATK/DEF/HP/SPD (flat or %), and element stats.
 - **Switch on a relic series card** (no visible label; stored as "counted"): whether a relic series adds to the totals; stored in state `x`. "Disabled" relic series are those switched off. "Hide disabled" in the toolbar folds away their rows; their card header (name and switch) and region banners always stay.
 - **Eye button on a region banner**: hides or shows the relic series under that banner (view only, doesn't change the totals); remembered per browser in localStorage `hidden-regions`, not in progress or export codes.
+- **Stat totals card / stat details**: the card of totals at the top (can be condensed or hidden). Selecting a stat opens its details: a centred modal with every relic and set that counts toward that stat, grouped by rarity.
 
 ## Data rules
 
