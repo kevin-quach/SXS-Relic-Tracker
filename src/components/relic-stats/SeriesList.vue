@@ -5,6 +5,7 @@ import RegionHeading from './RegionHeading.vue';
 import BaseButton from '../ui/BaseButton.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { regionsOf } from '../../data/index.js';
+import { regionKey } from '../../core/model.js';
 
 const store = useTrackerStore();
 
@@ -14,7 +15,7 @@ const store = useTrackerStore();
 const sections = computed(() => {
   const out = [];
   for (const series of store.data.series) {
-    const region = [].concat(series.region || []).join('+');
+    const region = regionKey(series);
     if (out.at(-1)?.region !== region)
       out.push({ region, regions: regionsOf(store.data, series), hidden: store.isRegionHidden(region), any: false, groups: [] });
     const sec = out.at(-1);

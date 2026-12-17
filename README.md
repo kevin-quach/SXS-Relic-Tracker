@@ -89,9 +89,10 @@ src/
 
   components/        Vue components. They read the store and call its actions; no logic.
     layout/          SiteHeader (logo + main nav), ThemeToggle, SiteFooter, PageHeader
-    relic-stats/     ToolBar, QuickToolbar, ExportPanel, TotalsBar, StatTotal, SeriesList,
+    relic-stats/     ToolBar, QuickToolbar, ExportModal, TotalsBar, StatTotal, SeriesList,
                      RegionHeading, SeriesGroup, SeriesRow, StatCell, RelicTick, RelicPopover,
                      SettingsDrawer, StatValueInput, StatDetails
+    admin/           AdminLogin (the password prompt on /#/admin)
     ui/              BaseButton, IconButton, ToggleSwitch, TickBox, NumberInput, SideDrawer, CenterModal,
                      QualityBadge, ElementIcon, WipBadge
 
@@ -133,6 +134,11 @@ The popover's "From" is a link to the relic's series card (element id `series-<i
 It's saved in localStorage under the key `relic-tracker`.
 
 ---
+
+### Admin page and Settings
+Settings (edit box counts, stat values) isn't shown to visitors. Open **`/#/admin`** (e.g. http://localhost:4173/#/admin) and enter the password (`1234` for now). Settings then opens, and a Settings button shows in the toolbars on that page. It stays unlocked for that browser tab; leaving the admin page hides Settings again and stops box-count editing. **Reset** is in the toolbar for everyone: it goes back to a fresh server (`defaultState` in `core/model.js`): no ticks or stars, set bonuses on, and only the `startRegions` (defaults.json) relic series switched on and shown, the rest hidden and switched off. Edited box counts and stat values stay. A new visitor starts the same way. Each toolbar button explains itself in a tooltip (`ui/HoverTip.vue`).
+
+To change the password or the address, edit `src/admin.config.js`: it keeps only the password's SHA-256 hash, and says how to make a new one. The check runs in the browser (this is a static site), so it keeps visitors out of Settings but isn't real security; Settings only changes the visitor's own browser anyway. The check needs https or localhost.
 
 ## Common changes
 
@@ -232,7 +238,7 @@ Without one, it shows the first of its regions' pictures. The relic popover uses
 `<FaIcon icon="sliders" />` works in any component. Register new icons in `src/icons.js` as above. For an icon-only button with a hover tooltip, use `<IconButton icon="…" label="…" />` from `components/ui/`.
 
 ### Change how many boxes a cell has
-Box counts come from the wiki (`npm run import:relics`). To try something different locally, turn on **Edit box counts** in Settings; that's saved per browser and doesn't touch `series.json`. Ticks saved in the browser keep working. An export code made before the change still loads, but skips that one series and says so.
+Box counts come from the wiki (`npm run import:relics`). To try something different locally, turn on **Edit box counts** in Settings (on the admin page); that's saved per browser and doesn't touch `series.json`. Ticks saved in the browser keep working. An export code made before the change still loads, but skips that one series and says so.
 
 ### Change the defaults
 Everything a first-time visitor (or anyone without saved progress) starts with is in `src/data/defaults.json`:
@@ -240,7 +246,8 @@ Everything a first-time visitor (or anyone without saved progress) starts with i
 ```json
 {
   "setBonuses": true,          // count set bonuses in the totals
-  "excludedSeries": [],        // series ids left out of the totals, e.g. ["vc", "ac"]
+  "startRegions": ["verdantglade", "cinder-ridge"], // unlocked on a fresh server: a new visitor (and Reset) gets
+                               // only these regions' relic series switched on and shown; [] = all of them
   "editMode": false,           // start with "Edit counts" on
   "statValues": {               // % one box adds, per row type, per stat (set by the import)
     "m":  { "cr": 5, "cd": 7.5, … },
@@ -272,7 +279,7 @@ Add to `src/data/row-types.json`:
 ### Add a feature
 1. **Logic:** write a pure function in `src/core/` and a test for it in `tests/`.
 2. **State:** if it changes saved data, add an action to `src/stores/tracker.js` that goes through `change(...)`, so saving works automatically. If it is a view setting, add a `ref` to the store.
-3. **UI:** add or extend a component in `src/components/relic-stats/` that calls the action. Reuse `ui/` pieces. Rarely used options belong in `SettingsDrawer.vue` rather than the toolbar. A toolbar action usually belongs in both `ToolBar.vue` (text button) and `QuickToolbar.vue` (icon button).
+3. **UI:** add or extend a component in `src/components/relic-stats/` that calls the action. Reuse `ui/` pieces. Admin-only options belong in `SettingsDrawer.vue` (only on the admin page) rather than the toolbar. A toolbar action usually belongs in both `ToolBar.vue` (text button) and `QuickToolbar.vue` (icon button).
 
 Example: a "hide finished series" toggle would be a `hideDone` ref in the store, a check in `SeriesList.vue`'s `groups`, and a `BaseButton` with `:pressed` in `ToolBar.vue`.
 

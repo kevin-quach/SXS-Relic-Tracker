@@ -15,13 +15,34 @@
 
 export const MAX_COUNT = 12;
 
-/** The state a new visitor starts with, from defaults.json. @returns {TrackerState} */
+/** A relic series' region key: its region ids joined with "+", e.g. "verdantglade+cinder-ridge". */
+export const regionKey = (series) => [].concat(series.region || []).join('+');
+
+/**
+ * Whether a relic series is available from the start, like on a new server: all its regions are in
+ * defaults.json `startRegions` (every series is, when that list is missing or empty).
+ */
+export function isStartSeries(data, series) {
+  const start = data.defaults.startRegions;
+  return !start?.length || [].concat(series.region || []).every((r) => start.includes(r));
+}
+
+/** The region keys hidden from the start: those of every relic series that isn't a start series. */
+export const startHiddenRegions = (data) => [
+  ...new Set(data.series.filter((s) => !isStartSeries(data, s)).map(regionKey)),
+];
+
+/**
+ * The state a new visitor starts with, and what Reset goes back to (keeping edited counts and values):
+ * nothing ticked, set bonuses as in defaults.json, and only the start regions' relic series switched on.
+ * @returns {TrackerState}
+ */
 export const defaultState = (data) => ({
   on: {},
   n: {},
   v: {},
   st: {},
-  x: Object.fromEntries((data.defaults.excludedSeries || []).filter((id) => id in data.seriesById).map((id) => [id, 1])),
+  x: Object.fromEntries(data.series.filter((s) => !isStartSeries(data, s)).map((s) => [s.id, 1])),
   sb: data.defaults.setBonuses !== false,
 });
 

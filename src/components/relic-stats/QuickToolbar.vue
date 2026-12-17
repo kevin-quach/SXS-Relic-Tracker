@@ -8,14 +8,13 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import IconButton from '../ui/IconButton.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
+import { useAdmin } from '../../composables/useAdmin.js';
+import { confirmReset } from './reset.js';
 
-const props = defineProps({
-  show: { type: Boolean, default: false },
-  /** Element to scroll back to for actions that live in the page header (export panel). */
-  anchor: { type: Object, default: null },
-});
+defineProps({ show: { type: Boolean, default: false } });
 const store = useTrackerStore();
 const hidden = usePersistentRef('quick-toolbar-hidden', false);
+const { active: admin } = useAdmin();
 
 // Wide enough for a bar beside the 1240px page column: dock left, tooltips to the right.
 const wide = ref(false);
@@ -29,10 +28,6 @@ onMounted(() => {
 onBeforeUnmount(() => mq?.removeEventListener('change', onMq));
 const tip = computed(() => (wide.value ? 'right' : 'top'));
 
-function openExport() {
-  store.exportOpen = true;
-  props.anchor?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 </script>
 
@@ -64,8 +59,9 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         :tooltip="tip"
         @click="store.toggleHideDisabled()"
       />
-      <IconButton icon="file-export" label="Export / import" :tooltip="tip" @click="openExport" />
-      <IconButton icon="sliders" label="Settings" :tooltip="tip" @click="store.settingsOpen = true" />
+      <IconButton icon="file-export" label="Export / import" :tooltip="tip" aria-haspopup="dialog" @click="store.exportOpen = true" />
+      <IconButton icon="rotate-left" label="Reset" :tooltip="tip" :disabled="!store.canReset" @click="store.resetProgress(confirmReset)" />
+      <IconButton v-if="admin" icon="sliders" label="Settings" :tooltip="tip" aria-haspopup="dialog" @click="store.settingsOpen = true" />
       <IconButton icon="arrow-up" label="Back to top" :tooltip="tip" @click="toTop" />
       <span class="bg-line" :class="wide ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px'" aria-hidden="true" />
       <IconButton icon="eye-slash" label="Hide quick toolbar" :tooltip="tip" @click="hidden = true" />

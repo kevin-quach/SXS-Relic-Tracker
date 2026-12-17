@@ -3,10 +3,11 @@
  * A panel centred over the page, built on <dialog> like SideDrawer (same backdrop), so focus, Escape and the
  * backdrop work natively. Use with v-model:open. The header slot replaces the plain title; the dialog element
  * is exposed as `el`, for things that must be drawn inside it (the page outside a modal dialog is inert).
+ *   size: "lg" (default, 768px wide) or "sm" (384px)
  */
 import { ref, watch, onMounted } from 'vue';
 
-defineProps({ title: { type: String, required: true } });
+defineProps({ title: { type: String, required: true }, size: { type: String, default: 'lg' } });
 const open = defineModel('open', { type: Boolean, default: false });
 const dialog = ref(null);
 defineExpose({ el: dialog });
@@ -27,7 +28,8 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
 <template>
   <dialog
     ref="dialog"
-    class="m-auto flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-3xl flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface p-0 text-ink shadow-card backdrop:bg-[#0e1226]/40 backdrop:backdrop-blur-[2px] [&:not([open])]:hidden"
+    class="m-auto flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface p-0 text-ink shadow-card backdrop:bg-[#0e1226]/40 backdrop:backdrop-blur-[2px] [&:not([open])]:hidden"
+    :class="size === 'sm' ? 'max-w-sm' : 'max-w-3xl'"
     :aria-label="title"
     @close="open = false"
     @click="onClick"

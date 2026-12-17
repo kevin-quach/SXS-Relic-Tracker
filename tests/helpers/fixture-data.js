@@ -10,7 +10,6 @@ export const fixtureData = (extraSeries = [], defaults = {}) =>
     ],
     defaults: {
       setBonuses: true,
-      excludedSeries: [],
       editMode: false,
       statValues: { m: { aa: 10, bb: null }, ms: { aa: 2, bb: 2 } },
       ...defaults,

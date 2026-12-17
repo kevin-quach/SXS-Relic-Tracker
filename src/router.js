@@ -8,6 +8,7 @@
  */
 import { createRouter, createWebHashHistory } from 'vue-router';
 import RelicStatsPage from './pages/RelicStatsPage.vue';
+import { ADMIN_PATH } from './admin.config.js';
 
 export const SITE_NAME = 'Relic Tools';
 
@@ -18,6 +19,13 @@ export const routes = [
     name: 'relic-stats',
     component: RelicStatsPage,
     meta: { nav: 'Relic Special Stat Tracker', title: 'Relic Special Stat Tracker' },
+  },
+  // The same page with Settings, after a password (see admin.config.js). Not in the navigation.
+  {
+    path: ADMIN_PATH,
+    name: 'admin',
+    component: RelicStatsPage,
+    meta: { title: 'Admin', admin: true },
   },
   {
     path: '/stars',

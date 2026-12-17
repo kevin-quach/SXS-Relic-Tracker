@@ -1,6 +1,6 @@
 {
   "setBonuses": true,
-  "excludedSeries": [],
+  "startRegions": ["verdantglade", "cinder-ridge"],
   "editMode": false,
   "statValues": {
     "m": {

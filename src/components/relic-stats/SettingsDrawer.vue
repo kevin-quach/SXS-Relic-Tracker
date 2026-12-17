@@ -2,15 +2,11 @@
 import { computed } from 'vue';
 import SideDrawer from '../ui/SideDrawer.vue';
 import ToggleSwitch from '../ui/ToggleSwitch.vue';
-import BaseButton from '../ui/BaseButton.vue';
 import StatValueInput from './StatValueInput.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 const store = useTrackerStore();
 
-function clearAll() {
-  if (window.confirm('Clear every tick and star? This can’t be undone.')) store.clearTicks();
-}
 const data = store.data;
 
 const editCounts = computed({
@@ -40,7 +36,7 @@ const groups = computed(() =>
       <p class="mt-1.5 text-sm text-faint">Change how many boxes each cell has, for example after a game update.</p>
     </section>
 
-    <section class="mb-7">
+    <section>
       <div class="mb-1 flex items-center justify-between gap-3">
         <h3 class="eyebrow">Stat values</h3>
         <button
@@ -62,12 +58,6 @@ const groups = computed(() =>
           <StatValueInput v-for="f in g.fields" :key="f.key" :row="f.row" :stat="f.stat" :label="f.label" />
         </div>
       </div>
-    </section>
-
-    <section>
-      <h3 class="eyebrow mb-3">Progress</h3>
-      <BaseButton variant="danger" :disabled="!store.hasTicks" @click="clearAll">Clear all ticks</BaseButton>
-      <p class="mt-1.5 text-sm text-faint">Clears every tick and star. This can’t be undone; export a code first to keep a copy.</p>
     </section>
   </SideDrawer>
 </template>

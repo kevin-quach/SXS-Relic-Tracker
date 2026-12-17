@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, computeTotals, count, defaultState, rate, rowsOf, statBreakdown, visibleRows } from '../src/core/model.js';
+import { allKeys, computeTotals, count, defaultState, rate, rowsOf, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
 import { data } from '../src/data/index.js';
 import { fixtureData } from './helpers/fixture-data.js';
 
@@ -75,9 +75,25 @@ describe('computeTotals', () => {
 });
 
 describe('defaultState', () => {
-  it('starts from defaults.json', () => {
-    const d = fixtureData([], { setBonuses: false, excludedSeries: ['two', 'ghost'] });
-    expect(defaultState(d)).toEqual({ on: {}, n: {}, v: {}, st: {}, x: { two: 1 }, sb: false });
+  it('starts from defaults.json: only the start regions\' series are switched on', () => {
+    const extra = [
+      { id: 'three', name: 'Three', region: 'q', rows: ['m'], counts: {} },
+      { id: 'both', name: 'Both', region: ['r', 'q'], rows: ['m'], counts: {} },
+    ];
+    const d = fixtureData(extra, { setBonuses: false, startRegions: ['r'] });
+    expect(defaultState(d)).toEqual({ on: {}, n: {}, v: {}, st: {}, x: { three: 1, both: 1 }, sb: false });
+    expect(startHiddenRegions(d)).toEqual(['q', 'r+q']);
+  });
+  it('switches every series on when there are no start regions', () => {
+    expect(defaultState(fixtureData()).x).toEqual({});
+    expect(startHiddenRegions(fixtureData())).toEqual([]);
+  });
+  it('starts the real data with Verdantglade and Cinder Ridge', () => {
+    const x = defaultState(data).x;
+    const on = data.series.filter((s) => !x[s.id]).map((s) => s.id);
+    expect(on).toEqual(['syl', 'vc', 'mac']);
+    expect(startHiddenRegions(data)).not.toContain('verdantglade');
+    expect(startHiddenRegions(data)).toContain('aqualis');
   });
 });
 

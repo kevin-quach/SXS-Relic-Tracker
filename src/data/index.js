@@ -19,7 +19,7 @@
  * @typedef {{ name: string, quality: string, relics: string[], bonuses: { label: string, effect: string }[] }} RelicSet
  * @typedef {{ stars: number[], values: StatValues, relics: Record<string, Relic>, sets: Record<string, RelicSet>, cells: Record<string, Record<string, Record<string, string[]>>> }} RelicData
  * @typedef {Record<string, Record<string, number|null>>} StatValues   the % per row type per stat, e.g. values.m.cr
- * @typedef {{ setBonuses: boolean, excludedSeries: string[], editMode: boolean, statValues: StatValues }} Defaults
+ * @typedef {{ setBonuses: boolean, startRegions?: string[], editMode: boolean, statValues: StatValues }} Defaults
  * @typedef {{ stats: Stat[], rowTypes: RowType[], defaults: Defaults, values: StatValues, series: Series[], regions: Region[], regionById: Record<string, Region>, rowType: Record<string, RowType>, seriesById: Record<string, Series>, relics: RelicData, stars: number[] }} TrackerData
  */
 import stats from './stats.json';

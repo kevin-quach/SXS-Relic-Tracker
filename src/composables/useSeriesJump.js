@@ -1,6 +1,7 @@
 import { nextTick, ref } from 'vue';
 import { useTrackerStore } from '../stores/tracker.js';
 import { useRelicTip } from './useRelicTip.js';
+import { regionKey } from '../core/model.js';
 
 /**
  * Jumping to a relic series card (from the popover's "From" link): shows its region if the eye button hid it,
@@ -21,7 +22,7 @@ export function useSeriesJump() {
   async function goToSeries(id) {
     const series = store.data.seriesById[id];
     if (!series) return;
-    const region = [].concat(series.region || []).join('+');
+    const region = regionKey(series);
     if (store.isRegionHidden(region)) store.toggleRegionHidden(region);
     store.openStat = null;
     quietWhileScrolling();

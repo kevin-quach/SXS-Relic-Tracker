@@ -11,6 +11,7 @@ import {
   statBreakdown,
   count as countOf,
   defaultState,
+  startHiddenRegions,
   isIncluded,
   rate as rateOf,
   starMultiplier,
@@ -41,7 +42,8 @@ export const useTrackerStore = defineStore('tracker', () => {
   const hideDisabled = usePersistentRef('hide-disabled-series', false);
   // Region banners whose relic series are folded away (by banner key, e.g. "aqualis+loong-haven").
   // A view preference like hideDisabled: remembered per browser, not part of progress or export codes.
-  const hiddenRegions = usePersistentRef('hidden-regions', []);
+  // A new visitor starts with every region but the start regions (defaults.json) folded away.
+  const hiddenRegions = usePersistentRef('hidden-regions', startHiddenRegions(data));
 
   const saveStatus = ref('');
   const storage = shallowRef(createStorage(data));
@@ -51,6 +53,17 @@ export const useTrackerStore = defineStore('tracker', () => {
   const exportCode = computed(() => encode(data, state.value));
   const hasEditedValues = computed(() => Object.keys(state.value.v).length > 0);
   const hasTicks = computed(() => Object.keys(state.value.on).length > 0);
+  /** Whether Reset would change anything: ticks, set bonuses, series switches or folded regions. */
+  const canReset = computed(() => {
+    const start = defaultState(data);
+    const same = (a, b) => a.length === b.length && a.every((k) => b.includes(k));
+    return (
+      hasTicks.value ||
+      state.value.sb !== start.sb ||
+      !same(Object.keys(state.value.x), Object.keys(start.x)) ||
+      !same(hiddenRegions.value, startHiddenRegions(data))
+    );
+  });
 
   const series = (id) => data.seriesById[id];
   const count = (seriesId, row, stat) => countOf(state.value, series(seriesId), row, stat);
@@ -177,13 +190,22 @@ export const useTrackerStore = defineStore('tracker', () => {
     });
   }
 
-  async function clearTicks() {
-    if (!hasTicks.value) return;
+  /**
+   * Back to the start, like a new server: clears every tick and star, turns set bonuses on (as in
+   * defaults.json), switches on only the start regions' relic series and folds away the other regions.
+   * Edited box counts and stat values stay. `confirmReset()` is asked first; returning false changes nothing.
+   */
+  async function resetProgress(confirmReset = () => true) {
+    if (!canReset.value || !confirmReset()) return;
+    const start = defaultState(data);
+    hiddenRegions.value = startHiddenRegions(data);
     await change((s) => {
       s.on = {};
       s.st = {};
+      s.sb = start.sb;
+      s.x = start.x;
     });
-    saveStatus.value = 'Ticks cleared.';
+    saveStatus.value = 'Progress reset.';
   }
 
   /**
@@ -219,6 +241,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     totals,
     exportCode,
     hasTicks,
+    canReset,
     hasEditedValues,
     count,
     rate,
@@ -241,7 +264,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     toggleRegionHidden,
     toggleHideDisabled,
     toggleSetBonuses,
-    clearTicks,
+    resetProgress,
     importCode,
     toggleEditMode,
   };
