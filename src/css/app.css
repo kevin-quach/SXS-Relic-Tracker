@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every colour has a light and a dark value via light-dark(); which one applies
+ * follows the theme toggle (data-theme on <html>) or, if the visitor never chose, their system.
+ * Use them as normal Tailwind utilities: bg-surface, text-muted, border-line, text-gold …
+ */
+@theme {
+  --font-sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* Page structure */
+  --color-ground: light-dark(#f2f1ec, #0e1226); /* page background */
+  --color-surface: light-dark(#fffefa, #171c38); /* cards, header */
+  --color-raised: light-dark(#f8f6ef, #1f2547); /* hover, insets */
+  --color-line: light-dark(#ddd9cd, #2b3157); /* borders */
+  --color-line-strong: light-dark(#b9b4a5, #444b7a);
+
+  /* Text */
+  --color-ink: light-dark(#1b1d2c, #e8e8f2);
+  --color-muted: light-dark(#5f6480, #9096b8);
+  --color-faint: light-dark(#8a8fa6, #6d7398);
+
+  /* Accents */
+  --color-gold: light-dark(#8f6318, #e0b062);
+  --color-gold-rail: light-dark(#c39a45, #c9924a);
+  --color-gold-wash: light-dark(#f7f0dd, #231d11);
+  --color-blue: light-dark(#2b6480, #7ab8d4);
+  --color-blue-wash: light-dark(#eaf2f6, #101d28);
+  --color-warn: light-dark(#8a4b12, #e0a06a);
+  --color-warn-wash: light-dark(#fbf0e4, #241a11);
+
+  /* Rarities */
+  --color-mythic: light-dark(#c9a227, #e8cc5a);
+  --color-legendary: light-dark(#c2762a, #e6a054);
+
+  /* Row backgrounds (row-types.json "tone"): 1 = relic row, 2 = set bonus rows. */
+  --color-tone-m1: color-mix(in oklab, var(--color-mythic) 16%, var(--color-surface));
+  --color-tone-m2: color-mix(in oklab, var(--color-mythic) 6%, var(--color-surface));
+  --color-tone-l1: color-mix(in oklab, var(--color-legendary) 16%, var(--color-surface));
+  --color-tone-l2: color-mix(in oklab, var(--color-legendary) 6%, var(--color-surface));
+
+  --shadow-card: 0 1px 2px light-dark(#1b1d2c0f, #0006), 0 8px 24px light-dark(#1b1d2c0d, #00000047);
+  --radius-card: 14px;
+}
+
+/* Centred page column. */
+@utility wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Small uppercase label, e.g. "OBTAINED". */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/* White card with a soft border and shadow. */
+@utility card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  * {
+    min-width: 0;
+  }
+  body {
+    @apply bg-ground font-sans text-ink;
+    font-size: 16px;
+    line-height: 1.45;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Form controls whose look can't be built from utilities alone. */
+@layer components {
+  .tick-box {
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23fffefa' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    appearance: none;
+    margin: 0;
+    border: 1.5px solid var(--color-line-strong);
+    border-radius: 6px;
+    background: var(--color-surface);
+    cursor: pointer;
+    transition: background-color 0.12s, border-color 0.12s;
+  }
+  .tick-box:hover {
+    border-color: var(--color-gold-rail);
+  }
+  .tick-box:checked {
+    border-color: var(--color-gold);
+    background: var(--color-gold) var(--tick) center / 100%;
+  }
+  :root[data-theme="dark"] .tick-box {
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23171c38' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tick-box {
+      --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23171c38' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+  }
+
+  .switch {
+    appearance: none;
+    flex: none;
+    width: 38px;
+    height: 22px;
+    margin: 0;
+    border-radius: 11px;
+    background: var(--color-line-strong);
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.15s;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow: 0 1px 2px #0003;
+    transition: transform 0.15s;
+  }
+  .switch:checked {
+    background: var(--color-gold);
+  }
+  .switch:checked::after {
+    transform: translateX(16px);
+  }
+
+  .number-field {
+    appearance: textfield;
+    text-align: center;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .number-field:focus {
+    border-color: var(--color-gold-rail);
+  }
+}

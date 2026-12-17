@@ -1,0 +1,215 @@
+/**
+ * The one store for the tracker: saved state, view flags, undo and saving.
+ * Calculations live in src/core; this file only wires them to Vue.
+ */
+import { defineStore } from 'pinia';
+import { computed, ref, shallowRef } from 'vue';
+import { data } from '../data/index.js';
+import {
+  cellKey,
+  computeTotals,
+  count as countOf,
+  defaultState,
+  isIncluded,
+  rate as rateOf,
+  tickKeys,
+  toCount,
+  toValue,
+  valueKey,
+  visibleRows,
+} from '../core/model.js';
+import { createHistory } from '../core/history.js';
+import { decode, encode } from '../core/codec.js';
+import { createStorage } from '../core/storage/index.js';
+
+export const useTrackerStore = defineStore('tracker', () => {
+  // ── state ────────────────────────────────────────────────────────────
+  /** @type {import('vue').Ref<import('../core/model.js').TrackerState>} */
+  const state = ref(defaultState(data));
+
+  // View flags: not saved. Starting values come from defaults.json.
+  const editMode = ref(!!data.defaults.editMode);
+  const missingOnly = ref(!!data.defaults.missingOnly && !data.defaults.editMode);
+  const exportOpen = ref(false);
+  const settingsOpen = ref(false);
+
+  const saveStatus = ref('');
+  const history = createHistory(50);
+  const canUndo = ref(false);
+  const storage = shallowRef(createStorage(data));
+
+  // ── getters ──────────────────────────────────────────────────────────
+  const totals = computed(() => computeTotals(data, state.value));
+  const exportCode = computed(() => encode(data, state.value));
+  const hasEditedValues = computed(() => Object.keys(state.value.v).length > 0);
+  const hasTicks = computed(() => Object.keys(state.value.on).length > 0);
+
+  const series = (id) => data.seriesById[id];
+  const count = (seriesId, row, stat) => countOf(state.value, series(seriesId), row, stat);
+  const rate = (row, stat) => rateOf(data, state.value, row, stat);
+  const isTicked = (key) => !!state.value.on[key];
+  const isExcluded = (seriesId) => !!state.value.x[seriesId];
+  const rowIncluded = (seriesId, row) => isIncluded(data, state.value, series(seriesId), row);
+  const rowsToShow = (seriesId) =>
+    visibleRows(data, state.value, series(seriesId), { editMode: editMode.value, missingOnly: missingOnly.value });
+
+  // ── saving ───────────────────────────────────────────────────────────
+  let saving = null;
+  let dirty = false;
+
+  /** Saves now; overlapping calls are coalesced into one more save. */
+  async function persist() {
+    dirty = true;
+    if (saving) return saving;
+    saving = (async () => {
+      while (dirty) {
+        dirty = false;
+        try {
+          await storage.value.save(state.value);
+          saveStatus.value = `Saved in ${storage.value.label}.`;
+        } catch {
+          saveStatus.value = 'This browser is blocking saving.';
+        }
+      }
+      saving = null;
+    })();
+    return saving;
+  }
+
+  /** Every change goes through here: snapshot for undo, apply, save. */
+  function change(fn, { undoable = true } = {}) {
+    if (undoable) {
+      history.push(state.value);
+      canUndo.value = history.size > 0;
+    }
+    fn(state.value);
+    return persist();
+  }
+
+  async function init() {
+    const saved = await storage.value.load();
+    if (saved) state.value = saved;
+  }
+
+  // ── actions ──────────────────────────────────────────────────────────
+  function setTick(key, on) {
+    change((s) => {
+      if (on) s.on[key] = 1;
+      else delete s.on[key];
+    });
+  }
+
+  /** Ticks the whole row, or clears it if it was already fully ticked. */
+  function toggleRow(seriesId, row) {
+    const keys = tickKeys(data, state.value, series(seriesId), row);
+    const on = !keys.every((k) => state.value.on[k]);
+    change((s) => keys.forEach((k) => (on ? (s.on[k] = 1) : delete s.on[k])));
+  }
+
+  function setCount(seriesId, row, stat, raw) {
+    const n = toCount(toValue(raw) ?? 0);
+    change((s) => {
+      s.n[cellKey(seriesId, row, stat)] = n;
+    });
+  }
+
+  function setValue(row, stat, raw) {
+    const v = toValue(raw);
+    change((s) => {
+      s.v[valueKey(data, row, stat)] = v;
+    });
+  }
+
+  /** Puts every stat value back to the default from defaults.json. */
+  function resetValues() {
+    if (!Object.keys(state.value.v).length) return;
+    change((s) => {
+      s.v = {};
+    });
+  }
+
+  function setSeriesCounted(seriesId, counted) {
+    change((s) => {
+      if (counted) delete s.x[seriesId];
+      else s.x[seriesId] = 1;
+    });
+  }
+
+  function toggleSetBonuses() {
+    change((s) => {
+      s.sb = !s.sb;
+    });
+  }
+
+  async function clearTicks() {
+    if (!hasTicks.value) return;
+    await change((s) => {
+      s.on = {};
+    });
+    saveStatus.value = 'Ticks cleared. Undo brings them back.';
+  }
+
+  function undo() {
+    const prev = history.pop();
+    canUndo.value = history.size > 0;
+    if (!prev) return;
+    change((s) => Object.assign(s, prev), { undoable: false });
+  }
+
+  /** @returns {{ ok: boolean, message: string }} */
+  function importCode(text) {
+    if (!String(text).trim()) return { ok: false, message: 'Paste a code first.' };
+    const res = decode(text, data);
+    if (!res) return { ok: false, message: 'That code is incomplete or not from this tracker. Nothing was changed.' };
+    change((s) => Object.assign(s, res.state));
+    const n = Object.keys(res.state.on).length;
+    let message = `Loaded ${n} ${n === 1 ? 'tick' : 'ticks'}. Undo brings back what you had.`;
+    if (res.skipped.length) message += ` These series have changed since the code was made, so their ticks were skipped: ${res.skipped.join(', ')}.`;
+    return { ok: true, message };
+  }
+
+  function toggleEditMode() {
+    editMode.value = !editMode.value;
+    if (editMode.value) missingOnly.value = false;
+  }
+
+  function toggleMissingOnly() {
+    missingOnly.value = !missingOnly.value;
+    if (missingOnly.value) editMode.value = false;
+  }
+
+  return {
+    data,
+    state,
+    editMode,
+    missingOnly,
+    exportOpen,
+    settingsOpen,
+    saveStatus,
+    canUndo,
+    storage,
+    totals,
+    exportCode,
+    hasTicks,
+    hasEditedValues,
+    count,
+    rate,
+    isTicked,
+    isExcluded,
+    rowIncluded,
+    rowsToShow,
+    init,
+    setTick,
+    toggleRow,
+    setCount,
+    setValue,
+    resetValues,
+    setSeriesCounted,
+    toggleSetBonuses,
+    clearTicks,
+    undo,
+    importCode,
+    toggleEditMode,
+    toggleMissingOnly,
+  };
+});

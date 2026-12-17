@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relic Tools</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta name="description" content="Relic trackers: tick the relics and set bonuses you own to see obtained, missing and total stat percentages." />
+    <script>
+      // Apply the saved theme before the first paint (see src/composables/useTheme.js).
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>This site needs JavaScript turned on.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

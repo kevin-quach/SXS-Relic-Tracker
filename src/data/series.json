@@ -1,0 +1,578 @@
+[
+  {
+    "id": "syl",
+    "name": "Sylvan Relics",
+    "region": "verdantglade",
+    "color": "#38761d",
+    "rows": [
+      "m",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cs": 1,
+        "db": 1
+      },
+      "l": {
+        "db": 1,
+        "dr": 1
+      },
+      "l3": {
+        "cs": 2,
+        "bl": 2,
+        "db": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "vc",
+    "name": "Shared mythic sets",
+    "region": [
+      "verdantglade",
+      "cinder-ridge"
+    ],
+    "color": "linear-gradient(90deg,#38761d,#8a6500)",
+    "rows": [
+      "ms",
+      "m3",
+      "ma"
+    ],
+    "counts": {
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 2
+      },
+      "m3": {
+        "db": 3,
+        "dr": 2
+      },
+      "ma": {
+        "db": 2,
+        "dr": 3
+      }
+    }
+  },
+  {
+    "id": "mac",
+    "name": "Machina Trove",
+    "region": "cinder-ridge",
+    "color": "#8a6500",
+    "rows": [
+      "m",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cd": 1,
+        "bl": 1
+      },
+      "l": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1
+      },
+      "l3": {
+        "cr": 2,
+        "ac": 2,
+        "db": 1
+      },
+      "la": {
+        "db": 2,
+        "dr": 3
+      }
+    }
+  },
+  {
+    "id": "uki",
+    "name": "Ukiyo Tales",
+    "region": "aqualis",
+    "color": "#1155cc",
+    "rows": [
+      "m",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "ac": 1
+      },
+      "l": {},
+      "l3": {
+        "cr": 2,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1,
+        "db": 1
+      },
+      "la": {
+        "db": 2,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "ac",
+    "name": "Shared mythic sets",
+    "region": [
+      "aqualis",
+      "loong-haven"
+    ],
+    "note": "Shared with Celestial Crafts",
+    "color": "linear-gradient(90deg,#1155cc,#38761d)",
+    "rows": [
+      "ms",
+      "m3",
+      "ma"
+    ],
+    "counts": {
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 2,
+        "bl": 1
+      },
+      "m3": {
+        "db": 2,
+        "dr": 3
+      },
+      "ma": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "cel",
+    "name": "Celestial Crafts",
+    "region": "loong-haven",
+    "color": "#38761d",
+    "rows": [
+      "m",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cs": 2,
+        "ac": 1,
+        "bl": 1,
+        "db": 1,
+        "dr": 2
+      },
+      "l": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1,
+        "db": 1,
+        "dr": 1
+      },
+      "l3": {
+        "cs": 2,
+        "bl": 2,
+        "db": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "eth",
+    "name": "Ethereal Oracle",
+    "region": "loong-haven",
+    "color": "#38761d",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cd": 2,
+        "cs": 2,
+        "ac": 1,
+        "bl": 1,
+        "db": 1,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 2
+      },
+      "m3": {
+        "db": 3,
+        "dr": 2
+      },
+      "ma": {
+        "db": 2,
+        "dr": 3
+      },
+      "l": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1
+      },
+      "l3": {
+        "cs": 2,
+        "bl": 2,
+        "db": 2
+      },
+      "la": {
+        "db": 2,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "aur",
+    "name": "Aurora Pact",
+    "region": "aethryis",
+    "color": "#0b5394",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 2,
+        "cd": 2,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 2,
+        "bl": 1
+      },
+      "m3": {
+        "db": 3,
+        "dr": 2
+      },
+      "ma": {
+        "db": 2,
+        "dr": 3
+      },
+      "l": {
+        "cs": 2,
+        "db": 1
+      },
+      "l3": {
+        "cr": 1,
+        "cs": 1,
+        "dr": 3
+      },
+      "la": {
+        "db": 2,
+        "dr": 3
+      }
+    }
+  },
+  {
+    "id": "sta",
+    "name": "Starfall Covenant",
+    "region": "aethryis",
+    "color": "#0b5394",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cd": 1,
+        "bl": 2,
+        "db": 2
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 2,
+        "bl": 1
+      },
+      "m3": {
+        "db": 3,
+        "dr": 2
+      },
+      "ma": {
+        "db": 2,
+        "dr": 3
+      },
+      "l": {
+        "cr": 1,
+        "ac": 1,
+        "db": 1
+      },
+      "l3": {
+        "ac": 1,
+        "bl": 1,
+        "db": 2,
+        "hb": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "azu",
+    "name": "Azure Tenet",
+    "region": "aethryis",
+    "color": "#0b5394",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "ac": 2,
+        "db": 1,
+        "dr": 3
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 2
+      },
+      "m3": {
+        "db": 2,
+        "dr": 3
+      },
+      "ma": {
+        "db": 3,
+        "dr": 1
+      },
+      "l": {
+        "cr": 1,
+        "bl": 1,
+        "dr": 2
+      },
+      "l3": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1,
+        "db": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "joc",
+    "name": "Jocular Feast",
+    "region": "harpadia",
+    "color": "#674ea7",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "be": 1,
+        "db": 1,
+        "dr": 2
+      },
+      "ms": {
+        "cr": 1,
+        "ac": 2,
+        "bl": 2
+      },
+      "m3": {
+        "db": 3,
+        "dr": 2
+      },
+      "ma": {
+        "db": 2,
+        "dr": 3
+      },
+      "l": {
+        "cr": 1,
+        "bl": 1,
+        "db": 2,
+        "dr": 2
+      },
+      "l3": {
+        "cs": 2,
+        "db": 1,
+        "dr": 2
+      },
+      "la": {
+        "db": 2,
+        "dr": 3
+      }
+    }
+  },
+  {
+    "id": "abs",
+    "name": "Absurdist Farce",
+    "region": "harpadia",
+    "color": "#674ea7",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cs": 1,
+        "ac": 1,
+        "bl": 1,
+        "be": 1,
+        "db": 1,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 2
+      },
+      "m3": {
+        "db": 4,
+        "dr": 1
+      },
+      "ma": {
+        "db": 1,
+        "dr": 4
+      },
+      "l": {
+        "cr": 1,
+        "cs": 1,
+        "bl": 1
+      },
+      "l3": {
+        "cr": 1,
+        "bl": 1,
+        "db": 2,
+        "hb": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  },
+  {
+    "id": "h3",
+    "name": "Wonderland Reverie",
+    "region": "harpadia",
+    "color": "#674ea7",
+    "rows": [
+      "m",
+      "ms",
+      "m3",
+      "ma",
+      "l",
+      "ls",
+      "l3",
+      "la"
+    ],
+    "counts": {
+      "m": {
+        "cr": 1,
+        "cd": 1,
+        "cs": 1,
+        "ac": 1,
+        "bl": 1,
+        "db": 1,
+        "dr": 1
+      },
+      "ms": {
+        "cr": 2,
+        "cs": 1,
+        "ac": 1
+      },
+      "m3": {
+        "db": 1,
+        "dr": 3
+      },
+      "ma": {
+        "db": 3,
+        "dr": 1
+      },
+      "l": {
+        "cd": 1,
+        "ac": 1,
+        "be": 1
+      },
+      "l3": {
+        "cr": 1,
+        "ac": 2,
+        "bl": 1,
+        "dr": 1
+      },
+      "la": {
+        "db": 3,
+        "dr": 2
+      }
+    }
+  }
+]

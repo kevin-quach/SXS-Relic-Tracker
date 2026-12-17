@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+import { allKeys, computeTotals, count, defaultState, rate, rowsOf, visibleRows } from '../src/core/model.js';
+import { data } from '../src/data/index.js';
+import { fixtureData } from './helpers/fixture-data.js';
+
+const fx = fixtureData();
+const one = fx.seriesById.one;
+
+describe('rowsOf', () => {
+  it('orders rows by row-types order, not by the series list', () => {
+    expect(rowsOf(fx, one)).toEqual(['m', 'ms']);
+  });
+  it('shows the right rows for shared, split and full series', () => {
+    expect(rowsOf(data, data.seriesById.vc)).toEqual(['ms', 'm3', 'ma']);
+    expect(rowsOf(data, data.seriesById.syl)).toEqual(['m', 'l', 'ls', 'l3', 'la']);
+    expect(rowsOf(data, data.seriesById.eth)).toEqual(['m', 'ms', 'm3', 'ma', 'l', 'ls', 'l3', 'la']);
+  });
+});
+
+describe('count and rate', () => {
+  it('uses defaults, edits, and clamps edits to 0–12', () => {
+    const s = defaultState(fx);
+    expect(count(s, one, 'm', 'aa')).toBe(2);
+    expect(count(s, one, 'm', 'zz')).toBe(0);
+    s.n['one-m-aa'] = 40;
+    expect(count(s, one, 'm', 'aa')).toBe(12);
+    s.n['one-m-aa'] = 0;
+    expect(count(s, one, 'm', 'aa')).toBe(0);
+  });
+  it('uses default values, edits, and null for no value', () => {
+    const s = defaultState(fx);
+    expect(rate(fx, s, 'm', 'aa')).toBe(10);
+    expect(rate(fx, s, 'm', 'bb')).toBeNull();
+    expect(rate(fx, s, 'ms', 'bb')).toBe(2);
+    s.v['m-aa'] = 4;
+    s.v['s-ms'] = null;
+    expect(rate(fx, s, 'm', 'aa')).toBe(4);
+    expect(rate(fx, s, 'ms', 'aa')).toBeNull();
+  });
+});
+
+describe('computeTotals', () => {
+  it('adds the value of each ticked box', () => {
+    const s = defaultState(fx);
+    s.on = { 'one-m-aa-0': 1, 'one-ms-aa-0': 1, 'one-m-bb-0': 1 };
+    const t = computeTotals(fx, s);
+    // aa: one m (2×10) + one ms (1×2) + two m (1×10) = 32 total; ticked 10 + 2 = 12
+    expect(t.stats.aa).toEqual({ obtained: 12, total: 32 });
+    // bb has no value: boxes count as ticks but add 0%
+    expect(t.stats.bb).toEqual({ obtained: 0, total: 0 });
+    expect(t.series.one).toEqual({ have: 3, total: 4 });
+    expect(t.series.two).toEqual({ have: 0, total: 1 });
+  });
+  it('leaves out set bonuses and excluded series', () => {
+    const s = { ...defaultState(fx), sb: false, x: { two: 1 } };
+    const t = computeTotals(fx, s);
+    expect(t.stats.aa.total).toBe(20);
+    expect(t.series.one.total).toBe(3);
+    expect(t.series.two.total).toBe(0);
+  });
+  it('totals the real data without errors', () => {
+    const t = computeTotals(data, defaultState(data));
+    expect(t.stats.cr.total).toBeGreaterThan(0);
+    expect(allKeys(data, defaultState(data)).length).toBeGreaterThan(100);
+  });
+});
+
+describe('defaultState', () => {
+  it('starts from defaults.json', () => {
+    const d = fixtureData([], { setBonuses: false, excludedSeries: ['two', 'ghost'] });
+    expect(defaultState(d)).toEqual({ on: {}, n: {}, v: {}, x: { two: 1 }, sb: false });
+  });
+});
+
+describe('visibleRows', () => {
+  it('hides empty rows unless editing, and done rows with missing only', () => {
+    const s = defaultState(fx);
+    s.n['one-ms-aa'] = 0;
+    expect(visibleRows(fx, s, one)).toEqual(['m']);
+    expect(visibleRows(fx, s, one, { editMode: true })).toEqual(['m', 'ms']);
+    s.on = { 'one-m-aa-0': 1, 'one-m-aa-1': 1, 'one-m-bb-0': 1 };
+    expect(visibleRows(fx, s, one, { missingOnly: true })).toEqual([]);
+  });
+  it('hides set bonus rows while set bonuses are off, even when editing', () => {
+    const s = { ...defaultState(fx), sb: false };
+    expect(visibleRows(fx, s, one)).toEqual(['m']);
+    expect(visibleRows(fx, s, one, { editMode: true })).toEqual(['m']);
+  });
+});

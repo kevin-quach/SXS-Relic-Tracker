@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'vitest';
+import { deserialize, serialize } from '../src/core/state.js';
+import { defaultState } from '../src/core/model.js';
+import { data } from '../src/data/index.js';
+
+describe('serialize / deserialize', () => {
+  it('round-trips', () => {
+    const s = { on: { 'syl-m-cr-0': 1 }, n: { 'syl-m-cr': 2 }, v: { 'l-cd': 4, 's-la': null }, x: { abs: 1 }, sb: false };
+    expect(deserialize(data, JSON.parse(JSON.stringify(serialize(s))))).toEqual(s);
+  });
+  it('drops anything it does not recognise', () => {
+    const bad = { on: 'nope', n: { 'syl-zz-cr': 1, 'syl-m-cr': '3', '<b>': 1 }, v: [1], x: ['ghost', 'syl'], sb: 0 };
+    expect(deserialize(data, bad)).toEqual({ ...defaultState(data), x: { syl: 1 } });
+  });
+  it('falls back to the defaults', () => {
+    expect(deserialize(data, null)).toEqual(defaultState(data));
+    expect(deserialize(data, {})).toEqual(defaultState(data));
+  });
+});

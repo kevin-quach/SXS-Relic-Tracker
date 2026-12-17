@@ -1,0 +1,13 @@
+{
+  "setBonuses": true,
+  "excludedSeries": [],
+  "missingOnly": false,
+  "editMode": false,
+  "statValues": {
+    "relic": {
+      "m": { "cr": 5, "cd": 7.5, "cs": 5, "ac": 5, "bl": 5, "be": 7.5, "db": 2.5, "dr": 2.5, "hb": null },
+      "l": { "cr": 3.6, "cd": 5, "cs": 3.6, "ac": 3, "bl": 3, "be": 7.5, "db": 1.8, "dr": 1.8, "hb": null }
+    },
+    "set": { "ms": 1.2, "m3": 0.7, "ma": 0.8, "ls": 2, "l3": 0.4, "la": 0.5 }
+  }
+}

@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { decode, encode } from '../src/core/codec.js';
+import { defaultState } from '../src/core/model.js';
+import { data } from '../src/data/index.js';
+import { fixtureData } from './helpers/fixture-data.js';
+
+const sample = () => ({
+  ...defaultState(data),
+  on: { 'syl-m-cr-0': 1, 'syl-m-cr-2': 1, 'eth-l3-bl-1': 1, 'h3-la-dr-1': 1 },
+  n: { 'syl-m-cr': 3, 'uki-l-db': 2 },
+  v: { 'm-hb': 1.5, 's-ms': null },
+  x: { vc: 1 },
+  sb: false,
+});
+
+describe('export codes', () => {
+  it('round-trip', () => {
+    const code = encode(data, sample());
+    expect(code.startsWith('RELIC.')).toBe(true);
+    expect(decode(code, data)).toEqual({ state: sample(), skipped: [] });
+  });
+  it('ignore whitespace from copy and paste', () => {
+    const code = encode(data, sample());
+    expect(decode(`  ${code.slice(0, 20)}\n${code.slice(20)} `, data).state).toEqual(sample());
+  });
+  it('still load after a series is added', () => {
+    const s = { ...defaultState(fixtureData()), on: { 'one-m-aa-1': 1, 'two-m-aa-0': 1 } };
+    const code = encode(fixtureData(), s);
+    const newer = fixtureData([{ id: 'new', name: 'New', region: 'r', color: '#000', rows: ['m'], counts: { m: { bb: 3 } } }]);
+    expect(decode(code, newer)).toEqual({ state: s, skipped: [] });
+  });
+  it('skip only a series whose boxes changed', () => {
+    const s = { ...defaultState(fixtureData()), on: { 'one-m-aa-1': 1, 'two-m-aa-0': 1 } };
+    const code = encode(fixtureData(), s);
+    const changed = fixtureData();
+    changed.seriesById.one.counts.m.aa = 5;
+    const res = decode(code, changed);
+    expect(res.skipped).toEqual(['One']);
+    expect(res.state.on).toEqual({ 'two-m-aa-0': 1 });
+  });
+  it('reject junk and tampered codes', () => {
+    expect(decode('', data)).toBeNull();
+    expect(decode('hello', data)).toBeNull();
+    expect(decode('RELIC.abc.def', data)).toBeNull();
+    expect(decode(encode(data, sample()).replace('RELIC.', 'RELIC.x'), data)).toBeNull();
+  });
+});

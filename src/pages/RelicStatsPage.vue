@@ -1,0 +1,39 @@
+<script setup>
+import PageHeader from '../components/layout/PageHeader.vue';
+import ToolBar from '../components/relic-stats/ToolBar.vue';
+import ExportPanel from '../components/relic-stats/ExportPanel.vue';
+import TotalsBar from '../components/relic-stats/TotalsBar.vue';
+import SeriesList from '../components/relic-stats/SeriesList.vue';
+import SettingsDrawer from '../components/relic-stats/SettingsDrawer.vue';
+import QuickToolbar from '../components/relic-stats/QuickToolbar.vue';
+import { ref } from 'vue';
+import { useInView } from '../composables/useInView.js';
+import { useTrackerStore } from '../stores/tracker.js';
+
+const store = useTrackerStore();
+const toolbar = ref(null);
+const toolbarInView = useInView(toolbar);
+</script>
+
+<template>
+  <main>
+    <PageHeader
+      eyebrow="Tracker"
+      title="Relic Stat Tracker"
+      intro="Tick the relics and set bonuses you own, and see what each stat adds up to."
+    >
+      <div ref="toolbar" class="mt-5 scroll-mt-4"><ToolBar /></div>
+      <p class="mt-3 text-sm text-faint">
+        Select a row name to tick or clear the whole row. Switch off Count to leave a series out of the totals.
+        <span role="status" class="text-muted">{{ store.saveStatus }}</span>
+      </p>
+      <ExportPanel v-if="store.exportOpen" id="export-panel" />
+    </PageHeader>
+    <div class="wrap">
+      <TotalsBar />
+      <SeriesList />
+    </div>
+    <SettingsDrawer />
+    <QuickToolbar :show="!toolbarInView" :anchor="toolbar" />
+  </main>
+</template>

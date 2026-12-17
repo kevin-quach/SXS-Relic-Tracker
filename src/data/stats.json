@@ -1,0 +1,38 @@
+[
+  {
+    "key": "cr",
+    "label": "Crit rate"
+  },
+  {
+    "key": "cd",
+    "label": "Crit DMG"
+  },
+  {
+    "key": "cs",
+    "label": "Crit RES"
+  },
+  {
+    "key": "ac",
+    "label": "Accuracy"
+  },
+  {
+    "key": "bl",
+    "label": "Block"
+  },
+  {
+    "key": "be",
+    "label": "Block efficiency"
+  },
+  {
+    "key": "db",
+    "label": "DMG boost"
+  },
+  {
+    "key": "dr",
+    "label": "DMG RES"
+  },
+  {
+    "key": "hb",
+    "label": "Healing boost"
+  }
+]
