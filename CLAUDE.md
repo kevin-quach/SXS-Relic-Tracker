@@ -16,7 +16,7 @@ A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the g
 - **Switch on a relic series card** (no visible label; stored as "counted"): whether a relic series adds to the totals; stored in state `x`. "Disabled" relic series are those switched off. "Hide disabled" in the toolbar folds away their rows; their card header (name and switch) and region banners always stay.
 - **Eye button on a region banner**: hides or shows the relic series under that banner (view only, doesn't change the totals); remembered per browser in localStorage `hidden-regions`, not in progress or export codes.
 - **Admin page / Settings**: Settings (box counts, stat values) is admin-only: shown only at `/#/admin` after a password (`src/admin.config.js`, a SHA-256 hash; client-side, not real security). **Reset** (toolbar, for everyone) goes back to a fresh server: no ticks or stars, set bonuses on, only `startRegions` (defaults.json: Verdantglade, Cinder Ridge) switched on and shown. A new visitor starts the same way.
-- **Stat totals card / stat details**: the card of totals at the top (can be condensed or hidden). Selecting a stat opens its details: a centred modal with every relic and set that counts toward that stat, grouped by rarity.
+- **Stat totals card / stat details**: the card of totals at the top (can be condensed or hidden; on phones one row dragged sideways). Selecting a stat opens its details: a centred modal with every relic and set that counts toward that stat, grouped by rarity.
 
 ## Data rules
 

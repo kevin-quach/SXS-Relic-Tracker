@@ -54,7 +54,7 @@ const control =
           :stat="stat"
           :condensed="condensed"
           class="max-sm:shrink-0"
-          :class="condensed ? 'max-sm:w-22' : 'max-sm:w-26'"
+          :class="condensed ? 'max-sm:w-[30%]' : 'max-sm:w-[38%]'"
         />
       </div>
       <div class="-my-1 flex shrink-0 flex-col justify-center gap-0.5 border-l border-line pl-1.5">
