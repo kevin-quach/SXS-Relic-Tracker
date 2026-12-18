@@ -6,13 +6,16 @@
  * leaves; a click pins it open. A tap (touch) or keyboard toggles it. Clicking elsewhere, Escape or tabbing away
  * closes it. Centred under the "?", nudged sideways to stay inside the window. Point the control it explains
  * at it with `aria-describedby` and the same `id`, so screen readers read the text with the control too.
+ * With `label` the "?" is a small text button instead (e.g. "How to use"), and the card is wider; longer help
+ * (a list) goes in the default slot instead of `text`.
  */
 import { nextTick, onBeforeUnmount, ref } from 'vue';
 
 const props = defineProps({
   id: { type: String, required: true },
   title: { type: String, required: true },
-  text: { type: String, required: true },
+  text: { type: String, default: '' },
+  label: { type: String, default: '' },
 });
 
 const MARGIN = 8;
@@ -65,15 +68,20 @@ onBeforeUnmount(hide);
   <span ref="root" class="relative inline-flex" @pointerenter="onEnter" @pointerleave="onLeave" @focusout="onFocusOut">
     <button
       type="button"
-      :aria-label="`About ${props.title}`"
+      :aria-label="label ? null : `About ${props.title}`"
       :aria-expanded="String(open)"
       :aria-controls="id"
       data-help
-      class="flex size-4 shrink-0 cursor-help items-center justify-center rounded-xs border font-sans text-[10px] leading-none font-bold tracking-normal normal-case transition-colors focus-visible:outline-2 focus-visible:outline-accent"
-      :class="open ? 'border-accent-rail bg-accent-wash text-accent' : 'border-line text-faint hover:border-muted hover:text-ink'"
+      class="flex shrink-0 cursor-help items-center justify-center border font-sans leading-none tracking-normal normal-case transition-colors focus-visible:outline-2 focus-visible:outline-accent"
+      :class="[
+        label ? 'gap-1.5 rounded-ctl px-2.5 py-1.5 text-sm font-medium' : 'size-4 rounded-xs text-[10px] font-bold',
+        open ? 'border-accent-rail bg-accent-wash text-accent' : 'border-line hover:border-muted hover:text-ink',
+        open ? '' : label ? 'text-muted' : 'text-faint',
+      ]"
       @click="onClick"
     >
-      ?
+      <template v-if="label"><FaIcon icon="circle-question" aria-hidden="true" />{{ label }}</template>
+      <template v-else>?</template>
     </button>
     <!-- v-show (display:none while closed), so a closed tip can't widen the page; screen readers still get the
          text through the control's aria-describedby. pointer-events-none: the pointer passes through the card
@@ -90,7 +98,8 @@ onBeforeUnmount(hide);
         ref="tip"
         role="note"
         data-help-tip
-        class="pointer-events-none absolute top-full left-1/2 z-40 block w-80 max-w-[calc(100vw-16px)] pt-2.5 text-left font-sans text-sm font-normal tracking-normal text-ink normal-case"
+        class="pointer-events-none absolute top-full left-1/2 z-40 block max-w-[calc(100vw-16px)] pt-2.5 text-left font-sans text-sm font-normal tracking-normal text-ink normal-case"
+        :class="label ? 'w-[26rem]' : 'w-80'"
         :style="{ transform: `translateX(calc(-50% + ${shift}px))` }"
       >
         <!-- The arrow pointing at the "?", like the relic popovers'. Its base overlaps the card's border by 1px. -->
@@ -106,7 +115,7 @@ onBeforeUnmount(hide);
         </svg>
         <span class="block rounded-card border border-line bg-surface p-4 shadow-card">
           <b class="block font-display text-lg leading-tight font-semibold">{{ title }}</b>
-          <span class="mt-2 block text-[13px] leading-relaxed text-muted">{{ text }}</span>
+          <span class="mt-2 block text-[13px] leading-relaxed text-muted"><slot>{{ text }}</slot></span>
         </span>
       </span>
     </Transition>

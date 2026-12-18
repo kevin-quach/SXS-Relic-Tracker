@@ -1,5 +1,6 @@
 <script setup>
-/** Page title block: optional eyebrow, a serif title, an intro line, and a slot for actions. */
+/** Page title block: optional eyebrow, a serif title, an intro line, and a slot for actions. The `aside` slot sits at the
+ * right end of the eyebrow line (e.g. a "How to use" button). */
 defineProps({
   eyebrow: { type: String, default: '' },
   title: { type: String, required: true },
@@ -9,7 +10,10 @@ defineProps({
 
 <template>
   <div class="wrap pt-8 pb-5 sm:pt-11">
-    <p v-if="eyebrow" class="eyebrow mb-2">{{ eyebrow }}</p>
+    <div v-if="eyebrow || $slots.aside" class="mb-2 flex items-center justify-between gap-3">
+      <p class="eyebrow">{{ eyebrow }}</p>
+      <slot name="aside" />
+    </div>
     <h1 class="flex flex-wrap items-center gap-3 text-[34px] tracking-tight sm:text-[44px]">
       {{ title }}
       <slot name="badge" />

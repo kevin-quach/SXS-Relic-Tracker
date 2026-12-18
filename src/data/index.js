@@ -85,6 +85,9 @@ export function bannerPicture(regions) {
   return shared || regions.find((r) => r.background);
 }
 
+/** The game's elements, in the order the element filter lists them. Each has public/icons/<element>.svg. */
+export const ELEMENTS = ['Wind', 'Fire', 'Water', 'Light', 'Dark'];
+
 /**
  * Colours of each relic quality: `color` is the badge background and the icon glow, `text` the badge text.
  * Same in light and dark mode.

@@ -83,6 +83,12 @@ export function nextTap(isRelic, on, star, maxStar) {
   return star + 1;
 }
 
+/**
+ * What a right-click does to a ticked box: one star back, or null to untick it (from 0★, or a set).
+ * An unticked box stays as it is; the caller doesn't call this for one.
+ */
+export const prevTap = (star) => (star > 0 ? star - 1 : null);
+
 export function count(state, series, rowKey, statKey) {
   const o = state.n[cellKey(series.id, rowKey, statKey)];
   return o != null ? toCount(o) : series.counts[rowKey]?.[statKey] || 0;
@@ -178,14 +184,34 @@ export function statBreakdown(data, state, statKey) {
   return rows;
 }
 
+/** The elements of a box: its relic's, or for a set box its relics' (almost always one). [] when it has none. */
+export function boxElements(data, seriesId, rowKey, statKey, j) {
+  const id = data.relics.cells[seriesId]?.[rowKey]?.[statKey]?.[j];
+  const ids = isSetRow(data, rowKey) ? (data.relics.sets[id]?.relics ?? []) : [id];
+  return [...new Set(ids.map((i) => data.relics.relics[i]?.element).filter(Boolean))];
+}
+
+/**
+ * Whether a box shows under the element filter (a list of element names; empty shows everything). A box shows
+ * when any of its elements is picked; a box with no relic behind it doesn't show while filtering.
+ */
+export function boxShown(data, seriesId, rowKey, statKey, j, elements) {
+  return !elements?.length || boxElements(data, seriesId, rowKey, statKey, j).some((e) => elements.includes(e));
+}
+
 /**
  * The rows to show for a series.
  * Set bonus rows are hidden while set bonuses are off. Apart from that, in edit mode every row
- * shows; otherwise rows with no boxes are hidden.
+ * shows; otherwise rows with no boxes are hidden, and so are rows with no box left by the element filter.
  */
-export function visibleRows(data, state, series, { editMode = false } = {}) {
+export function visibleRows(data, state, series, { editMode = false, elements = [] } = {}) {
   return rowsOf(data, series).filter((r) => {
     if (!state.sb && isSetRow(data, r)) return false;
-    return editMode || tickKeys(data, state, series, r).length > 0;
+    if (editMode) return true;
+    return data.stats.some((s) => {
+      const n = count(state, series, r, s.key);
+      for (let j = 0; j < n; j++) if (boxShown(data, series.id, r, s.key, j, elements)) return true;
+      return false;
+    });
   });
 }

@@ -24,7 +24,7 @@ function exportFirst() {
   <CenterModal v-model:open="store.resetOpen" title="Reset to a fresh start?" size="sm">
     <p class="text-sm">Goes back to the state of a fresh server:</p>
     <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
-      <li>Clears every tick and star</li>
+      <li>Clears every collected relic and set, and all stars</li>
       <li>Turns set bonuses on</li>
       <li v-if="startRegionsText">
         Unlocks only {{ startRegionsText }}; every other region is hidden and its relic series switched off

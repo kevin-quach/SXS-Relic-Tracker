@@ -10,13 +10,18 @@ import SettingsDrawer from '../components/relic-stats/SettingsDrawer.vue';
 import QuickToolbar from '../components/relic-stats/QuickToolbar.vue';
 import RelicPopover from '../components/relic-stats/RelicPopover.vue';
 import UsageHint from '../components/relic-stats/UsageHint.vue';
+import HelpTip from '../components/ui/HelpTip.vue';
 import AdminLogin from '../components/admin/AdminLogin.vue';
 import { ref, watch } from 'vue';
 import { useAdmin } from '../composables/useAdmin.js';
 import { useInView } from '../composables/useInView.js';
 import { useTrackerStore } from '../stores/tracker.js';
+import { data } from '../data/index.js';
 
 const store = useTrackerStore();
+// The tracked stats, from stats.json, so the intro always names exactly what's counted.
+const labels = data.stats.map((s) => s.label);
+const intro = `Select the relics you own and the sets you’ve completed to see the special stats they add up to: ${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}.`;
 const toolbar = ref(null);
 const toolbarInView = useInView(toolbar);
 
@@ -34,13 +39,13 @@ watch(admin, (on) => {
     <PageHeader
       eyebrow="Tracker"
       title="Relic Special Stat Tracker"
-      intro="Tracks the special stats from relics and set bonuses: crit, accuracy, block, DMG boost, DMG RES and healing boost. Effect Hit Rate and Effect RES aren't tracked. Tick what relics you own and sets you have completed to see what each stat adds up to."
+      :intro="intro"
     >
-      <!-- Phones: the toolbar and the hint are in the menu (MobileMenu) instead. -->
+      <!-- Phones: the toolbar and how to use are in the menu (MobileMenu) instead. -->
+      <template #aside>
+        <HelpTip id="how-to-use" label="How to use" title="How to use" class="max-sm:hidden"><UsageHint /></HelpTip>
+      </template>
       <div ref="toolbar" class="mt-5 scroll-mt-4 max-sm:hidden"><ToolBar /></div>
-      <UsageHint class="mt-3 max-sm:hidden">
-        <span role="status" class="text-muted">{{ store.saveStatus }}</span>
-      </UsageHint>
     </PageHeader>
     <div class="wrap">
       <TotalsBar />

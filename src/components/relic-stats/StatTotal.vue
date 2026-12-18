@@ -42,10 +42,7 @@ const width = computed(() => (has.value ? (t.value.obtained / t.value.total) * 1
         <b class="font-display text-lg font-semibold text-ink lg:text-xl">{{ has ? percent(t.obtained) : '–' }}</b>
         <span v-if="t.bonus > 0" class="font-mono text-xs font-semibold text-good">+{{ percent(t.bonus) }}</span>
       </span>
-      <span class="block truncate font-mono text-[11px] text-muted">
-        {{ has ? `${percent(t.total - t.obtained)} left` : 'no value' }}
-      </span>
-      <span class="hidden truncate font-mono text-[11px] text-faint sm:block">{{ has ? `of ${percent(t.total)}` : '\u00a0' }}</span>
+      <span class="block truncate font-mono text-[11px] text-muted">{{ has ? `of ${percent(t.total)}` : 'no value' }}</span>
     </template>
     <span class="block overflow-hidden rounded-none bg-raised" :class="condensed ? 'mt-1 h-0.5' : 'mt-1.5 h-1'">
       <i class="block h-full rounded-none bg-accent-rail transition-[width] duration-300" :style="{ width }" />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, computeTotals, count, defaultState, nextTap, rate, rowsOf, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
+import { allKeys, boxShown, computeTotals, count, defaultState, nextTap, prevTap, rate, rowsOf, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
 import { data } from '../src/data/index.js';
 import { fixtureData } from './helpers/fixture-data.js';
 
@@ -22,6 +22,14 @@ describe('nextTap (a click on a box)', () => {
   it('toggles a set', () => {
     expect(nextTap(false, false, 0, 6)).toBe(0);
     expect(nextTap(false, true, 0, 6)).toBe(null);
+  });
+});
+
+describe('prevTap (a right-click on a ticked box)', () => {
+  it('steps a relic down one star, then unticks it from 0★', () => {
+    expect(prevTap(6)).toBe(5);
+    expect(prevTap(1)).toBe(0);
+    expect(prevTap(0)).toBe(null);
   });
 });
 
@@ -127,6 +135,38 @@ describe('visibleRows', () => {
     const s = { ...defaultState(fx), sb: false };
     expect(visibleRows(fx, s, one)).toEqual(['m']);
     expect(visibleRows(fx, s, one, { editMode: true })).toEqual(['m']);
+  });
+});
+
+describe('element filter', () => {
+  // Series "one": m/aa has a Fire relic and a Water relic, m/bb a Water relic; its set (ms/aa) is all Fire.
+  const fe = {
+    ...fx,
+    relics: {
+      ...fx.relics,
+      relics: { r1: { element: 'Fire' }, r2: { element: 'Water' }, r3: { element: 'Water' }, r4: { element: 'Fire' } },
+      sets: { s1: { relics: ['r1', 'r4'] } },
+      cells: { one: { m: { aa: ['r1', 'r2'], bb: ['r3'] }, ms: { aa: ['s1'] } } },
+    },
+  };
+  it('shows every box with nothing picked', () => {
+    expect(boxShown(fe, 'one', 'm', 'aa', 1, [])).toBe(true);
+  });
+  it('shows a relic box when its element is picked, a set box by its relics', () => {
+    expect(boxShown(fe, 'one', 'm', 'aa', 0, ['Fire'])).toBe(true);
+    expect(boxShown(fe, 'one', 'm', 'aa', 1, ['Fire'])).toBe(false);
+    expect(boxShown(fe, 'one', 'ms', 'aa', 0, ['Fire'])).toBe(true);
+    expect(boxShown(fe, 'one', 'ms', 'aa', 0, ['Water', 'Wind'])).toBe(false);
+  });
+  it('hides a box with no relic behind it while filtering', () => {
+    expect(boxShown(fe, 'two', 'm', 'aa', 0, ['Fire'])).toBe(false);
+  });
+  it('drops rows with nothing left to show, but not in edit mode', () => {
+    const s = defaultState(fe);
+    expect(visibleRows(fe, s, one, { elements: ['Water'] })).toEqual(['m']);
+    expect(visibleRows(fe, s, one, { elements: ['Fire'] })).toEqual(['m', 'ms']);
+    expect(visibleRows(fe, s, one, { elements: ['Wind'] })).toEqual([]);
+    expect(visibleRows(fe, s, one, { elements: ['Wind'], editMode: true })).toEqual(['m', 'ms']);
   });
 });
 

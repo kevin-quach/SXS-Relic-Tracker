@@ -16,7 +16,7 @@ const { toast } = useToast();
 const out = ref(null);
 const input = ref('');
 const copyMsg = ref('');
-const DEFAULT_LOAD_MSG = 'Replaces the current ticks and settings.';
+const DEFAULT_LOAD_MSG = 'Replaces what you have collected and your settings.';
 const loadMsg = ref(DEFAULT_LOAD_MSG);
 // A checked code waiting for "Go ahead!" (only when it would replace progress you have), or null.
 const pending = ref(null);
@@ -95,7 +95,7 @@ const field =
           class="mb-3 flex gap-2 rounded-ctl border border-warn/40 bg-warn-wash px-3 py-2 text-sm text-warn"
         >
           <FaIcon icon="triangle-exclamation" class="mt-0.5 shrink-0" />
-          <span>This replaces your current ticks, stars and settings with the ones in this code. It can’t be undone.</span>
+          <span>This replaces what you have collected, your stars and your settings with the ones in this code. It can’t be undone.</span>
         </p>
         <div class="flex flex-wrap items-center gap-3">
           <template v-if="pending">

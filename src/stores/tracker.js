@@ -4,7 +4,7 @@
  */
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef, watch } from 'vue';
-import { data } from '../data/index.js';
+import { ELEMENTS, data } from '../data/index.js';
 import {
   cellKey,
   computeTotals,
@@ -14,9 +14,11 @@ import {
   startHiddenRegions,
   isIncluded,
   nextTap,
+  prevTap,
   rate as rateOf,
   starMultiplier,
   starOf,
+  boxShown as boxShownIn,
   toCount,
   toStar,
   toValue,
@@ -56,6 +58,13 @@ export const useTrackerStore = defineStore('tracker', () => {
   // "Hide disabled": folds away the rows of relic series that are switched off (their header stays, to switch
   // them back on). A preference, remembered per browser.
   const hideDisabled = usePersistentRef('hide-disabled-series', false);
+  // The element filter: element names picked in the Filter menu (none picked shows every box). Only boxes of a
+  // picked element show; rows and relic series left empty fold away. View only, like hideDisabled: the totals
+  // don't change, and it's remembered per browser. Edit mode ignores it.
+  const elementFilter = usePersistentRef('element-filter', []);
+  const elementsShown = computed(() => (editMode.value ? [] : elementFilter.value));
+  // How many filters are on (Hide disabled counts as one, each picked element as one): the Filter button's badge.
+  const activeFilters = computed(() => (hideDisabled.value ? 1 : 0) + elementFilter.value.length);
   // Region banners whose relic series are folded away (by banner key, e.g. "aqualis+loong-haven").
   // A view preference like hideDisabled: remembered per browser, not part of progress or export codes.
   // A new visitor starts with every region but the start regions (defaults.json) folded away.
@@ -104,7 +113,9 @@ export const useTrackerStore = defineStore('tracker', () => {
   /** What makes up a stat's total, by row type: see statBreakdown in core/model.js. */
   const breakdown = (stat) => statBreakdown(data, state.value, stat);
   const rowsToShow = (seriesId) =>
-    visibleRows(data, state.value, series(seriesId), { editMode: editMode.value });
+    visibleRows(data, state.value, series(seriesId), { editMode: editMode.value, elements: elementsShown.value });
+  /** Whether box j of a cell shows under the element filter. */
+  const boxShown = (seriesId, row, stat, j) => boxShownIn(data, seriesId, row, stat, j, elementsShown.value);
 
   // ── saving ───────────────────────────────────────────────────────────
   let saving = null;
@@ -175,6 +186,14 @@ export const useTrackerStore = defineStore('tracker', () => {
     else setStar(key, next);
   }
 
+  /** A right-click on a box: one star back, or unticked from 0★ (prevTap). An unticked box stays unticked. */
+  function stepBackTick(key) {
+    if (!isTicked(key)) return;
+    const prev = prevTap(star(key));
+    if (prev === null) setTick(key, false);
+    else setStar(key, prev);
+  }
+
   function setCount(seriesId, row, stat, raw) {
     const n = toCount(toValue(raw) ?? 0);
     change((s) => {
@@ -240,6 +259,18 @@ export const useTrackerStore = defineStore('tracker', () => {
     hideDisabled.value = !hideDisabled.value;
   }
 
+  function toggleElementFilter(element) {
+    const on = elementFilter.value.includes(element);
+    // Kept in ELEMENTS order, so the saved list doesn't depend on the order they were picked in.
+    elementFilter.value = ELEMENTS.filter((e) => (e === element ? !on : elementFilter.value.includes(e)));
+  }
+
+  /** "Reset filters": everything shows again (Hide disabled off, no element picked). */
+  function resetFilters() {
+    hideDisabled.value = false;
+    elementFilter.value = [];
+  }
+
   function toggleSetBonuses() {
     change((s) => {
       s.sb = !s.sb;
@@ -280,8 +311,8 @@ export const useTrackerStore = defineStore('tracker', () => {
   function loadCode(code) {
     change((s) => Object.assign(s, code.state));
     const n = Object.keys(code.state.on).length;
-    let message = `Loaded ${n} ${n === 1 ? 'tick' : 'ticks'}.`;
-    if (code.skipped.length) message += ` These series have changed since the code was made, so their ticks were skipped: ${code.skipped.join(', ')}.`;
+    let message = `Loaded ${n} collected ${n === 1 ? 'relic or set' : 'relics and sets'}.`;
+    if (code.skipped.length) message += ` These relic series have changed since the code was made, so what was collected in them was skipped: ${code.skipped.join(', ')}.`;
     return message;
   }
 
@@ -313,10 +344,12 @@ export const useTrackerStore = defineStore('tracker', () => {
     rowIncluded,
     breakdown,
     rowsToShow,
+    boxShown,
     init,
     setTick,
     setStar,
     cycleTick,
+    stepBackTick,
     setCount,
     setValue,
     resetValues,
@@ -336,6 +369,11 @@ export const useTrackerStore = defineStore('tracker', () => {
     isRegionHidden,
     toggleRegionHidden,
     toggleHideDisabled,
+    elements: ELEMENTS,
+    elementFilter,
+    activeFilters,
+    toggleElementFilter,
+    resetFilters,
     toggleSetBonuses,
     resetProgress,
     checkCode,

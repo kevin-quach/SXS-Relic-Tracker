@@ -1,11 +1,12 @@
 <script setup>
 /**
- * The tracker's part of the phone menu: everything the toolbar has (set bonuses, hide disabled, icon size,
+ * The tracker's part of the phone menu: everything the toolbar has (set bonuses, the filters, icon size,
  * export / import, reset, settings on the admin page), the stat totals card's view, and how to use it.
  * Choosing an action closes the menu first.
  */
 import ToggleSwitch from '../ui/ToggleSwitch.vue';
 import UsageHint from './UsageHint.vue';
+import FilterPanel from './FilterPanel.vue';
 import SegmentedControl from '../ui/SegmentedControl.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
@@ -37,13 +38,6 @@ const action =
       </span>
       <ToggleSwitch :model-value="store.state.sb" aria-label="Set bonuses" @update:model-value="store.toggleSetBonuses()" />
     </div>
-    <div :class="row">
-      <span class="flex-1">
-        <span class="block font-semibold">Hide disabled</span>
-        <span class="block text-xs text-muted">Fold away relic series you've switched off.</span>
-      </span>
-      <ToggleSwitch :model-value="store.hideDisabled" aria-label="Hide disabled" @update:model-value="store.toggleHideDisabled()" />
-    </div>
     <div class="py-3">
       <span class="mb-2 block font-semibold" id="menu-icon-size">Icon size</span>
       <SegmentedControl
@@ -55,6 +49,11 @@ const action =
         @update:model-value="store.setIconSize"
       />
     </div>
+  </section>
+
+  <section :class="section" aria-labelledby="menu-filter">
+    <h3 id="menu-filter" :class="heading">Filter</h3>
+    <FilterPanel />
   </section>
 
   <section :class="section" aria-labelledby="menu-totals">
@@ -90,7 +89,7 @@ const action =
   </section>
 
   <section :class="section" aria-labelledby="menu-how">
-    <h3 id="menu-how" :class="heading">How it works</h3>
+    <h3 id="menu-how" :class="heading">How to use</h3>
     <UsageHint />
   </section>
 </template>

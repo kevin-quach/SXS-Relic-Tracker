@@ -21,6 +21,12 @@ const n = computed(() => store.count(props.series.id, props.rowType.key, props.s
 const items = computed(() =>
   Array.from({ length: n.value }, (_, j) => boxItem(store.data, props.series.id, props.rowType.key, props.stat.key, j)),
 );
+// The boxes left by the element filter (all of them when nothing is picked), each with its index j.
+const shown = computed(() =>
+  items.value
+    .map((item, j) => ({ item, j }))
+    .filter(({ j }) => store.boxShown(props.series.id, props.rowType.key, props.stat.key, j)),
+);
 const tickLabel = (j) => {
   const item = items.value[j];
   const name = item ? `${item.relic?.name ?? item.set.name}, ` : '';
@@ -29,8 +35,9 @@ const tickLabel = (j) => {
 </script>
 
 <template>
-  <!-- Cells with no boxes are hidden (a dash in the table), except in edit mode where every stat can be given boxes. -->
-  <div v-if="n || store.editMode" class="flex items-center gap-1.5" :class="{ 'flex-wrap justify-center': bare }">
+  <!-- Cells with no boxes (or none left by the element filter) are hidden (a dash in the table), except in edit
+       mode where every stat can be given boxes. -->
+  <div v-if="shown.length || store.editMode" class="flex items-center gap-1.5" :class="{ 'flex-wrap justify-center': bare }">
     <span v-if="!bare" class="mr-0.5 text-[13px] text-muted">{{ stat.label }}</span>
     <NumberInput
       v-if="store.editMode"
@@ -44,7 +51,7 @@ const tickLabel = (j) => {
       @commit="store.setCount(series.id, rowType.key, stat.key, $event)"
     />
     <template v-else>
-      <template v-for="(item, j) in items" :key="j">
+      <template v-for="{ item, j } in shown" :key="j">
         <RelicTick
           v-if="item"
           :item="item"

@@ -180,7 +180,7 @@ watch(tip, place);
                 "
                 @click="store.setStar(tip.key, n)"
               >
-                <template v-if="n === max">AWK</template>
+                <FaIcon v-if="n === max" icon="star" class="text-base" data-awakened-star />
                 <template v-else>{{ n }}<FaIcon v-if="n" icon="star" class="ml-px text-[8px]" /></template>
               </button>
             </div>

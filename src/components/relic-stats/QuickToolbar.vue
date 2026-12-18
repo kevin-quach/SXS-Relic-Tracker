@@ -8,6 +8,8 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import IconButton from '../ui/IconButton.vue';
+import DropdownMenu from '../ui/DropdownMenu.vue';
+import FilterPanel from './FilterPanel.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
@@ -81,13 +83,21 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
           :tooltip="tip"
           @click="store.toggleSetBonuses()"
         />
-        <IconButton
-          icon="filter"
-          label="Hide disabled"
-          :pressed="store.hideDisabled"
-          :tooltip="tip"
-          @click="store.toggleHideDisabled()"
-        />
+        <!-- The Filter menu (FilterPanel), opening beside the bar on wide screens and above it otherwise. -->
+        <DropdownMenu id="quick-filter-menu" label="Filter" :placement="wide ? 'right' : 'top'">
+          <template #trigger="{ open, toggle, attrs }">
+            <IconButton
+              icon="filter"
+              :label="store.activeFilters ? `Filter (${store.activeFilters} on)` : 'Filter'"
+              :tooltip="open ? 'none' : tip"
+              :active="open || !!store.activeFilters"
+              v-bind="attrs"
+              data-quick-filter
+              @click="toggle"
+            />
+          </template>
+          <FilterPanel />
+        </DropdownMenu>
         <!-- Switches Cards ↔ Table (wide screens only); its icon shows the current view. -->
         <IconButton
           v-if="tableFits"

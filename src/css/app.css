@@ -68,8 +68,6 @@
   /* On top of pictures (region banners): always light text over a dark wash, whatever the theme. */
   --color-on-image: #fff;
   --color-image-wash: oklch(0 0 0 / 0.3);
-  /* Behind small game icons (element icons) so they stand out on any background or picture. */
-  --color-icon-backing: oklch(0 0 0);
   /* The shade behind a region banner's name, fading out to the right over the picture. */
   --color-image-shade: oklch(0 0 0 / 0.6);
 
@@ -114,14 +112,31 @@
   --star-5-ink: #4f0d0d;
   --star-6: #e2b4f2;
   --star-6-ink: #3a2457;
-  --star-holo: linear-gradient(135deg, #fff1a1, #ffc1e3 35%, #c9a4ff 65%, #a3efff);
+  --star-holo: linear-gradient(135deg, #fff, #f1e6bf 24%, #efbbc3 40%, #b7aaf8 56%, #aafaf5 80%);
   --star-holo-wash: linear-gradient(
     135deg,
-    color-mix(in oklab, #fff1a1 24%, var(--color-surface)),
-    color-mix(in oklab, #ffc1e3 24%, var(--color-surface)) 35%,
-    color-mix(in oklab, #c9a4ff 24%, var(--color-surface)) 65%,
-    color-mix(in oklab, #a3efff 24%, var(--color-surface))
+    color-mix(in oklab, #fff 24%, var(--color-surface)),
+    color-mix(in oklab, #f1e6bf 24%, var(--color-surface)) 24%,
+    color-mix(in oklab, #efbbc3 24%, var(--color-surface)) 40%,
+    color-mix(in oklab, #b7aaf8 24%, var(--color-surface)) 56%,
+    color-mix(in oklab, #aafaf5 24%, var(--color-surface)) 80%
   );
+}
+
+/* Element icons (ElementIcon.vue, from an inline style, so here rather than in @theme): each SVG is a mask over its
+   gradient, top to bottom, like the game's icons, with a soft glow behind it in the element's deeper colour made
+   30% darker, so the icon stands out on light cards and pictures. */
+:root {
+  --element-wind: linear-gradient(#a6e8cc, #7fc9aa);
+  --element-wind-glow: color-mix(in oklab, #7fc9aa 70%, black);
+  --element-fire: linear-gradient(#b4555f, #df8f8a);
+  --element-fire-glow: color-mix(in oklab, #b4555f 70%, black);
+  --element-water: linear-gradient(#8dcde3, #6fa3d8);
+  --element-water-glow: color-mix(in oklab, #6fa3d8 70%, black);
+  --element-light: linear-gradient(#fbeeb0, #dbb865);
+  --element-light-glow: color-mix(in oklab, #dbb865 70%, black);
+  --element-dark: linear-gradient(#ad86bc, #735184);
+  --element-dark-glow: color-mix(in oklab, #735184 70%, black);
 }
 
 /* Centred page column. */

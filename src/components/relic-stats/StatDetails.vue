@@ -25,8 +25,21 @@ const open = computed({
 const stat = computed(() => store.data.stats.find((s) => s.key === store.openStat));
 const t = computed(() => stat.value && store.totals.stats[stat.value.key]);
 const rows = computed(() => (stat.value ? store.breakdown(stat.value.key) : []));
-const have = computed(() => rows.value.reduce((n, r) => n + r.have, 0));
-const boxes = computed(() => rows.value.reduce((n, r) => n + r.boxes.length, 0));
+// Collected / all boxes, for relic rows or set rows only.
+const tally = (kind) => {
+  const of = rows.value.filter((r) => store.data.rowType[r.row].kind === kind);
+  return { have: of.reduce((n, r) => n + r.have, 0), boxes: of.reduce((n, r) => n + r.boxes.length, 0) };
+};
+// The figures under the bar, each with its own label, in the totals card's order (what's left, then of what).
+// The big number above is what's obtained.
+const figures = computed(() => [
+  { key: 'remaining', label: 'Remaining', value: percent(t.value.total - t.value.obtained) },
+  { key: 'total', label: 'Total', value: percent(t.value.total) },
+  { key: 'relics', label: 'Relics collected', ...tally('relic') },
+  { key: 'sets', label: 'Set bonuses', ...tally('set') },
+]
+  .filter((f) => f.boxes == null || f.boxes > 0) // no Set bonuses figure when no set adds to this stat (or set bonuses are off)
+  .map(({ have, boxes, ...f }) => (boxes == null ? f : { ...f, value: have, of: boxes })));
 
 // The progress bar, split by where the obtained % comes from: mythic, legendary and epic relics (in their badge
 // colours) and set bonuses (grey). Each segment's width is its share of the stat's total, so together they fill
@@ -127,11 +140,19 @@ function label(row, b, item) {
           </li>
         </ul>
       </div>
-      <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted">
-        <span>{{ percent(t.obtained) }} of {{ percent(t.total) }}</span>
-        <span>{{ percent(t.total - t.obtained) }} left</span>
-        <span>{{ have }} of {{ boxes }} ticked</span>
-      </p>
+      <dl class="mt-3 grid grid-cols-2 gap-y-3 sm:flex" data-stat-figures>
+        <div
+          v-for="f in figures"
+          :key="f.key"
+          :data-figure="f.key"
+          class="flex min-w-0 flex-col gap-0.5 border-line pr-4 max-sm:even:border-l max-sm:even:pl-4 sm:pr-6 sm:not-first:border-l sm:not-first:pl-6"
+        >
+          <dt class="eyebrow">{{ f.label }}</dt>
+          <dd class="mt-auto font-mono text-sm font-semibold text-ink">
+            {{ f.value }}<span v-if="f.of != null" class="font-normal text-muted"> / {{ f.of }}</span>
+          </dd>
+        </div>
+      </dl>
     </template>
 
     <template v-if="stat">

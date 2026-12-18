@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
-import { data, boxItem } from '../src/data/index.js';
+import { data, boxItem, ELEMENTS } from '../src/data/index.js';
 import banners from '../src/data/banners.json';
 
 describe('relic data (src/data/relics.json)', () => {
@@ -26,6 +26,11 @@ describe('relic data (src/data/relics.json)', () => {
     expect(data.stars[0]).toBe(1);
     expect(data.stars.length).toBeGreaterThan(1);
     data.stars.slice(1).forEach((m, i) => expect(m).toBeGreaterThan(data.stars[i]));
+  });
+
+  it('gives every relic one of the known elements, each with an icon', () => {
+    for (const r of Object.values(data.relics.relics)) expect(ELEMENTS).toContain(r.element);
+    for (const e of ELEMENTS) expect(existsSync(`public/icons/${e.toLowerCase()}.svg`)).toBe(true);
   });
 
   it('puts every series in a known region', () => {

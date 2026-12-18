@@ -4,7 +4,8 @@
  * Greyed out until ticked. A ticked box takes its star tier's colour (--star-N in app.css; grey at 0★) and a
  * badge; an awakened relic gets the holographic gradient border, wash and badge.
  * A click or tap steps the box on (store.cycleTick): a relic goes off → 0★ → 1★ … → awakened → off, so each
- * new star is one more click; a set ticks on and off. Space on a focused box just ticks it on or off, and
+ * new star is one more click; a set ticks on and off. A right-click steps it back (store.stepBackTick): one
+ * star down, then off; it does nothing to an unticked box. Space on a focused box just ticks it on or off, and
  * keys 0–6 set stars. Details (RelicPopover, where stars can also be chosen): hover or focus with a mouse or
  * keyboard; on a touch screen (decided per press, by pointerType), press and hold.
  */
@@ -84,9 +85,12 @@ function onClick(e) {
   if (isTouch(press.type)) hide();
   else open(e.currentTarget);
 }
-// No long-press menu (copy image etc.) over a box, where holding means "details".
+// No browser menu over a box. On touch, holding means "details"; with a mouse, a right-click steps the box back.
 function onContextMenu(e) {
-  if (isTouch(press.type)) e.preventDefault();
+  e.preventDefault();
+  if (isTouch(press.type)) return;
+  store.stepBackTick(props.tickKey);
+  open(e.currentTarget);
 }
 function onFocus(e) {
   // A tap focuses the box too: don't flash the popover for it.
@@ -161,7 +165,7 @@ function onKey(e) {
       :style="{ background: paint, color: `var(--star-${star}-ink)` }"
       aria-hidden="true"
     >
-      <template v-if="awakened">AWK</template>
+      <FaIcon v-if="awakened" icon="star" class="text-[11px]" data-awakened-star />
       <template v-else-if="star">{{ star }}<FaIcon icon="star" class="text-[7px]" /></template>
       <FaIcon v-else icon="check" />
     </span>
