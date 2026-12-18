@@ -3,15 +3,23 @@ import BaseButton from '../ui/BaseButton.vue';
 import HoverTip from '../ui/HoverTip.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
+import { useWide } from '../../composables/useWide.js';
 import { startRegionsText } from './reset.js';
 
 const store = useTrackerStore();
 const { active: admin } = useAdmin();
+const { wide } = useWide();
+
+const VIEWS = [
+  { key: 'cards', name: 'Cards', icon: 'grip' },
+  { key: 'table', name: 'Table', icon: 'table' },
+];
 
 // What each button is for, shown in a tooltip on hover and keyboard focus.
 const TIPS = {
   sets: 'Whether set bonuses (complete set, 3-star and awakened) count toward the totals and show in the relic series cards. If you just want to track relics and not sets, switch it off; switch it back on any time.',
   hide: 'Folds away the relic series you’ve switched off, so the page only shows the ones you’re tracking: useful for regions your server hasn’t reached yet. Their headers stay, so you can switch them back on. Your totals don’t change.',
+  view: 'Cards lists each row’s relics by stat; Table lines the 9 stats up in columns, so you can read one stat down the page. Wide screens only. Just for this browser.',
   iconSize: 'How big the relic and set icons are in the relic series cards and stat details. Just for this browser.',
   export:
     'Your progress saves automatically in this browser. Export gives you a code to keep a copy, share it, or move to another device or browser; import loads a code.',
@@ -34,7 +42,29 @@ const TIPS = {
         Hide disabled
       </BaseButton>
     </HoverTip>
-    <!-- A button group: one of three sizes is always pressed. -->
+    <!-- Button groups: one choice is always pressed. Table view needs a wide screen, so it's only offered there. -->
+    <HoverTip v-if="wide" id="series-view-tip" title="Relic series view" :text="TIPS.view">
+      <div
+        role="group"
+        aria-label="Relic series view"
+        aria-describedby="series-view-tip"
+        class="inline-flex min-h-10 items-center gap-0.5 rounded-full border border-line bg-surface p-1 text-sm font-semibold"
+      >
+        <button
+          v-for="v in VIEWS"
+          :key="v.key"
+          type="button"
+          :aria-pressed="String(store.seriesView === v.key)"
+          data-series-view
+          class="flex h-8 items-center gap-1.5 rounded-full px-3 transition-colors"
+          :class="store.seriesView === v.key ? 'bg-accent-wash text-accent ring-1 ring-accent-rail' : 'text-muted hover:bg-raised hover:text-ink'"
+          @click="store.setSeriesView(v.key)"
+        >
+          <FaIcon :icon="v.icon" class="text-[12px]" aria-hidden="true" />
+          {{ v.name }}
+        </button>
+      </div>
+    </HoverTip>
     <HoverTip id="icon-size-tip" title="Icon size" :text="TIPS.iconSize">
       <div
         role="group"

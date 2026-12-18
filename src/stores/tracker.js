@@ -56,6 +56,8 @@ export const useTrackerStore = defineStore('tracker', () => {
   // How big relic and set boxes are: "sm", "md" (default) or "lg". A view preference; applied as
   // data-icon-size on <html>, which sets --relic-box in app.css.
   const iconSize = usePersistentRef('icon-size', 'md');
+  // How relic series show: 'cards' (default) or 'table' (wide screens only, see useWide). A view preference.
+  const seriesView = usePersistentRef('series-view', 'cards');
   watch(iconSize, (v) => (document.documentElement.dataset.iconSize = v), { immediate: true });
 
   const saveStatus = ref('');
@@ -201,6 +203,10 @@ export const useTrackerStore = defineStore('tracker', () => {
       : [...hiddenRegions.value, key];
   }
 
+  function setSeriesView(view) {
+    seriesView.value = view;
+  }
+
   function setIconSize(size) {
     iconSize.value = size;
   }
@@ -297,6 +303,8 @@ export const useTrackerStore = defineStore('tracker', () => {
     setSeriesCounted,
     hideDisabled,
     iconSize,
+    seriesView,
+    setSeriesView,
     iconSizes: ICON_SIZES,
     setIconSize,
     cycleIconSize,

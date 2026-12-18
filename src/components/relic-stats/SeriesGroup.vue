@@ -1,6 +1,8 @@
 <script setup>
 import { computed } from 'vue';
 import SeriesRow from './SeriesRow.vue';
+import SeriesTable from './SeriesTable.vue';
+import { useWide } from '../../composables/useWide.js';
 import ToggleSwitch from '../ui/ToggleSwitch.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { regionLabel } from '../../data/index.js';
@@ -12,6 +14,9 @@ const props = defineProps({
 });
 const store = useTrackerStore();
 const { flashing } = useSeriesJump();
+const { wide } = useWide();
+// Table view only on wide screens; narrower ones always get the card rows.
+const tableView = computed(() => store.seriesView === 'table' && wide.value);
 
 const where = computed(() => regionLabel(store.data, props.series));
 const off = computed(() => store.isExcluded(props.series.id));
@@ -41,6 +46,9 @@ const done = computed(() => p.value.total > 0 && p.value.have === p.value.total)
       </span>
       <ToggleSwitch v-model="counted" size="sm" :aria-label="`Include ${series.name}, ${where}, in the totals`" />
     </h2>
-    <SeriesRow v-for="row in rows" :key="row" :series="series" :row="row" />
+    <SeriesTable v-if="tableView && rows.length" :series="series" :rows="rows" />
+    <template v-else>
+      <SeriesRow v-for="row in rows" :key="row" :series="series" :row="row" />
+    </template>
   </section>
 </template>

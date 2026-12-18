@@ -9,11 +9,13 @@ import IconButton from '../ui/IconButton.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
+import { useWide } from '../../composables/useWide.js';
 
 defineProps({ show: { type: Boolean, default: false } });
 const store = useTrackerStore();
 const hidden = usePersistentRef('quick-toolbar-hidden', false);
 const { active: admin } = useAdmin();
+const { wide: tableFits } = useWide();
 
 // Wide enough for a bar beside the 1240px page column: dock left, tooltips to the right.
 const wide = ref(false);
@@ -59,6 +61,15 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         :pressed="store.hideDisabled"
         :tooltip="tip"
         @click="store.toggleHideDisabled()"
+      />
+      <!-- Switches Cards ↔ Table (wide screens only); its icon shows the current view. -->
+      <IconButton
+        v-if="tableFits"
+        :icon="store.seriesView === 'table' ? 'table' : 'grip'"
+        :label="`View: ${store.seriesView === 'table' ? 'Table' : 'Cards'}`"
+        :tooltip="tip"
+        data-series-view-cycle
+        @click="store.setSeriesView(store.seriesView === 'table' ? 'cards' : 'table')"
       />
       <!-- One button that steps through the sizes; it shows the current one (S, M or L). -->
       <IconButton

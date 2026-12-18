@@ -11,6 +11,7 @@ const props = defineProps({
   series: { type: Object, required: true },
   rowType: { type: Object, required: true },
   stat: { type: Object, required: true },
+  bare: { type: Boolean, default: false }, // in the table: no stat name (the column says it), boxes centred
 });
 const store = useTrackerStore();
 
@@ -28,9 +29,9 @@ const tickLabel = (j) => {
 </script>
 
 <template>
-  <!-- Cells with no boxes are hidden, except in edit mode where every stat can be given boxes. -->
-  <div v-if="n || store.editMode" class="flex items-center gap-1.5">
-    <span class="mr-0.5 text-[13px] text-muted">{{ stat.label }}</span>
+  <!-- Cells with no boxes are hidden (a dash in the table), except in edit mode where every stat can be given boxes. -->
+  <div v-if="n || store.editMode" class="flex items-center gap-1.5" :class="{ 'flex-wrap justify-center': bare }">
+    <span v-if="!bare" class="mr-0.5 text-[13px] text-muted">{{ stat.label }}</span>
     <NumberInput
       v-if="store.editMode"
       :value="n"
@@ -61,4 +62,5 @@ const tickLabel = (j) => {
       </template>
     </template>
   </div>
+  <span v-else-if="bare" class="block text-center text-faint" aria-hidden="true">–</span>
 </template>
