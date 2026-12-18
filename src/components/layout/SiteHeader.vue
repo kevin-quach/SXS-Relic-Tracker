@@ -2,14 +2,17 @@
 import { routes, SITE_NAME } from '../../router.js';
 import ThemeToggle from './ThemeToggle.vue';
 import WipBadge from '../ui/WipBadge.vue';
+import { useTrackerStore } from '../../stores/tracker.js';
+
+const store = useTrackerStore();
 
 const links = routes.filter((r) => r.meta?.nav);
 </script>
 
 <template>
   <header class="border-b border-line bg-surface">
-    <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-1 py-2.5 sm:h-14 sm:flex-nowrap sm:py-0">
-      <RouterLink to="/" class="mr-auto flex items-center gap-2.5 font-display text-xl font-semibold text-ink sm:mr-0">
+    <div class="wrap flex h-14 items-center gap-x-6">
+      <RouterLink to="/" class="flex items-center gap-2.5 font-display text-xl font-semibold text-ink max-sm:mr-auto">
         <svg viewBox="0 0 32 32" class="size-7" aria-hidden="true">
           <rect width="32" height="32" rx="8" class="fill-ink" />
           <path d="M16 6l8.5 8.5L16 26 7.5 14.5z" class="fill-accent-rail" />
@@ -18,7 +21,8 @@ const links = routes.filter((r) => r.meta?.nav);
         {{ SITE_NAME }}
       </RouterLink>
 
-      <nav aria-label="Main" class="order-last -mx-1 flex basis-full gap-1 overflow-x-auto pb-1 sm:order-none sm:mx-0 sm:basis-auto sm:pb-0">
+      <!-- Phones: the pages and theme are in the menu (MobileMenu), opened here. -->
+      <nav aria-label="Main" class="flex gap-1 max-sm:hidden">
         <RouterLink
           v-for="link in links"
           :key="link.path"
@@ -31,7 +35,17 @@ const links = routes.filter((r) => r.meta?.nav);
         </RouterLink>
       </nav>
 
-      <ThemeToggle class="sm:ml-auto" />
+      <ThemeToggle class="ml-auto max-sm:hidden" />
+      <button
+        type="button"
+        class="-mr-1.5 flex size-11 items-center justify-center rounded-full text-ink sm:hidden"
+        aria-label="Menu"
+        aria-haspopup="dialog"
+        :aria-expanded="String(store.menuOpen)"
+        @click="store.menuOpen = true"
+      >
+        <FaIcon icon="bars" class="text-xl" />
+      </button>
     </div>
   </header>
 </template>

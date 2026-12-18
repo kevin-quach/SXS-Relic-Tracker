@@ -1,11 +1,12 @@
 <script setup>
 /**
- * A panel that slides in from the right, built on <dialog> so focus, Escape and the backdrop
- * work natively. Use with v-model:open.
+ * A panel that slides in from the right (and back out: .drawer in app.css), built on <dialog> so focus,
+ * Escape and the backdrop work natively. Use with v-model:open.
+ *   size: "md" (default, 440px) or "menu" (most of a phone's width, as app menus are)
  */
 import { ref, watch, onMounted } from 'vue';
 
-defineProps({ title: { type: String, required: true } });
+defineProps({ title: { type: String, required: true }, size: { type: String, default: 'md' } });
 const open = defineModel('open', { type: Boolean, default: false });
 const dialog = ref(null);
 
@@ -25,7 +26,8 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
 <template>
   <dialog
     ref="dialog"
-    class="m-0 ml-auto h-dvh max-h-none w-full max-w-[440px] border-l border-line bg-surface p-0 text-ink shadow-card backdrop:bg-[#0e1226]/40 backdrop:backdrop-blur-[2px]"
+    class="drawer m-0 ml-auto h-dvh max-h-none w-full border-l border-line bg-surface p-0 text-ink shadow-card backdrop:backdrop-blur-[2px]"
+    :class="size === 'menu' ? 'max-w-[min(86vw,22rem)]' : 'max-w-[440px]'"
     :aria-label="title"
     @close="open = false"
     @click="onClick"

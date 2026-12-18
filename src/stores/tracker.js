@@ -58,6 +58,11 @@ export const useTrackerStore = defineStore('tracker', () => {
   const iconSize = usePersistentRef('icon-size', 'md');
   // How relic series show: 'cards' (default) or 'table' (wide screens only, see useWide). A view preference.
   const seriesView = usePersistentRef('series-view', 'cards');
+  // The stat totals card: condensed (one line per stat) or hidden (a slim bar). View preferences.
+  const totalsCondensed = usePersistentRef('totals-condensed', false);
+  const totalsHidden = usePersistentRef('totals-hidden', false);
+  // The phone menu drawer (MobileMenu.vue). Not saved.
+  const menuOpen = ref(false);
   watch(iconSize, (v) => (document.documentElement.dataset.iconSize = v), { immediate: true });
 
   const saveStatus = ref('');
@@ -203,6 +208,13 @@ export const useTrackerStore = defineStore('tracker', () => {
       : [...hiddenRegions.value, key];
   }
 
+  /** 'full', 'condensed' or 'hidden' (the phone menu's choice of the two preferences above). */
+  const totalsMode = computed(() => (totalsHidden.value ? 'hidden' : totalsCondensed.value ? 'condensed' : 'full'));
+  function setTotalsMode(mode) {
+    totalsHidden.value = mode === 'hidden';
+    if (mode !== 'hidden') totalsCondensed.value = mode === 'condensed';
+  }
+
   function setSeriesView(view) {
     seriesView.value = view;
   }
@@ -304,6 +316,11 @@ export const useTrackerStore = defineStore('tracker', () => {
     hideDisabled,
     iconSize,
     seriesView,
+    totalsCondensed,
+    totalsHidden,
+    totalsMode,
+    setTotalsMode,
+    menuOpen,
     setSeriesView,
     iconSizes: ICON_SIZES,
     setIconSize,

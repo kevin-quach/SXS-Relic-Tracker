@@ -24,7 +24,7 @@ const tableView = computed(() => store.seriesView === 'table' && wide.value);
 </script>
 
 <template>
-  <section :id="seriesAnchor(series.id)" class="card mt-3 overflow-clip" :class="{ 'series-flash': flashing === series.id }">
+  <section :id="seriesAnchor(series.id)" class="card mt-2 overflow-clip sm:mt-3" :class="{ 'series-flash': flashing === series.id }">
     <SeriesHeader :series="series" :class="{ 'border-b border-line': rows.length }" />
     <SeriesTable v-if="tableView && rows.length" :series="series" :rows="rows" />
     <template v-else>

@@ -24,8 +24,8 @@ const done = computed(() => p.value.total > 0 && p.value.have === p.value.total)
 </script>
 
 <template>
-  <h2 class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-left">
-    <span class="text-xl" :class="{ 'text-muted': off }">{{ series.name }}</span>
+  <h2 class="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 text-left sm:px-4 sm:py-3">
+    <span class="text-lg sm:text-xl" :class="{ 'text-muted': off }">{{ series.name }}</span>
     <span v-if="series.note" class="font-sans text-sm font-medium text-muted">{{ series.note }}</span>
     <span class="ml-auto rounded-full px-2 py-0.5 font-mono text-xs font-medium" :class="done ? 'bg-accent-wash text-accent' : 'text-muted'">
       {{ progress }}

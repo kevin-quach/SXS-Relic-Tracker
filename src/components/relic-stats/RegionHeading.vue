@@ -30,7 +30,7 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
 
 <template>
   <h2
-    class="group relative mt-9 mb-1 flex h-20 items-center overflow-hidden rounded-[var(--radius-card)] px-5 shadow-card first:mt-5 sm:h-24 sm:px-6"
+    class="group relative mt-6 mb-1 flex h-16 items-center overflow-hidden rounded-[var(--radius-card)] px-4 shadow-card first:mt-4 sm:mt-9 sm:h-24 sm:px-6 sm:first:mt-5"
     :style="{ background: fill }"
   >
     <img
@@ -41,7 +41,7 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
       class="absolute inset-y-0 right-0 h-full w-full object-cover [mask-image:linear-gradient(to_right,transparent_25%,#000_75%)] sm:w-4/5 sm:[mask-image:linear-gradient(to_right,transparent,#000_55%)]"
       :style="{ objectPosition: pic.backgroundPosition || 'center' }"
     />
-    <span class="relative text-2xl tracking-tight text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.45)] sm:text-[1.75rem]">
+    <span class="relative text-xl tracking-tight text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.45)] sm:text-[1.75rem]">
       {{ name }}
     </span>
     <button

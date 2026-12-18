@@ -9,6 +9,7 @@ import SeriesList from '../components/relic-stats/SeriesList.vue';
 import SettingsDrawer from '../components/relic-stats/SettingsDrawer.vue';
 import QuickToolbar from '../components/relic-stats/QuickToolbar.vue';
 import RelicPopover from '../components/relic-stats/RelicPopover.vue';
+import UsageHint from '../components/relic-stats/UsageHint.vue';
 import AdminLogin from '../components/admin/AdminLogin.vue';
 import { ref, watch } from 'vue';
 import { useAdmin } from '../composables/useAdmin.js';
@@ -35,13 +36,11 @@ watch(admin, (on) => {
       title="Relic Special Stat Tracker"
       intro="Tracks the special stats from relics and set bonuses: crit, accuracy, block, DMG boost, DMG RES and healing boost. Effect Hit Rate and Effect RES aren't tracked. Tick what relics you own and sets you have completed to see what each stat adds up to."
     >
-      <div ref="toolbar" class="mt-5 scroll-mt-4"><ToolBar /></div>
-      <p class="mt-3 text-sm text-faint">
-        Select a relic or set to tick it; select a relic again for each new star (after awakened it unticks). Hover a relic, or press and hold it on a touch screen, for its details.
-        Switch a relic series off to leave it out of the totals. A region banner's eye button hides or shows its
-        relic series. Select a stat total for its details.
+      <!-- Phones: the toolbar and the hint are in the menu (MobileMenu) instead. -->
+      <div ref="toolbar" class="mt-5 scroll-mt-4 max-sm:hidden"><ToolBar /></div>
+      <UsageHint class="mt-3 max-sm:hidden">
         <span role="status" class="text-muted">{{ store.saveStatus }}</span>
-      </p>
+      </UsageHint>
     </PageHeader>
     <div class="wrap">
       <TotalsBar />

@@ -9,6 +9,7 @@ import { library, config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import {
   faArrowUp,
+  faBars,
   faCheck,
   faChevronDown,
   faChevronRight,
@@ -38,6 +39,7 @@ config.autoAddCss = false;
 library.add(
   // UI
   faArrowUp,
+  faBars,
   faCheck,
   faChevronDown,
   faChevronRight,

@@ -88,6 +88,10 @@
   max-width: 1240px;
   margin-inline: auto;
   padding-inline: 16px;
+  /* Phones: app-like, tighter margins. */
+  @media (width < 40rem) {
+    padding-inline: 12px;
+  }
 }
 
 /* Small uppercase label, e.g. "OBTAINED". */
@@ -128,6 +132,38 @@
   mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end)), transparent);
 }
 
+/* A side drawer (SideDrawer.vue, a <dialog>) sliding in from the right, and back out when closed. */
+.drawer {
+  translate: 0 0;
+  transition:
+    translate 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+.drawer:not([open]) {
+  translate: 100% 0;
+}
+@starting-style {
+  .drawer[open] {
+    translate: 100% 0;
+  }
+}
+.drawer::backdrop {
+  background: rgb(14 18 38 / 0);
+  transition:
+    background 0.28s,
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+.drawer[open]::backdrop {
+  background: rgb(14 18 38 / 0.4);
+}
+@starting-style {
+  .drawer[open]::backdrop {
+    background: rgb(14 18 38 / 0);
+  }
+}
+
 /* White card with a soft border and shadow. */
 @utility card {
   background: var(--color-surface);
@@ -143,6 +179,12 @@
     scrollbar-gutter: stable;
   }
   /* Relic and set box size, picked with the toolbar's icon size buttons (store.iconSize). */
+  /* Phones: smaller card corners, closer to app UI. */
+  @media (width < 40rem) {
+    :root {
+      --radius-card: 10px;
+    }
+  }
   :root {
     --relic-box: 2.75rem;
     /* Height of the sticky stat totals card (TotalsBar.vue sets it; 0 when hidden). */
