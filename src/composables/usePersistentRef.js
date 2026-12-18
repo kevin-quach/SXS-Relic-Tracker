@@ -1,7 +1,9 @@
-/** A ref that is saved in localStorage, for small UI preferences. */
+/** A ref that is saved in localStorage, for small UI preferences. `name` gets the site's prefix: "icon-size" is saved as relic-icon-size. */
 import { ref, watch } from 'vue';
+import { storageKey } from '../core/storage/keys.js';
 
-export function usePersistentRef(key, initial) {
+export function usePersistentRef(name, initial) {
+  const key = storageKey(name);
   let start = initial;
   try {
     const raw = localStorage.getItem(key);

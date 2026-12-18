@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Relic Tools</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <meta name="description" content="Relic trackers: tick the relics and set bonuses you own to see obtained, missing and total stat percentages." />
+    <meta name="description" content="Relic trackers: select the relics and set bonuses you've collected to see what each special stat adds up to." />
     <script>
-      // Apply the saved theme before the first paint (see src/composables/useTheme.js).
+      // Apply the saved theme before the first paint (see src/composables/useTheme.js; key from src/core/storage/keys.js).
       try {
-        const t = localStorage.getItem('theme');
+        const t = localStorage.getItem('relic-theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch {}
     </script>

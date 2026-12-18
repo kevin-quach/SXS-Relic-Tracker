@@ -58,6 +58,8 @@ Other commands:
 
 Run `npm run build`, then upload the **contents** of `dist/` to any static host: Netlify, Cloudflare Pages, GitHub Pages, or a plain web server. Asset paths are relative (`base: './'` in `vite.config.js`) and pages use hash URLs (`/#/stars`), so it works from a sub-folder such as `https://you.github.io/relics/` with no server setup.
 
+**GitHub Pages:** `.github/workflows/deploy.yml` builds and publishes the site on every push to `main` (it runs `npm test` first and stops if a test fails). One-time setup: in the repo's Settings → Pages, set **Source** to **GitHub Actions**. The site is then at `https://<user>.github.io/<repo>/`. Progress is saved in the browser per site address, so moving from another host starts fresh there (use Export / import to carry it over).
+
 ---
 
 ## How it's organised
@@ -137,7 +139,7 @@ Selecting a stat total opens its details (`StatDetails.vue`, open while the stor
 
 The popover's "From" is a link to the relic's series card (element id `series-<id>`). `useSeriesJump` handles it: it shows the card's region if its eye button hid it, closes the stat details, scrolls the card in below the sticky totals, and makes it glow for 3 seconds (`series-flash` in `app.css`). Popovers stay closed until that scroll ends.
 
-It's saved in localStorage under the key `relic-tracker`.
+It's saved in localStorage under the key `relic-tracker`. Every key the site stores starts with `relic-` (`storageKey()` in `core/storage/keys.js`; `usePersistentRef` adds it), so it can't clash with other sites on the same address, such as other GitHub Pages projects; the docs name preference keys without it (`icon-size` is saved as `relic-icon-size`).
 
 ---
 

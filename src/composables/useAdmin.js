@@ -1,12 +1,13 @@
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { ADMIN_PASSWORD_SHA256 } from '../admin.config.js';
+import { storageKey } from '../core/storage/keys.js';
 
 /**
  * Admin access: unlocked with the password, for the rest of this browser tab (sessionStorage).
  * `active` is true on the admin page once unlocked: only then are Settings shown.
  */
-const KEY = 'admin-unlocked';
+const KEY = storageKey('admin-unlocked');
 const unlocked = ref(sessionStorage.getItem(KEY) === '1');
 
 async function sha256(text) {

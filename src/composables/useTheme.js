@@ -3,8 +3,9 @@
  * index.html applies the saved choice before the page paints, so there is no flash.
  */
 import { ref } from 'vue';
+import { storageKey } from '../core/storage/keys.js';
 
-const KEY = 'theme';
+const KEY = storageKey('theme'); // relic-theme, also read by index.html
 const systemDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 const read = () => {
   try {
