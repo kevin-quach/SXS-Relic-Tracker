@@ -145,6 +145,8 @@
   /* Relic and set box size, picked with the toolbar's icon size buttons (store.iconSize). */
   :root {
     --relic-box: 2.75rem;
+    /* Height of the sticky stat totals card (TotalsBar.vue sets it; 0 when hidden). */
+    --totals-h: 0px;
   }
   :root[data-icon-size="sm"] {
     --relic-box: 2.25rem;

@@ -3,8 +3,10 @@
  * The stat totals card, kept at the top while scrolling: frosted glass (a see-through tint over a blur). It can be condensed (one line and a bar per stat)
  * or hidden (a slim bar with a Show button, not kept at the top). Both are per-browser view preferences.
  * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
+ * While it's kept at the top, its height is published as --totals-h on <html>, so other sticky things (the
+ * relic series table headers) stop just below it.
  */
-import { ref } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 import StatTotal from './StatTotal.vue';
 import { data } from '../../data/index.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
@@ -15,6 +17,21 @@ const { atStart, atEnd, handlers } = useDragScroll(row);
 
 const hidden = usePersistentRef('totals-hidden', false);
 const condensed = usePersistentRef('totals-condensed', false);
+
+const stuck = ref(null);
+// Up to the card's bottom edge: the wrapper's clear bottom padding can sit over whatever sticks below it.
+const cardBottom = (el) => (el ? el.offsetHeight - parseFloat(getComputedStyle(el).paddingBottom) : 0);
+const setTop = (px) => document.documentElement.style.setProperty('--totals-h', `${px}px`);
+const sizer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => setTop(cardBottom(stuck.value))) : null;
+watch(stuck, (el, old) => {
+  if (old) sizer?.unobserve(old);
+  if (el) sizer?.observe(el);
+  setTop(cardBottom(el)); // hidden: not at the top, so nothing to stay below
+});
+onBeforeUnmount(() => {
+  sizer?.disconnect();
+  setTop(0);
+});
 
 const control =
   'flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-accent';
@@ -36,7 +53,7 @@ const control =
   </div>
 
   <!-- No background or blur on this wrapper: a backdrop-filter here would stop the card's own blur from seeing the page. -->
-  <div v-else class="sticky top-0 z-10 py-2">
+  <div v-else ref="stuck" class="sticky top-0 z-10 py-2">
     <section aria-label="Stat totals" class="card flex gap-2 bg-frost! pr-2 pl-4 backdrop-blur-lg backdrop-saturate-150" :class="condensed ? 'py-2' : 'py-3'">
       <!-- Phones: one row, dragged sideways (overflow hidden, so only the drag moves it), from the card's left edge,
            with fades on the sides that have more. Wider: a grid. -->

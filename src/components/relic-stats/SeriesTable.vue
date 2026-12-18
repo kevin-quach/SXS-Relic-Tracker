@@ -2,7 +2,8 @@
 /**
  * Table view of a relic series: one row per row type, one column per stat (all 9, in stats.json order, so
  * the columns line up from one relic series to the next). Cells are the same StatCell as the cards, without
- * their stat name; an empty cell shows a faint dash.
+ * their stat name; an empty cell shows a faint dash. The row of stat names sticks below the stat totals card
+ * (--totals-h) while the table scrolls by.
  */
 import StatCell from './StatCell.vue';
 import RowLabel from './RowLabel.vue';
@@ -23,8 +24,8 @@ const type = (row) => store.data.rowType[row];
       <col class="w-32" />
       <col v-for="stat in store.data.stats" :key="stat.key" />
     </colgroup>
-    <thead>
-      <tr class="border-b border-line">
+    <thead class="sticky top-(--totals-h) z-[5] bg-surface shadow-[inset_0_-1px_0_var(--color-line)]" data-series-thead>
+      <tr>
         <td />
         <th
           v-for="stat in store.data.stats"
