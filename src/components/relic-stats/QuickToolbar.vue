@@ -39,6 +39,8 @@ const totals = computed(() => store.totalsModes.find((m) => m.key === store.tota
 const iconSize = computed(() => store.iconSizes.find((s) => s.key === store.iconSize) ?? store.iconSizes[1]);
 
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+// The dividers between groups of buttons: across the bar when it's a column, down it when it's a row.
+const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px'));
 </script>
 
 <template>
@@ -134,12 +136,15 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
           data-totals-mode-cycle
           @click="store.cycleTotalsMode()"
         />
+        <!-- Above: how things are shown. Below: your data and progress. -->
+        <span class="bg-line" :class="rule" aria-hidden="true" />
         <IconButton icon="file-export" label="Export / import" :tooltip="tip" aria-haspopup="dialog" @click="store.exportOpen = true" />
         <IconButton icon="rotate-left" label="Reset" :tooltip="tip" :disabled="!store.canReset" aria-haspopup="dialog" @click="store.resetOpen = true" />
         <IconButton v-if="admin" icon="sliders" label="Settings" :tooltip="tip" aria-haspopup="dialog" @click="store.settingsOpen = true" />
         <IconButton icon="arrow-up" label="Back to top" :tooltip="tip" @click="toTop" />
-        <span class="bg-line" :class="wide ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px'" aria-hidden="true" />
-        <IconButton icon="eye-slash" label="Hide quick toolbar" :tooltip="tip" @click="hidden = true" />
+        <span class="bg-line" :class="rule" aria-hidden="true" />
+        <!-- A chevron toward the edge it hides into (the eye is for showing and hiding content, e.g. the totals). -->
+        <IconButton :icon="wide ? 'chevron-left' : 'chevron-down'" label="Hide quick toolbar" :tooltip="tip" @click="hidden = true" />
       </div>
     </Transition>
   

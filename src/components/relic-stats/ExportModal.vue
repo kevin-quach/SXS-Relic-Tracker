@@ -64,7 +64,7 @@ function cancel() {
 }
 
 const field =
-  'mb-3 block w-full resize-y rounded-ctl border border-line bg-raised px-3 py-2 font-mono text-[13px] leading-snug text-ink [overflow-wrap:anywhere] focus:border-accent-rail focus:outline-none';
+  'field mb-3 block w-full resize-y font-mono text-[13px] leading-snug [overflow-wrap:anywhere]';
 </script>
 
 <template>

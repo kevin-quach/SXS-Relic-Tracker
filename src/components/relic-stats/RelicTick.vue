@@ -3,16 +3,18 @@
  * A box with a relic (or set) bound to it: shows the relic's icon, or the set's four icons.
  * Greyed out until ticked. A ticked box takes its star tier's colour (--star-N in app.css; grey at 0★) and a
  * badge; an awakened relic gets the holographic gradient border, wash and badge.
- * A click or tap steps the box on (store.cycleTick): a relic goes off → 0★ → 1★ … → awakened → off, so each
- * new star is one more click; a set ticks on and off. A right-click steps it back (store.stepBackTick): one
- * star down, then off; it does nothing to an unticked box. Space on a focused box just ticks it on or off, and
- * keys 0–6 set stars. Details (RelicPopover, where stars can also be chosen): hover or focus with a mouse or
- * keyboard; on a touch screen (decided per press, by pointerType), press and hold.
+ * With a mouse, a click steps the box on (store.cycleTick): a relic goes off → 0★ → 1★ … → awakened → off, so
+ * each new star is one more click; a set ticks on and off. A right-click steps it back (store.stepBackTick): one
+ * star down, then off; it does nothing to an unticked box. Hover or focus shows its details (RelicPopover, where
+ * stars can also be chosen). Space on a focused box just ticks it on or off, and keys 0–6 set stars.
+ * On a touch screen (decided per press, by pointerType) a tap only opens the details, as a sheet at the bottom
+ * of the screen; collecting and stars are chosen there, so a stray tap never changes anything. The box shown in
+ * the sheet is outlined.
  */
 import { computed } from 'vue';
 import { qualityGlow, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
-import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
+import { isTouch } from '../../composables/useTouch.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 const props = defineProps({
@@ -23,9 +25,10 @@ const props = defineProps({
   label: { type: String, required: true },
 });
 const store = useTrackerStore();
-const { show, hide, hideSoon } = useRelicTip();
+const { tip, show, hideSoon } = useRelicTip();
 
 const ticked = computed(() => store.isTicked(props.tickKey));
+const inSheet = computed(() => tip.value?.sheet && tip.value.key === props.tickKey);
 const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tickKey) : 0));
 const glow = computed(() => qualityGlow(props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
 const awakened = computed(() => star.value === store.data.stars.length - 1);
@@ -49,23 +52,10 @@ const boxStyle = computed(() => {
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
 const open = (el) => show(box(), el);
 
-// The press in progress: its pointer type, where it started, and whether it became a long press.
-let press = { type: '', x: 0, y: 0, long: false };
-let holdTimer = 0;
-const endHold = () => clearTimeout(holdTimer);
-
+// The pointer type of the press in progress: a touch opens the sheet, a mouse ticks.
+let pressType = '';
 function onPointerDown(e) {
-  endHold();
-  press = { type: e.pointerType, x: e.clientX, y: e.clientY, long: false };
-  if (!isTouch(e.pointerType)) return;
-  const el = e.currentTarget;
-  holdTimer = setTimeout(() => {
-    press.long = true;
-    open(el);
-  }, LONG_PRESS_MS);
-}
-function onPointerMove(e) {
-  if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > MOVE_TOLERANCE) endHold();
+  pressType = e.pointerType;
 }
 // Hover only for a mouse: a tap's emulated hover would open the popover.
 function onEnter(e) {
@@ -76,25 +66,22 @@ function onLeave(e) {
 }
 // The label's click is what toggles its checkbox: prevent that and step the box instead.
 function onClick(e) {
-  endHold();
   if (e.detail === 0) return open(e.currentTarget); // keyboard (Space): the checkbox ticks on/off as usual
   e.preventDefault();
-  if (press.long) return; // the popover is open from the long press
+  if (isTouch(pressType)) return show(box(), e.currentTarget, { sheet: true });
   store.cycleTick(props.tickKey, props.item.kind === 'relic');
-  // A mouse keeps the hovered popover open, showing the new star; on touch it would cover the next tap.
-  if (isTouch(press.type)) hide();
-  else open(e.currentTarget);
+  open(e.currentTarget); // keeps the hovered popover open, showing the new star
 }
-// No browser menu over a box. On touch, holding means "details"; with a mouse, a right-click steps the box back.
+// No browser menu over a box (a long press on touch would open one); with a mouse, a right-click steps it back.
 function onContextMenu(e) {
   e.preventDefault();
-  if (isTouch(press.type)) return;
+  if (isTouch(pressType)) return;
   store.stepBackTick(props.tickKey);
   open(e.currentTarget);
 }
 function onFocus(e) {
-  // A tap focuses the box too: don't flash the popover for it.
-  if (isTouch(press.type)) return;
+  // A tap focuses the box too: it opens the sheet on its click instead.
+  if (isTouch(pressType)) return;
   open(e.target.parentElement);
 }
 
@@ -109,13 +96,10 @@ function onKey(e) {
 <template>
   <label
     class="relative isolate flex size-(--relic-box) shrink-0 cursor-pointer select-none [-webkit-touch-callout:none] items-center justify-center rounded-ctl border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
-    :class="ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail'"
+    :class="[ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail', inSheet && 'outline-2 outline-offset-2 outline-accent']"
     :style="boxStyle"
     data-relic-box
     @pointerdown="onPointerDown"
-    @pointermove="onPointerMove"
-    @pointerup="endHold"
-    @pointercancel="endHold"
     @pointerenter="onEnter"
     @pointerleave="onLeave"
     @contextmenu="onContextMenu"

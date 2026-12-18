@@ -4,10 +4,14 @@
  * For a relic it has a star picker: choosing a star ticks the relic and adds the star bonus to the totals.
  * Behind the content, the relic series' region picture (if any) shows faintly at the top, fading out by
  * about 58% of the card's height.
+ * Opened by a tap on a touch screen (tip.sheet), it's a sheet at the bottom of the screen instead, like Google Maps'
+ * place sheet: it slides up, has a grab handle and a close button, and closes on a drag down (useDragDismiss). The
+ * box it shows is scrolled clear of it. Collected and the star picker are how to change a box on touch.
  */
 import { computed, nextTick, ref, watch } from 'vue';
 import { backgroundUrl, data, regionsOf, qualityGlow, bannerPicture, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
+import { useDragDismiss } from '../../composables/useDragDismiss.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
@@ -15,7 +19,7 @@ import ElementIcon from '../ui/ElementIcon.vue';
 import QualityBadge from '../ui/QualityBadge.vue';
 
 const store = useTrackerStore();
-const { tip, host, keep, hideSoon } = useRelicTip();
+const { tip, host, keep, hide, hideSoon } = useRelicTip();
 const { goToSeries } = useSeriesJump();
 const card = ref(null);
 // `below`: the card sits under the box, so its arrow points up. `arrow`: the arrow's centre, from the card's left.
@@ -51,6 +55,7 @@ const element = computed(() => {
 // kept clear of the card's rounded corners.
 async function place() {
   const t = tip.value;
+  if (t?.sheet) return;
   await nextTick();
   const el = card.value;
   if (!t || !el) return;
@@ -68,25 +73,59 @@ async function place() {
   };
 }
 watch(tip, place);
+
+// The sheet. `asSheet` keeps its last value while it closes, so it slides back down.
+const asSheet = ref(false);
+watch(tip, (t) => t && (asSheet.value = !!t.sheet));
+const drag = useDragDismiss(card, 'y', hide);
+// When its content fits (no scrolling), a drag down anywhere on the sheet closes it; otherwise only the handle does.
+const body = ref(null);
+const fits = ref(true);
+// Scroll the box clear of the sheet when a new box opens in it.
+watch(
+  () => tip.value?.sheet && tip.value.key,
+  async (key) => {
+    if (!key) return;
+    await nextTick();
+    fits.value = body.value ? body.value.scrollHeight <= body.value.clientHeight : true;
+    const t = tip.value;
+    const top = window.innerHeight - (card.value?.offsetHeight ?? 0) - 12;
+    const r = t.el.getBoundingClientRect();
+    if (r.bottom > top) window.scrollBy({ top: r.bottom - top, behavior: 'smooth' });
+  },
+);
 </script>
 
 <template>
   <Teleport :to="host || 'body'">
+    <Transition
+      :enter-from-class="asSheet ? 'translate-y-full' : ''"
+      :leave-to-class="asSheet ? 'translate-y-full' : ''"
+      :enter-active-class="asSheet ? 'transition-[translate] duration-250 ease-out' : ''"
+      :leave-active-class="asSheet ? 'transition-[translate] duration-200 ease-in' : ''"
+    >
     <div
       v-if="item"
       ref="card"
       role="dialog"
       data-relic-popover
+      :data-sheet="asSheet || null"
       :aria-label="item.kind === 'relic' ? item.relic.name : item.set.name"
-      class="fixed z-50 w-80 max-w-[calc(100vw-16px)] text-sm text-ink"
-      :style="{ left: `${pos.left}px`, top: `${pos.top}px` }"
+      class="fixed z-50 text-sm text-ink"
+      :class="asSheet ? 'inset-x-0 bottom-0 mx-auto max-w-lg' : 'w-80 max-w-[calc(100vw-16px)]'"
+      :style="asSheet ? null : { left: `${pos.left}px`, top: `${pos.top}px` }"
       @mouseenter="keep()"
       @mouseleave="hideSoon()"
       @focusin="keep()"
       @focusout="hideSoon()"
+      @pointerdown="asSheet && drag.down($event)"
+      @pointermove="asSheet && drag.move($event)"
+      @pointerup="asSheet && drag.up($event)"
+      @pointercancel="asSheet && drag.up($event)"
     >
       <!-- The arrow pointing at the box. Its base overlaps the card's border by 1px to hide that bit of border. -->
       <svg
+        v-if="!asSheet"
         aria-hidden="true"
         width="18"
         height="9"
@@ -98,7 +137,31 @@ watch(tip, place);
       >
         <path d="M0 9.5 L9 0.5 L18 9.5" stroke-width="1" stroke-linejoin="round" />
       </svg>
-      <div class="relative overflow-hidden rounded-card border border-line bg-surface p-4 shadow-card">
+      <div
+        ref="body"
+        class="relative border border-line bg-surface p-4 shadow-card"
+        :class="
+          asSheet
+            ? (fits ? 'touch-none ' : 'touch-pan-y ') + 'max-h-[85dvh] overflow-y-auto overscroll-contain rounded-t-card border-x-0 border-b-0 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:border-x'
+            : 'overflow-hidden rounded-card'
+        "
+      >
+      <!-- The sheet's grab handle (drag it down to close; touch-none, so the drag isn't taken for a scroll) and close
+           button (the title leaves room for it). -->
+      <template v-if="asSheet">
+        <div class="relative z-10 -mx-4 -mt-4 flex h-6 touch-none items-center justify-center" data-sheet-handle aria-hidden="true">
+          <span class="h-1 w-10 rounded-xs bg-line-strong" />
+        </div>
+        <button
+          type="button"
+          class="absolute top-2 right-2 z-10 flex size-9 items-center justify-center rounded-ctl text-muted hover:bg-raised hover:text-ink"
+          aria-label="Close"
+          data-sheet-close
+          @click="hide()"
+        >
+          <FaIcon icon="xmark" class="text-lg" />
+        </button>
+      </template>
       <!-- The picture is moved up by 30% of the card's height; the fade stays where it is on the card. -->
       <div
         v-if="pic"
@@ -113,7 +176,7 @@ watch(tip, place);
       </div>
       <div class="relative">
         <template v-if="item.kind === 'relic'">
-          <div class="flex items-center gap-3.5">
+          <div class="flex items-center gap-3.5" :class="{ 'pr-8': asSheet }">
             <img
               :src="relicIcon(item.id)"
               alt=""
@@ -194,7 +257,7 @@ watch(tip, place);
         </template>
 
         <template v-else>
-          <p class="font-display text-lg leading-tight font-semibold">{{ item.set.name }}</p>
+          <p class="font-display text-lg leading-tight font-semibold" :class="{ 'pr-8': asSheet }">{{ item.set.name }}</p>
           <p class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted">
             <QualityBadge :quality="item.set.quality" />
             <FaIcon icon="layer-group" class="text-[13px]" aria-hidden="true" />
@@ -225,22 +288,23 @@ watch(tip, place);
               </template>
             </dl>
           </template>
-          <!-- Collects the set bonus: the way to collect one on a touch screen, where a tap only opens this card. A
-               toggle with a fixed label, like the other toggle buttons: pressed (with a check) while collected. -->
-          <button
-            type="button"
-            :aria-pressed="String(!!ticked)"
-            data-collected
-            class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-ctl border text-[13px] font-semibold transition-colors"
-            :class="ticked ? 'border-transparent bg-accent text-surface' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
-            @click="store.setTick(tip.key, !ticked)"
-          >
-            <FaIcon :icon="ticked ? 'check' : 'layer-group'" class="text-xs" />
-            Collected
-          </button>
         </template>
+        <!-- Collects the relic or set bonus (on a touch screen, where a tap only opens this card, it's how to). A toggle
+             with a fixed label, like the other toggle buttons: pressed (with a check) while collected. -->
+        <button
+          type="button"
+          :aria-pressed="String(!!ticked)"
+          data-collected
+          class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-ctl border text-[13px] font-semibold transition-colors"
+          :class="ticked ? 'border-transparent bg-accent text-surface' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
+          @click="store.setTick(tip.key, !ticked)"
+        >
+          <FaIcon :icon="ticked ? 'check' : item.kind === 'relic' ? 'gem' : 'layer-group'" class="text-xs" />
+          Collected
+        </button>
       </div><!-- content -->
       </div><!-- card -->
     </div>
+    </Transition>
   </Teleport>
 </template>

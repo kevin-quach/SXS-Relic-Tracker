@@ -5,8 +5,11 @@ import { ref } from 'vue';
  * hideSoon() when the pointer or focus leaves; the short delay lets the pointer move into the popover,
  * which keeps it open (keep()) so its star buttons can be used. It is drawn outside the cards so they
  * don't clip it.
+ * On a touch screen a tap opens it as a sheet instead (show(..., { sheet: true })), at the bottom of the screen
+ * like Google Maps' place sheet. The page stays usable: scrolling keeps it open and a tap on another box shows
+ * that one. It closes on its close button, a drag down, Escape, or a tap anywhere else; never on a delay.
  */
-const tip = ref(null); // { item, row, stat, key, el, rect } or null
+const tip = ref(null); // { item, row, stat, key, el, rect, sheet } or null
 // Where the popover is drawn: the page body, or an open modal <dialog> (the page outside one is inert).
 const host = ref(null);
 
@@ -22,6 +25,7 @@ function keep() {
   clearTimeout(timer);
 }
 function hideSoon(ms = 150) {
+  if (tip.value?.sheet) return;
   clearTimeout(timer);
   timer = setTimeout(hide, ms);
 }
@@ -35,7 +39,7 @@ function follow() {
     const t = tip.value;
     if (!t) return;
     const rect = t.el.getBoundingClientRect();
-    if (!t.el.isConnected || rect.bottom < 0 || rect.top > window.innerHeight) hide();
+    if (!t.el.isConnected || (!t.sheet && (rect.bottom < 0 || rect.top > window.innerHeight))) hide();
     else tip.value = { ...t, rect };
   });
 }
@@ -45,20 +49,21 @@ export function useRelicTip() {
     window.addEventListener('scroll', follow, { passive: true, capture: true });
     window.addEventListener('resize', follow, { passive: true });
     window.addEventListener('keydown', (e) => e.key === 'Escape' && hide());
-    // A tap or click anywhere but a relic box or the popover closes it (touch screens have no hover).
-    window.addEventListener('pointerdown', (e) => !e.target.closest?.('[data-relic-box], [data-relic-popover]') && hide(), {
-      capture: true,
-    });
+    // A press anywhere but a relic box or the popover closes it. The sheet waits for a tap (a click), so a swipe
+    // that scrolls the page leaves it open.
+    const outside = (e) => !e.target.closest?.('[data-relic-box], [data-relic-popover]');
+    window.addEventListener('pointerdown', (e) => !tip.value?.sheet && outside(e) && hide(), { capture: true });
+    window.addEventListener('click', (e) => tip.value?.sheet && outside(e) && hide(), { capture: true });
     listening = true;
   }
   return {
     tip,
     host,
-    /** box: { item, row, stat, key }, el: the element to place the popover next to */
-    show(box, el) {
+    /** box: { item, row, stat, key }, el: the element to place the popover next to; sheet: show it as a sheet */
+    show(box, el, { sheet = false } = {}) {
       if (quiet) return;
       keep();
-      tip.value = { ...box, el, rect: el.getBoundingClientRect() };
+      tip.value = { ...box, el, rect: el.getBoundingClientRect(), sheet };
     },
     hide,
     hideSoon,

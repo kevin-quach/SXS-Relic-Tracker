@@ -162,6 +162,19 @@
 
 /* The pressed / selected look of a toggle button or a button group's current choice (BaseButton, IconButton,
    SegmentedControl). Give the unpressed state a 1px border too (transparent if need be), so nothing shifts. */
+/* A text field (inputs and textareas in modals). */
+@utility field {
+  border-radius: var(--radius-ctl);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-raised);
+  padding: 0.5rem 0.75rem;
+  color: var(--color-ink);
+  &:focus {
+    border-color: var(--color-accent-rail);
+    outline: none;
+  }
+}
+
 @utility pressed {
   border-color: var(--color-accent-rail);
   background-color: var(--color-accent-wash);
@@ -258,6 +271,8 @@
     --relic-box: 2.75rem;
     /* Height of the sticky stat totals card (TotalsBar.vue sets it; 0 when hidden). */
     --totals-h: 0px;
+    /* How much of the sticky site header shows (useHeadroom: its height, or 0 while hidden). */
+    --header-offset: 0px;
   }
   :root[data-icon-size="sm"] {
     --relic-box: 2.25rem;

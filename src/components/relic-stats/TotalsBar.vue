@@ -8,6 +8,7 @@
  * w-32 label column, then the 9 stats in equal columns padded like the table cells, so each total sits right
  * above its column. Same in Cards view, so nothing moves when you switch. The tables sit in region cards, so here
  * the card is inset by the region card's padding and border (--region-pad + 1px) to line up with them.
+ * It sticks just below the site header while that shows (--header-offset, useHeadroom), sliding up with it.
  * While it's kept at the top, its height is published as --totals-h on <html>, so other sticky things (the
  * relic series table headers) stop just below it.
  */
@@ -44,7 +45,10 @@ onBeforeUnmount(() => {
 <template>
   <!-- No background or blur on this wrapper: a backdrop-filter here would stop the card's own blur from seeing the page. -->
   <!-- Phones: flush to the top and the screen edges (out of the page margin), square, like an app bar. -->
-  <div v-if="store.totalsMode !== 'hidden'" ref="stuck" class="sticky top-0 z-10 py-2 max-sm:-mx-3 max-sm:py-0">
+  <div
+    v-if="store.totalsMode !== 'hidden'"
+    ref="stuck"
+    class="sticky top-(--header-offset) z-10 py-2 transition-[top] duration-200 ease-out max-sm:-mx-3 max-sm:py-0">
     <section
       aria-label="Stat totals"
       class="card flex bg-frost! backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pr-0 max-sm:pl-3"
