@@ -3,7 +3,7 @@
  * Calculations live in src/core; this file only wires them to Vue.
  */
 import { defineStore } from 'pinia';
-import { computed, ref, shallowRef } from 'vue';
+import { computed, ref, shallowRef, watch } from 'vue';
 import { data } from '../data/index.js';
 import {
   cellKey,
@@ -27,6 +27,13 @@ import { decode, encode } from '../core/codec.js';
 import { createStorage } from '../core/storage/index.js';
 import { usePersistentRef } from '../composables/usePersistentRef.js';
 
+/** The icon size choices (store.iconSize); sizes themselves are --relic-box in app.css. */
+const ICON_SIZES = [
+  { key: 'sm', label: 'S', name: 'Small' },
+  { key: 'md', label: 'M', name: 'Medium' },
+  { key: 'lg', label: 'L', name: 'Large' },
+];
+
 export const useTrackerStore = defineStore('tracker', () => {
   // ── state ────────────────────────────────────────────────────────────
   /** @type {import('vue').Ref<import('../core/model.js').TrackerState>} */
@@ -46,6 +53,10 @@ export const useTrackerStore = defineStore('tracker', () => {
   // A view preference like hideDisabled: remembered per browser, not part of progress or export codes.
   // A new visitor starts with every region but the start regions (defaults.json) folded away.
   const hiddenRegions = usePersistentRef('hidden-regions', startHiddenRegions(data));
+  // How big relic and set boxes are: "sm", "md" (default) or "lg". A view preference; applied as
+  // data-icon-size on <html>, which sets --relic-box in app.css.
+  const iconSize = usePersistentRef('icon-size', 'md');
+  watch(iconSize, (v) => (document.documentElement.dataset.iconSize = v), { immediate: true });
 
   const saveStatus = ref('');
   const storage = shallowRef(createStorage(data));
@@ -190,6 +201,15 @@ export const useTrackerStore = defineStore('tracker', () => {
       : [...hiddenRegions.value, key];
   }
 
+  function setIconSize(size) {
+    iconSize.value = size;
+  }
+  /** Small → Medium → Large → Small (the quick toolbar's single button). */
+  function cycleIconSize() {
+    const i = ICON_SIZES.findIndex((s) => s.key === iconSize.value);
+    iconSize.value = ICON_SIZES[(i + 1) % ICON_SIZES.length].key;
+  }
+
   function toggleHideDisabled() {
     hideDisabled.value = !hideDisabled.value;
   }
@@ -276,6 +296,10 @@ export const useTrackerStore = defineStore('tracker', () => {
     resetValues,
     setSeriesCounted,
     hideDisabled,
+    iconSize,
+    iconSizes: ICON_SIZES,
+    setIconSize,
+    cycleIconSize,
     isRegionHidden,
     toggleRegionHidden,
     toggleHideDisabled,

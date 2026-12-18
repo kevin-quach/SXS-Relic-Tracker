@@ -142,6 +142,16 @@
     /* Keep the scrollbar's room even when it's hidden below, so the page doesn't shift sideways. */
     scrollbar-gutter: stable;
   }
+  /* Relic and set box size, picked with the toolbar's icon size buttons (store.iconSize). */
+  :root {
+    --relic-box: 2.75rem;
+  }
+  :root[data-icon-size="sm"] {
+    --relic-box: 2.25rem;
+  }
+  :root[data-icon-size="lg"] {
+    --relic-box: 3.5rem;
+  }
   /* No page scrolling behind an open modal or drawer (they're all <dialog>s). */
   :root:has(dialog[open]) {
     overflow: hidden;

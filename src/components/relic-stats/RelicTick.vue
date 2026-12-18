@@ -104,7 +104,7 @@ function onKey(e) {
 
 <template>
   <label
-    class="relative isolate flex size-11 shrink-0 cursor-pointer select-none [-webkit-touch-callout:none] items-center justify-center rounded-lg border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+    class="relative isolate flex size-(--relic-box) shrink-0 cursor-pointer select-none [-webkit-touch-callout:none] items-center justify-center rounded-lg border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
     :class="ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail'"
     :style="boxStyle"
     data-relic-box

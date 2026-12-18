@@ -27,6 +27,8 @@ onMounted(() => {
 onBeforeUnmount(() => mq?.removeEventListener('change', onMq));
 const tip = computed(() => (wide.value ? 'right' : 'top'));
 
+const iconSize = computed(() => store.iconSizes.find((s) => s.key === store.iconSize) ?? store.iconSizes[1]);
+
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 </script>
 
@@ -46,17 +48,25 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
     >
       <IconButton
         icon="layer-group"
-        :label="store.state.sb ? 'Set bonuses on' : 'Set bonuses off'"
+        label="Set bonuses"
         :pressed="store.state.sb"
         :tooltip="tip"
         @click="store.toggleSetBonuses()"
       />
       <IconButton
         icon="filter"
-        label="Hide disabled relic series"
+        label="Hide disabled"
         :pressed="store.hideDisabled"
         :tooltip="tip"
         @click="store.toggleHideDisabled()"
+      />
+      <!-- One button that steps through the sizes; it shows the current one (S, M or L). -->
+      <IconButton
+        :text="iconSize.label"
+        :label="`Icon size: ${iconSize.name}`"
+        :tooltip="tip"
+        data-icon-size-cycle
+        @click="store.cycleIconSize()"
       />
       <IconButton icon="file-export" label="Export / import" :tooltip="tip" aria-haspopup="dialog" @click="store.exportOpen = true" />
       <IconButton icon="rotate-left" label="Reset" :tooltip="tip" :disabled="!store.canReset" aria-haspopup="dialog" @click="store.resetOpen = true" />

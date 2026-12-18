@@ -4,11 +4,13 @@
  *   variant "chip"    outlined, for toolbars (default)
  *   variant "primary" solid dark, for the main action in a panel
  *   variant "danger"  outlined in the warning colour
- * Pass `pressed` (true/false) to make it a toggle button with aria-pressed.
+ * Pass `pressed` (true/false) to make it a toggle button with aria-pressed. A toggle keeps the same label in
+ * both states; its state shows as the pressed style, and its `icon` turns into a check mark while pressed.
  */
 defineProps({
   variant: { type: String, default: 'chip' },
   pressed: { type: Boolean, default: undefined },
+  icon: { type: String, default: '' },
 });
 </script>
 
@@ -24,6 +26,7 @@ defineProps({
       'border border-warn/50 bg-surface text-warn hover:enabled:bg-warn-wash': variant === 'danger',
     }"
   >
+    <FaIcon v-if="icon" :icon="pressed ? 'check' : icon" class="text-[13px]" aria-hidden="true" />
     <slot />
   </button>
 </template>

@@ -7,10 +7,11 @@
  */
 defineOptions({ inheritAttrs: false });
 defineProps({
-  icon: { type: [String, Array], required: true },
+  icon: { type: [String, Array], default: '' },
   label: { type: String, required: true },
   tooltip: { type: String, default: 'right' },
   pressed: { type: Boolean, default: undefined },
+  text: { type: String, default: '' }, // shown in place of the icon, e.g. "M"
 });
 </script>
 
@@ -24,7 +25,8 @@ defineProps({
       class="flex size-10 items-center justify-center rounded-full transition-colors disabled:cursor-default disabled:opacity-40"
       :class="pressed ? 'bg-accent-wash text-accent ring-1 ring-accent-rail' : 'text-muted hover:enabled:bg-raised hover:enabled:text-ink'"
     >
-      <FaIcon :icon="icon" class="text-[15px]" />
+      <span v-if="text" class="text-sm font-bold" aria-hidden="true">{{ text }}</span>
+      <FaIcon v-else :icon="icon" class="text-[15px]" />
     </button>
     <span
       role="tooltip"
