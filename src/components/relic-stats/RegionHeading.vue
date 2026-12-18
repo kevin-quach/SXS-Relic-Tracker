@@ -1,8 +1,9 @@
 <script setup>
 /**
- * Banner above the relic series of one region (or of two regions, for shared series): the region's solid
- * colour, with its background picture (regions.json "background", or banners.json for a shared banner;
- * files in public/backgrounds/) fading into it from the right. A region without a picture shows just the colour.
+ * Banner above the relic series of one region (or of two regions, for shared series): its background picture
+ * (regions.json "background", or banners.json for a shared banner; files in public/backgrounds/) across the whole
+ * banner, with a slightly see-through dark shade behind the name (--color-image-shade) so it reads on any picture.
+ * The region's colour sits underneath: shown while the picture loads, or alone for a region without one.
  *
  * Its show/hide (eye) button folds the relic series under the banner away or brings them back; it doesn't
  * change the totals. While they're shown, the button is hidden until the banner is hovered (75%), and full
@@ -38,8 +39,14 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
       :src="backgroundUrl(pic.background)"
       alt=""
       loading="lazy"
-      class="absolute inset-y-0 right-0 h-full w-full object-cover [mask-image:linear-gradient(to_right,transparent_25%,#000_75%)] sm:w-4/5 sm:[mask-image:linear-gradient(to_right,transparent,#000_55%)]"
+      class="absolute inset-0 size-full object-cover"
       :style="{ objectPosition: pic.backgroundPosition || 'center' }"
+    />
+    <span
+      v-if="pic"
+      aria-hidden="true"
+      class="absolute inset-0 bg-[linear-gradient(to_right,var(--color-image-shade),transparent_75%)]"
+      data-banner-shade
     />
     <span class="relative text-xl tracking-tight text-on-image [text-shadow:0_1px_3px_var(--color-image-wash)] sm:text-[1.75rem]">
       {{ name }}

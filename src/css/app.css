@@ -2,24 +2,25 @@
 
 /*
  * Theme knobs. Every theme colour below is built from these in OKLCH (lightness, chroma, hue), so the whole
- * look can be re-tinted here: change a hue to move a family round the colour wheel, or --saturation to make
- * everything more or less colourful (1 = full, 0 = grey). Game colours (rarities, star tiers) don't follow them.
+ * look can be re-tinted here. Game colours (rarities, star tiers) don't follow them.
  */
 :root {
-  --saturation: 0.75;
-  --hue-neutral: 78; /* light mode: warm paper */
-  --hue-neutral-dark: 250; /* dark mode: cold steel blue */
-  /* How strongly dark mode is tinted with --hue-neutral-dark: 1 = steel dark blue, 0 = pure neutral greys
-     (YouTube-style: #0f0f0f page, #181818 cards, #f1f1f1 text). Its lightness steps follow those greys. */
-  --tint-dark: 0;
+  /* The neutrals (backgrounds, cards, borders, text, and the monochrome accent) all share one hue and tint,
+     taken from the seed grey #121617 (oklch 0.196 0.0065 214.5: a cool, faintly blue-green grey), which is dark
+     mode's page background. Only their lightness differs. Chroma 0 = pure greys. */
+  --hue-neutral: 214.5;
+  --chroma-neutral: 0.0065;
   /* The accent (pressed buttons, switches, links) is monochrome: near-black in light mode, near-white in dark,
      so the game's colours are the only colour on the page and nothing can be mistaken for a rarity or star tier.
-     --tint-accent 0 = monochrome; up to 1 tints it with --hue-accent. Hues already taken: legendary/3★ orange 65,
-     mythic/4★ gold 90, good green 145, rare/1★ blue 255, epic/2★ purple 305, 5★ red 25; teal 195 is the gap. */
+     For a coloured accent, raise --tint-accent (up to 1) and set --hue-accent to a free hue. Hues already taken:
+     legendary/3★ orange 65, mythic/4★ gold 90, good green 145, rare/1★ blue 255, epic/2★ purple 305, 5★ red 25;
+     teal 195 is the clearest gap. */
   --tint-accent: 0;
-  --hue-accent: 195;
+  --hue-accent: var(--hue-neutral);
   --hue-warn: 34; /* brick red */
   --hue-good: 145; /* green */
+  /* How colourful the coloured tokens are (accent when tinted, warn, good): 1 = full, 0 = grey. */
+  --saturation: 0.75;
 }
 
 /*
@@ -34,39 +35,43 @@
   --font-display: "Spectral", "Spectral fallback", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Mono fallback", ui-monospace, Menlo, monospace;
 
-  /* Page structure (dark mode: steel blue, see --hue-neutral-dark and --tint-dark) */
-  --color-ground: light-dark(oklch(0.951 calc(0.013 * var(--saturation)) var(--hue-neutral)), oklch(0.168 calc(0.032 * var(--saturation) * var(--tint-dark)) var(--hue-neutral-dark))); /* page background */
-  --color-surface: light-dark(oklch(0.992 calc(0.009 * var(--saturation)) var(--hue-neutral)), oklch(0.209 calc(0.036 * var(--saturation) * var(--tint-dark)) var(--hue-neutral-dark))); /* cards, header */
-  --color-raised: light-dark(oklch(0.957 calc(0.018 * var(--saturation)) var(--hue-neutral)), oklch(0.248 calc(0.04 * var(--saturation) * var(--tint-dark)) var(--hue-neutral-dark))); /* hover, insets */
-  --color-line: light-dark(oklch(0.883 calc(0.027 * var(--saturation)) var(--hue-neutral)), oklch(0.309 calc(0.042 * var(--saturation) * var(--tint-dark)) var(--hue-neutral-dark))); /* borders */
-  --color-line-strong: light-dark(oklch(0.774 calc(0.039 * var(--saturation)) var(--hue-neutral)), oklch(0.368 calc(0.045 * var(--saturation) * var(--tint-dark)) var(--hue-neutral-dark)));
+  /* Page structure: lightness steps of the neutral (dark mode's page is the seed, #121617). */
+  --color-ground: light-dark(oklch(0.951 var(--chroma-neutral) var(--hue-neutral)), oklch(0.196 var(--chroma-neutral) var(--hue-neutral))); /* page background */
+  --color-surface: light-dark(oklch(0.992 var(--chroma-neutral) var(--hue-neutral)), oklch(0.232 var(--chroma-neutral) var(--hue-neutral))); /* cards, header */
+  --color-raised: light-dark(oklch(0.957 var(--chroma-neutral) var(--hue-neutral)), oklch(0.268 var(--chroma-neutral) var(--hue-neutral))); /* hover, insets */
+  --color-line: light-dark(oklch(0.883 var(--chroma-neutral) var(--hue-neutral)), oklch(0.325 var(--chroma-neutral) var(--hue-neutral))); /* borders */
+  --color-line-strong: light-dark(oklch(0.774 var(--chroma-neutral) var(--hue-neutral)), oklch(0.385 var(--chroma-neutral) var(--hue-neutral)));
   /* Frosted glass over a blur: mutes what's behind so the text on it stays readable. */
   --color-frost: light-dark(color-mix(in oklab, var(--color-surface) 70%, transparent), color-mix(in oklab, var(--color-ground) 74%, transparent));
   /* Behind modals and drawers, and card shadows. */
-  --color-scrim: light-dark(oklch(0.25 calc(0.03 * var(--saturation)) var(--hue-neutral) / 0.42), oklch(0 0 0 / 0.55));
-  --color-shadow: light-dark(oklch(0.25 calc(0.03 * var(--saturation)) var(--hue-neutral) / 0.07), oklch(0 0 0 / 0.45));
+  --color-scrim: light-dark(oklch(0.25 var(--chroma-neutral) var(--hue-neutral) / 0.42), oklch(0 0 0 / 0.55));
+  --color-shadow: light-dark(oklch(0.25 var(--chroma-neutral) var(--hue-neutral) / 0.07), oklch(0 0 0 / 0.45));
 
   /* Text */
-  --color-ink: light-dark(oklch(0.228 calc(0.018 * var(--saturation)) var(--hue-neutral)), oklch(0.958 calc(0.012 * var(--saturation) * var(--tint-dark)) var(--hue-neutral-dark)));
-  --color-muted: light-dark(oklch(0.487 calc(0.032 * var(--saturation)) var(--hue-neutral)), oklch(0.738 calc(0.035 * var(--saturation) * var(--tint-dark)) var(--hue-neutral-dark)));
-  --color-faint: light-dark(oklch(0.628 calc(0.037 * var(--saturation)) var(--hue-neutral)), oklch(0.549 calc(0.04 * var(--saturation) * var(--tint-dark)) var(--hue-neutral-dark)));
+  --color-ink: light-dark(oklch(0.228 var(--chroma-neutral) var(--hue-neutral)), oklch(0.955 var(--chroma-neutral) var(--hue-neutral)));
+  --color-muted: light-dark(oklch(0.487 var(--chroma-neutral) var(--hue-neutral)), oklch(0.75 var(--chroma-neutral) var(--hue-neutral)));
+  --color-faint: light-dark(oklch(0.628 var(--chroma-neutral) var(--hue-neutral)), oklch(0.58 var(--chroma-neutral) var(--hue-neutral)));
 
   /* Accents */
-  --color-accent: light-dark(oklch(0.25 calc(0.06 * var(--saturation) * var(--tint-accent)) var(--hue-accent)), oklch(0.93 calc(0.06 * var(--saturation) * var(--tint-accent)) var(--hue-accent)));
-  --color-accent-rail: light-dark(oklch(0.55 calc(0.08 * var(--saturation) * var(--tint-accent)) var(--hue-accent)), oklch(0.62 calc(0.08 * var(--saturation) * var(--tint-accent)) var(--hue-accent)));
-  --color-accent-wash: light-dark(oklch(0.92 calc(0.03 * var(--saturation) * var(--tint-accent)) var(--hue-accent)), oklch(0.3 calc(0.03 * var(--saturation) * var(--tint-accent)) var(--hue-accent)));
+  --color-accent: light-dark(oklch(0.25 calc(var(--chroma-neutral) + 0.06 * var(--saturation) * var(--tint-accent)) var(--hue-accent)), oklch(0.93 calc(var(--chroma-neutral) + 0.06 * var(--saturation) * var(--tint-accent)) var(--hue-accent)));
+  --color-accent-rail: light-dark(oklch(0.55 calc(var(--chroma-neutral) + 0.08 * var(--saturation) * var(--tint-accent)) var(--hue-accent)), oklch(0.62 calc(var(--chroma-neutral) + 0.08 * var(--saturation) * var(--tint-accent)) var(--hue-accent)));
+  --color-accent-wash: light-dark(oklch(0.92 calc(var(--chroma-neutral) + 0.03 * var(--saturation) * var(--tint-accent)) var(--hue-accent)), oklch(0.34 calc(var(--chroma-neutral) + 0.03 * var(--saturation) * var(--tint-accent)) var(--hue-accent)));
   --color-warn: light-dark(oklch(0.489 calc(0.148 * var(--saturation)) var(--hue-warn)), oklch(0.736 calc(0.129 * var(--saturation)) var(--hue-warn)));
   --color-warn-wash: light-dark(oklch(0.947 calc(0.021 * var(--saturation)) var(--hue-warn)), oklch(0.224 calc(0.036 * var(--saturation)) var(--hue-warn)));
   /* Star bonus in the totals */
   --color-good: light-dark(oklch(0.523 calc(0.135 * var(--saturation)) var(--hue-good)), oklch(0.788 calc(0.149 * var(--saturation)) var(--hue-good)));
 
   /* Set bonuses' share of a stat (stat details bar), next to the rarity colours. */
-  --color-sets: oklch(0.74 calc(0.03 * var(--saturation)) var(--hue-neutral));
-  --color-sets-ink: oklch(0.27 calc(0.02 * var(--saturation)) var(--hue-neutral));
+  --color-sets: oklch(0.74 var(--chroma-neutral) var(--hue-neutral));
+  --color-sets-ink: oklch(0.27 var(--chroma-neutral) var(--hue-neutral));
 
   /* On top of pictures (region banners): always light text over a dark wash, whatever the theme. */
   --color-on-image: #fff;
   --color-image-wash: oklch(0 0 0 / 0.3);
+  /* Behind small game icons (element icons) so they stand out on any background or picture. */
+  --color-icon-backing: oklch(0 0 0);
+  /* The shade behind a region banner's name, fading out to the right over the picture. */
+  --color-image-shade: oklch(0 0 0 / 0.6);
 
   /* Rarities */
   --color-mythic: light-dark(#c9a227, #e8cc5a);

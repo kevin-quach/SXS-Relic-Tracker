@@ -99,7 +99,7 @@ watch(tip, place);
       <!-- The picture is moved up by 30% of the card's height; the fade stays where it is on the card. -->
       <div
         v-if="pic"
-        class="pointer-events-none absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom,#000,transparent_58%)]"
+        class="pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,#000,transparent_58%)]"
       >
         <img
           :src="backgroundUrl(pic.background)"

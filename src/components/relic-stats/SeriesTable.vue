@@ -7,7 +7,7 @@
  */
 import StatCell from './StatCell.vue';
 import RowLabel from './RowLabel.vue';
-import { toneOf } from './row-tones.js';
+import { opensRarity, toneOf } from './row-tones.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 defineProps({
@@ -39,13 +39,13 @@ const type = (row) => store.data.rowType[row];
     </thead>
     <tbody>
       <tr
-        v-for="row in rows"
+        v-for="(row, i) in rows"
         :key="row"
         class="border-b border-line last:border-b-0"
         :class="[toneOf(type(row)).row, { '[&>*]:opacity-40': !store.rowIncluded(series.id, row) }]"
       >
         <th scope="row" class="py-2 pr-2 pl-4 text-left font-normal">
-          <RowLabel :row-type="type(row)" />
+          <RowLabel :row-type="type(row)" :badge="opensRarity(rows, i, store.data.rowType)" />
         </th>
         <td v-for="stat in store.data.stats" :key="stat.key" class="border-l border-line/60 px-1.5 py-2 align-middle">
           <StatCell bare :series="series" :row-type="type(row)" :stat="stat" />

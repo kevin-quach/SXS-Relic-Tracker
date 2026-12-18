@@ -1,8 +1,9 @@
 <script setup>
 /**
  * A small "?" that explains something, in a card styled like the relic popovers (title, a sentence or two, an
- * arrow pointing at the "?"). With a mouse it shows on hover and stays while the pointer is on the "?" or the
- * card; a click pins it open. A tap (touch) or keyboard toggles it. Clicking elsewhere, Escape or tabbing away
+ * arrow pointing at the "?"). Unlike the relic popovers it's a plain tooltip: the card can't be hovered or
+ * clicked (pointer-events: none). With a mouse it shows while the pointer is on the "?" and closes as soon as it
+ * leaves; a click pins it open. A tap (touch) or keyboard toggles it. Clicking elsewhere, Escape or tabbing away
  * closes it. Centred under the "?", nudged sideways to stay inside the window. Point the control it explains
  * at it with `aria-describedby` and the same `id`, so screen readers read the text with the control too.
  */
@@ -15,14 +16,12 @@ const props = defineProps({
 });
 
 const MARGIN = 8;
-const LEAVE_MS = 150; // grace to move the pointer from the "?" onto the card
 
 const root = ref(null);
 const tip = ref(null);
 const open = ref(false);
 const pinned = ref(false);
 const shift = ref(0);
-let timer = 0;
 
 function onOutside(e) {
   if (!root.value?.contains(e.target)) hide();
@@ -30,7 +29,6 @@ function onOutside(e) {
 const onKey = (e) => e.key === 'Escape' && hide();
 
 async function show() {
-  clearTimeout(timer);
   if (open.value) return;
   open.value = true;
   document.addEventListener('pointerdown', onOutside, true);
@@ -44,7 +42,6 @@ async function show() {
     left < MARGIN ? MARGIN - left : right > window.innerWidth - MARGIN ? window.innerWidth - MARGIN - right : 0;
 }
 function hide() {
-  clearTimeout(timer);
   open.value = pinned.value = false;
   document.removeEventListener('pointerdown', onOutside, true);
   document.removeEventListener('keydown', onKey);
@@ -52,11 +49,7 @@ function hide() {
 
 const isMouse = (e) => e.pointerType === 'mouse';
 const onEnter = (e) => isMouse(e) && show();
-function onLeave(e) {
-  if (!isMouse(e) || pinned.value) return;
-  clearTimeout(timer);
-  timer = setTimeout(hide, LEAVE_MS);
-}
+const onLeave = (e) => isMouse(e) && !pinned.value && hide();
 function onClick() {
   // Opened by hovering: the click pins it. Otherwise (touch, keyboard, or already pinned) it toggles.
   if (open.value && !pinned.value && root.value?.matches(':hover')) return (pinned.value = true);
@@ -83,7 +76,8 @@ onBeforeUnmount(hide);
       ?
     </button>
     <!-- v-show (display:none while closed), so a closed tip can't widen the page; screen readers still get the
-         text through the control's aria-describedby. pt-2.5 (not a margin) keeps the gap under the pointer. -->
+         text through the control's aria-describedby. pointer-events-none: the pointer passes through the card
+         (it can't be hovered or clicked), so leaving the "?" closes it. -->
     <Transition
       enter-from-class="opacity-0"
       leave-to-class="opacity-0"
@@ -96,7 +90,7 @@ onBeforeUnmount(hide);
         ref="tip"
         role="note"
         data-help-tip
-        class="absolute top-full left-1/2 z-40 block w-80 max-w-[calc(100vw-16px)] pt-2.5 text-left font-sans text-sm font-normal tracking-normal text-ink normal-case"
+        class="pointer-events-none absolute top-full left-1/2 z-40 block w-80 max-w-[calc(100vw-16px)] pt-2.5 text-left font-sans text-sm font-normal tracking-normal text-ink normal-case"
         :style="{ transform: `translateX(calc(-50% + ${shift}px))` }"
       >
         <!-- The arrow pointing at the "?", like the relic popovers'. Its base overlaps the card's border by 1px. -->

@@ -3,7 +3,7 @@
     "id": "verdantglade",
     "name": "Verdantglade",
     "color": "#208d56",
-    "background": "Kanstein.webp",
+    "background": "Verdantglade.webp",
     "backgroundPosition": "center 40%"
   },
   {
@@ -17,14 +17,14 @@
     "id": "aqualis",
     "name": "Aqualis",
     "color": "#2541c9",
-    "background": "Moonlit_Shrine_of_Spirit_Flames.webp",
+    "background": "Aqualis.webp",
     "backgroundPosition": "center 40%"
   },
   {
     "id": "loong-haven",
     "name": "Loong Haven",
     "color": "#0f4d55",
-    "background": "Ethereal_Mountain_Heaven_with_Cranes.webp",
+    "background": "Loong_Haven.webp",
     "backgroundPosition": "center 35%"
   },
   {
@@ -38,7 +38,7 @@
     "id": "harpadia",
     "name": "Harpadia",
     "color": "#674ea7",
-    "background": "Hapardia_BG.webp",
+    "background": "Hapardia.webp",
     "backgroundPosition": "center 45%"
   },
   { "id": "ignis", "name": "Ignis", "color": "#b13a25" },
