@@ -1,7 +1,7 @@
 <script setup>
 /**
- * The phone toolbar: a drawer with the tracker's options (TrackerMenu), opened by the bottom bar's Toolbar button
- * (store.toolsOpen). The site menu (MobileMenu: pages and theme) is separate, behind the header's hamburger.
+ * The phone toolbar: a drawer with the tracker's options (TrackerMenu), titled "Settings" and opened by the
+ * floating "Settings" button (store.toolsOpen). The site menu (MobileMenu: pages and theme) is separate, behind the header's hamburger.
  * Leaving the phone layout or the page closes it.
  */
 import { onBeforeUnmount, watch } from 'vue';
@@ -17,7 +17,7 @@ onBeforeUnmount(() => (store.toolsOpen = false));
 </script>
 
 <template>
-  <SideDrawer v-model:open="store.toolsOpen" title="Toolbar" size="menu">
+  <SideDrawer v-model:open="store.toolsOpen" title="Settings" size="menu">
     <TrackerMenu />
   </SideDrawer>
 </template>

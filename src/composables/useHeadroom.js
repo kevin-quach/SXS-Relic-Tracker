@@ -1,57 +1,35 @@
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useScrollDirection } from './useScrollDirection.js';
 
 /**
- * The site header's "reveal on scroll up" (as on Medium or GitHub's mobile site): it sticks to the top, slides away
- * while you scroll down, and slides back as soon as you scroll up, so the pages and theme are always one small scroll
- * away without a second bar taking room from the sticky stat totals card.
- * Near the top of the page it always shows. A few px of movement (SLACK) are ignored, so a trackpad's jitter doesn't
- * flicker it. How much of it shows is published as --header-offset on <html> (its height, or 0), for the sticky
- * things below it (the totals card, the table headers) to sit under it.
+ * The site header's "reveal on scroll up" (as in Gmail or on Medium): it sticks to the top, slides away while you
+ * scroll down, and slides back as soon as you scroll up (useScrollDirection), so the pages and theme are always one
+ * small scroll away without a second bar taking room from the sticky stat totals card. Near the top of the page it
+ * always shows; reveal() shows it now (e.g. when keyboard focus moves into it).
+ * How much of it shows is published as --header-offset on <html> (its height, or 0), for the sticky things below
+ * it (the totals card, the table headers) to sit under it.
  *
  *   const { hidden, reveal } = useHeadroom(headerRef);
  */
-const SLACK = 8; // px scrolled in one direction before it hides or shows
-
 export function useHeadroom(header) {
-  const hidden = ref(false);
-  let last = 0;
-  let turn = 0; // scrollY where the current scroll direction began
-  let down = false;
+  const { down, y } = useScrollDirection();
+  const height = ref(0);
+  const forced = ref(false); // shown by reveal() until the next scroll down
+  const hidden = computed(() => !forced.value && down.value && y.value > height.value);
+  watch(y, () => down.value && (forced.value = false));
 
   const publish = () => {
-    const h = hidden.value ? 0 : (header.value?.offsetHeight ?? 0);
-    document.documentElement.style.setProperty('--header-offset', `${h}px`);
+    height.value = header.value?.offsetHeight ?? 0;
+    document.documentElement.style.setProperty('--header-offset', `${hidden.value ? 0 : height.value}px`);
   };
-  const set = (v) => {
-    if (hidden.value === v) return;
-    hidden.value = v;
-    publish();
-  };
-
-  function onScroll() {
-    const y = window.scrollY;
-    const goingDown = y > last;
-    if (y !== last && goingDown !== down) {
-      down = goingDown;
-      turn = last;
-    }
-    last = y;
-    if (y <= (header.value?.offsetHeight ?? 0)) return set(false);
-    if (Math.abs(y - turn) > SLACK) set(down);
-  }
+  watch(hidden, publish);
 
   const sizer = typeof ResizeObserver === 'function' ? new ResizeObserver(publish) : null;
   onMounted(() => {
-    last = window.scrollY;
-    window.addEventListener('scroll', onScroll, { passive: true });
     if (header.value) sizer?.observe(header.value);
     publish();
   });
-  onBeforeUnmount(() => {
-    window.removeEventListener('scroll', onScroll);
-    sizer?.disconnect();
-  });
+  onBeforeUnmount(() => sizer?.disconnect());
 
-  /** Shows it now (e.g. when keyboard focus moves into it). */
-  return { hidden, reveal: () => set(false) };
+  return { hidden, reveal: () => (forced.value = true) };
 }

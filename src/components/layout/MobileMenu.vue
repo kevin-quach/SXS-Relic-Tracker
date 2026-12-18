@@ -1,7 +1,7 @@
 <script setup>
 /**
  * The phone menu: a drawer that slides in from the right, opened by the header's hamburger (store.menuOpen).
- * Site things only: the pages and the theme. The tracker's options are in the bottom bar's Toolbar drawer
+ * Site things only: the pages and the theme. The tracker's options are in the floating Toolbar button's drawer
  * (TrackerDrawer). Following a page link closes it.
  */
 import { watch } from 'vue';

@@ -44,7 +44,7 @@ watch(admin, (on) => {
       title="Relic Special Stat Tracker"
       :intro="intro"
     >
-      <!-- Phones: the toolbar and how to use are in the bottom bar's Toolbar drawer (TrackerDrawer) instead. -->
+      <!-- Phones: the toolbar and how to use are in the floating Toolbar button's drawer (TrackerDrawer) instead. -->
       <template #aside>
         <HelpTip id="how-to-use" label="How to use" title="How to use" class="max-sm:hidden"><UsageHint /></HelpTip>
       </template>

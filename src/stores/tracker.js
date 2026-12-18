@@ -78,7 +78,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   const totalsMode = usePersistentRef('totals-mode', 'full');
   // The phone menu drawer (MobileMenu.vue: pages and theme). Not saved.
   const menuOpen = ref(false);
-  // The phone toolbar drawer (TrackerDrawer.vue: the tracker's options), from the bottom bar. Not saved.
+  // The phone toolbar drawer (TrackerDrawer.vue: the tracker's options), from the floating Toolbar button. Not saved.
   const toolsOpen = ref(false);
   watch(iconSize, (v) => (document.documentElement.dataset.iconSize = v), { immediate: true });
 

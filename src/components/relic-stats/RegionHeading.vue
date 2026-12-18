@@ -5,10 +5,9 @@
  * banner, with a slightly see-through dark shade behind the name (--color-image-shade) so it reads on any picture.
  * The region's colour sits underneath: shown while the picture loads, or alone for a region without one.
  *
- * Its show/hide (eye) button folds the relic series under the banner away or brings them back; it doesn't
- * change the totals. While they're shown, the button is hidden until the banner is hovered (75%), and full
- * strength when hovered itself or focused by keyboard. While they're hidden, it always shows, with "Hidden".
- * Touch screens, which can't hover, always show it at 75%.
+ * The whole banner is one button (inside the heading, as accordions do) that folds the relic series under it away
+ * or brings them back; it doesn't change the totals. aria-expanded says which. With a mouse, hovering brightens the
+ * picture a little to show it can be clicked (hover: only applies on devices that can hover).
  */
 import { computed } from 'vue';
 import { backgroundUrl, bannerPicture } from '../../data/index.js';
@@ -30,38 +29,33 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
 </script>
 
 <template>
-  <h2
-    class="group relative flex h-16 items-center overflow-hidden px-4 sm:h-24 sm:px-6"
-    :style="{ background: fill }"
-  >
-    <img
-      v-if="pic"
-      :src="backgroundUrl(pic.background)"
-      alt=""
-      loading="lazy"
-      class="absolute inset-0 size-full object-cover"
-      :style="{ objectPosition: pic.backgroundPosition || 'center' }"
-    />
-    <span
-      v-if="pic"
-      aria-hidden="true"
-      class="absolute inset-0 bg-[linear-gradient(to_right,var(--color-image-shade),transparent_75%)]"
-      data-banner-shade
-    />
-    <span class="relative text-xl tracking-tight text-on-image [text-shadow:0_1px_3px_var(--color-image-wash)] sm:text-[1.75rem]">
-      {{ name }}
-    </span>
+  <h2>
     <button
       type="button"
-      class="relative ml-auto flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-ctl bg-image-wash px-2.5 font-sans text-sm font-medium text-on-image backdrop-blur-sm transition-opacity hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-image"
-      :class="hidden ? 'opacity-75' : 'opacity-0 group-hover:opacity-75 [@media(hover:none)]:opacity-75'"
-      :aria-label="action"
+      class="group relative flex h-16 w-full cursor-pointer items-center overflow-hidden px-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-on-image sm:h-24 sm:px-6"
+      :style="{ background: fill }"
       :aria-expanded="String(!hidden)"
       :title="action"
-      @click="$emit('toggle')"
+      data-region-toggle
+      @click="$emit('toggle', $event.currentTarget)"
     >
-      <span v-if="hidden" aria-hidden="true">Hidden</span>
-      <FaIcon :icon="hidden ? 'eye-slash' : 'eye'" />
+      <img
+        v-if="pic"
+        :src="backgroundUrl(pic.background)"
+        alt=""
+        loading="lazy"
+        class="absolute inset-0 size-full object-cover transition-[filter] duration-200 group-hover:brightness-115"
+        :style="{ objectPosition: pic.backgroundPosition || 'center' }"
+      />
+      <span
+        v-if="pic"
+        aria-hidden="true"
+        class="absolute inset-0 bg-[linear-gradient(to_right,var(--color-image-shade),transparent_75%)]"
+        data-banner-shade
+      />
+      <span class="relative text-xl tracking-tight text-on-image [text-shadow:0_1px_3px_var(--color-image-wash)] sm:text-[1.75rem]">
+        {{ name }}
+      </span>
     </button>
   </h2>
 </template>

@@ -22,8 +22,9 @@ const store = useTrackerStore();
 const { tip, host, keep, hide, hideSoon } = useRelicTip();
 const { goToSeries } = useSeriesJump();
 const card = ref(null);
-// `below`: the card sits under the box, so its arrow points up. `arrow`: the arrow's centre, from the card's left.
-const pos = ref({ left: 0, top: 0, below: false, arrow: 0 });
+// `side`: where the card sits from the box (above, below, left or right; its arrow points back at the box).
+// `arrow`: the arrow's centre, from the card's left (above/below) or top (left/right).
+const pos = ref({ left: 0, top: 0, side: 'above', arrow: 0 });
 
 const item = computed(() => tip.value?.item);
 const relicName = (id) => data.relics.relics[id]?.name ?? '';
@@ -51,25 +52,48 @@ const element = computed(() => {
   return `${name} ${v}${e.unit}`;
 });
 
-// Above the box if it fits, otherwise below; kept inside the window. The arrow points at the box's centre,
-// kept clear of the card's rounded corners.
+// Above the box if it fits, otherwise below; kept inside the window. In a table (table view), where a stat's boxes
+// run down a column, beside the box's cell instead, so it doesn't cover the boxes above and below it (or next to it
+// in the cell): on the left, or on the right where the left has no room (the first stat columns). The arrow points at the box's centre, kept clear
+// of the card's rounded corners.
+const GAP = 10;
+const EDGE = 8; // px kept clear of the window's edges
+const clamp = (v, lo, hi) => Math.min(Math.max(lo, v), hi);
 async function place() {
   const t = tip.value;
   if (t?.sheet) return;
   await nextTick();
   const el = card.value;
   if (!t || !el) return;
-  const gap = 10;
   const { width, height } = el.getBoundingClientRect();
-  const centre = t.rect.left + t.rect.width / 2;
-  const left = Math.min(Math.max(8, centre - width / 2), window.innerWidth - width - 8);
-  const above = t.rect.top - height - gap;
-  const below = above < 8;
+  const r = t.rect;
+  const cell = t.el.closest('td');
+  if (cell) {
+    // Beside the whole cell, so a cell's other boxes (side by side) stay in view too.
+    const c = cell.getBoundingClientRect();
+    const fitsLeft = c.left - GAP - width >= EDGE;
+    const fitsRight = c.right + GAP + width <= window.innerWidth - EDGE;
+    if (fitsLeft || fitsRight) {
+      const middle = r.top + r.height / 2;
+      const top = clamp(middle - height / 2, EDGE, window.innerHeight - height - EDGE);
+      pos.value = {
+        side: fitsLeft ? 'left' : 'right',
+        left: fitsLeft ? c.left - GAP - width : c.right + GAP,
+        top,
+        arrow: clamp(middle - top, 20, height - 20),
+      };
+      return;
+    }
+  }
+  const centre = r.left + r.width / 2;
+  const left = clamp(centre - width / 2, EDGE, window.innerWidth - width - EDGE);
+  const above = r.top - height - GAP;
+  const below = above < EDGE;
   pos.value = {
+    side: below ? 'below' : 'above',
     left,
-    top: below ? Math.min(t.rect.bottom + gap, window.innerHeight - height - 8) : above,
-    below,
-    arrow: Math.min(Math.max(20, centre - left), width - 20),
+    top: below ? Math.min(r.bottom + GAP, window.innerHeight - height - EDGE) : above,
+    arrow: clamp(centre - left, 20, width - 20),
   };
 }
 watch(tip, place);
@@ -110,6 +134,7 @@ watch(
       role="dialog"
       data-relic-popover
       :data-sheet="asSheet || null"
+      :data-side="asSheet ? null : pos.side"
       :aria-label="item.kind === 'relic' ? item.relic.name : item.set.name"
       class="fixed z-50 text-sm text-ink"
       :class="asSheet ? 'inset-x-0 bottom-0 mx-auto max-w-lg' : 'w-80 max-w-[calc(100vw-16px)]'"
@@ -125,17 +150,31 @@ watch(
     >
       <!-- The arrow pointing at the box. Its base overlaps the card's border by 1px to hide that bit of border. -->
       <svg
-        v-if="!asSheet"
+        v-if="!asSheet && (pos.side === 'above' || pos.side === 'below')"
         aria-hidden="true"
         width="18"
         height="9"
         viewBox="0 0 18 9"
         data-popover-arrow
         class="absolute z-10 -translate-x-1/2 overflow-visible fill-surface stroke-line"
-        :class="pos.below ? 'bottom-[calc(100%-1px)]' : 'top-[calc(100%-1px)] rotate-180'"
+        :class="pos.side === 'below' ? 'bottom-[calc(100%-1px)]' : 'top-[calc(100%-1px)] rotate-180'"
         :style="{ left: `${pos.arrow}px` }"
       >
         <path d="M0 9.5 L9 0.5 L18 9.5" stroke-width="1" stroke-linejoin="round" />
+      </svg>
+      <!-- Beside the box (table view): the same arrow on the card's right edge pointing right, or mirrored on its left. -->
+      <svg
+        v-else-if="!asSheet"
+        aria-hidden="true"
+        width="9"
+        height="18"
+        viewBox="0 0 9 18"
+        data-popover-arrow
+        class="absolute z-10 -translate-y-1/2 overflow-visible fill-surface stroke-line"
+        :class="pos.side === 'left' ? 'left-[calc(100%-1px)]' : 'right-[calc(100%-1px)] -scale-x-100'"
+        :style="{ top: `${pos.arrow}px` }"
+      >
+        <path d="M-0.5 0 L8.5 9 L-0.5 18" stroke-width="1" stroke-linejoin="round" />
       </svg>
       <div
         ref="body"

@@ -3,8 +3,8 @@
  * A compact toolbar that appears once the main toolbar has scrolled out of view.
  * Docked on the left on wide screens, at the bottom on narrower ones. It can be hidden;
  * a small tab brings it back, and the choice is remembered.
- * Phones get a slim bar flush at the bottom instead, always there, within thumb reach: Toolbar (the drawer with the tracker's options, TrackerDrawer) and, last on the right like
- * the header's hamburger, Menu (the site menu).
+ * Phones get a floating "Settings" button at the bottom right instead (the toolbar drawer with the tracker's
+ * options, TrackerDrawer); the site menu is the header's hamburger, which comes back on any scroll up (useHeadroom).
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import IconButton from '../ui/IconButton.vue';
@@ -15,6 +15,7 @@ import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
 import { useWide } from '../../composables/useWide.js';
 import { useMobile } from '../../composables/useMobile.js';
+import { useScrollDirection } from '../../composables/useScrollDirection.js';
 
 defineProps({ show: { type: Boolean, default: false } });
 const store = useTrackerStore();
@@ -22,6 +23,9 @@ const hidden = usePersistentRef('quick-toolbar-hidden', false);
 const { active: admin } = useAdmin();
 const { wide: tableFits } = useWide();
 const { mobile } = useMobile();
+const { down, y } = useScrollDirection();
+// The phone's floating button shrinks to its icon while scrolling down (not at the very top).
+const collapsed = computed(() => down.value && y.value > 0);
 
 // Wide enough for a bar beside the 1240px page column: dock left, tooltips to the right.
 const wide = ref(false);
@@ -44,37 +48,35 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
 </script>
 
 <template>
-  <div
+  <!-- Phones: a floating "Settings" button at the bottom right (like Gmail's Compose), in thumb reach; it opens the
+       toolbar drawer (TrackerDrawer). A card like the desktop quick toolbar, so it follows the theme. It shows its
+       label at the top of the page and after a scroll up, and shrinks to its icon while scrolling down, leaving more
+       room to read. The label shrinks with a grid column (0fr ↔ 1fr), so the width animates without measuring it. -->
+  <button
     v-if="mobile"
-    role="toolbar"
-    aria-label="Quick toolbar"
-    class="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-card backdrop-blur"
+    type="button"
+    class="card fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex h-12 items-center px-[13px] text-sm font-semibold text-ink active:bg-raised"
+    aria-haspopup="dialog"
+    :aria-expanded="String(store.toolsOpen)"
+    data-open-toolbar
+    :data-collapsed="collapsed || null"
+    @click="store.toolsOpen = true"
   >
-    <button
-      type="button"
-      class="flex h-14 flex-1 items-center justify-center gap-2 font-semibold text-ink active:bg-raised"
-      aria-haspopup="dialog"
-      :aria-expanded="String(store.toolsOpen)"
-      data-open-toolbar
-      @click="store.toolsOpen = true"
+    <span class="flex w-5 shrink-0 justify-center"><FaIcon icon="gear" class="text-base" /></span>
+    <span
+      class="grid transition-[grid-template-columns,margin] duration-200 ease-out motion-reduce:transition-none"
+      :class="collapsed ? 'ml-0 grid-cols-[0fr]' : 'ml-2 grid-cols-[1fr]'"
     >
-      <FaIcon icon="toolbox" class="text-[17px]" /> Toolbar
-      <span v-if="store.activeFilters" class="rounded-xs bg-accent px-1 font-mono text-[10px] leading-4 text-surface" :aria-label="`${store.activeFilters} filters on`">
-        {{ store.activeFilters }}
-      </span>
-    </button>
-    <span class="my-3 w-px bg-line" aria-hidden="true" />
-    <button
-      type="button"
-      class="flex h-14 flex-1 items-center justify-center gap-2 font-semibold text-ink active:bg-raised"
-      aria-haspopup="dialog"
-      :aria-expanded="String(store.menuOpen)"
-      data-open-menu
-      @click="store.menuOpen = true"
+      <span class="overflow-hidden whitespace-nowrap">Settings</span>
+    </span>
+    <span
+      v-if="store.activeFilters"
+      class="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-xs bg-accent px-1 font-mono text-[11px] text-surface shadow-card"
+      :aria-label="`${store.activeFilters} filters on`"
     >
-      <FaIcon icon="bars" class="text-[17px]" /> Menu
-    </button>
-  </div>
+      {{ store.activeFilters }}
+    </span>
+  </button>
   <template v-else>
   <Transition
       enter-from-class="opacity-0 scale-95"
@@ -143,7 +145,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         <IconButton v-if="admin" icon="sliders" label="Settings" :tooltip="tip" aria-haspopup="dialog" @click="store.settingsOpen = true" />
         <IconButton icon="arrow-up" label="Back to top" :tooltip="tip" @click="toTop" />
         <span class="bg-line" :class="rule" aria-hidden="true" />
-        <!-- A chevron toward the edge it hides into (the eye is for showing and hiding content, e.g. the totals). -->
+        <!-- A chevron toward the edge it hides into (the eye is for showing and hiding content, e.g. the totals card). -->
         <IconButton :icon="wide ? 'chevron-left' : 'chevron-down'" label="Hide quick toolbar" :tooltip="tip" @click="hidden = true" />
       </div>
     </Transition>
