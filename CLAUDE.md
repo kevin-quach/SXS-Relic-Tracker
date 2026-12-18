@@ -6,7 +6,7 @@ A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the g
 
 - **Relic series**: a gacha pool of relics, such as Sylvan Relics, Machina Trove or Ukiyo Tales. In code it's a "series": an entry in `src/data/series.json`, matched to the game by its `pools` ids. Say "relic series" in UI text and docs, not "gacha series", "set" or "pool".
 - **Shared relic series**: a series that holds only the mythic sets whose relics come from two regions' pools, e.g. "Shared mythic sets" (Verdantglade + Cinder Ridge). It has set rows only.
-- **Region**: a map (Verdantglade, Cinder Ridge, Aqualis, Loong Haven, Aethyris, Harpadia, Ignis, Aeperis). It has a banner above its relic series (`src/data/regions.json`).
+- **Region**: a map (Verdantglade, Cinder Ridge, Aqualis, Loong Haven, Aethyris, Harpadia, Ignis, Aeperis). It's a card whose header is its banner, with its relic series cards inside (`src/data/regions.json`).
 - **Relic**: one item in a relic series. Quality is **Mythic** (game code `Gold`), **Legendary** (`Orange`) or **Epic** (`Purple`). Its effect is the stat the tracker counts. It also has an element stat (Affinity/Aegis), which the tracker doesn't count.
 - **Relic set** (or just **set**): 4 relics. A set gives bonuses when **complete**, when all four are **3-star**, and when all four are **awakened**. These are the set rows: `ms`/`m3`/`ma` (mythic), `ls`/`l3`/`la` (legendary), `e3` (epic).
 - **Row type**: a row in a relic series card (`src/data/row-types.json`). `kind: "relic"` means one box per relic, and stars apply. `kind: "set"` means one box per set bonus. `quality` is the rarity it's grouped under.

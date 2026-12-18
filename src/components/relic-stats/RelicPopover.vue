@@ -35,6 +35,9 @@ const star = computed(() => (tip.value ? store.star(tip.value.key) : 0));
 const ticked = computed(() => tip.value && store.isTicked(tip.value.key));
 const base = computed(() => (tip.value ? store.rate(tip.value.row.key, tip.value.stat.key) : null));
 const value = computed(() => (tip.value ? store.valueAt(tip.value.row.key, tip.value.stat.key, star.value) : 0));
+// For a set box: the bonus it counts (its row: Complete set, 3-star or Awakened), and the set's other bonuses.
+const bonus = computed(() => item.value?.set?.bonuses.find((b) => b.label === tip.value?.row.label));
+const otherBonuses = computed(() => item.value?.set?.bonuses.filter((b) => b !== bonus.value) ?? []);
 const element = computed(() => {
   const e = item.value?.relic?.elementStat;
   if (!e) return '';
@@ -128,16 +131,19 @@ watch(tip, place);
             </div>
           </div>
 
-
-          <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
-            <dt class="text-muted">Effect</dt>
-            <dd class="font-semibold">
+          <!-- The main stat, the thing to read first: large, between two lines. -->
+          <div class="mt-4 border-y border-on-image/20 py-3" data-relic-effect>
+            <p class="eyebrow text-on-image/50!">Effect</p>
+            <p class="mt-1 flex flex-wrap items-baseline gap-x-2 font-display text-xl leading-tight font-semibold">
               <template v-if="base != null">
                 {{ tip.stat.label }} +{{ percent(value) }}
-                <span v-if="star" class="font-mono text-xs text-good">(+{{ percent(value - base) }})</span>
+                <span v-if="star" class="font-mono text-sm text-good">(+{{ percent(value - base) }})</span>
               </template>
               <template v-else>{{ item.relic.effect }}</template>
-            </dd>
+            </p>
+          </div>
+
+          <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
             <template v-if="element">
               <dt class="text-muted">Element</dt>
               <dd class="flex items-center gap-1"><ElementIcon :element="item.relic.element" />{{ element }}</dd>
@@ -194,7 +200,15 @@ watch(tip, place);
             <FaIcon icon="layer-group" class="text-[13px]" aria-hidden="true" />
             Set
           </p>
-          <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-2">
+          <!-- The bonus this box counts, like a relic's main stat: large, between two lines. -->
+          <div class="mt-4 border-y border-on-image/20 py-3" data-relic-effect>
+            <p class="eyebrow text-on-image/50!">{{ tip.row.label }} bonus</p>
+            <p class="mt-1 font-display text-xl leading-tight font-semibold">
+              <template v-if="base != null">{{ tip.stat.label }} +{{ percent(base) }}</template>
+              <template v-else>{{ bonus?.effect }}</template>
+            </p>
+          </div>
+          <ul class="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
             <li v-for="id in item.set.relics" :key="id" class="flex min-w-0 items-center gap-2 text-xs">
               <img :src="relicIcon(id)" alt="" width="64" height="55" class="h-7 w-8 shrink-0 object-contain"
                 :style="{ background: qualityGlow(item.set.quality, 49) }"
@@ -202,12 +216,15 @@ watch(tip, place);
               <span class="truncate">{{ relicName(id) }}</span>
             </li>
           </ul>
-          <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
-            <template v-for="b in item.set.bonuses" :key="b.label">
-              <dt :class="b.label === tip.row.label ? 'font-semibold text-accent' : 'text-muted'">{{ b.label }}</dt>
-              <dd :class="{ 'font-semibold text-accent': b.label === tip.row.label }">{{ b.effect }}</dd>
-            </template>
-          </dl>
+          <template v-if="otherBonuses.length">
+            <p class="mt-4 mb-1.5 text-xs font-semibold text-muted">Other set bonuses</p>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+              <template v-for="b in otherBonuses" :key="b.label">
+                <dt class="text-muted">{{ b.label }}</dt>
+                <dd>{{ b.effect }}</dd>
+              </template>
+            </dl>
+          </template>
           <!-- Ticks the set bonus: the way to tick one on a touch screen, where a tap only opens this card. -->
           <button
             type="button"

@@ -9,7 +9,8 @@ import { regionKey } from '../../core/model.js';
 
 const store = useTrackerStore();
 
-// Consecutive relic series of the same region(s) go under one banner. The banner always shows (even with
+// Consecutive relic series of the same region(s) go in one region card: the banner is its header, and the relic
+// series cards sit inside it on a slightly darker panel (padding --region-pad), so they read as that region's. The banner always shows (even with
 // its relic series folded away by its show/hide button), unless none of its relic series has anything to
 // show at all.
 const sections = computed(() => {
@@ -43,13 +44,14 @@ const sections = computed(() => {
       <BaseButton variant="primary" @click="store.toggleEditMode()">Done</BaseButton>
     </div>
     <template v-for="sec in sections" :key="sec.key">
-      <RegionHeading
-        v-if="sec.regions.length"
-        :regions="sec.regions"
-        :hidden="sec.hidden"
-        @toggle="store.toggleRegionHidden(sec.region)"
-      />
-      <SeriesGroup v-for="g in sec.groups" :key="g.series.id" :series="g.series" :rows="g.rows" />
+      <!-- overflow-clip (not hidden) rounds the banner's corners without breaking the sticky table headers inside. -->
+      <section v-if="sec.regions.length" class="card mt-5 overflow-clip first:mt-4 sm:mt-8 sm:first:mt-5" data-region-card>
+        <RegionHeading :regions="sec.regions" :hidden="sec.hidden" @toggle="store.toggleRegionHidden(sec.region)" />
+        <div v-if="sec.groups.length" class="space-y-2 border-t border-line bg-ground p-(--region-pad) sm:space-y-3">
+          <SeriesGroup v-for="g in sec.groups" :key="g.series.id" :series="g.series" :rows="g.rows" />
+        </div>
+      </section>
+      <SeriesGroup v-for="g in sec.regions.length ? [] : sec.groups" :key="g.series.id" :series="g.series" :rows="g.rows" />
     </template>
   </div>
 </template>

@@ -6,7 +6,8 @@
  * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
  * From 900px (where table view is offered, useWide) it's one row laid out like the relic series tables: a
  * w-32 label column, then the 9 stats in equal columns padded like the table cells, so each total sits right
- * above its column. Same in Cards view, so nothing moves when you switch.
+ * above its column. Same in Cards view, so nothing moves when you switch. The tables sit in region cards, so here
+ * the card is inset by the region card's padding and border (--region-pad + 1px) to line up with them.
  * While it's kept at the top, its height is published as --totals-h on <html>, so other sticky things (the
  * relic series table headers) stop just below it.
  */
@@ -47,7 +48,7 @@ onBeforeUnmount(() => {
     <section
       aria-label="Stat totals"
       class="card flex bg-frost! backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pr-0 max-sm:pl-3"
-      :class="[condensed ? 'py-2' : 'py-3', aligned ? 'px-0' : 'px-4']"
+      :class="[condensed ? 'py-2' : 'py-3', aligned ? 'mx-[calc(var(--region-pad)+1px)] px-0' : 'px-4']"
     >
       <!-- Phones: one row, dragged sideways (overflow hidden, so only the drag moves it), from the card's left edge,
            with fades on the sides that have more. Wider: a grid of 5; from 900px the table-aligned row. -->

@@ -228,7 +228,7 @@ Edit `src/data/regions.json`:
 }
 ```
 
-Each region gets a banner above its series: the `background` picture across the whole banner, with the region's name in white over a slightly see-through dark shade on the left that fades out to the right (`--color-image-shade` in `app.css`), so the name reads on any picture. The region's `color` sits underneath: it shows while the picture loads, and alone for a region without a `background`.
+Each region (or shared pair) is a card (`SeriesList.vue`, `data-region-card`): its banner is the card's header, and its relic series cards sit inside on a darker panel padded by `--region-pad` (the stat totals card is inset by the same amount plus 1px where it lines up with the tables). Folding a region with the eye button leaves just the header. The banner: the `background` picture across the whole banner, with the region's name in white over a slightly see-through dark shade on the left that fades out to the right (`--color-image-shade` in `app.css`), so the name reads on any picture. The region's `color` sits underneath: it shows while the picture loads, and alone for a region without a `background`.
 
 - `background` (optional): a file in `public/backgrounds/`. Use a `.webp` about 1600px wide (a few hundred KB at most): every file in `public/` is copied into the built site, so a large PNG there makes the download bigger.
 - `backgroundPosition` (optional): which part of the picture shows in the short, wide banner, as a CSS `object-position` (default `center`).

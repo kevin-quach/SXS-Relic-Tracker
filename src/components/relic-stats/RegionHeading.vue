@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Banner above the relic series of one region (or of two regions, for shared series): its background picture
+ * The header of a region card (SeriesList.vue), for one region or two (shared series): its background picture
  * (regions.json "background", or banners.json for a shared banner; files in public/backgrounds/) across the whole
  * banner, with a slightly see-through dark shade behind the name (--color-image-shade) so it reads on any picture.
  * The region's colour sits underneath: shown while the picture loads, or alone for a region without one.
@@ -31,7 +31,7 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
 
 <template>
   <h2
-    class="group relative mt-6 mb-1 flex h-16 items-center overflow-hidden rounded-card px-4 shadow-card first:mt-4 sm:mt-9 sm:h-24 sm:px-6 sm:first:mt-5"
+    class="group relative flex h-16 items-center overflow-hidden px-4 sm:h-24 sm:px-6"
     :style="{ background: fill }"
   >
     <img

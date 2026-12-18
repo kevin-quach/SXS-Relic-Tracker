@@ -241,12 +241,17 @@
     color-scheme: light dark;
     /* Keep the scrollbar's room even when it's hidden below, so the page doesn't shift sideways. */
     scrollbar-gutter: stable;
+    /* The inner padding of a region card, around its relic series cards (SeriesList.vue); 0.5rem on phones, below.
+       The stat totals card is inset by the same amount (plus the region card's border) where it lines up with the
+       tables. Set here, before the phone override, so the override wins. */
+    --region-pad: 0.75rem;
   }
   /* Relic and set box size, picked with the toolbar's icon size buttons (store.iconSize). */
   /* Phones: smaller card corners, closer to app UI. */
   @media (width < 40rem) {
     :root {
       --radius-card: 4px;
+      --region-pad: 0.5rem;
     }
   }
   :root {
