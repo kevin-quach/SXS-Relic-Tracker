@@ -225,17 +225,18 @@ watch(tip, place);
               </template>
             </dl>
           </template>
-          <!-- Ticks the set bonus: the way to tick one on a touch screen, where a tap only opens this card. -->
+          <!-- Collects the set bonus: the way to collect one on a touch screen, where a tap only opens this card. A
+               toggle with a fixed label, like the other toggle buttons: pressed (with a check) while collected. -->
           <button
             type="button"
             :aria-pressed="String(!!ticked)"
-            data-owned
+            data-collected
             class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-ctl border text-[13px] font-semibold transition-colors"
             :class="ticked ? 'border-transparent bg-accent text-surface' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
             @click="store.setTick(tip.key, !ticked)"
           >
             <FaIcon :icon="ticked ? 'check' : 'layer-group'" class="text-xs" />
-            {{ ticked ? 'Owned' : 'Mark as owned' }}
+            Collected
           </button>
         </template>
       </div><!-- content -->

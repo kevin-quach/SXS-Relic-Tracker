@@ -311,7 +311,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   function loadCode(code) {
     change((s) => Object.assign(s, code.state));
     const n = Object.keys(code.state.on).length;
-    let message = `Loaded ${n} collected ${n === 1 ? 'relic or set' : 'relics and sets'}.`;
+    let message = `Loaded ${n} collected ${n === 1 ? 'relic or set bonus' : 'relics and set bonuses'}.`;
     if (code.skipped.length) message += ` These relic series have changed since the code was made, so what was collected in them was skipped: ${code.skipped.join(', ')}.`;
     return message;
   }
