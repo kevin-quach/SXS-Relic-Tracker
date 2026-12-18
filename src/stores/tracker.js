@@ -34,6 +34,13 @@ const ICON_SIZES = [
   { key: 'lg', label: 'L', name: 'Large' },
 ];
 
+/** How the stat totals card shows (store.totalsMode). Full and Condensed stay at the top while scrolling. */
+const TOTALS_MODES = [
+  { key: 'full', name: 'Full', icon: 'expand' },
+  { key: 'condensed', name: 'Condensed', icon: 'compress' },
+  { key: 'hidden', name: 'Hidden', icon: 'eye-slash' },
+];
+
 export const useTrackerStore = defineStore('tracker', () => {
   // ── state ────────────────────────────────────────────────────────────
   /** @type {import('vue').Ref<import('../core/model.js').TrackerState>} */
@@ -58,9 +65,8 @@ export const useTrackerStore = defineStore('tracker', () => {
   const iconSize = usePersistentRef('icon-size', 'md');
   // How relic series show: 'cards' (default) or 'table' (wide screens only, see useWide). A view preference.
   const seriesView = usePersistentRef('series-view', 'cards');
-  // The stat totals card: condensed (one line per stat) or hidden (a slim bar). View preferences.
-  const totalsCondensed = usePersistentRef('totals-condensed', false);
-  const totalsHidden = usePersistentRef('totals-hidden', false);
+  // The stat totals card: 'full', 'condensed' (one line and a bar per stat) or 'hidden'. A view preference.
+  const totalsMode = usePersistentRef('totals-mode', 'full');
   // The phone menu drawer (MobileMenu.vue). Not saved.
   const menuOpen = ref(false);
   watch(iconSize, (v) => (document.documentElement.dataset.iconSize = v), { immediate: true });
@@ -208,11 +214,13 @@ export const useTrackerStore = defineStore('tracker', () => {
       : [...hiddenRegions.value, key];
   }
 
-  /** 'full', 'condensed' or 'hidden' (the phone menu's choice of the two preferences above). */
-  const totalsMode = computed(() => (totalsHidden.value ? 'hidden' : totalsCondensed.value ? 'condensed' : 'full'));
   function setTotalsMode(mode) {
-    totalsHidden.value = mode === 'hidden';
-    if (mode !== 'hidden') totalsCondensed.value = mode === 'condensed';
+    totalsMode.value = mode;
+  }
+  /** Full → Condensed → Hidden → Full (the quick toolbar's single button). */
+  function cycleTotalsMode() {
+    const i = TOTALS_MODES.findIndex((m) => m.key === totalsMode.value);
+    totalsMode.value = TOTALS_MODES[(i + 1) % TOTALS_MODES.length].key;
   }
 
   function setSeriesView(view) {
@@ -316,10 +324,10 @@ export const useTrackerStore = defineStore('tracker', () => {
     hideDisabled,
     iconSize,
     seriesView,
-    totalsCondensed,
-    totalsHidden,
+    totalsModes: TOTALS_MODES,
     totalsMode,
     setTotalsMode,
+    cycleTotalsMode,
     menuOpen,
     setSeriesView,
     iconSizes: ICON_SIZES,

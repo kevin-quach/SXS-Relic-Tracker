@@ -1,24 +1,23 @@
 <script setup>
 /**
- * The stat totals card, kept at the top while scrolling: frosted glass (a see-through tint over a blur). It can be condensed (one line and a bar per stat)
- * or hidden (a slim bar with a Show button, not kept at the top). Both are per-browser view preferences (in the
- * store). On phones these controls live in the menu (MobileMenu), so the card has none and hidden means gone.
+ * The stat totals card, kept at the top while scrolling: frosted glass (a see-through tint over a blur). Full,
+ * condensed (one line and a bar per stat) or hidden: a per-browser view preference (store.totalsMode), chosen in
+ * the toolbar, the quick toolbar or the phone menu, so the card itself has no controls.
  * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
  * While it's kept at the top, its height is published as --totals-h on <html>, so other sticky things (the
  * relic series table headers) stop just below it.
  */
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import StatTotal from './StatTotal.vue';
 import { data } from '../../data/index.js';
-import { storeToRefs } from 'pinia';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useDragScroll } from '../../composables/useDragScroll.js';
 
 const row = ref(null);
 const { atStart, atEnd, handlers } = useDragScroll(row);
 
-// Shared with the phone menu, which has the controls there (this card's own controls are for wider screens).
-const { totalsHidden: hidden, totalsCondensed: condensed } = storeToRefs(useTrackerStore());
+const store = useTrackerStore();
+const condensed = computed(() => store.totalsMode === 'condensed');
 
 const stuck = ref(null);
 // Up to the card's bottom edge: the wrapper's clear bottom padding can sit over whatever sticks below it.
@@ -34,32 +33,15 @@ onBeforeUnmount(() => {
   sizer?.disconnect();
   setTop(0);
 });
-
-const control =
-  'flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-accent';
 </script>
 
 <template>
-  <div v-if="hidden" class="py-2 max-sm:hidden">
-    <div class="card flex items-center gap-3 px-4 py-1.5 text-sm">
-      <span class="font-semibold text-muted">Stat totals</span>
-      <button
-        type="button"
-        class="ml-auto flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 font-semibold text-accent hover:bg-accent-wash focus-visible:outline-2 focus-visible:outline-accent"
-        aria-expanded="false"
-        @click="hidden = false"
-      >
-        Show <FaIcon icon="chevron-down" class="text-[11px]" />
-      </button>
-    </div>
-  </div>
-
   <!-- No background or blur on this wrapper: a backdrop-filter here would stop the card's own blur from seeing the page. -->
   <!-- Phones: flush to the top and the screen edges (out of the page margin), square, like an app bar. -->
-  <div v-else ref="stuck" class="sticky top-0 z-10 py-2 max-sm:-mx-3 max-sm:py-0">
+  <div v-if="store.totalsMode !== 'hidden'" ref="stuck" class="sticky top-0 z-10 py-2 max-sm:-mx-3 max-sm:py-0">
     <section
       aria-label="Stat totals"
-      class="card flex gap-2 bg-frost! pr-2 pl-4 max-sm:pr-0 backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pl-3"
+      class="card flex bg-frost! px-4 max-sm:pr-0 backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pl-3"
       :class="condensed ? 'py-2' : 'py-3'"
     >
       <!-- Phones: one row, dragged sideways (overflow hidden, so only the drag moves it), from the card's left edge,
@@ -80,28 +62,6 @@ const control =
           class="max-sm:shrink-0"
           :class="condensed ? 'max-sm:w-[30%]' : 'max-sm:w-[38%]'"
         />
-      </div>
-      <div class="-my-1 flex shrink-0 flex-col justify-center gap-0.5 border-l border-line pl-1.5 max-sm:hidden">
-        <button
-          type="button"
-          :class="[control, condensed ? 'bg-accent-wash text-accent' : 'text-muted hover:bg-raised hover:text-ink']"
-          :aria-pressed="String(condensed)"
-          :title="condensed ? 'Show full totals' : 'Condense totals'"
-          aria-label="Condensed totals"
-          @click="condensed = !condensed"
-        >
-          <FaIcon :icon="condensed ? 'expand' : 'compress'" />
-        </button>
-        <button
-          type="button"
-          :class="[control, 'text-muted hover:bg-raised hover:text-ink']"
-          aria-expanded="true"
-          title="Hide totals"
-          aria-label="Hide totals"
-          @click="hidden = true"
-        >
-          <FaIcon icon="chevron-up" />
-        </button>
       </div>
     </section>
   </div>

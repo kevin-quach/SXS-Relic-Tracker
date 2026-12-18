@@ -17,8 +17,9 @@ A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the g
 - **Eye button on a region banner**: hides or shows the relic series under that banner (view only, doesn't change the totals); remembered per browser in localStorage `hidden-regions`, not in progress or export codes.
 - **One-click ticking**: a click or tap on a box ticks it and then steps its stars (off → 0★ … → awakened → off; sets toggle). Hover, or press and hold on touch, opens the popover.
 - **Cards / Table view**: how relic series show (toolbar switch, per-browser `series-view`). Table: rows × the 9 stats as aligned columns; wide screens (900px+) only, cards below that.
+- **Phone menu**: under 640px, a hamburger (header) or Menu (bottom bar) opens a drawer with everything the toolbar has, the totals card's view, the pages and the theme; the page itself has no toolbar.
 - **Admin page / Settings**: Settings (box counts, stat values) is admin-only: shown only at `/#/admin` after a password (`src/admin.config.js`, a SHA-256 hash; client-side, not real security). **Reset** (toolbar, for everyone) goes back to a fresh server: no ticks or stars, set bonuses on, only `startRegions` (defaults.json: Verdantglade, Cinder Ridge) switched on and shown. A new visitor starts the same way.
-- **Stat totals card / stat details**: the card of totals at the top (can be condensed or hidden; on phones one row dragged sideways). Selecting a stat opens its details: a centred modal with every relic and set that counts toward that stat, grouped by rarity.
+- **Stat totals card / stat details**: the card of totals at the top (Full, Condensed or Hidden, chosen in the toolbar; on phones one row dragged sideways). Selecting a stat opens its details: a centred modal with every relic and set that counts toward that stat, grouped by rarity.
 
 ## Data rules
 

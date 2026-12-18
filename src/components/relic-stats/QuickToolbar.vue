@@ -33,6 +33,7 @@ onMounted(() => {
 onBeforeUnmount(() => mq?.removeEventListener('change', onMq));
 const tip = computed(() => (wide.value ? 'right' : 'top'));
 
+const totals = computed(() => store.totalsModes.find((m) => m.key === store.totalsMode) ?? store.totalsModes[0]);
 const iconSize = computed(() => store.iconSizes.find((s) => s.key === store.iconSize) ?? store.iconSizes[1]);
 
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -103,6 +104,14 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
           :tooltip="tip"
           data-icon-size-cycle
           @click="store.cycleIconSize()"
+        />
+        <!-- Steps Full → Condensed → Hidden; its icon shows the current one. -->
+        <IconButton
+          :icon="totals.icon"
+          :label="`Stat totals: ${totals.name}`"
+          :tooltip="tip"
+          data-totals-mode-cycle
+          @click="store.cycleTotalsMode()"
         />
         <IconButton icon="file-export" label="Export / import" :tooltip="tip" aria-haspopup="dialog" @click="store.exportOpen = true" />
         <IconButton icon="rotate-left" label="Reset" :tooltip="tip" :disabled="!store.canReset" aria-haspopup="dialog" @click="store.resetOpen = true" />

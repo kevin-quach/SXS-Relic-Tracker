@@ -12,12 +12,6 @@ import { useAdmin } from '../../composables/useAdmin.js';
 const store = useTrackerStore();
 const { active: admin } = useAdmin();
 
-const TOTALS = [
-  { key: 'full', name: 'Full' },
-  { key: 'condensed', name: 'Condensed' },
-  { key: 'hidden', name: 'Hidden' },
-];
-
 function run(open) {
   store.menuOpen = false;
   open();
@@ -73,7 +67,7 @@ const action =
     <h3 id="menu-totals" :class="heading">Stat totals</h3>
     <div role="group" aria-labelledby="menu-totals" class="flex gap-1 rounded-full border border-line p-1">
       <button
-        v-for="t in TOTALS"
+        v-for="t in store.totalsModes"
         :key="t.key"
         type="button"
         :aria-pressed="String(store.totalsMode === t.key)"
