@@ -118,6 +118,16 @@
   animation: series-flash 3s ease-in-out;
 }
 
+/* A sideways row fading out at an edge that has more to drag in (fade-start: left, fade-end: right; both work together). */
+@utility fade-start {
+  --fade-start: 1.75rem;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end, 0px)), transparent);
+}
+@utility fade-end {
+  --fade-end: 2.25rem;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end)), transparent);
+}
+
 /* White card with a soft border and shadow. */
 @utility card {
   background: var(--color-surface);
@@ -129,6 +139,12 @@
 @layer base {
   :root {
     color-scheme: light dark;
+    /* Keep the scrollbar's room even when it's hidden below, so the page doesn't shift sideways. */
+    scrollbar-gutter: stable;
+  }
+  /* No page scrolling behind an open modal or drawer (they're all <dialog>s). */
+  :root:has(dialog[open]) {
+    overflow: hidden;
   }
   :root[data-theme="light"] {
     color-scheme: light;

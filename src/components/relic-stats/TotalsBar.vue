@@ -2,10 +2,16 @@
 /**
  * The stat totals card, kept at the top while scrolling: frosted glass (a see-through tint over a blur). It can be condensed (one line and a bar per stat)
  * or hidden (a slim bar with a Show button, not kept at the top). Both are per-browser view preferences.
+ * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
  */
+import { ref } from 'vue';
 import StatTotal from './StatTotal.vue';
 import { data } from '../../data/index.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
+import { useDragScroll } from '../../composables/useDragScroll.js';
+
+const row = ref(null);
+const { atStart, atEnd, handlers } = useDragScroll(row);
 
 const hidden = usePersistentRef('totals-hidden', false);
 const condensed = usePersistentRef('totals-condensed', false);
@@ -32,12 +38,24 @@ const control =
   <!-- No background or blur on this wrapper: a backdrop-filter here would stop the card's own blur from seeing the page. -->
   <div v-else class="sticky top-0 z-10 py-2">
     <section aria-label="Stat totals" class="card flex gap-2 bg-frost! pr-2 pl-4 backdrop-blur-lg backdrop-saturate-150" :class="condensed ? 'py-2' : 'py-3'">
+      <!-- Phones: one row, dragged sideways (overflow hidden, so only the drag moves it), from the card's left edge,
+           with fades on the sides that have more. Wider: a grid. -->
       <div
-        class="grid min-w-0 flex-1 grid-cols-3 sm:grid-cols-5 lg:grid-cols-[repeat(var(--stat-count),minmax(0,1fr))]"
-        :class="condensed ? 'gap-x-4 gap-y-2' : 'gap-x-4 gap-y-3'"
+        ref="row"
+        data-stat-row
+        class="min-w-0 flex-1 max-sm:-my-1.5 max-sm:-ml-4 max-sm:flex max-sm:touch-pan-y max-sm:overflow-x-hidden max-sm:py-1.5 max-sm:pr-1.5 max-sm:pl-4 max-sm:select-none sm:grid sm:grid-cols-5 lg:grid-cols-[repeat(var(--stat-count),minmax(0,1fr))]"
+        :class="[condensed ? 'gap-x-4 gap-y-2' : 'gap-x-4 gap-y-3', { 'fade-start': !atStart, 'fade-end': !atEnd }]"
         :style="{ '--stat-count': data.stats.length }"
+        v-on="handlers"
       >
-        <StatTotal v-for="stat in data.stats" :key="stat.key" :stat="stat" :condensed="condensed" />
+        <StatTotal
+          v-for="stat in data.stats"
+          :key="stat.key"
+          :stat="stat"
+          :condensed="condensed"
+          class="max-sm:shrink-0"
+          :class="condensed ? 'max-sm:w-22' : 'max-sm:w-26'"
+        />
       </div>
       <div class="-my-1 flex shrink-0 flex-col justify-center gap-0.5 border-l border-line pl-1.5">
         <button

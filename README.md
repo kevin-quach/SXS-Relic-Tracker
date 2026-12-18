@@ -138,6 +138,8 @@ It's saved in localStorage under the key `relic-tracker`.
 ### Admin page and Settings
 Settings (edit box counts, stat values) isn't shown to visitors. Open **`/#/admin`** (e.g. http://localhost:4173/#/admin) and enter the password (`1234` for now). Settings then opens, and a Settings button shows in the toolbars on that page. It stays unlocked for that browser tab; leaving the admin page hides Settings again and stops box-count editing. **Reset** is in the toolbar for everyone: it goes back to a fresh server (`defaultState` in `core/model.js`): no ticks or stars, set bonuses on, and only the `startRegions` (defaults.json) relic series switched on and shown, the rest hidden and switched off. Edited box counts and stat values stay. A new visitor starts the same way. Each toolbar button explains itself in a tooltip (`ui/HoverTip.vue`).
 
+**Toasts:** call `useToast().toast({ title, detail })` (`src/composables/useToast.js`) from any component to show a short notification at the top right; `ui/ToastHost.vue` (mounted once in `App.vue`) shows them above modals, and each closes itself after 4 s. A finished import uses it ("Import Complete").
+
 To change the password or the address, edit `src/admin.config.js`: it keeps only the password's SHA-256 hash, and says how to make a new one. The check runs in the browser (this is a static site), so it keeps visitors out of Settings but isn't real security; Settings only changes the visitor's own browser anyway. The check needs https or localhost.
 
 ## Common changes

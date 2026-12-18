@@ -47,7 +47,7 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
         <FaIcon icon="xmark" class="text-lg" />
       </button>
     </div>
-    <div class="flex-1 overflow-y-auto px-5 py-5">
+    <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
       <slot />
     </div>
   </dialog>
