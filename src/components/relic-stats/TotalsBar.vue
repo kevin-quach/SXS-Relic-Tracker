@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
           v-for="stat in data.stats"
           :key="stat.key"
           class="min-w-0 max-sm:shrink-0"
-          :class="[condensed ? 'max-sm:w-[30%]' : 'max-sm:w-[38%]', { 'border-l border-line/60 px-1.5 lg:px-3': aligned }]"
+          :class="[condensed ? 'max-sm:w-[22%]' : 'max-sm:w-[28%]', { 'border-l border-line/60 px-1.5 lg:px-3': aligned }]"
         >
           <StatTotal :stat="stat" :condensed="condensed" />
         </div>

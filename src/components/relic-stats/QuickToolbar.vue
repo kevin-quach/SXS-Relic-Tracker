@@ -3,8 +3,8 @@
  * A compact toolbar that appears once the main toolbar has scrolled out of view.
  * Docked on the left on wide screens, at the bottom on narrower ones. It can be hidden;
  * a small tab brings it back, and the choice is remembered.
- * Phones get a slim bar flush at the bottom instead, always there: Menu (the drawer with every setting,
- * MobileMenu) and Back to top.
+ * Phones get a slim bar flush at the bottom instead, always there, within thumb reach: Toolbar (the drawer with the tracker's options, TrackerDrawer) and, last on the right like
+ * the header's hamburger, Menu (the site menu).
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import IconButton from '../ui/IconButton.vue';
@@ -52,14 +52,25 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
       type="button"
       class="flex h-14 flex-1 items-center justify-center gap-2 font-semibold text-ink active:bg-raised"
       aria-haspopup="dialog"
+      :aria-expanded="String(store.toolsOpen)"
+      data-open-toolbar
+      @click="store.toolsOpen = true"
+    >
+      <FaIcon icon="toolbox" class="text-[17px]" /> Toolbar
+      <span v-if="store.activeFilters" class="rounded-xs bg-accent px-1 font-mono text-[10px] leading-4 text-surface" :aria-label="`${store.activeFilters} filters on`">
+        {{ store.activeFilters }}
+      </span>
+    </button>
+    <span class="my-3 w-px bg-line" aria-hidden="true" />
+    <button
+      type="button"
+      class="flex h-14 flex-1 items-center justify-center gap-2 font-semibold text-ink active:bg-raised"
+      aria-haspopup="dialog"
       :aria-expanded="String(store.menuOpen)"
+      data-open-menu
       @click="store.menuOpen = true"
     >
       <FaIcon icon="bars" class="text-[17px]" /> Menu
-    </button>
-    <span class="my-3 w-px bg-line" aria-hidden="true" />
-    <button type="button" class="flex h-14 flex-1 items-center justify-center gap-2 font-semibold text-muted active:bg-raised" @click="toTop">
-      <FaIcon icon="arrow-up" class="text-[15px]" /> Back to top
     </button>
   </div>
   <template v-else>

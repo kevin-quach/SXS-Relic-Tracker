@@ -76,8 +76,10 @@ export const useTrackerStore = defineStore('tracker', () => {
   const seriesView = usePersistentRef('series-view', 'cards');
   // The stat totals card: 'full', 'condensed' (one line and a bar per stat) or 'hidden'. A view preference.
   const totalsMode = usePersistentRef('totals-mode', 'full');
-  // The phone menu drawer (MobileMenu.vue). Not saved.
+  // The phone menu drawer (MobileMenu.vue: pages and theme). Not saved.
   const menuOpen = ref(false);
+  // The phone toolbar drawer (TrackerDrawer.vue: the tracker's options), from the bottom bar. Not saved.
+  const toolsOpen = ref(false);
   watch(iconSize, (v) => (document.documentElement.dataset.iconSize = v), { immediate: true });
 
   const saveStatus = ref('');
@@ -362,6 +364,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     setTotalsMode,
     cycleTotalsMode,
     menuOpen,
+    toolsOpen,
     setSeriesView,
     iconSizes: ICON_SIZES,
     setIconSize,

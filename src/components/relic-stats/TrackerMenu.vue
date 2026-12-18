@@ -1,8 +1,8 @@
 <script setup>
 /**
- * The tracker's part of the phone menu: everything the toolbar has (set bonuses, the filters, icon size,
+ * The phone toolbar's content (TrackerDrawer): everything the toolbar has (set bonuses, the filters, icon size,
  * export / import, reset, settings on the admin page), the stat totals card's view, and how to use it.
- * Choosing an action closes the menu first.
+ * Choosing an action closes the drawer first.
  */
 import ToggleSwitch from '../ui/ToggleSwitch.vue';
 import UsageHint from './UsageHint.vue';
@@ -15,7 +15,7 @@ const store = useTrackerStore();
 const { active: admin } = useAdmin();
 
 function run(open) {
-  store.menuOpen = false;
+  store.toolsOpen = false;
   open();
 }
 

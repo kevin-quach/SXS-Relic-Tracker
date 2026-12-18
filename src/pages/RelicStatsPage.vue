@@ -8,6 +8,7 @@ import StatDetails from '../components/relic-stats/StatDetails.vue';
 import SeriesList from '../components/relic-stats/SeriesList.vue';
 import SettingsDrawer from '../components/relic-stats/SettingsDrawer.vue';
 import QuickToolbar from '../components/relic-stats/QuickToolbar.vue';
+import TrackerDrawer from '../components/relic-stats/TrackerDrawer.vue';
 import RelicPopover from '../components/relic-stats/RelicPopover.vue';
 import UsageHint from '../components/relic-stats/UsageHint.vue';
 import HelpTip from '../components/ui/HelpTip.vue';
@@ -15,10 +16,12 @@ import AdminLogin from '../components/admin/AdminLogin.vue';
 import { ref, watch } from 'vue';
 import { useAdmin } from '../composables/useAdmin.js';
 import { useInView } from '../composables/useInView.js';
+import { useMobile } from '../composables/useMobile.js';
 import { useTrackerStore } from '../stores/tracker.js';
 import { data } from '../data/index.js';
 
 const store = useTrackerStore();
+const { mobile } = useMobile();
 // The tracked stats, from stats.json, so the intro always names exactly what's counted.
 const labels = data.stats.map((s) => s.label);
 const intro = `Select the relics and set bonuses you’ve collected to see the special stats they add up to: ${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}.`;
@@ -41,7 +44,7 @@ watch(admin, (on) => {
       title="Relic Special Stat Tracker"
       :intro="intro"
     >
-      <!-- Phones: the toolbar and how to use are in the menu (MobileMenu) instead. -->
+      <!-- Phones: the toolbar and how to use are in the bottom bar's Toolbar drawer (TrackerDrawer) instead. -->
       <template #aside>
         <HelpTip id="how-to-use" label="How to use" title="How to use" class="max-sm:hidden"><UsageHint /></HelpTip>
       </template>
@@ -57,6 +60,7 @@ watch(admin, (on) => {
     <ExportModal />
     <ResetModal />
     <QuickToolbar :show="!toolbarInView" />
+    <TrackerDrawer v-if="mobile" />
     <RelicPopover />
   </main>
 </template>
