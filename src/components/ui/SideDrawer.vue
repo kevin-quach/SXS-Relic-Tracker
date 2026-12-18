@@ -37,7 +37,7 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
         <h2 class="text-2xl">{{ title }}</h2>
         <button
           type="button"
-          class="flex size-9 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ink"
+          class="flex size-9 items-center justify-center rounded-ctl text-muted hover:bg-raised hover:text-ink"
           aria-label="Close"
           @click="open = false"
         >

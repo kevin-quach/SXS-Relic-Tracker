@@ -64,7 +64,7 @@ function cancel() {
 }
 
 const field =
-  'mb-3 block w-full resize-y rounded-lg border border-line bg-raised px-3 py-2 font-mono text-[13px] leading-snug text-ink [overflow-wrap:anywhere] focus:border-accent-rail focus:outline-none';
+  'mb-3 block w-full resize-y rounded-ctl border border-line bg-raised px-3 py-2 font-mono text-[13px] leading-snug text-ink [overflow-wrap:anywhere] focus:border-accent-rail focus:outline-none';
 </script>
 
 <template>
@@ -92,7 +92,7 @@ const field =
         <p
           v-if="pending"
           role="alert"
-          class="mb-3 flex gap-2 rounded-lg border border-warn/40 bg-warn-wash px-3 py-2 text-sm text-warn"
+          class="mb-3 flex gap-2 rounded-ctl border border-warn/40 bg-warn-wash px-3 py-2 text-sm text-warn"
         >
           <FaIcon icon="triangle-exclamation" class="mt-0.5 shrink-0" />
           <span>This replaces your current ticks, stars and settings with the ones in this code. It can’t be undone.</span>

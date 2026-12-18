@@ -52,9 +52,9 @@ onBeforeUnmount(() => document.removeEventListener('toggle', onToggle, true));
         v-for="t in toasts"
         :key="t.id"
         data-toast
-        class="pointer-events-auto flex items-start gap-3 rounded-xl border border-line bg-surface p-3 pr-2 text-ink shadow-card"
+        class="pointer-events-auto flex items-start gap-3 rounded-card border border-line bg-surface p-3 pr-2 text-ink shadow-card"
       >
-        <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-rail text-white">
+        <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-ctl bg-accent-rail text-surface">
           <FaIcon icon="check" class="text-xs" />
         </span>
         <div class="min-w-0 flex-1">
@@ -63,7 +63,7 @@ onBeforeUnmount(() => document.removeEventListener('toggle', onToggle, true));
         </div>
         <button
           type="button"
-          class="grid size-7 shrink-0 place-items-center rounded-md text-muted hover:bg-line/50 hover:text-ink"
+          class="grid size-7 shrink-0 place-items-center rounded-ctl text-muted hover:bg-line/50 hover:text-ink"
           aria-label="Dismiss"
           @click="dismiss(t.id)"
         >

@@ -6,6 +6,7 @@
  */
 import ToggleSwitch from '../ui/ToggleSwitch.vue';
 import UsageHint from './UsageHint.vue';
+import SegmentedControl from '../ui/SegmentedControl.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
 
@@ -18,13 +19,10 @@ function run(open) {
 }
 
 const section = 'mt-6 first:mt-0';
-const heading = 'mb-2 font-mono text-[11px] font-medium tracking-[0.12em] text-faint uppercase';
+const heading = 'eyebrow mb-2';
 const row = 'flex min-h-12 items-center gap-3 border-b border-line py-2 last:border-b-0';
-const seg = (on) =>
-  [
-    'flex h-9 flex-1 items-center justify-center rounded-full px-2 text-sm font-semibold transition-colors',
-    on ? 'bg-accent-wash text-accent ring-1 ring-accent-rail' : 'text-muted',
-  ].join(' ');
+const SIZES = store.iconSizes.map((s) => ({ key: s.key, label: s.name }));
+const TOTALS = store.totalsModes.map((m) => ({ key: m.key, label: m.name }));
 const action =
   'flex min-h-12 w-full items-center gap-3 border-b border-line py-2 text-left font-semibold last:border-b-0 disabled:opacity-45';
 </script>
@@ -48,35 +46,27 @@ const action =
     </div>
     <div class="py-3">
       <span class="mb-2 block font-semibold" id="menu-icon-size">Icon size</span>
-      <div role="group" aria-labelledby="menu-icon-size" class="flex gap-1 rounded-full border border-line p-1">
-        <button
-          v-for="s in store.iconSizes"
-          :key="s.key"
-          type="button"
-          :aria-pressed="String(store.iconSize === s.key)"
-          :class="seg(store.iconSize === s.key)"
-          @click="store.setIconSize(s.key)"
-        >
-          {{ s.name }}
-        </button>
-      </div>
+      <SegmentedControl
+        :model-value="store.iconSize"
+        :options="SIZES"
+        size="lg"
+        item="icon-size"
+        aria-labelledby="menu-icon-size"
+        @update:model-value="store.setIconSize"
+      />
     </div>
   </section>
 
   <section :class="section" aria-labelledby="menu-totals">
     <h3 id="menu-totals" :class="heading">Stat totals</h3>
-    <div role="group" aria-labelledby="menu-totals" class="flex gap-1 rounded-full border border-line p-1">
-      <button
-        v-for="t in store.totalsModes"
-        :key="t.key"
-        type="button"
-        :aria-pressed="String(store.totalsMode === t.key)"
-        :class="seg(store.totalsMode === t.key)"
-        @click="store.setTotalsMode(t.key)"
-      >
-        {{ t.name }}
-      </button>
-    </div>
+    <SegmentedControl
+      :model-value="store.totalsMode"
+      :options="TOTALS"
+      size="lg"
+      item="totals-mode"
+      aria-labelledby="menu-totals"
+      @update:model-value="store.setTotalsMode"
+    />
     <p class="mt-2 text-xs text-muted">Full and Condensed stay at the top of the screen while you scroll.</p>
   </section>
 

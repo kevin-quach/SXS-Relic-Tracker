@@ -104,7 +104,7 @@ function onKey(e) {
 
 <template>
   <label
-    class="relative isolate flex size-(--relic-box) shrink-0 cursor-pointer select-none [-webkit-touch-callout:none] items-center justify-center rounded-lg border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+    class="relative isolate flex size-(--relic-box) shrink-0 cursor-pointer select-none [-webkit-touch-callout:none] items-center justify-center rounded-ctl border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
     :class="ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail'"
     :style="boxStyle"
     data-relic-box
@@ -118,7 +118,7 @@ function onKey(e) {
     @click="onClick"
   >
     <span
-      class="pointer-events-none absolute inset-0 -z-10 rounded-lg transition-opacity"
+      class="pointer-events-none absolute inset-0 -z-10 rounded-ctl transition-opacity"
       :class="ticked ? 'opacity-100' : 'opacity-30'"
       :style="{ background: glow }"
       aria-hidden="true"
@@ -157,7 +157,7 @@ function onKey(e) {
     </span>
     <span
       v-if="ticked"
-      class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center gap-px rounded-full px-1 font-mono text-[9px] leading-none font-semibold shadow-card"
+      class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center gap-px rounded-[3px] px-1 font-mono text-[9px] leading-none font-semibold shadow-card"
       :style="{ background: paint, color: `var(--star-${star}-ink)` }"
       aria-hidden="true"
     >

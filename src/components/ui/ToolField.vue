@@ -16,7 +16,7 @@ defineProps({
 
 <template>
   <div class="flex flex-col gap-1.5" :data-tool-field="id">
-    <span class="flex items-center gap-1.5 pl-3 font-mono text-[11px] font-medium tracking-[0.12em] text-faint uppercase">
+    <span class="eyebrow flex items-center gap-1.5 pl-3">
       <span :id="`${id}-label`">{{ label }}</span>
       <HelpTip :id="`${id}-tip`" :title="helpTitle || label" :text="help" />
     </span>

@@ -30,7 +30,7 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
 
 <template>
   <h2
-    class="group relative mt-6 mb-1 flex h-16 items-center overflow-hidden rounded-[var(--radius-card)] px-4 shadow-card first:mt-4 sm:mt-9 sm:h-24 sm:px-6 sm:first:mt-5"
+    class="group relative mt-6 mb-1 flex h-16 items-center overflow-hidden rounded-card px-4 shadow-card first:mt-4 sm:mt-9 sm:h-24 sm:px-6 sm:first:mt-5"
     :style="{ background: fill }"
   >
     <img
@@ -41,12 +41,12 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
       class="absolute inset-y-0 right-0 h-full w-full object-cover [mask-image:linear-gradient(to_right,transparent_25%,#000_75%)] sm:w-4/5 sm:[mask-image:linear-gradient(to_right,transparent,#000_55%)]"
       :style="{ objectPosition: pic.backgroundPosition || 'center' }"
     />
-    <span class="relative text-xl tracking-tight text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.45)] sm:text-[1.75rem]">
+    <span class="relative text-xl tracking-tight text-on-image [text-shadow:0_1px_3px_var(--color-image-wash)] sm:text-[1.75rem]">
       {{ name }}
     </span>
     <button
       type="button"
-      class="relative ml-auto flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-full bg-black/30 px-2.5 font-sans text-sm font-medium text-white backdrop-blur-sm transition-opacity hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      class="relative ml-auto flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-ctl bg-image-wash px-2.5 font-sans text-sm font-medium text-on-image backdrop-blur-sm transition-opacity hover:opacity-100! focus-visible:opacity-100! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-image"
       :class="hidden ? 'opacity-75' : 'opacity-0 group-hover:opacity-75 [@media(hover:none)]:opacity-75'"
       :aria-label="action"
       :aria-expanded="String(!hidden)"

@@ -31,4 +31,5 @@ A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the g
 
 - Data in `src/data/`, pure logic in `src/core/` (unit tested), wiring in `src/stores/tracker.js`, markup in components.
 - Icons: Font Awesome, registered in `src/icons.js`; use `<FaIcon icon="…" />`.
+- Styling: only theme tokens from `src/css/app.css` (no hex, `white`/`black` or new colours in components); the palette comes from the hue and `--saturation` knobs there. Sharp corners: `rounded-card` / `rounded-ctl` / `rounded-xs`, no pills. Reuse `pressed`, `eyebrow`, `card`, `SegmentedControl`, `BaseButton`, `IconButton` instead of repeating class strings.
 - Checks: `npm test`, `npm run build`. The app is served with `npm run preview` (http://localhost:4173).

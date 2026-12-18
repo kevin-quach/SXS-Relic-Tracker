@@ -90,10 +90,10 @@ export function bannerPicture(regions) {
  * Same in light and dark mode.
  */
 export const QUALITY_COLORS = {
-  Mythic: { color: '#e8cc5a', text: '#4f3f02' },
-  Legendary: { color: '#e7915a', text: '#5a2a0b' },
-  Epic: { color: '#bf80f3', text: '#43176a' },
-  Rare: { color: '#81b2f7', text: '#1f3a5e' },
+  Mythic: { color: 'var(--star-4)', text: 'var(--star-4-ink)' },
+  Legendary: { color: 'var(--star-3)', text: 'var(--star-3-ink)' },
+  Epic: { color: 'var(--star-2)', text: 'var(--star-2-ink)' },
+  Rare: { color: 'var(--star-1)', text: 'var(--star-1-ink)' },
 };
 
 /** A soft radial glow in a quality's colour, as a CSS background, for behind a relic icon. */

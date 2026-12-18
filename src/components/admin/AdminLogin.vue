@@ -59,7 +59,7 @@ async function submit() {
         v-model="password"
         type="password"
         autocomplete="current-password"
-        class="block w-full rounded-lg border border-line bg-raised px-3 py-2 text-ink focus:border-accent-rail focus:outline-none"
+        class="block w-full rounded-ctl border border-line bg-raised px-3 py-2 text-ink focus:border-accent-rail focus:outline-none"
         :aria-invalid="error ? 'true' : undefined"
         aria-describedby="admin-error"
       />

@@ -76,7 +76,7 @@ onBeforeUnmount(hide);
       :aria-expanded="String(open)"
       :aria-controls="id"
       data-help
-      class="flex size-4 shrink-0 cursor-help items-center justify-center rounded-full border font-sans text-[10px] leading-none font-bold tracking-normal normal-case transition-colors focus-visible:outline-2 focus-visible:outline-accent"
+      class="flex size-4 shrink-0 cursor-help items-center justify-center rounded-xs border font-sans text-[10px] leading-none font-bold tracking-normal normal-case transition-colors focus-visible:outline-2 focus-visible:outline-accent"
       :class="open ? 'border-accent-rail bg-accent-wash text-accent' : 'border-line text-faint hover:border-muted hover:text-ink'"
       @click="onClick"
     >
@@ -110,7 +110,7 @@ onBeforeUnmount(hide);
         >
           <path d="M0 9.5 L9 0.5 L18 9.5" stroke-width="1" stroke-linejoin="round" />
         </svg>
-        <span class="block rounded-xl border border-line bg-surface p-4 shadow-card">
+        <span class="block rounded-card border border-line bg-surface p-4 shadow-card">
           <b class="block font-display text-lg leading-tight font-semibold">{{ title }}</b>
           <span class="mt-2 block text-[13px] leading-relaxed text-muted">{{ text }}</span>
         </span>

@@ -28,7 +28,7 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
 <template>
   <dialog
     ref="dialog"
-    class="m-auto flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface p-0 text-ink shadow-card backdrop:bg-[#0e1226]/40 backdrop:backdrop-blur-[2px] [&:not([open])]:hidden"
+    class="m-auto flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-card border border-line bg-surface p-0 text-ink shadow-card backdrop:bg-scrim backdrop:backdrop-blur-[2px] [&:not([open])]:hidden"
     :class="size === 'sm' ? 'max-w-sm' : 'max-w-3xl'"
     :aria-label="title"
     @close="open = false"
@@ -40,7 +40,7 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
       </div>
       <button
         type="button"
-        class="-mt-1 -mr-1 flex size-9 shrink-0 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ink"
+        class="-mt-1 -mr-1 flex size-9 shrink-0 items-center justify-center rounded-ctl text-muted hover:bg-raised hover:text-ink"
         aria-label="Close"
         @click="open = false"
       >

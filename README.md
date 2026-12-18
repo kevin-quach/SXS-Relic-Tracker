@@ -21,6 +21,7 @@ The game's terms (relic series, regions, sets, stars …) and how they map to th
 | [Tailwind CSS](https://tailwindcss.com) v4 | Styling. Loaded through its Vite plugin; no `tailwind.config.js`, the theme lives in `src/css/app.css`. | `tailwindcss`, `@tailwindcss/vite` |
 | [Font Awesome](https://fontawesome.com) 7 (free, solid) | Icons, used as `<FaIcon icon="star" />`. Only icons registered in `src/icons.js` are bundled. | `@fortawesome/fontawesome-svg-core`, `@fortawesome/free-solid-svg-icons`, `@fortawesome/vue-fontawesome` |
 | [Fontsource](https://fontsource.org) | Self-hosted fonts: Barlow (text), Spectral (headings), IBM Plex Mono (numbers). | `@fontsource/barlow`, `@fontsource/spectral`, `@fontsource/ibm-plex-mono` |
+| [unplugin-fonts](https://github.com/stafyniaksacha/unplugin-fonts) | Turns the Fontsource files (latin only) into `@font-face` rules and `<link rel="preload">` tags in the page's `<head>` (set up in `vite.config.js`), so fonts download with the HTML instead of after the JavaScript; each also gets a size-matched system fallback (`"Barlow fallback"` …, in the `--font-*` stacks). To add a weight, add its file to the family's list there. | `unplugin-fonts` (dev) |
 | [Vitest](https://vitest.dev) 5 | Unit tests for the pure logic in `src/core/` (`npm test`). | `vitest` |
 
 Plain JavaScript (ES modules) with JSDoc comments; no TypeScript. Data lives in JSON files in `src/data/` and is bundled at build time.
@@ -290,7 +291,11 @@ Add to `src/data/row-types.json`:
 Example: a "hide finished series" toggle would be a `hideDone` ref in the store, a check in `SeriesList.vue`'s `groups`, and a `BaseButton` with `:pressed` in `ToolBar.vue`.
 
 ### Restyle
-Colours and fonts are tokens in the `@theme` block of `src/css/app.css`: page structure (`ground`, `surface`, `raised`, `line`), text (`ink`, `muted`, `faint`), accents (`accent`, `warn`) and rarities (`mythic`, `legendary`). Each is written as `light-dark(light, dark)`. The moon/sun button in the header switches theme and remembers the choice. Without a choice, the visitor's system setting applies.
+Colours and fonts are tokens in the `@theme` block of `src/css/app.css`; components use only tokens (no hex, `white` or `black` in markup):
+- **Knobs** (top of `app.css`): every theme colour is built in OKLCH from a few settings. Neutrals: `--hue-neutral` (light mode's warm paper), `--hue-neutral-dark` and `--tint-dark` (0 now: dark mode is pure YouTube-style greys, `#0f0f0f` page, `#181818` cards; 1 tints it steel blue). Accent: monochrome (near-black in light mode, near-white in dark) with `--tint-accent: 0`, so the game's rarity and star colours are the only colour on the page; raising it tints the accent with `--hue-accent` (teal 195 is the free gap). Also `--hue-warn` (brick red), `--hue-good` and `--saturation` (0.75; 1 = full colour, 0 = grey).
+- **Tokens:** page structure (`ground`, `surface`, `raised`, `line`, `line-strong`, `frost`), `scrim` and `shadow`, text (`ink`, `muted`, `faint`), accents (`accent`, `accent-rail`, `accent-wash`, `warn`, `good`), `sets` (set bonuses in the stat details bar), `on-image` / `image-wash` (on region banner pictures) and rarities (`mythic`, `legendary`, `epic`). Each is `light-dark(light, dark)`. Game colours (rarity badges `QUALITY_COLORS` and star tiers `--star-*`) are fixed and don't follow the knobs.
+- **Corners** are sharp: `--radius-card` (6px; 4px on phones) for cards, popovers and modals (`rounded-card`), `--radius-ctl` (4px) for buttons, inputs and button groups (`rounded-ctl`); segments inside a group use `rounded-xs`. Avoid `rounded-full` pills.
+- **Shared styles:** `pressed` (a pressed toggle or a group's current choice), `eyebrow` (small uppercase labels), `card`. Button groups are `ui/SegmentedControl.vue`; buttons `BaseButton` / `IconButton`. The moon/sun button in the header switches theme and remembers the choice. Without a choice, the visitor's system setting applies.
 
 Reusable looks are small utilities in the same file: `card` (white panel with border and shadow), `eyebrow` (small uppercase label) and `wrap` (centred page column).
 

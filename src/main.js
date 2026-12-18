@@ -1,12 +1,6 @@
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
-import '@fontsource/barlow/400.css';
-import '@fontsource/barlow/500.css';
-import '@fontsource/barlow/600.css';
-import '@fontsource/barlow/700.css';
-import '@fontsource/spectral/600.css';
-import '@fontsource/spectral/600-italic.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import 'unfonts.css'; // @font-face rules for the fonts (vite.config.js: Unfonts), preloaded in <head>
 import './css/app.css';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import './icons.js';

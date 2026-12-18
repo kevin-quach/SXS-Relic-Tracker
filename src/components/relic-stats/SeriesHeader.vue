@@ -27,7 +27,7 @@ const done = computed(() => p.value.total > 0 && p.value.have === p.value.total)
   <h2 class="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 text-left sm:px-4 sm:py-3">
     <span class="text-lg sm:text-xl" :class="{ 'text-muted': off }">{{ series.name }}</span>
     <span v-if="series.note" class="font-sans text-sm font-medium text-muted">{{ series.note }}</span>
-    <span class="ml-auto rounded-full px-2 py-0.5 font-mono text-xs font-medium" :class="done ? 'bg-accent-wash text-accent' : 'text-muted'">
+    <span class="ml-auto rounded-ctl px-2 py-0.5 font-mono text-xs font-medium" :class="done ? 'bg-accent-wash text-accent' : 'text-muted'">
       {{ progress }}
     </span>
     <ToggleSwitch v-model="counted" size="sm" :aria-label="`Include ${series.name}, ${where}, in the totals`" />

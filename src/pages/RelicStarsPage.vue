@@ -22,7 +22,7 @@ import WipBadge from '../components/ui/WipBadge.vue';
         </p>
         <RouterLink
           to="/stats"
-          class="mt-1 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-surface transition-opacity hover:opacity-90"
+          class="mt-1 rounded-ctl bg-ink px-4 py-2 text-sm font-semibold text-surface transition-opacity hover:opacity-90"
         >
           Open the Relic Special Stat Tracker
         </RouterLink>

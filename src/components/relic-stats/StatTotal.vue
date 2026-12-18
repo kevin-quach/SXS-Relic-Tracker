@@ -21,7 +21,7 @@ const width = computed(() => (has.value ? (t.value.obtained / t.value.total) * 1
   <button
     type="button"
     aria-haspopup="dialog"
-    class="group -m-1.5 block w-[calc(100%+0.75rem)] min-w-0 cursor-pointer rounded-lg p-1.5 text-left leading-tight whitespace-nowrap transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-accent"
+    class="group -m-1.5 block w-[calc(100%+0.75rem)] min-w-0 cursor-pointer rounded-ctl p-1.5 text-left leading-tight whitespace-nowrap transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-accent"
     :title="`${has ? `${percent(t.obtained)} of ${percent(t.total)}${t.bonus > 0 ? `, +${percent(t.bonus)} from stars` : ''}. ` : ''}Show ${stat.label} details`"
     @click="store.openStat = stat.key"
   >
@@ -47,8 +47,8 @@ const width = computed(() => (has.value ? (t.value.obtained / t.value.total) * 1
       </span>
       <span class="hidden truncate font-mono text-[11px] text-faint sm:block">{{ has ? `of ${percent(t.total)}` : '\u00a0' }}</span>
     </template>
-    <span class="block overflow-hidden rounded-full bg-raised" :class="condensed ? 'mt-1 h-0.5' : 'mt-1.5 h-1'">
-      <i class="block h-full rounded-full bg-accent-rail transition-[width] duration-300" :style="{ width }" />
+    <span class="block overflow-hidden rounded-none bg-raised" :class="condensed ? 'mt-1 h-0.5' : 'mt-1.5 h-1'">
+      <i class="block h-full rounded-none bg-accent-rail transition-[width] duration-300" :style="{ width }" />
     </span>
   </button>
 </template>

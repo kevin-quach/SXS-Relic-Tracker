@@ -95,7 +95,7 @@ watch(tip, place);
       >
         <path d="M0 9.5 L9 0.5 L18 9.5" stroke-width="1" stroke-linejoin="round" />
       </svg>
-      <div class="relative overflow-hidden rounded-xl border border-line bg-surface p-4 shadow-card">
+      <div class="relative overflow-hidden rounded-card border border-line bg-surface p-4 shadow-card">
       <!-- The picture is moved up by 30% of the card's height; the fade stays where it is on the card. -->
       <div
         v-if="pic"
@@ -171,7 +171,7 @@ watch(tip, place);
                 :aria-label="starLabel(n)"
                 :title="starLabel(n)"
                 :aria-pressed="String(ticked && star === n)"
-                class="flex h-9 flex-1 items-center justify-center rounded-md border font-mono text-xs font-semibold transition-colors"
+                class="flex h-9 flex-1 items-center justify-center rounded-ctl border font-mono text-xs font-semibold transition-colors"
                 :class="ticked && star === n ? '' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
                 :style="
                   ticked && star === n
@@ -213,7 +213,7 @@ watch(tip, place);
             type="button"
             :aria-pressed="String(!!ticked)"
             data-owned
-            class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-md border text-[13px] font-semibold transition-colors"
+            class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-ctl border text-[13px] font-semibold transition-colors"
             :class="ticked ? 'border-transparent bg-accent text-surface' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
             @click="store.setTick(tip.key, !ticked)"
           >

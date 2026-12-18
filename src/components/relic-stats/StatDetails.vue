@@ -31,7 +31,7 @@ const boxes = computed(() => rows.value.reduce((n, r) => n + r.boxes.length, 0))
 // The progress bar, split by where the obtained % comes from: mythic, legendary and epic relics (in their badge
 // colours) and set bonuses (grey). Each segment's width is its share of the stat's total, so together they fill
 // as much of the bar as is obtained (at 0★, like the totals).
-const SETS = { color: '#a4a8b9', text: '#262938' };
+const SETS = { color: 'var(--color-sets)', text: 'var(--color-sets-ink)' };
 const segments = computed(() => {
   if (!t.value?.total) return [];
   const sum = (keep) => rows.value.filter((r) => keep(store.data.rowType[r.row])).reduce((n, r) => n + r.obtained, 0);
@@ -93,10 +93,10 @@ function label(row, b, item) {
         role="img"
         :aria-label="barLabel"
         data-stat-bar
-        class="group/bar mt-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        class="group/bar mt-2 rounded-ctl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <div
-          class="flex h-1.5 overflow-hidden rounded-full bg-raised transition-[height] duration-200 group-hover/bar:h-6 group-focus-visible/bar:h-6"
+          class="flex h-1.5 overflow-hidden rounded-xs bg-raised transition-[height] duration-200 group-hover/bar:h-6 group-focus-visible/bar:h-6"
         >
           <span
             v-for="s in segments"

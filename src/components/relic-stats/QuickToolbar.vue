@@ -128,14 +128,14 @@ const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         <button
           type="button"
           aria-label="Show quick toolbar"
-          class="flex h-10 w-6 items-center justify-center rounded-r-lg border border-l-0 border-line bg-surface text-faint shadow-card hover:text-ink"
+          class="flex h-10 w-6 items-center justify-center rounded-r-ctl border border-l-0 border-line bg-surface text-faint shadow-card hover:text-ink"
           @click="hidden = false"
         >
           <FaIcon icon="chevron-right" class="text-xs" />
         </button>
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute top-1/2 left-full ml-2 -translate-y-1/2 rounded-md bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap text-surface opacity-0 transition-opacity group-hover:opacity-100"
+          class="pointer-events-none absolute top-1/2 left-full ml-2 -translate-y-1/2 rounded-ctl bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap text-surface opacity-0 transition-opacity group-hover:opacity-100"
         >
           Show quick toolbar
         </span>

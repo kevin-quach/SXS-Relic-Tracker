@@ -27,7 +27,7 @@ const links = routes.filter((r) => r.meta?.nav);
           v-for="link in links"
           :key="link.path"
           :to="link.path"
-          class="flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[14.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
+          class="flex shrink-0 items-center gap-1.5 rounded-ctl px-3 py-1.5 text-[14.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
           active-class="bg-raised !text-ink"
         >
           {{ link.meta.nav }}
@@ -38,7 +38,7 @@ const links = routes.filter((r) => r.meta?.nav);
       <ThemeToggle class="ml-auto max-sm:hidden" />
       <button
         type="button"
-        class="-mr-1.5 flex size-11 items-center justify-center rounded-full text-ink sm:hidden"
+        class="-mr-1.5 flex size-11 items-center justify-center rounded-ctl text-ink sm:hidden"
         aria-label="Menu"
         aria-haspopup="dialog"
         :aria-expanded="String(store.menuOpen)"

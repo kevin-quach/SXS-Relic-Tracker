@@ -24,7 +24,7 @@ const onTracker = computed(() => ['relic-stats', 'admin'].includes(route.name));
 watch(mobile, (m) => !m && (store.menuOpen = false));
 watch(() => route.fullPath, () => (store.menuOpen = false));
 
-const heading = 'mb-2 font-mono text-[11px] font-medium tracking-[0.12em] text-faint uppercase';
+const heading = 'eyebrow mb-2';
 </script>
 
 <template>
@@ -35,7 +35,7 @@ const heading = 'mb-2 font-mono text-[11px] font-medium tracking-[0.12em] text-f
         v-for="link in links"
         :key="link.path"
         :to="link.path"
-        class="-mx-2 flex min-h-12 items-center gap-2 rounded-lg px-2 font-semibold text-muted"
+        class="-mx-2 flex min-h-12 items-center gap-2 rounded-ctl px-2 font-semibold text-muted"
         active-class="bg-raised !text-ink"
       >
         {{ link.meta.nav }}

@@ -1,6 +1,7 @@
 <script setup>
 import BaseButton from '../ui/BaseButton.vue';
 import ToolField from '../ui/ToolField.vue';
+import SegmentedControl from '../ui/SegmentedControl.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
 import { useWide } from '../../composables/useWide.js';
@@ -11,9 +12,12 @@ const { active: admin } = useAdmin();
 const { wide } = useWide();
 
 const VIEWS = [
-  { key: 'cards', name: 'Cards', icon: 'grip' },
-  { key: 'table', name: 'Table', icon: 'table' },
+  { key: 'cards', label: 'Cards', icon: 'grip' },
+  { key: 'table', label: 'Table', icon: 'table' },
 ];
+// S / M / L, with the full name for screen readers and as a tooltip.
+const SIZES = store.iconSizes.map((s) => ({ key: s.key, label: s.label, name: s.name }));
+const TOTALS = store.totalsModes.map((m) => ({ key: m.key, label: m.name }));
 
 // What each item is for, shown by the "?" after its label.
 const HELP = {
@@ -27,9 +31,6 @@ const HELP = {
     startRegionsText ? `, with ${startRegionsText} unlocked and every other region hidden and switched off` : ''
   }. It asks first.`,
 };
-
-const group = 'inline-flex min-h-10 items-center gap-0.5 rounded-full border border-line bg-surface p-1 text-sm font-semibold';
-const seg = (on) => (on ? 'bg-accent-wash text-accent ring-1 ring-accent-rail' : 'text-muted hover:bg-raised hover:text-ink');
 </script>
 
 <template>
@@ -47,55 +48,34 @@ const seg = (on) => (on ? 'bg-accent-wash text-accent ring-1 ring-accent-rail' :
     </ToolField>
     <!-- Button groups: one choice is always pressed. Table view needs a wide screen, so it's only offered there. -->
     <ToolField v-if="wide" id="series-view" label="View" help-title="Relic series view" :help="HELP.view">
-      <div role="group" aria-labelledby="series-view-label" aria-describedby="series-view-tip" :class="group">
-        <button
-          v-for="v in VIEWS"
-          :key="v.key"
-          type="button"
-          :aria-pressed="String(store.seriesView === v.key)"
-          data-series-view
-          class="flex h-8 items-center gap-1.5 rounded-full px-3 transition-colors"
-          :class="seg(store.seriesView === v.key)"
-          @click="store.setSeriesView(v.key)"
-        >
-          <FaIcon :icon="v.icon" class="text-[12px]" aria-hidden="true" />
-          {{ v.name }}
-        </button>
-      </div>
+      <SegmentedControl
+        :model-value="store.seriesView"
+        :options="VIEWS"
+        item="series-view"
+        aria-labelledby="series-view-label"
+        aria-describedby="series-view-tip"
+        @update:model-value="store.setSeriesView"
+      />
     </ToolField>
     <ToolField id="icon-size" label="Icon size" :help="HELP.iconSize">
-      <div role="group" aria-labelledby="icon-size-label" aria-describedby="icon-size-tip" :class="group">
-        <button
-          v-for="s in store.iconSizes"
-          :key="s.key"
-          type="button"
-          :aria-label="s.name"
-          :title="s.name"
-          :aria-pressed="String(store.iconSize === s.key)"
-          data-icon-size
-          class="flex h-8 min-w-8 items-center justify-center rounded-full px-2 transition-colors"
-          :class="seg(store.iconSize === s.key)"
-          @click="store.setIconSize(s.key)"
-        >
-          {{ s.label }}
-        </button>
-      </div>
+      <SegmentedControl
+        :model-value="store.iconSize"
+        :options="SIZES"
+        item="icon-size"
+        aria-labelledby="icon-size-label"
+        aria-describedby="icon-size-tip"
+        @update:model-value="store.setIconSize"
+      />
     </ToolField>
     <ToolField id="totals-mode" label="Stat totals" :help="HELP.totals">
-      <div role="group" aria-labelledby="totals-mode-label" aria-describedby="totals-mode-tip" :class="group">
-        <button
-          v-for="m in store.totalsModes"
-          :key="m.key"
-          type="button"
-          :aria-pressed="String(store.totalsMode === m.key)"
-          data-totals-mode
-          class="flex h-8 items-center rounded-full px-3 transition-colors"
-          :class="seg(store.totalsMode === m.key)"
-          @click="store.setTotalsMode(m.key)"
-        >
-          {{ m.name }}
-        </button>
-      </div>
+      <SegmentedControl
+        :model-value="store.totalsMode"
+        :options="TOTALS"
+        item="totals-mode"
+        aria-labelledby="totals-mode-label"
+        aria-describedby="totals-mode-tip"
+        @update:model-value="store.setTotalsMode"
+      />
     </ToolField>
     <ToolField id="progress" label="Progress" help-title="Export / import and Reset" :help="HELP.progress">
       <BaseButton aria-haspopup="dialog" aria-describedby="progress-tip" @click="store.exportOpen = true">

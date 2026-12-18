@@ -16,7 +16,7 @@ const style = computed(() => {
 
 <template>
   <span
-    class="inline-flex items-center rounded-[5px] px-1.5 py-px font-sans text-xs leading-[1.35] font-semibold"
+    class="inline-flex items-center rounded-xs px-1.5 py-px font-sans text-xs leading-[1.35] font-semibold"
     :style="style"
   >
     {{ label || quality }}
