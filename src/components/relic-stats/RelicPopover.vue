@@ -289,9 +289,11 @@ watch(
             </dl>
           </template>
         </template>
-        <!-- Collects the relic or set bonus (on a touch screen, where a tap only opens this card, it's how to). A toggle
-             with a fixed label, like the other toggle buttons: pressed (with a check) while collected. -->
+        <!-- Collects the set bonus, or the relic in the sheet (on a touch screen a tap only opens this card; with a mouse a
+             relic is collected by clicking its box, and the popover stays short enough to fit above or below it). A
+             toggle with a fixed label, like the other toggle buttons: pressed (with a check) while collected. -->
         <button
+          v-if="item.kind === 'set' || asSheet"
           type="button"
           :aria-pressed="String(!!ticked)"
           data-collected
