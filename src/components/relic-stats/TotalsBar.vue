@@ -4,6 +4,9 @@
  * condensed (one line and a bar per stat) or hidden: a per-browser view preference (store.totalsMode), chosen in
  * the toolbar, the quick toolbar or the phone menu, so the card itself has no controls.
  * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
+ * From 900px (where table view is offered, useWide) it's one row laid out like the relic series tables: a
+ * w-32 label column, then the 9 stats in equal columns padded like the table cells, so each total sits right
+ * above its column. Same in Cards view, so nothing moves when you switch.
  * While it's kept at the top, its height is published as --totals-h on <html>, so other sticky things (the
  * relic series table headers) stop just below it.
  */
@@ -12,12 +15,14 @@ import StatTotal from './StatTotal.vue';
 import { data } from '../../data/index.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useDragScroll } from '../../composables/useDragScroll.js';
+import { useWide } from '../../composables/useWide.js';
 
 const row = ref(null);
 const { atStart, atEnd, handlers } = useDragScroll(row);
 
 const store = useTrackerStore();
 const condensed = computed(() => store.totalsMode === 'condensed');
+const { wide: aligned } = useWide();
 
 const stuck = ref(null);
 // Up to the card's bottom edge: the wrapper's clear bottom padding can sit over whatever sticks below it.
@@ -41,27 +46,36 @@ onBeforeUnmount(() => {
   <div v-if="store.totalsMode !== 'hidden'" ref="stuck" class="sticky top-0 z-10 py-2 max-sm:-mx-3 max-sm:py-0">
     <section
       aria-label="Stat totals"
-      class="card flex bg-frost! px-4 max-sm:pr-0 backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pl-3"
-      :class="condensed ? 'py-2' : 'py-3'"
+      class="card flex bg-frost! backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pr-0 max-sm:pl-3"
+      :class="[condensed ? 'py-2' : 'py-3', aligned ? 'px-0' : 'px-4']"
     >
       <!-- Phones: one row, dragged sideways (overflow hidden, so only the drag moves it), from the card's left edge,
-           with fades on the sides that have more. Wider: a grid. -->
+           with fades on the sides that have more. Wider: a grid of 5; from 900px the table-aligned row. -->
       <div
         ref="row"
         data-stat-row
-        class="min-w-0 flex-1 max-sm:-my-1.5 max-sm:-ml-3 max-sm:flex max-sm:touch-pan-y max-sm:overflow-x-hidden max-sm:py-1.5 max-sm:pr-1.5 max-sm:pl-3 max-sm:select-none sm:grid sm:grid-cols-5 lg:grid-cols-[repeat(var(--stat-count),minmax(0,1fr))]"
-        :class="[condensed ? 'gap-x-4 gap-y-2' : 'gap-x-4 gap-y-3', { 'fade-start': !atStart, 'fade-end': !atEnd }]"
+        class="min-w-0 flex-1 max-sm:-my-1.5 max-sm:-ml-3 max-sm:flex max-sm:touch-pan-y max-sm:overflow-x-hidden max-sm:py-1.5 max-sm:pr-1.5 max-sm:pl-3 max-sm:select-none sm:grid"
+        :class="[
+          aligned ? 'grid-cols-[8rem_repeat(var(--stat-count),minmax(0,1fr))] gap-y-0' : 'gap-x-4 sm:grid-cols-5',
+          aligned ? '' : condensed ? 'gap-y-2' : 'gap-y-3',
+          { 'fade-start': !atStart, 'fade-end': !atEnd },
+        ]"
         :style="{ '--stat-count': data.stats.length }"
         v-on="handlers"
       >
-        <StatTotal
+        <!-- The table's row-name column: what this is, and that a stat opens its details. -->
+        <div v-if="aligned" class="flex min-w-0 flex-col justify-center pr-2 pl-4" data-totals-lead>
+          <span class="font-display leading-tight font-semibold text-ink" :class="condensed ? 'text-[15px]' : 'text-lg'">Stat totals</span>
+          <span v-if="!condensed" class="mt-1 text-xs leading-snug text-faint">Select a stat for details</span>
+        </div>
+        <div
           v-for="stat in data.stats"
           :key="stat.key"
-          :stat="stat"
-          :condensed="condensed"
-          class="max-sm:shrink-0"
-          :class="condensed ? 'max-sm:w-[30%]' : 'max-sm:w-[38%]'"
-        />
+          class="min-w-0 max-sm:shrink-0"
+          :class="[condensed ? 'max-sm:w-[30%]' : 'max-sm:w-[38%]', { 'border-l border-line/60 px-1.5 lg:px-3': aligned }]"
+        >
+          <StatTotal :stat="stat" :condensed="condensed" />
+        </div>
       </div>
     </section>
   </div>
