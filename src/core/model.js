@@ -73,6 +73,16 @@ export const starMultiplier = (data, star) => data.stars[toStar(data, star)] ?? 
 export const starOf = (data, state, key) => (state.on[key] ? toStar(data, state.st[key]) : 0);
 
 /** How many boxes a cell has: the edited count if there is one, else the default from series.json. */
+/**
+ * What a click or tap does to a box. Returns its next star level, or null for unticked.
+ * A relic goes off → 0★ → 1★ … → maxStar (awakened) → off; a set (no stars) goes off ↔ on (0).
+ */
+export function nextTap(isRelic, on, star, maxStar) {
+  if (!on) return 0;
+  if (!isRelic || star >= maxStar) return null;
+  return star + 1;
+}
+
 export function count(state, series, rowKey, statKey) {
   const o = state.n[cellKey(series.id, rowKey, statKey)];
   return o != null ? toCount(o) : series.counts[rowKey]?.[statKey] || 0;

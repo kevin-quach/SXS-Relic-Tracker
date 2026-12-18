@@ -75,11 +75,14 @@ const series = await readJson('src/data/series.json');
 const defaults = await readJson('src/data/defaults.json');
 const regions = await readJson('src/data/regions.json');
 
-const propName = (p) => wiki.props[p]?.name ?? p;
+// Properties the wiki's list leaves out (it shows them by their game code): their in-game name.
+const MISSING_PROPS = { CureAddPercent: { name: 'Healing Boost', pct: true } };
+const prop = (p) => wiki.props[p] ?? MISSING_PROPS[p];
+const propName = (p) => prop(p)?.name ?? p;
 // A property's value as shown in game: percentages are stored ×100.
 const pct = (raw) => +(raw / 100).toFixed(2);
-const show = (p, raw) => (wiki.props[p]?.pct ? `${pct(raw)}%` : `${raw}`);
-const amount = (p, raw) => (wiki.props[p]?.pct ? { value: pct(raw), unit: '%' } : { value: raw, unit: '' });
+const show = (p, raw) => (prop(p)?.pct ? `${pct(raw)}%` : `${raw}`);
+const amount = (p, raw) => (prop(p)?.pct ? { value: pct(raw), unit: '%' } : { value: raw, unit: '' });
 const relicById = new Map(wiki.relics.map((r) => [r.id, r]));
 const poolsOfSet = (set) => [...new Set(set.r.map((id) => relicById.get(id)?.pool))].sort((a, b) => a - b);
 const samePools = (a, b) => a.length === b.length && a.every((p, i) => p === b[i]);

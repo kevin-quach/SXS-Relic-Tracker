@@ -37,7 +37,7 @@ watch(admin, (on) => {
     >
       <div ref="toolbar" class="mt-5 scroll-mt-4"><ToolBar /></div>
       <p class="mt-3 text-sm text-faint">
-        Select a relic or set to tick it. Hover a relic for its details and to set its stars.
+        Select a relic or set to tick it; select a relic again for each new star (after awakened it unticks). Hover a relic, or press and hold it on a touch screen, for its details.
         Switch a relic series off to leave it out of the totals. A region banner's eye button hides or shows its
         relic series. Select a stat total for its details.
         <span role="status" class="text-muted">{{ store.saveStatus }}</span>

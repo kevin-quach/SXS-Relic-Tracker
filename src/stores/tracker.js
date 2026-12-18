@@ -13,6 +13,7 @@ import {
   defaultState,
   startHiddenRegions,
   isIncluded,
+  nextTap,
   rate as rateOf,
   starMultiplier,
   starOf,
@@ -142,6 +143,14 @@ export const useTrackerStore = defineStore('tracker', () => {
     });
   }
 
+  /** A click on a box: ticks it, then steps its stars up to awakened, then unticks it (nextTap). */
+  function cycleTick(key, isRelic) {
+    const next = nextTap(isRelic, isTicked(key), star(key), data.stars.length - 1);
+    if (next === null) setTick(key, false);
+    else if (next === 0) setTick(key, true);
+    else setStar(key, next);
+  }
+
   function setCount(seriesId, row, stat, raw) {
     const n = toCount(toValue(raw) ?? 0);
     change((s) => {
@@ -261,6 +270,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     init,
     setTick,
     setStar,
+    cycleTick,
     setCount,
     setValue,
     resetValues,

@@ -1,10 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, computeTotals, count, defaultState, rate, rowsOf, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
+import { allKeys, computeTotals, count, defaultState, nextTap, rate, rowsOf, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
 import { data } from '../src/data/index.js';
 import { fixtureData } from './helpers/fixture-data.js';
 
 const fx = fixtureData();
 const one = fx.seriesById.one;
+
+describe('nextTap (a click on a box)', () => {
+  it('walks a relic from off through every star, then back off', () => {
+    const seq = [];
+    let on = false;
+    let star = 0;
+    for (let i = 0; i < 8; i++) {
+      const n = nextTap(true, on, star, 6);
+      seq.push(n);
+      on = n !== null;
+      star = n ?? 0;
+    }
+    expect(seq).toEqual([0, 1, 2, 3, 4, 5, 6, null]);
+  });
+  it('toggles a set', () => {
+    expect(nextTap(false, false, 0, 6)).toBe(0);
+    expect(nextTap(false, true, 0, 6)).toBe(null);
+  });
+});
 
 describe('rowsOf', () => {
   it('orders rows by row-types order, not by the series list', () => {

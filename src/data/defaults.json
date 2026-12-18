@@ -1,6 +1,9 @@
 {
   "setBonuses": true,
-  "startRegions": ["verdantglade", "cinder-ridge"],
+  "startRegions": [
+    "verdantglade",
+    "cinder-ridge"
+  ],
   "editMode": false,
   "statValues": {
     "m": {

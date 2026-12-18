@@ -1,7 +1,7 @@
 [
   {
     "key": "cr",
-    "label": "Crit rate"
+    "label": "Crit Rate"
   },
   {
     "key": "cd",
@@ -21,11 +21,11 @@
   },
   {
     "key": "be",
-    "label": "Block efficiency"
+    "label": "Block Efficiency"
   },
   {
     "key": "db",
-    "label": "DMG boost"
+    "label": "DMG Boost"
   },
   {
     "key": "dr",
@@ -33,6 +33,6 @@
   },
   {
     "key": "hb",
-    "label": "Healing boost"
+    "label": "Healing Boost"
   }
 ]

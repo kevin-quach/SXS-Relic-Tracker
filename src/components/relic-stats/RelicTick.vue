@@ -3,11 +3,15 @@
  * A box with a relic (or set) bound to it: shows the relic's icon, or the set's four icons.
  * Greyed out until ticked. A ticked box takes its star tier's colour (--star-N in app.css; grey at 0★) and a
  * badge; an awakened relic gets the holographic gradient border, wash and badge.
- * Hover or focus opens RelicPopover, where stars are set. With the box focused, keys 0–6 set stars too.
+ * A click or tap steps the box on (store.cycleTick): a relic goes off → 0★ → 1★ … → awakened → off, so each
+ * new star is one more click; a set ticks on and off. Space on a focused box just ticks it on or off, and
+ * keys 0–6 set stars. Details (RelicPopover, where stars can also be chosen): hover or focus with a mouse or
+ * keyboard; on a touch screen (decided per press, by pointerType), press and hold.
  */
 import { computed } from 'vue';
 import { qualityGlow, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
+import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 const props = defineProps({
@@ -18,7 +22,7 @@ const props = defineProps({
   label: { type: String, required: true },
 });
 const store = useTrackerStore();
-const { show, hideSoon } = useRelicTip();
+const { show, hide, hideSoon } = useRelicTip();
 
 const ticked = computed(() => store.isTicked(props.tickKey));
 const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tickKey) : 0));
@@ -44,6 +48,52 @@ const boxStyle = computed(() => {
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
 const open = (el) => show(box(), el);
 
+// The press in progress: its pointer type, where it started, and whether it became a long press.
+let press = { type: '', x: 0, y: 0, long: false };
+let holdTimer = 0;
+const endHold = () => clearTimeout(holdTimer);
+
+function onPointerDown(e) {
+  endHold();
+  press = { type: e.pointerType, x: e.clientX, y: e.clientY, long: false };
+  if (!isTouch(e.pointerType)) return;
+  const el = e.currentTarget;
+  holdTimer = setTimeout(() => {
+    press.long = true;
+    open(el);
+  }, LONG_PRESS_MS);
+}
+function onPointerMove(e) {
+  if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > MOVE_TOLERANCE) endHold();
+}
+// Hover only for a mouse: a tap's emulated hover would open the popover.
+function onEnter(e) {
+  if (e.pointerType === 'mouse') open(e.currentTarget);
+}
+function onLeave(e) {
+  if (e.pointerType === 'mouse') hideSoon();
+}
+// The label's click is what toggles its checkbox: prevent that and step the box instead.
+function onClick(e) {
+  endHold();
+  if (e.detail === 0) return open(e.currentTarget); // keyboard (Space): the checkbox ticks on/off as usual
+  e.preventDefault();
+  if (press.long) return; // the popover is open from the long press
+  store.cycleTick(props.tickKey, props.item.kind === 'relic');
+  // A mouse keeps the hovered popover open, showing the new star; on touch it would cover the next tap.
+  if (isTouch(press.type)) hide();
+  else open(e.currentTarget);
+}
+// No long-press menu (copy image etc.) over a box, where holding means "details".
+function onContextMenu(e) {
+  if (isTouch(press.type)) e.preventDefault();
+}
+function onFocus(e) {
+  // A tap focuses the box too: don't flash the popover for it.
+  if (isTouch(press.type)) return;
+  open(e.target.parentElement);
+}
+
 function onKey(e) {
   if (props.item.kind !== 'relic' || !/^[0-9]$/.test(e.key)) return;
   e.preventDefault();
@@ -54,13 +104,18 @@ function onKey(e) {
 
 <template>
   <label
-    class="relative isolate flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+    class="relative isolate flex size-11 shrink-0 cursor-pointer select-none [-webkit-touch-callout:none] items-center justify-center rounded-lg border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
     :class="ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail'"
     :style="boxStyle"
     data-relic-box
-    @mouseenter="open($event.currentTarget)"
-    @mouseleave="hideSoon()"
-    @click="open($event.currentTarget)"
+    @pointerdown="onPointerDown"
+    @pointermove="onPointerMove"
+    @pointerup="endHold"
+    @pointercancel="endHold"
+    @pointerenter="onEnter"
+    @pointerleave="onLeave"
+    @contextmenu="onContextMenu"
+    @click="onClick"
   >
     <span
       class="pointer-events-none absolute inset-0 -z-10 rounded-lg transition-opacity"
@@ -74,7 +129,7 @@ function onKey(e) {
       class="sr-only"
       :aria-label="star ? `${label}, ${awakened ? 'awakened' : `${star} star${star > 1 ? 's' : ''}`}` : label"
       @change="store.setTick(tickKey, $event.target.checked)"
-      @focus="open($event.target.parentElement)"
+      @focus="onFocus"
       @blur="hideSoon()"
       @keydown="onKey"
     />

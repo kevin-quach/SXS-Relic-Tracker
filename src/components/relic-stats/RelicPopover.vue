@@ -128,30 +128,6 @@ watch(tip, place);
             </div>
           </div>
 
-          <div class="mt-4">
-            <p class="mb-2 text-xs font-semibold text-muted">Stars</p>
-            <div class="flex gap-1.5" role="group" aria-label="Stars">
-              <button
-                v-for="n in levels"
-                :key="n"
-                type="button"
-                :aria-label="starLabel(n)"
-                :title="starLabel(n)"
-                :aria-pressed="String(ticked && star === n)"
-                class="flex h-9 flex-1 items-center justify-center rounded-md border font-mono text-xs font-semibold transition-colors"
-                :class="ticked && star === n ? '' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
-                :style="
-                  ticked && star === n
-                    ? { background: n === max ? 'var(--star-holo)' : `var(--star-${n})`, color: `var(--star-${n}-ink)`, borderColor: 'transparent' }
-                    : null
-                "
-                @click="store.setStar(tip.key, n)"
-              >
-                <template v-if="n === max">AWK</template>
-                <template v-else>{{ n }}<FaIcon v-if="n" icon="star" class="ml-px text-[8px]" /></template>
-              </button>
-            </div>
-          </div>
 
           <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
             <dt class="text-muted">Effect</dt>
@@ -185,10 +161,30 @@ watch(tip, place);
               </dd>
             </template>
           </dl>
-          <p class="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-faint">
-            Level 1, {{ starLabel(star).toLowerCase() }}. Choosing a star ticks the relic; choosing 0 again unticks it. Keys <span class="whitespace-nowrap">0–{{ max }}</span> work on a
-            focused relic.
-          </p>
+          <div class="mt-4">
+            <p class="mb-2 text-xs font-semibold text-muted">Stars</p>
+            <div class="flex gap-1.5" role="group" aria-label="Stars">
+              <button
+                v-for="n in levels"
+                :key="n"
+                type="button"
+                :aria-label="starLabel(n)"
+                :title="starLabel(n)"
+                :aria-pressed="String(ticked && star === n)"
+                class="flex h-9 flex-1 items-center justify-center rounded-md border font-mono text-xs font-semibold transition-colors"
+                :class="ticked && star === n ? '' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
+                :style="
+                  ticked && star === n
+                    ? { background: n === max ? 'var(--star-holo)' : `var(--star-${n})`, color: `var(--star-${n}-ink)`, borderColor: 'transparent' }
+                    : null
+                "
+                @click="store.setStar(tip.key, n)"
+              >
+                <template v-if="n === max">AWK</template>
+                <template v-else>{{ n }}<FaIcon v-if="n" icon="star" class="ml-px text-[8px]" /></template>
+              </button>
+            </div>
+          </div>
         </template>
 
         <template v-else>
@@ -212,6 +208,18 @@ watch(tip, place);
               <dd :class="{ 'font-semibold text-accent': b.label === tip.row.label }">{{ b.effect }}</dd>
             </template>
           </dl>
+          <!-- Ticks the set bonus: the way to tick one on a touch screen, where a tap only opens this card. -->
+          <button
+            type="button"
+            :aria-pressed="String(!!ticked)"
+            data-owned
+            class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-md border text-[13px] font-semibold transition-colors"
+            :class="ticked ? 'border-transparent bg-accent text-surface' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
+            @click="store.setTick(tip.key, !ticked)"
+          >
+            <FaIcon :icon="ticked ? 'check' : 'layer-group'" class="text-xs" />
+            {{ ticked ? 'Owned' : 'Mark as owned' }}
+          </button>
         </template>
       </div><!-- content -->
       </div><!-- card -->
