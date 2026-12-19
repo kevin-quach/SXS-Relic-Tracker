@@ -6,21 +6,16 @@
  * On a touch screen it can be dragged toward the right edge to close (useDragDismiss). A mostly vertical move is
  * left to scrolling: touch-action pan-y on the dialog and on its scrolling content.
  */
-import { ref, watch, onMounted } from 'vue';
+import { ref } from 'vue';
+import CloseButton from './CloseButton.vue';
 import { useDragDismiss } from '../../composables/useDragDismiss.js';
+import { useModalDialog } from '../../composables/useModalDialog.js';
 
 defineProps({ title: { type: String, required: true }, size: { type: String, default: 'md' } });
 const open = defineModel('open', { type: Boolean, default: false });
 const dialog = ref(null);
 
-function sync(v) {
-  const d = dialog.value;
-  if (!d) return;
-  if (v && !d.open) d.showModal();
-  if (!v && d.open) d.close();
-}
-watch(open, sync);
-onMounted(() => sync(open.value));
+useModalDialog(dialog, open);
 
 // Drag toward the right edge to close (useDragDismiss).
 const drag = useDragDismiss(dialog, 'x', () => (open.value = false));
@@ -52,14 +47,7 @@ function onClick(e) {
     <div class="flex h-full flex-col">
       <div class="flex touch-pan-y items-center justify-between border-b border-line px-5 py-4">
         <h2 class="text-2xl">{{ title }}</h2>
-        <button
-          type="button"
-          class="flex size-9 items-center justify-center rounded-ctl text-muted hover:bg-raised hover:text-ink"
-          aria-label="Close"
-          @click="open = false"
-        >
-          <FaIcon icon="xmark" class="text-lg" />
-        </button>
+        <CloseButton @click="open = false" />
       </div>
       <div class="flex-1 touch-pan-y overflow-y-auto overscroll-contain px-5 py-5">
         <slot />

@@ -6,6 +6,8 @@
  *   pressed: true/false makes it a toggle button with aria-pressed
  *   active: the pressed look without aria-pressed, e.g. for a menu button whose menu is open or has filters on
  */
+import HoverLabel from './HoverLabel.vue';
+
 defineOptions({ inheritAttrs: false });
 defineProps({
   icon: { type: [String, Array], default: '' },
@@ -30,14 +32,6 @@ defineProps({
       <span v-if="text" class="text-sm font-bold" aria-hidden="true">{{ text }}</span>
       <FaIcon v-else :icon="icon" class="text-[15px]" />
     </button>
-    <span
-      v-if="tooltip !== 'none'"
-      role="tooltip"
-      aria-hidden="true"
-      class="pointer-events-none absolute z-20 rounded-ctl bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap text-surface opacity-0 shadow-card transition-opacity duration-100 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"
-      :class="tooltip === 'top' ? 'bottom-full left-1/2 mb-2 -translate-x-1/2' : 'top-1/2 left-full ml-2.5 -translate-y-1/2'"
-    >
-      {{ label }}
-    </span>
+    <HoverLabel v-if="tooltip !== 'none'" :placement="tooltip">{{ label }}</HoverLabel>
   </span>
 </template>

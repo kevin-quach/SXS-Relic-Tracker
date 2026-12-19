@@ -1,14 +1,12 @@
 <script setup>
 /**
- * The toolbar above the relic series: Tracking, View and Filter, each a menu (DropdownMenu with TrackingPanel,
- * ViewPanel or FilterPanel, the same panels as the phone Settings drawer), then Progress. Each has a "?".
+ * The toolbar above the relic series: Tracking, View and Filter, each a menu (DropdownMenu with its panel, as in
+ * the quick toolbar and the Settings drawer: tools.js), then Progress. Each has a "?".
  */
 import BaseButton from '../ui/BaseButton.vue';
 import ToolField from '../ui/ToolField.vue';
 import DropdownMenu from '../ui/DropdownMenu.vue';
-import FilterPanel from './FilterPanel.vue';
-import TrackingPanel from './TrackingPanel.vue';
-import ViewPanel from './ViewPanel.vue';
+import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
 import { startRegionsText } from './reset.js';
@@ -30,64 +28,39 @@ const HELP = {
 
 <template>
   <div class="flex flex-wrap items-start gap-x-5 gap-y-3">
-    <!-- Menus, in this order: Tracking (what counts and how you collect), View (how the page looks), Filter (what
-         shows; its badge counts the filters that are on). -->
-    <ToolField id="tracking" label="Tracking" :help="HELP.tracking">
-      <DropdownMenu id="tracking-menu" label="Tracking">
-        <template #trigger="{ open, toggle, attrs }">
-          <BaseButton icon="list-check" v-bind="attrs" :class="{ 'pressed border': open }" aria-describedby="tracking-tip" data-tracking-button @click="toggle">
-            Tracking
-            <FaIcon icon="chevron-down" class="text-[10px] transition-transform" :class="{ 'rotate-180': open }" aria-hidden="true" />
-          </BaseButton>
-        </template>
-        <TrackingPanel id="toolbar" />
-      </DropdownMenu>
-    </ToolField>
-    <ToolField id="view" label="View" :help="HELP.view">
-      <DropdownMenu id="view-menu" label="View">
-        <template #trigger="{ open, toggle, attrs }">
-          <BaseButton icon="eye" v-bind="attrs" :class="{ 'pressed border': open }" aria-describedby="view-tip" data-view-button @click="toggle">
-            View
-            <FaIcon icon="chevron-down" class="text-[10px] transition-transform" :class="{ 'rotate-180': open }" aria-hidden="true" />
-          </BaseButton>
-        </template>
-        <ViewPanel id="toolbar" />
-      </DropdownMenu>
-    </ToolField>
-    <ToolField id="filter" label="Filter" :help="HELP.filter">
-      <DropdownMenu id="filter-menu" label="Filter">
+    <!-- The menus (tools.js): Tracking, View, Filter. Each button is pressed while its menu is open (Filter also
+         while filters are on, with their count). -->
+    <ToolField v-for="m in MENUS" :id="m.key" :key="m.key" :label="m.label" :help="HELP[m.key]">
+      <DropdownMenu :id="`${m.key}-menu`" :label="m.label">
         <template #trigger="{ open, toggle, attrs }">
           <BaseButton
-            icon="filter"
-            v-bind="attrs"
-            :class="{ 'pressed border': open || store.activeFilters }"
-            aria-describedby="filter-tip"
-            data-filter-button
+            :icon="m.icon"
+            v-bind="{ ...attrs, [`data-${m.key}-button`]: '' }"
+            :class="{ 'pressed border': open || m.count?.(store) }"
+            :aria-describedby="`${m.key}-tip`"
             @click="toggle"
           >
-            Filter
-            <span v-if="store.activeFilters" class="rounded-xs bg-accent px-1 font-mono text-[10px] leading-4 text-surface" data-filter-count>
-              {{ store.activeFilters }}
+            {{ m.label }}
+            <span v-if="m.count?.(store)" class="rounded-xs bg-accent px-1 font-mono text-[10px] leading-4 text-surface" :data-filter-count="m.key === 'filter' || null">
+              {{ m.count(store) }}
             </span>
             <FaIcon icon="chevron-down" class="text-[10px] transition-transform" :class="{ 'rotate-180': open }" aria-hidden="true" />
           </BaseButton>
         </template>
-        <FilterPanel />
+        <component :is="m.panel" id="toolbar" />
       </DropdownMenu>
     </ToolField>
     <ToolField id="progress" label="Progress" help-title="Export / import and Reset" :help="HELP.progress" :status="store.saveStatus">
-      <BaseButton aria-haspopup="dialog" aria-describedby="progress-tip" @click="store.exportOpen = true">
-        <FaIcon icon="file-export" class="text-[13px]" />
-        Export / import
-      </BaseButton>
-      <BaseButton :disabled="!store.canReset" aria-haspopup="dialog" aria-describedby="progress-tip" @click="store.resetOpen = true">
-        <FaIcon icon="rotate-left" class="text-[13px]" />
-        Reset
-      </BaseButton>
-      <!-- Admin settings only on the admin page, once unlocked (see admin.config.js). -->
-      <BaseButton v-if="admin" aria-haspopup="dialog" @click="store.settingsOpen = true">
-        <FaIcon icon="sliders" class="text-[13px]" />
-        Admin settings
+      <BaseButton
+        v-for="a in progressActions(store, admin)"
+        :key="a.key"
+        :icon="a.icon"
+        :disabled="a.disabled"
+        aria-haspopup="dialog"
+        aria-describedby="progress-tip"
+        @click="a.open()"
+      >
+        {{ a.label }}
       </BaseButton>
     </ToolField>
   </div>

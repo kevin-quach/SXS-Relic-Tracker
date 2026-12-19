@@ -12,15 +12,19 @@
  * box it shows is scrolled clear of it. Collected and the star picker are how to change a box on touch.
  */
 import { computed, nextTick, ref, watch } from 'vue';
-import { backgroundUrl, data, regionsOf, qualityGlow, bannerPicture, relicIcon } from '../../data/index.js';
+import { backgroundUrl, data, regionsOf, qualityGlow, bannerPicture } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { useDragDismiss } from '../../composables/useDragDismiss.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { percent } from '../../core/format.js';
+import { percent, starLabel } from '../../core/format.js';
+import { maxStar } from '../../core/model.js';
+import CloseButton from '../ui/CloseButton.vue';
+import PopoverArrow from '../ui/PopoverArrow.vue';
 import ElementIcon from '../ui/ElementIcon.vue';
 import QualityBadge from '../ui/QualityBadge.vue';
 import StarIcon from '../ui/StarIcon.vue';
+import RelicImage from './RelicImage.vue';
 
 const store = useTrackerStore();
 const { tip, host, keep, hide, hideSoon } = useRelicTip();
@@ -36,9 +40,8 @@ const relicName = (id) => data.relics.relics[id]?.name ?? '';
 const series = computed(() => tip.value && data.seriesById[tip.value.key.split('-')[0]]);
 const pic = computed(() => series.value && bannerPicture(regionsOf(data, series.value)));
 
-const max = data.stars.length - 1;
-const stars = Array.from({ length: max - 1 }, (_, i) => i + 1); // 1★ … 5★; max is awakened
-const starLabel = (n) => (n === max ? 'Awakened' : `${n} star${n > 1 ? 's' : ''}`);
+const max = maxStar(data);
+const stars = Array.from({ length: max }, (_, i) => i + 1); // 1★ … 5★, then awakened (max)
 
 const star = computed(() => (tip.value ? store.star(tip.value.key) : 0));
 const ticked = computed(() => tip.value && store.isTicked(tip.value.key));
@@ -66,8 +69,10 @@ const element = computed(() => {
 // run down a column, beside the box's cell instead, so it doesn't cover the boxes above and below it (or next to it
 // in the cell): on the left, or on the right where the left has no room (the first stat columns). The arrow points at the box's centre, kept clear
 // of the card's rounded corners.
-const GAP = 10;
+const GAP = 10; // px between the card and the box
 const EDGE = 8; // px kept clear of the window's edges
+const ARROW_INSET = 20; // px the arrow keeps from the card's corners
+const SHEET_GAP = 12; // px between the sheet and the box it scrolls clear of it
 const clamp = (v, lo, hi) => Math.min(Math.max(lo, v), hi);
 async function place() {
   const t = tip.value;
@@ -90,7 +95,7 @@ async function place() {
         side: fitsLeft ? 'left' : 'right',
         left: fitsLeft ? c.left - GAP - width : c.right + GAP,
         top,
-        arrow: clamp(middle - top, 20, height - 20),
+        arrow: clamp(middle - top, ARROW_INSET, height - ARROW_INSET),
       };
       return;
     }
@@ -103,10 +108,17 @@ async function place() {
     side: below ? 'below' : 'above',
     left,
     top: below ? Math.min(r.bottom + GAP, window.innerHeight - height - EDGE) : above,
-    arrow: clamp(centre - left, 20, width - 20),
+    arrow: clamp(centre - left, ARROW_INSET, width - ARROW_INSET),
   };
 }
 watch(tip, place);
+// Where the arrow sits for each side the card can be on, and which way it points.
+const ARROW = {
+  above: { points: 'down', edge: 'top-[calc(100%-1px)]' },
+  below: { points: 'up', edge: 'bottom-[calc(100%-1px)]' },
+  left: { points: 'right', edge: 'left-[calc(100%-1px)]' },
+  right: { points: 'left', edge: 'right-[calc(100%-1px)]' },
+};
 
 // The sheet. `asSheet` keeps its last value while it closes, so it slides back down.
 const asSheet = ref(false);
@@ -150,7 +162,7 @@ watch(
     await nextTick();
     fits.value = body.value ? body.value.scrollHeight <= body.value.clientHeight : true;
     const t = tip.value;
-    const top = window.innerHeight - (card.value?.offsetHeight ?? 0) - 12;
+    const top = window.innerHeight - (card.value?.offsetHeight ?? 0) - SHEET_GAP;
     const need = t.el.getBoundingClientRect().bottom - top;
     if (need <= 0) return;
     const s = scrollerOf(t.el);
@@ -198,34 +210,14 @@ watch(
       @pointerup="asSheet && drag.up($event)"
       @pointercancel="asSheet && drag.up($event)"
     >
-      <!-- The arrow pointing at the box. Its base overlaps the card's border by 1px to hide that bit of border. -->
-      <svg
-        v-if="!asSheet && (pos.side === 'above' || pos.side === 'below')"
-        aria-hidden="true"
-        width="18"
-        height="9"
-        viewBox="0 0 18 9"
+      <!-- The arrow pointing at the box, on the card's edge nearest it. -->
+      <PopoverArrow
+        v-if="!asSheet"
+        :points="ARROW[pos.side].points"
         data-popover-arrow
-        class="absolute z-10 -translate-x-1/2 overflow-visible fill-surface stroke-line"
-        :class="pos.side === 'below' ? 'bottom-[calc(100%-1px)]' : 'top-[calc(100%-1px)] rotate-180'"
-        :style="{ left: `${pos.arrow}px` }"
-      >
-        <path d="M0 9.5 L9 0.5 L18 9.5" stroke-width="1" stroke-linejoin="round" />
-      </svg>
-      <!-- Beside the box (table view): the same arrow on the card's right edge pointing right, or mirrored on its left. -->
-      <svg
-        v-else-if="!asSheet"
-        aria-hidden="true"
-        width="9"
-        height="18"
-        viewBox="0 0 9 18"
-        data-popover-arrow
-        class="absolute z-10 -translate-y-1/2 overflow-visible fill-surface stroke-line"
-        :class="pos.side === 'left' ? 'left-[calc(100%-1px)]' : 'right-[calc(100%-1px)] -scale-x-100'"
-        :style="{ top: `${pos.arrow}px` }"
-      >
-        <path d="M-0.5 0 L8.5 9 L-0.5 18" stroke-width="1" stroke-linejoin="round" />
-      </svg>
+        :class="ARROW[pos.side].edge"
+        :style="{ [pos.side === 'above' || pos.side === 'below' ? 'left' : 'top']: `${pos.arrow}px` }"
+      />
       <div
         ref="body"
         class="relative border border-line bg-surface p-4 shadow-card"
@@ -241,15 +233,7 @@ watch(
         <div class="relative z-10 -mx-4 -mt-4 flex h-6 touch-none items-center justify-center" data-sheet-handle aria-hidden="true">
           <span class="h-1 w-10 rounded-xs bg-line-strong" />
         </div>
-        <button
-          type="button"
-          class="absolute top-2 right-2 z-10 flex size-9 items-center justify-center rounded-ctl text-muted hover:bg-raised hover:text-ink"
-          aria-label="Close"
-          data-sheet-close
-          @click="hide()"
-        >
-          <FaIcon icon="xmark" class="text-lg" />
-        </button>
+        <CloseButton class="absolute top-2 right-2 z-10" data-sheet-close @click="hide()" />
       </template>
       <!-- The picture is moved up by 30% of the card's height; the fade stays where it is on the card. -->
       <div
@@ -266,14 +250,7 @@ watch(
       <div class="relative">
         <template v-if="item.kind === 'relic'">
           <div class="flex items-center gap-3.5" :class="{ 'pr-8': asSheet }">
-            <img
-              :src="relicIcon(item.id)"
-              alt=""
-              width="64"
-              height="55"
-              class="h-14 w-16 shrink-0 object-contain"
-              :style="{ background: qualityGlow(item.relic.quality) }"
-            />
+            <RelicImage :id="item.id" class="h-14 w-16 shrink-0" :style="{ background: qualityGlow(item.relic.quality) }" />
             <div class="min-w-0">
               <p class="font-display text-lg leading-tight font-semibold">{{ item.relic.name }}</p>
               <p class="mt-1.5 flex items-center gap-1.5">
@@ -330,35 +307,23 @@ watch(
               data-star-rating
               @pointerleave="preview = null"
             >
-              <button
-                v-for="n in stars"
-                :key="n"
-                type="button"
-                :aria-label="starLabel(n)"
-                :title="starLabel(n)"
-                :aria-pressed="String(ticked && star === n)"
-                class="flex items-center justify-center rounded-ctl"
-                :class="asSheet ? 'size-11' : 'size-9'"
-                :data-lit="lit(n) || undefined"
-                @pointerenter="(e) => e.pointerType === 'mouse' && (preview = n)"
-                @click="pick(n)"
-              >
-                <StarIcon class="size-6" :prismatic="shown === max" :lit="lit(n)" />
-              </button>
-              <span class="mx-2 h-6 w-px bg-line" aria-hidden="true" />
-              <button
-                type="button"
-                :aria-label="starLabel(max)"
-                :title="starLabel(max)"
-                :aria-pressed="String(ticked && star === max)"
-                class="flex items-center justify-center rounded-ctl"
-                :class="asSheet ? 'size-11' : 'size-9'"
-                :data-lit="shown === max || undefined"
-                @pointerenter="(e) => e.pointerType === 'mouse' && (preview = max)"
-                @click="pick(max)"
-              >
-                <StarIcon class="size-6" prismatic :lit="shown === max" />
-              </button>
+              <template v-for="n in stars" :key="n">
+                <!-- The awakened star stands apart, after a divider. -->
+                <span v-if="n === max" class="mx-2 h-6 w-px bg-line" aria-hidden="true" />
+                <button
+                  type="button"
+                  :aria-label="starLabel(n, max)"
+                  :title="starLabel(n, max)"
+                  :aria-pressed="String(ticked && star === n)"
+                  class="flex items-center justify-center rounded-ctl"
+                  :class="asSheet ? 'size-11' : 'size-9'"
+                  :data-lit="lit(n) || undefined"
+                  @pointerenter="(e) => e.pointerType === 'mouse' && (preview = n)"
+                  @click="pick(n)"
+                >
+                  <StarIcon class="size-6" :prismatic="n === max || shown === max" :lit="lit(n)" />
+                </button>
+              </template>
             </div>
           </div>
         </template>
@@ -380,9 +345,7 @@ watch(
           </div>
           <ul class="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
             <li v-for="id in item.set.relics" :key="id" class="flex min-w-0 items-center gap-2 text-xs">
-              <img :src="relicIcon(id)" alt="" width="64" height="55" class="h-7 w-8 shrink-0 object-contain"
-                :style="{ background: qualityGlow(item.set.quality, 49) }"
-              />
+              <RelicImage :id="id" class="h-7 w-8 shrink-0" :style="{ background: qualityGlow(item.set.quality, 49) }" />
               <span class="truncate">{{ relicName(id) }}</span>
             </li>
           </ul>

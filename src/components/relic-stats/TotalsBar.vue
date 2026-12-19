@@ -4,7 +4,7 @@
  * condensed (one line and a bar per stat) or hidden: a per-browser view preference (store.totalsMode), chosen in
  * the toolbar, the quick toolbar or the phone menu, so the card itself has no controls.
  * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
- * From 900px (where table view is offered, useWide) it's one row laid out like the relic series tables: a
+ * From 900px (where table view is offered: `wide` in media.js) it's one row laid out like the relic series tables: a
  * w-32 label column, then the 9 stats in equal columns padded like the table cells, so each total sits right
  * above its column. Same in Cards view, so nothing moves when you switch. The card spans the full width like the
  * region cards; the tables sit inside those, so the card's row is padded by the region card's padding and border
@@ -18,14 +18,13 @@ import StatTotal from './StatTotal.vue';
 import { data } from '../../data/index.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useDragScroll } from '../../composables/useDragScroll.js';
-import { useWide } from '../../composables/useWide.js';
+import { wide as aligned } from '../../composables/media.js';
 
 const row = ref(null);
 const { atStart, atEnd, handlers } = useDragScroll(row);
 
 const store = useTrackerStore();
 const condensed = computed(() => store.totalsMode === 'condensed');
-const { wide: aligned } = useWide();
 
 const stuck = ref(null);
 // Up to the card's bottom edge: the wrapper's clear bottom padding can sit over whatever sticks below it.
@@ -49,6 +48,7 @@ onBeforeUnmount(() => {
   <div
     v-if="store.totalsMode !== 'hidden'"
     ref="stuck"
+    data-totals
     class="sticky top-(--header-offset) z-10 py-2 transition-[top] duration-200 ease-out max-sm:-mx-3 max-sm:py-0">
     <section
       aria-label="Stat totals"

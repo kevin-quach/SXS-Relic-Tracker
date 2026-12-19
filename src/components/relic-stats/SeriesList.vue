@@ -7,7 +7,7 @@ import RegionHeading from './RegionHeading.vue';
 import BaseButton from '../ui/BaseButton.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { regionsOf } from '../../data/index.js';
-import { regionKey } from '../../core/model.js';
+import { MAX_COUNT, regionKey } from '../../core/model.js';
 
 const store = useTrackerStore();
 const { scrollToCard } = useSeriesJump();
@@ -47,13 +47,13 @@ const sections = computed(() => {
 </script>
 
 <template>
-  <div class="pb-24 min-[1360px]:pb-12">
+  <div class="pb-24 dock:pb-12">
     <div
       v-if="store.editMode"
       role="status"
       class="mt-3 flex flex-wrap items-center gap-3 rounded-card border border-accent/40 bg-accent-wash px-4 py-3 text-sm text-accent"
     >
-      <span class="flex-1">Editing box counts. Type how many boxes each cell should have (0–12).</span>
+      <span class="flex-1">Editing box counts. Type how many boxes each cell should have (0–{{ MAX_COUNT }}).</span>
       <BaseButton variant="primary" @click="store.toggleEditMode()">Done</BaseButton>
     </div>
     <template v-for="sec in sections" :key="sec.key">

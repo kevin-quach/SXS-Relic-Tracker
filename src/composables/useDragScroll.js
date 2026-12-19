@@ -1,7 +1,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { mobile, reducedMotion } from './media.js';
+import { MOVE_TOLERANCE as DRAG_THRESHOLD } from './useTouch.js'; // px sideways before a press is a drag, not a tap
 
-/** How far (px) a press must move sideways before it's a drag rather than a tap. */
-export const DRAG_THRESHOLD = 8;
 /** How far a fling carries on, in px per (px/ms) of release speed. */
 const FLING = 180;
 const SETTLE_MS = 320;
@@ -12,14 +12,12 @@ const SETTLE_MS = 320;
  *   the page (the row has touch-action: pan-y), and the tap's click goes through as usual.
  * - After a drag, the click that follows is swallowed, so letting go over a button doesn't press it.
  * - On release it carries on with the fling and settles on the nearest child's start.
- * Only active while `query` matches (e.g. narrow screens), so wider layouts keep their own behaviour.
+ * Only active on phones (`mobile`), so wider layouts keep their own behaviour.
  * Returns { handlers } to bind on the row, and { atStart, atEnd } to show fades at the edges that still have more to see.
  */
-export function useDragScroll(el, query = '(max-width: 639.98px)') {
+export function useDragScroll(el) {
   const atStart = ref(true);
   const atEnd = ref(true);
-  const mq = typeof matchMedia === 'function' ? matchMedia(query) : null;
-  const active = ref(!!mq?.matches);
   let press = null; // { id, x, y, left, dragging, samples: [{x, t}] }
   let swallowClick = false;
   let anim = 0;
@@ -27,7 +25,7 @@ export function useDragScroll(el, query = '(max-width: 639.98px)') {
   const max = () => Math.max(0, el.value.scrollWidth - el.value.clientWidth);
   function edges() {
     const n = el.value;
-    if (!n || !active.value) return void (atStart.value = atEnd.value = true);
+    if (!n || !mobile.value) return void (atStart.value = atEnd.value = true);
     atStart.value = n.scrollLeft <= 1;
     atEnd.value = n.scrollLeft >= max() - 1;
   }
@@ -41,7 +39,7 @@ export function useDragScroll(el, query = '(max-width: 639.98px)') {
     const n = el.value;
     const from = n.scrollLeft;
     const to = Math.min(max(), Math.max(0, target));
-    if (Math.abs(to - from) < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (Math.abs(to - from) < 1 || reducedMotion()) {
       n.scrollLeft = to;
       return edges();
     }
@@ -70,7 +68,7 @@ export function useDragScroll(el, query = '(max-width: 639.98px)') {
   }
 
   function onDown(e) {
-    if (!active.value || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (!mobile.value || (e.pointerType === 'mouse' && e.button !== 0)) return;
     stop();
     swallowClick = false;
     press = { id: e.pointerId, x: e.clientX, y: e.clientY, left: el.value.scrollLeft, dragging: false, samples: [] };
@@ -111,28 +109,20 @@ export function useDragScroll(el, query = '(max-width: 639.98px)') {
   }
   // A trackpad's sideways swipe or shift+wheel still moves it (it's overflow: hidden, so nothing else does).
   function onWheel(e) {
-    if (!active.value || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    if (!mobile.value || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault();
     stop();
     el.value.scrollLeft += e.deltaX;
     edges();
   }
-  const onMq = () => {
-    active.value = mq.matches;
-    edges();
-  };
   const onResize = () => edges();
 
-  onMounted(() => {
-    mq?.addEventListener('change', onMq);
-    addEventListener('resize', onResize);
-  });
+  onMounted(() => addEventListener('resize', onResize));
   onBeforeUnmount(() => {
     stop();
-    mq?.removeEventListener('change', onMq);
     removeEventListener('resize', onResize);
   });
-  watch(el, edges, { flush: 'post' }); // the row can come and go (hidden totals)
+  watch([el, mobile], edges, { flush: 'post' }); // the row can come and go (hidden totals)
 
   // Bind with v-on="handlers" on the row. clickCapture swallows the click a drag ends with before buttons see it;
   // scroll catches focus moving to a stat that's off-screen; dragstart stops a ghost-image drag of the bar.
@@ -147,5 +137,5 @@ export function useDragScroll(el, query = '(max-width: 639.98px)') {
     dragstart: (e) => e.preventDefault(),
   };
 
-  return { atStart, atEnd, active, handlers };
+  return { atStart, atEnd, handlers };
 }

@@ -7,9 +7,9 @@
 import { computed, ref, watch } from 'vue';
 import CenterModal from '../ui/CenterModal.vue';
 import QualityBadge from '../ui/QualityBadge.vue';
-import TickBox from '../ui/TickBox.vue';
-import RelicTick from './RelicTick.vue';
-import { QUALITY_COLORS, boxItem } from '../../data/index.js';
+import ColorSwatch from '../ui/ColorSwatch.vue';
+import StatBox from './StatBox.vue';
+import { QUALITIES, QUALITY_COLORS } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
@@ -48,7 +48,7 @@ const SETS = { color: 'var(--color-sets)', text: 'var(--color-sets-ink)' };
 const segments = computed(() => {
   if (!t.value?.total) return [];
   const sum = (keep) => rows.value.filter((r) => keep(store.data.rowType[r.row])).reduce((n, r) => n + r.obtained, 0);
-  const parts = ['Mythic', 'Legendary', 'Epic'].map((q) => ({
+  const parts = QUALITIES.map((q) => ({
     key: q,
     label: `${q} relics`,
     value: sum((rt) => rt.kind === 'relic' && rt.quality === q),
@@ -81,14 +81,6 @@ watch(open, (v) => {
   hide();
   host.value = v ? modal.value?.el : null;
 });
-
-const itemOf = (rowKey, b) => boxItem(store.data, b.series, rowKey, stat.value.key, b.j);
-function label(row, b, item) {
-  const series = store.data.seriesById[b.series];
-  const n = store.count(b.series, row.row, stat.value.key);
-  const name = item ? `${item.relic?.name ?? item.set.name}, ` : '';
-  return `${name}${series.name}, ${row.type.fullName}, ${stat.value.label} ${b.j + 1} of ${n}`;
-}
 </script>
 
 <template>
@@ -133,7 +125,7 @@ function label(row, b, item) {
         >
           <li class="flex min-h-0 flex-wrap gap-x-4 gap-y-1">
             <span v-for="s in segments" :key="s.key" class="flex items-center gap-1.5">
-              <i class="size-2.5 rounded-sm" :style="{ background: s.color }" />
+              <ColorSwatch :color="s.color" />
               <span class="text-muted">{{ s.label }}</span>
               <b class="font-semibold text-ink">{{ percent(s.value) }}</b>
             </span>
@@ -180,22 +172,14 @@ function label(row, b, item) {
               <span v-if="row.bonus > 0" class="font-mono text-xs font-semibold text-good">+{{ percent(row.bonus) }}</span>
             </p>
             <div class="flex flex-wrap gap-2 pt-1.5 pr-1.5">
-              <template v-for="b in row.boxes" :key="b.key">
-                <RelicTick
-                  v-if="itemOf(row.row, b)"
-                  :item="itemOf(row.row, b)"
-                  :row="row.type"
-                  :stat="stat"
-                  :tick-key="b.key"
-                  :label="label(row, b, itemOf(row.row, b))"
-                />
-                <TickBox
-                  v-else
-                  :model-value="store.isTicked(b.key)"
-                  :label="label(row, b, null)"
-                  @update:model-value="store.setTick(b.key, $event)"
-                />
-              </template>
+              <StatBox
+                v-for="b in row.boxes"
+                :key="b.key"
+                :series="store.data.seriesById[b.series]"
+                :row-type="row.type"
+                :stat="stat"
+                :j="b.j"
+              />
             </div>
           </div>
         </div>

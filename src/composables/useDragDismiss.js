@@ -8,10 +8,14 @@
  *   const drag = useDragDismiss(panelRef, 'x', () => (open.value = false));
  *   <el @pointerdown="drag.down" @pointermove="drag.move" @pointerup="drag.up" @pointercancel="drag.up">
  */
-const DECIDE = 10; // px moved before deciding between a drag and a scroll
+import { EASE_OUT } from './media.js';
+import { MOVE_TOLERANCE as DECIDE } from './useTouch.js'; // px moved before deciding between a drag and a scroll
+
 const FLICK = 0.6; // px per ms
 const SHARE = 0.3; // of the panel's size
-const BACK = 'translate 0.2s cubic-bezier(0.2, 0, 0, 1)'; // sliding back into place after a short drag
+const BACK_MS = 200; // sliding back into place after a short drag
+const OUT_MS = 500; // longer than the panels' closing transitions, after which the drag's leftover style goes
+const CLICK_MS = 400; // how soon after a drag ends its click arrives
 
 export function useDragDismiss(panel, axis, close) {
   let press = null; // where it started, and whether it became a drag
@@ -53,9 +57,9 @@ export function useDragDismiss(panel, axis, close) {
     if (!(d / Math.max(1, e.timeStamp - t) > FLICK || d > (size ?? 0) * SHARE)) {
       // Slide back into place (the sheet has no transition of its own while open, so it would snap back).
       if (!el) return;
-      el.style.transition = BACK;
+      el.style.transition = `translate ${BACK_MS}ms ${EASE_OUT}`;
       el.style.translate = '';
-      setTimeout(() => !press && (el.style.transition = ''), 250);
+      setTimeout(() => !press && (el.style.transition = ''), BACK_MS + 50);
       return;
     }
     // Closing: slide out from where the finger let go, with the panel's own closing transition (the drawer's CSS,
@@ -67,12 +71,12 @@ export function useDragDismiss(panel, axis, close) {
     if (!el) return;
     requestAnimationFrame(() => {
       el.style.translate = axis === 'x' ? '100% 0' : '0 100%';
-      setTimeout(() => !press && (el.style.translate = ''), 500);
+      setTimeout(() => !press && (el.style.translate = ''), OUT_MS);
     });
   }
-  /** True (once) for the click that ends a drag, within 400ms. */
+  /** True (once) for the click that ends a drag. */
   function dragged() {
-    if (performance.now() - ended >= 400) return false;
+    if (performance.now() - ended >= CLICK_MS) return false;
     ended = -Infinity;
     return true;
   }

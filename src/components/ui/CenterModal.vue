@@ -8,7 +8,9 @@
  *   size: "lg" (default, 768px wide) or "sm" (384px)
  *   full: fills the screen on phones (under 640px), for long content such as the stat details
  */
-import { ref, watch, onMounted } from 'vue';
+import { ref } from 'vue';
+import CloseButton from './CloseButton.vue';
+import { useModalDialog } from '../../composables/useModalDialog.js';
 
 defineProps({
   title: { type: String, required: true },
@@ -19,14 +21,7 @@ const open = defineModel('open', { type: Boolean, default: false });
 const dialog = ref(null);
 defineExpose({ el: dialog });
 
-function sync(v) {
-  const d = dialog.value;
-  if (!d) return;
-  if (v && !d.open) d.showModal();
-  if (!v && d.open) d.close();
-}
-watch(open, sync);
-onMounted(() => sync(open.value));
+useModalDialog(dialog, open);
 
 // A click on the dialog element itself (not its content) is a click on the backdrop.
 const onClick = (e) => e.target === dialog.value && (open.value = false);
@@ -46,15 +41,11 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
   >
     <div class="relative border-b border-line px-5 py-4" :class="full && 'max-sm:pt-[max(1rem,env(safe-area-inset-top))]'">
       <slot name="header"><h2 class="pr-10 text-2xl">{{ title }}</h2></slot>
-      <button
-        type="button"
-        class="absolute top-3 right-4 flex size-9 items-center justify-center rounded-ctl text-muted hover:bg-raised hover:text-ink"
+      <CloseButton
+        class="absolute top-3 right-4"
         :class="full && 'max-sm:top-[max(0.75rem,calc(env(safe-area-inset-top)-0.25rem))]'"
-        aria-label="Close"
         @click="open = false"
-      >
-        <FaIcon icon="xmark" class="text-lg" />
-      </button>
+      />
     </div>
     <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-5" :class="full && 'max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))]'">
       <slot />

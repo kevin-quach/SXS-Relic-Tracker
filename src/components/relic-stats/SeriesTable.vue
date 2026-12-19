@@ -7,7 +7,7 @@
  * (--totals-h, below the site header when it shows: --header-offset) while the table scrolls by.
  */
 import StatCell from './StatCell.vue';
-import { nameColor } from './row-names.js';
+import { nameColor, nameText } from './row-names.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 defineProps({
@@ -46,7 +46,8 @@ const type = (row) => store.data.rowType[row];
       >
         <th
           scope="row"
-          class="border-r border-line bg-raised px-3 py-2 text-left font-sans text-[13px] leading-tight font-semibold tracking-[0.08em] uppercase"
+          class="border-r border-line bg-raised px-3 py-2 text-left leading-tight"
+          :class="nameText"
           :style="nameColor(type(row).quality)"
           data-row-strip
         >

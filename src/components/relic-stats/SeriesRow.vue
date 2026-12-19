@@ -7,7 +7,7 @@
  */
 import { computed } from 'vue';
 import StatCell from './StatCell.vue';
-import { nameColor } from './row-names.js';
+import { nameColor, nameText } from './row-names.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 const props = defineProps({
@@ -29,7 +29,8 @@ const strip = computed(() => nameColor(type.value.quality));
       data-row-strip
     >
       <span
-        class="rotate-180 font-sans text-xs leading-none font-semibold tracking-[0.08em] whitespace-nowrap uppercase [writing-mode:vertical-rl] sm:text-[13px] lg:rotate-0 lg:leading-tight lg:whitespace-normal lg:[writing-mode:horizontal-tb]"
+        :class="nameText"
+        class="rotate-180 leading-none whitespace-nowrap [writing-mode:vertical-rl] lg:rotate-0 lg:leading-tight lg:whitespace-normal lg:[writing-mode:horizontal-tb]"
       >
         {{ type.label }}
       </span>

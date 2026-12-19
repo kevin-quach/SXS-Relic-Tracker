@@ -13,6 +13,7 @@ import {
   defaultState,
   startHiddenRegions,
   isIncluded,
+  maxStar,
   nextTap,
   prevTap,
   rate as rateOf,
@@ -80,7 +81,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   // How big relic and set boxes are: "sm", "md" (default) or "lg". A view preference; applied as
   // data-icon-size on <html>, which sets --relic-box in app.css.
   const iconSize = usePersistentRef('icon-size', 'md');
-  // How relic series show: 'cards' (default) or 'table' (wide screens only, see useWide). A view preference.
+  // How relic series show: 'cards' (default) or 'table' (wide screens only: `wide` in composables/media.js). A view preference.
   const seriesView = usePersistentRef('series-view', 'cards');
   // One-tap collecting on a touch screen: a tap steps the box on like a mouse click, and press and hold opens
   // its sheet. Off (default): a tap only opens the sheet. A preference, remembered per browser.
@@ -197,7 +198,7 @@ export const useTrackerStore = defineStore('tracker', () => {
 
   /** A click on a box: ticks it, then steps its stars up to awakened, then unticks it (nextTap). */
   function cycleTick(key, isRelic) {
-    const next = nextTap(isRelic, isTicked(key), star(key), data.stars.length - 1);
+    const next = nextTap(isRelic, isTicked(key), star(key), maxStar(data));
     if (next === null) setTick(key, false);
     else if (next === 0) setTick(key, true);
     else setStar(key, next);
@@ -257,48 +258,14 @@ export const useTrackerStore = defineStore('tracker', () => {
       : [...hiddenRegions.value, key];
   }
 
-  function setTotalsMode(mode) {
-    totalsMode.value = mode;
-  }
-
-  function setSeriesView(view) {
-    seriesView.value = view;
-  }
-
-  /** The interaction mode on a touch screen: true for One tap, false for Default. */
-  function setOneTap(on) {
-    oneTap.value = on;
-  }
-
-  function setIconSize(size) {
-    iconSize.value = size;
-  }
-
-  function toggleHideDisabled() {
-    hideDisabled.value = !hideDisabled.value;
-  }
-
-  function toggleElementFilter(element) {
-    const on = elementFilter.value.includes(element);
-    // Kept in ELEMENTS order, so the saved list doesn't depend on the order they were picked in.
-    elementFilter.value = ELEMENTS.filter((e) => (e === element ? !on : elementFilter.value.includes(e)));
-  }
-
-  /** The element filter's "All": no element picked, so every box shows. */
-  function clearElementFilter() {
-    elementFilter.value = [];
-  }
-
-  function toggleQualityFilter(quality) {
-    const on = qualityFilter.value.includes(quality);
-    // Kept in QUALITIES order, like the element filter.
-    qualityFilter.value = QUALITIES.filter((q) => (q === quality ? !on : qualityFilter.value.includes(q)));
-  }
-
-  /** The rarity filter's "All": no rarity picked, so every row shows. */
-  function clearQualityFilter() {
-    qualityFilter.value = [];
-  }
+  /**
+   * Picks or unpicks one option of a filter (a list ref). The list is kept in the options' order, so the saved
+   * list doesn't depend on the order they were picked in. Unpicking all ("All") is setting it to [].
+   */
+  const toggleIn = (list, options, item) =>
+    (list.value = options.filter((o) => (o === item ? !list.value.includes(o) : list.value.includes(o))));
+  const toggleElementFilter = (element) => toggleIn(elementFilter, ELEMENTS, element);
+  const toggleQualityFilter = (quality) => toggleIn(qualityFilter, QUALITIES, quality);
 
   /** "Reset filters": everything shows again (Hide disabled off, no element or rarity picked). */
   function resetFilters() {
@@ -396,27 +363,18 @@ export const useTrackerStore = defineStore('tracker', () => {
     iconSize,
     seriesView,
     oneTap,
-    setOneTap,
     totalsModes: TOTALS_MODES,
     totalsMode,
-    setTotalsMode,
     menuOpen,
     toolsOpen,
-    setSeriesView,
     iconSizes: ICON_SIZES,
-    setIconSize,
     isRegionHidden,
     toggleRegionHidden,
-    toggleHideDisabled,
-    elements: ELEMENTS,
     elementFilter,
     activeFilters,
     toggleElementFilter,
-    clearElementFilter,
-    qualities: QUALITIES,
     qualityFilter,
     toggleQualityFilter,
-    clearQualityFilter,
     resetFilters,
     toggleSetBonuses,
     resetProgress,

@@ -16,13 +16,11 @@ import AdminLogin from '../components/admin/AdminLogin.vue';
 import { ref, watch } from 'vue';
 import { useAdmin } from '../composables/useAdmin.js';
 import { useInView } from '../composables/useInView.js';
-import { useMobile } from '../composables/useMobile.js';
-import { hasTouch } from '../composables/useTouch.js';
+import { hasTouch, mobile } from '../composables/media.js';
 import { useTrackerStore } from '../stores/tracker.js';
 import { data } from '../data/index.js';
 
 const store = useTrackerStore();
-const { mobile } = useMobile();
 // The tracked stats, from stats.json, so the intro always names exactly what's counted.
 const labels = data.stats.map((s) => s.label);
 const intro = `Select the relics and set bonuses you’ve collected to see the special stats they add up to: ${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}.`;

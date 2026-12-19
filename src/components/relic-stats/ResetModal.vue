@@ -64,9 +64,7 @@ function exportFirst() {
     />
     <div class="mt-5 flex justify-end gap-2">
       <BaseButton @click="store.resetOpen = false">Cancel</BaseButton>
-      <BaseButton variant="danger" :disabled="!confirmed()" data-reset-go @click="reset">
-        <FaIcon icon="rotate-left" class="text-[13px]" />Reset
-      </BaseButton>
+      <BaseButton variant="danger" icon="rotate-left" :disabled="!confirmed()" data-reset-go @click="reset">Reset</BaseButton>
     </div>
   </CenterModal>
 </template>

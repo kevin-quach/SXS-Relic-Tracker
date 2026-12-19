@@ -9,14 +9,12 @@ import { useRoute } from 'vue-router';
 import SideDrawer from '../ui/SideDrawer.vue';
 import ThemeToggle from './ThemeToggle.vue';
 import WipBadge from '../ui/WipBadge.vue';
-import { routes } from '../../router.js';
+import { navLinks } from '../../router.js';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { useMobile } from '../../composables/useMobile.js';
+import { mobile } from '../../composables/media.js';
 
 const store = useTrackerStore();
 const route = useRoute();
-const { mobile } = useMobile();
-const links = routes.filter((r) => r.meta?.nav);
 
 // Leaving the phone layout (rotating, resizing) closes it; so does going to another page.
 watch(mobile, (m) => !m && (store.menuOpen = false));
@@ -30,7 +28,7 @@ const heading = 'eyebrow mb-2';
     <nav aria-label="Pages" class="mb-6">
       <h3 :class="heading">Pages</h3>
       <RouterLink
-        v-for="link in links"
+        v-for="link in navLinks"
         :key="link.path"
         :to="link.path"
         class="-mx-2 flex min-h-12 items-center gap-2 rounded-ctl px-2 font-semibold text-muted"

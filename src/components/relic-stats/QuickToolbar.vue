@@ -9,24 +9,22 @@
  * themselves only in hover tooltips, which touch doesn't have, while the button says "Settings" and its drawer
  * labels every option. From 640px the page has its toolbar, so there the button shows once that's scrolled away.
  */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed } from 'vue';
 import IconButton from '../ui/IconButton.vue';
 import DropdownMenu from '../ui/DropdownMenu.vue';
-import FilterPanel from './FilterPanel.vue';
-import TrackingPanel from './TrackingPanel.vue';
-import ViewPanel from './ViewPanel.vue';
+import FadeTransition from '../ui/FadeTransition.vue';
+import HoverLabel from '../ui/HoverLabel.vue';
+import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
-import { useMobile } from '../../composables/useMobile.js';
+import { docked as wide, hasTouch, mobile } from '../../composables/media.js';
 import { useScrollDirection } from '../../composables/useScrollDirection.js';
-import { hasTouch } from '../../composables/useTouch.js';
 
 const props = defineProps({ show: { type: Boolean, default: false } });
 const store = useTrackerStore();
 const hidden = usePersistentRef('quick-toolbar-hidden', false);
 const { active: admin } = useAdmin();
-const { mobile } = useMobile();
 const { down, y } = useScrollDirection();
 // The phone's floating button shrinks to its icon while scrolling down (not at the very top).
 const collapsed = computed(() => down.value && y.value > 0);
@@ -35,19 +33,9 @@ const collapsed = computed(() => down.value && y.value > 0);
 const fab = computed(() => mobile.value || hasTouch.value);
 const fabShown = computed(() => mobile.value || props.show);
 
-// Wide enough for a bar beside the 1240px page column: dock left, tooltips to the right.
-const wide = ref(false);
-let mq;
-const onMq = () => (wide.value = mq.matches);
-onMounted(() => {
-  mq = window.matchMedia('(min-width: 1360px)');
-  onMq();
-  mq.addEventListener('change', onMq);
-});
-onBeforeUnmount(() => mq?.removeEventListener('change', onMq));
+// Wide enough for a bar beside the page column (`docked`): dock left, tooltips and menus to the right.
 const tip = computed(() => (wide.value ? 'right' : 'top'));
-const menuAt = computed(() => (wide.value ? 'right' : 'top'));
-
+const menuLabel = (m) => (m.count?.(store) ? `${m.label} (${m.count(store)} on)` : m.label);
 
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 // The dividers between groups of buttons: across the bar when it's a column, down it when it's a row.
@@ -59,13 +47,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
        toolbar drawer (TrackerDrawer). A card like the desktop quick toolbar, so it follows the theme. It shows its
        label at the top of the page and after a scroll up, and shrinks to its icon while scrolling down, leaving more
        room to read. The label shrinks with a grid column (0fr ↔ 1fr), so the width animates without measuring it. -->
-  <Transition
-    v-if="fab"
-    enter-from-class="opacity-0 scale-95"
-    leave-to-class="opacity-0 scale-95"
-    enter-active-class="transition duration-150"
-    leave-active-class="transition duration-100"
-  >
+  <FadeTransition v-if="fab" scale>
     <button
       v-if="fabShown"
       type="button"
@@ -91,14 +73,9 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         {{ store.activeFilters }}
       </span>
     </button>
-  </Transition>
+  </FadeTransition>
   <template v-else>
-  <Transition
-      enter-from-class="opacity-0 scale-95"
-      leave-to-class="opacity-0 scale-95"
-      enter-active-class="transition duration-150"
-      leave-active-class="transition duration-100"
-    >
+    <FadeTransition scale>
       <div
         v-if="show && !hidden"
         role="toolbar"
@@ -106,46 +83,40 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         class="card fixed z-30 flex gap-1 p-1.5"
         :class="wide ? 'top-1/2 left-4 -translate-y-1/2 flex-col' : 'bottom-4 left-1/2 -translate-x-1/2 flex-row'"
       >
-        <!-- The same menus as the toolbar, in the same order (TrackingPanel, ViewPanel, FilterPanel), opening beside
-             the bar on wide screens and above it otherwise. -->
-        <DropdownMenu id="quick-tracking-menu" label="Tracking" :placement="menuAt">
-          <template #trigger="{ open, toggle, attrs }">
-            <IconButton icon="list-check" label="Tracking" :tooltip="open ? 'none' : tip" :active="open" v-bind="attrs" data-quick-tracking @click="toggle" />
-          </template>
-          <TrackingPanel id="quick" />
-        </DropdownMenu>
-        <DropdownMenu id="quick-view-menu" label="View" :placement="menuAt">
-          <template #trigger="{ open, toggle, attrs }">
-            <IconButton icon="eye" label="View" :tooltip="open ? 'none' : tip" :active="open" v-bind="attrs" data-quick-view @click="toggle" />
-          </template>
-          <ViewPanel id="quick" />
-        </DropdownMenu>
-        <DropdownMenu id="quick-filter-menu" label="Filter" :placement="menuAt">
+        <!-- The same menus as the toolbar, in the same order (tools.js), opening beside the bar on wide screens and
+             above it otherwise. -->
+        <DropdownMenu v-for="m in MENUS" :id="`quick-${m.key}-menu`" :key="m.key" :label="m.label" :placement="tip">
           <template #trigger="{ open, toggle, attrs }">
             <IconButton
-              icon="filter"
-              :label="store.activeFilters ? `Filter (${store.activeFilters} on)` : 'Filter'"
+              :icon="m.icon"
+              :label="menuLabel(m)"
               :tooltip="open ? 'none' : tip"
-              :active="open || !!store.activeFilters"
-              v-bind="attrs"
-              data-quick-filter
+              :active="open || !!m.count?.(store)"
+              v-bind="{ ...attrs, [`data-quick-${m.key}`]: '' }"
               @click="toggle"
             />
           </template>
-          <FilterPanel />
+          <component :is="m.panel" id="quick" />
         </DropdownMenu>
         <!-- Above: the menus. Below: your data and progress. -->
         <span class="bg-line" :class="rule" aria-hidden="true" />
-        <IconButton icon="file-export" label="Export / import" :tooltip="tip" aria-haspopup="dialog" @click="store.exportOpen = true" />
-        <IconButton icon="rotate-left" label="Reset" :tooltip="tip" :disabled="!store.canReset" aria-haspopup="dialog" @click="store.resetOpen = true" />
-        <IconButton v-if="admin" icon="sliders" label="Admin settings" :tooltip="tip" aria-haspopup="dialog" @click="store.settingsOpen = true" />
+        <IconButton
+          v-for="a in progressActions(store, admin)"
+          :key="a.key"
+          :icon="a.icon"
+          :label="a.label"
+          :tooltip="tip"
+          :disabled="a.disabled"
+          aria-haspopup="dialog"
+          @click="a.open()"
+        />
         <IconButton icon="arrow-up" label="Back to top" :tooltip="tip" @click="toTop" />
         <span class="bg-line" :class="rule" aria-hidden="true" />
         <!-- A chevron toward the edge it hides into (the eye is for showing and hiding content, e.g. the totals card). -->
         <IconButton :icon="wide ? 'chevron-left' : 'chevron-down'" label="Hide quick toolbar" :tooltip="tip" @click="hidden = true" />
       </div>
-    </Transition>
-  
+    </FadeTransition>
+
     <!-- When hidden, a small tab on the left edge brings it back. -->
     <div v-if="show && hidden" class="fixed bottom-4 left-0 z-30">
       <span class="group relative inline-flex">
@@ -157,12 +128,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         >
           <FaIcon icon="chevron-right" class="text-xs" />
         </button>
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute top-1/2 left-full ml-2 -translate-y-1/2 rounded-ctl bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap text-surface opacity-0 transition-opacity group-hover:opacity-100"
-        >
-          Show quick toolbar
-        </span>
+        <HoverLabel>Show quick toolbar</HoverLabel>
       </span>
     </div>
   </template>

@@ -9,7 +9,7 @@ import SeriesHeader from './SeriesHeader.vue';
 import SeriesRow from './SeriesRow.vue';
 import SeriesTable from './SeriesTable.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { useWide } from '../../composables/useWide.js';
+import { wide } from '../../composables/media.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 
 defineProps({
@@ -18,7 +18,6 @@ defineProps({
 });
 const store = useTrackerStore();
 const { flashing } = useSeriesJump();
-const { wide } = useWide();
 // Table view only on wide screens; narrower ones always get the card rows.
 const tableView = computed(() => store.seriesView === 'table' && wide.value);
 </script>

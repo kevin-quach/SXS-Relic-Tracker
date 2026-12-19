@@ -2,6 +2,7 @@ import { nextTick, ref } from 'vue';
 import { useTrackerStore } from '../stores/tracker.js';
 import { useRelicTip } from './useRelicTip.js';
 import { regionKey } from '../core/model.js';
+import { reducedMotion } from './media.js';
 
 /**
  * Jumping to a relic series card (from the popover's "From" link): shows its region if its banner folded it away,
@@ -17,6 +18,9 @@ let timer = 0;
 
 export const seriesAnchor = (id) => `series-${id}`;
 const FLASH_MS = 3000;
+const GAP = 12; // px between the card and what covers the top of the screen, when not centred
+const CENTRE_MARGIN = 24; // px of room a card needs to spare to be centred
+const STEPS = 24; // guesses at the scroll position (each at least halves the error)
 
 export function useSeriesJump() {
   const store = useTrackerStore();
@@ -30,7 +34,7 @@ export function useSeriesJump() {
    */
   function scrollToCard(el, { center = false } = {}) {
     quietWhileScrolling();
-    const wrap = document.querySelector('section[aria-label="Stat totals"]')?.parentElement;
+    const wrap = document.querySelector('[data-totals]');
     const header = document.querySelector('[data-site-header]')?.offsetHeight ?? 0;
     // The totals card's place in the page when not stuck (measured unstuck for a moment; nothing paints meanwhile).
     let natural = 0;
@@ -46,14 +50,13 @@ export function useSeriesJump() {
       const head = s < window.scrollY ? header : 0; // scrolling up brings the header back
       const covered = wrap ? Math.max(head, natural - s) + wrap.offsetHeight : head;
       const room = window.innerHeight - covered;
-      const gap = center && r.height <= room - 24 ? (room - r.height) / 2 : 12;
+      const gap = center && r.height <= room - CENTRE_MARGIN ? (room - r.height) / 2 : GAP;
       return Math.max(0, elTop - covered - gap); // (the browser stops it at the bottom: a region may still be opening)
     };
     let top = window.scrollY;
     // Each step halves the error at worst (while the totals card isn't stuck, it moves with the scroll).
-    for (let i = 0; i < 24; i++) top = place(top);
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+    for (let i = 0; i < STEPS; i++) top = place(top);
+    window.scrollTo({ top, behavior: reducedMotion() ? 'auto' : 'smooth' });
   }
 
   async function goToSeries(id) {

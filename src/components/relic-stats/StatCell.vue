@@ -1,11 +1,9 @@
 <script setup>
 import { computed } from 'vue';
-import TickBox from '../ui/TickBox.vue';
-import RelicTick from './RelicTick.vue';
+import StatBox from './StatBox.vue';
 import NumberInput from '../ui/NumberInput.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { MAX_COUNT, cellKey } from '../../core/model.js';
-import { boxItem } from '../../data/index.js';
+import { MAX_COUNT } from '../../core/model.js';
 
 const props = defineProps({
   series: { type: Object, required: true },
@@ -15,23 +13,13 @@ const props = defineProps({
 });
 const store = useTrackerStore();
 
-const id = computed(() => cellKey(props.series.id, props.rowType.key, props.stat.key));
 const n = computed(() => store.count(props.series.id, props.rowType.key, props.stat.key));
-// The relic or set behind each box (null for a box with none, e.g. one added in edit mode).
-const items = computed(() =>
-  Array.from({ length: n.value }, (_, j) => boxItem(store.data, props.series.id, props.rowType.key, props.stat.key, j)),
-);
-// The boxes left by the element filter (all of them when nothing is picked), each with its index j.
+// The boxes left by the element filter (all of them when nothing is picked), by index.
 const shown = computed(() =>
-  items.value
-    .map((item, j) => ({ item, j }))
-    .filter(({ j }) => store.boxShown(props.series.id, props.rowType.key, props.stat.key, j)),
+  Array.from({ length: n.value }, (_, j) => j).filter((j) =>
+    store.boxShown(props.series.id, props.rowType.key, props.stat.key, j),
+  ),
 );
-const tickLabel = (j) => {
-  const item = items.value[j];
-  const name = item ? `${item.relic?.name ?? item.set.name}, ` : '';
-  return `${name}${props.series.name}, ${props.rowType.fullName}, ${props.stat.label} ${j + 1} of ${n.value}`;
-};
 </script>
 
 <template>
@@ -53,22 +41,7 @@ const tickLabel = (j) => {
       @commit="store.setCount(series.id, rowType.key, stat.key, $event)"
     />
     <span v-else class="flex flex-wrap gap-1.5" :class="{ 'justify-center': bare }">
-      <template v-for="{ item, j } in shown" :key="j">
-        <RelicTick
-          v-if="item"
-          :item="item"
-          :row="rowType"
-          :stat="stat"
-          :tick-key="`${id}-${j}`"
-          :label="tickLabel(j)"
-        />
-        <TickBox
-          v-else
-          :model-value="store.isTicked(`${id}-${j}`)"
-          :label="tickLabel(j)"
-          @update:model-value="store.setTick(`${id}-${j}`, $event)"
-        />
-      </template>
+      <StatBox v-for="j in shown" :key="j" :series="series" :row-type="rowType" :stat="stat" :j="j" />
     </span>
   </div>
   <span v-else-if="bare" class="block text-center text-faint" aria-hidden="true">–</span>

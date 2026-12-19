@@ -36,6 +36,9 @@ export const routes = [
   { path: '/:pathMatch(.*)*', redirect: '/stats' },
 ];
 
+/** The pages in the navigation (the header, and the phone menu), in order. */
+export const navLinks = routes.filter((r) => r.meta?.nav);
+
 export const router = createRouter({
   history: createWebHashHistory(),
   routes,

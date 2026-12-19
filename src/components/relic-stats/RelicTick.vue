@@ -14,12 +14,14 @@
  * opens the sheet.
  */
 import { computed } from 'vue';
-import { QUALITY_COLORS, qualityGlow, relicIcon } from '../../data/index.js';
+import { QUALITY_COLORS, qualityGlow } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { starStyle } from './star-style.js';
+import { maxStar } from '../../core/model.js';
+import { starLabel } from '../../core/format.js';
 import StarIcon from '../ui/StarIcon.vue';
+import RelicImage from './RelicImage.vue';
 
 const props = defineProps({
   item: { type: Object, required: true }, // from boxItem()
@@ -37,18 +39,28 @@ const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tick
 const quality = computed(() => (props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
 const glow = computed(() => qualityGlow(quality.value));
 const rarity = computed(() => QUALITY_COLORS[quality.value]?.color ?? 'var(--color-muted)');
-const awakened = computed(() => star.value === store.data.stars.length - 1);
-const badge = computed(() => (awakened.value ? starStyle(true, 6) : { ...starStyle(false), borderColor: rarity.value }));
+const max = maxStar(store.data);
+const awakened = computed(() => star.value === max);
+// Awakened: the holographic gradient (--star-holo in app.css) as the border, with a glow in --star-6.
+const holo = (fill, glow) => ({
+  borderColor: 'transparent',
+  background: `${fill} padding-box, var(--star-holo) border-box`,
+  boxShadow: `0 0 ${glow}`,
+});
 const boxStyle = computed(() => {
   if (!ticked.value) return null;
-  if (awakened.value)
-    return {
-      borderColor: 'transparent',
-      background: 'var(--star-holo-wash) padding-box, var(--star-holo) border-box',
-      boxShadow: '0 0 10px color-mix(in oklab, var(--star-6) 75%, transparent)',
-    };
+  if (awakened.value) return holo('var(--star-holo-wash)', '10px color-mix(in oklab, var(--star-6) 75%, transparent)');
   return { borderColor: rarity.value };
 });
+const badge = computed(() =>
+  awakened.value
+    ? {
+        ...holo('linear-gradient(var(--color-surface), var(--color-surface))', '6px color-mix(in oklab, var(--star-6) 60%, transparent)'),
+        color: 'color-mix(in oklab, var(--star-6) 72%, var(--color-ink))',
+      }
+    : { color: 'var(--color-ink)', background: 'var(--color-surface)', borderColor: rarity.value },
+);
+const label = computed(() => (star.value ? `${props.label}, ${starLabel(star.value, max).toLowerCase()}` : props.label));
 
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
 const open = (el) => show(box(), el);
@@ -139,33 +151,21 @@ function onKey(e) {
       :checked="ticked"
       type="checkbox"
       class="sr-only"
-      :aria-label="star ? `${label}, ${awakened ? 'awakened' : `${star} star${star > 1 ? 's' : ''}`}` : label"
+      :aria-label="label"
       @change="store.setTick(tickKey, $event.target.checked)"
       @focus="onFocus"
       @blur="hideSoon()"
       @keydown="onKey"
     />
-    <img
+    <RelicImage
       v-if="item.kind === 'relic'"
-      :src="relicIcon(item.id)"
-      alt=""
-      width="64"
-      height="55"
+      :id="item.id"
       loading="lazy"
-      class="size-full object-contain p-0.5 transition"
+      class="size-full p-0.5 transition"
       :class="{ 'opacity-45 grayscale': !ticked }"
     />
     <span v-else class="grid size-4/5 grid-cols-2 grid-rows-2 transition" :class="{ 'opacity-45 grayscale': !ticked }">
-      <img
-        v-for="id in item.set.relics.slice(0, 4)"
-        :key="id"
-        :src="relicIcon(id)"
-        alt=""
-        width="64"
-        height="55"
-        loading="lazy"
-        class="size-full min-h-0 min-w-0 object-contain"
-      />
+      <RelicImage v-for="id in item.set.relics.slice(0, 4)" :id="id" :key="id" loading="lazy" class="size-full min-h-0 min-w-0" />
     </span>
     <span
       v-if="ticked"

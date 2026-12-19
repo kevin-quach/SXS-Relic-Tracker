@@ -9,7 +9,10 @@
  * With `label` the "?" is a small text button instead (e.g. "How to use"), and the card is wider; longer help
  * (a list) goes in the default slot instead of `text`.
  */
-import { nextTick, onBeforeUnmount, ref } from 'vue';
+import { nextTick, ref } from 'vue';
+import FadeTransition from './FadeTransition.vue';
+import PopoverArrow from './PopoverArrow.vue';
+import { useDismiss } from '../../composables/useDismiss.js';
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -18,7 +21,7 @@ const props = defineProps({
   label: { type: String, default: '' },
 });
 
-const MARGIN = 8;
+const MARGIN = 8; // px kept clear of the window's edges
 
 const root = ref(null);
 const tip = ref(null);
@@ -26,16 +29,12 @@ const open = ref(false);
 const pinned = ref(false);
 const shift = ref(0);
 
-function onOutside(e) {
-  if (!root.value?.contains(e.target)) hide();
-}
-const onKey = (e) => e.key === 'Escape' && hide();
+const dismiss = useDismiss(root, hide);
 
 async function show() {
   if (open.value) return;
   open.value = true;
-  document.addEventListener('pointerdown', onOutside, true);
-  document.addEventListener('keydown', onKey);
+  dismiss.listen();
   await nextTick();
   // Measured where it would sit centred (without the current shift), then moved back inside the window.
   const r = tip.value.getBoundingClientRect();
@@ -46,8 +45,7 @@ async function show() {
 }
 function hide() {
   open.value = pinned.value = false;
-  document.removeEventListener('pointerdown', onOutside, true);
-  document.removeEventListener('keydown', onKey);
+  dismiss.stop();
 }
 
 const isMouse = (e) => e.pointerType === 'mouse';
@@ -61,7 +59,6 @@ function onClick() {
   pinned.value = true;
 }
 const onFocusOut = (e) => !root.value?.contains(e.relatedTarget) && hide();
-onBeforeUnmount(hide);
 </script>
 
 <template>
@@ -86,12 +83,7 @@ onBeforeUnmount(hide);
     <!-- v-show (display:none while closed), so a closed tip can't widen the page; screen readers still get the
          text through the control's aria-describedby. pointer-events-none: the pointer passes through the card
          (it can't be hovered or clicked), so leaving the "?" closes it. -->
-    <Transition
-      enter-from-class="opacity-0"
-      leave-to-class="opacity-0"
-      enter-active-class="transition-opacity duration-150"
-      leave-active-class="transition-opacity duration-100"
-    >
+    <FadeTransition>
       <span
         v-show="open"
         :id="id"
@@ -102,22 +94,13 @@ onBeforeUnmount(hide);
         :class="label ? 'w-[26rem]' : 'w-80'"
         :style="{ transform: `translateX(calc(-50% + ${shift}px))` }"
       >
-        <!-- The arrow pointing at the "?", like the relic popovers'. Its base overlaps the card's border by 1px. -->
-        <svg
-          aria-hidden="true"
-          width="18"
-          height="9"
-          viewBox="0 0 18 9"
-          class="absolute top-[calc(0.625rem-8px)] z-10 -translate-x-1/2 overflow-visible fill-surface stroke-line"
-          :style="{ left: `calc(50% - ${shift}px)` }"
-        >
-          <path d="M0 9.5 L9 0.5 L18 9.5" stroke-width="1" stroke-linejoin="round" />
-        </svg>
+        <!-- The arrow pointing at the "?", like the relic popovers'. -->
+        <PopoverArrow class="top-[calc(0.625rem-8px)]" :style="{ left: `calc(50% - ${shift}px)` }" />
         <span class="block rounded-card border border-line bg-surface p-4 shadow-card">
           <b class="block font-display text-lg leading-tight font-semibold">{{ title }}</b>
           <span class="mt-2 block text-[13px] leading-relaxed text-muted"><slot>{{ text }}</slot></span>
         </span>
       </span>
-    </Transition>
+    </FadeTransition>
   </span>
 </template>

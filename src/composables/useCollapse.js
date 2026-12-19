@@ -5,15 +5,14 @@
  *
  *   <Transition :css="false" @enter="collapse.enter" @leave="collapse.leave"><div v-if="open">…</div></Transition>
  */
-const DURATION = 280; // ms
-const EASING = 'cubic-bezier(0.2, 0, 0, 1)';
+import { EASE_OUT, reducedMotion } from './media.js';
 
-const still = () => typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DURATION = 280; // ms
 
 function slide(el, from, to, done) {
-  if (still() || !el.animate) return done();
+  if (reducedMotion() || !el.animate) return done();
   el.style.overflow = 'hidden'; // only while sliding: it would stop the sticky table headers inside from sticking
-  const a = el.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: DURATION, easing: EASING });
+  const a = el.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: DURATION, easing: EASE_OUT });
   a.onfinish = a.oncancel = () => {
     el.style.overflow = '';
     done();

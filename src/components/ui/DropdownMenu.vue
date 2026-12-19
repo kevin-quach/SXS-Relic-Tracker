@@ -5,7 +5,9 @@
  * The panel closes on a click outside, on Escape (focus goes back to the button) or when focus leaves it.
  *   placement: "bottom" (under the button, left-aligned; default), "top" (above, centred) or "right" (beside it)
  */
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed, ref } from 'vue';
+import FadeTransition from './FadeTransition.vue';
+import { useDismiss } from '../../composables/useDismiss.js';
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -16,27 +18,18 @@ const props = defineProps({
 const root = ref(null);
 const open = ref(false);
 
-function onOutside(e) {
-  if (!root.value?.contains(e.target)) close();
-}
-function onKey(e) {
-  if (e.key !== 'Escape') return;
-  close();
-  root.value?.querySelector('[aria-controls]')?.focus();
-}
+// Escape gives focus back to the button.
+const dismiss = useDismiss(root, close, { onEscape: () => root.value?.querySelector('[aria-controls]')?.focus() });
 function close() {
   open.value = false;
-  document.removeEventListener('pointerdown', onOutside, true);
-  document.removeEventListener('keydown', onKey);
+  dismiss.stop();
 }
 function toggle() {
   if (open.value) return close();
   open.value = true;
-  document.addEventListener('pointerdown', onOutside, true);
-  document.addEventListener('keydown', onKey);
+  dismiss.listen();
 }
 const onFocusOut = (e) => e.relatedTarget && !root.value?.contains(e.relatedTarget) && close();
-onBeforeUnmount(close);
 
 const attrs = computed(() => ({ 'aria-expanded': String(open.value), 'aria-controls': props.id, 'aria-haspopup': 'true' }));
 const PLACEMENT = {
@@ -49,12 +42,7 @@ const PLACEMENT = {
 <template>
   <span ref="root" class="relative inline-flex" @focusout="onFocusOut">
     <slot name="trigger" :open="open" :toggle="toggle" :attrs="attrs" />
-    <Transition
-      enter-from-class="opacity-0"
-      leave-to-class="opacity-0"
-      enter-active-class="transition-opacity duration-150"
-      leave-active-class="transition-opacity duration-100"
-    >
+    <FadeTransition>
       <div
         v-if="open"
         :id="id"
@@ -66,6 +54,6 @@ const PLACEMENT = {
       >
         <slot :close="close" />
       </div>
-    </Transition>
+    </FadeTransition>
   </span>
 </template>

@@ -1,7 +1,7 @@
 /**
  * Turning untrusted saved data (localStorage, export codes) into a clean TrackerState.
  */
-import { defaultState } from './model.js';
+import { defaultState, maxStar } from './model.js';
 
 const alt = (xs) => xs.join('|');
 
@@ -18,7 +18,7 @@ export function keyPatterns(data) {
 
 /** Star levels: keep whole numbers from 1 to the max, on known relic box keys. */
 export function pickStars(data, o, re = keyPatterns(data).star) {
-  const max = data.stars.length - 1;
+  const max = maxStar(data);
   return Object.fromEntries(
     Object.entries(pickNumbers(o, re)).filter(([, v]) => Number.isInteger(v) && v >= 1 && v <= max),
   );

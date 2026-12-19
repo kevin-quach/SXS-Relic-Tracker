@@ -8,10 +8,9 @@ import { onBeforeUnmount, watch } from 'vue';
 import SideDrawer from '../ui/SideDrawer.vue';
 import TrackerMenu from './TrackerMenu.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { useMobile } from '../../composables/useMobile.js';
+import { mobile } from '../../composables/media.js';
 
 const store = useTrackerStore();
-const { mobile } = useMobile();
 watch(mobile, (m) => !m && (store.toolsOpen = false));
 onBeforeUnmount(() => (store.toolsOpen = false));
 </script>

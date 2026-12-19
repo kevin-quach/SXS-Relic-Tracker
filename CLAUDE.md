@@ -37,6 +37,7 @@ A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the g
 
 - Data in `src/data/`, pure logic in `src/core/` (unit tested), wiring in `src/stores/tracker.js`, markup in components.
 - Icons: Font Awesome, registered in `src/icons.js`; use `<FaIcon icon="…" />`.
-- Styling: only theme tokens from `src/css/app.css` (no hex, `white`/`black` or new colours in components); the palette comes from the hue and `--saturation` knobs there. Sharp corners: `rounded-card` / `rounded-ctl` / `rounded-xs`, no pills. Reuse `pressed`, `eyebrow`, `card`, `SegmentedControl`, `BaseButton`, `IconButton` instead of repeating class strings.
+- Styling: only theme tokens from `src/css/app.css` (no hex, `white`/`black` or new colours in components); the palette comes from the hue and `--saturation` knobs there. Sharp corners: `rounded-card` / `rounded-ctl` / `rounded-xs`, no pills. Reuse `pressed`, `eyebrow`, `card` and the `ui/` components (`SegmentedControl`, `ChipFilter`, `FieldGroup`, `BaseButton`, `IconButton`, `CloseButton`, `FadeTransition`, `PopoverArrow` …) instead of repeating class strings or markup.
+- Breakpoints and motion: the refs in `src/composables/media.js` (`mobile`, `wide`, `docked`, `hasTouch`, `reducedMotion()`), not a new `matchMedia`; Tailwind `sm`, `lg` and `dock`. Name magic numbers as constants with a comment. Toolbar menus and Progress actions are listed once, in `relic-stats/tools.js`.
 - Browser storage keys all start with `relic-`: name them through `storageKey()` (`src/core/storage/keys.js`); `usePersistentRef('icon-size')` saves `relic-icon-size`.
 - Checks: `npm test`, `npm run build`. The app is served with `npm run preview` (http://localhost:4173).

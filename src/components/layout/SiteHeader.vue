@@ -4,7 +4,7 @@
  * scrolling down and comes back on any scroll up (useHeadroom), so the pages stay in reach further down the page.
  */
 import { ref } from 'vue';
-import { routes, SITE_NAME } from '../../router.js';
+import { navLinks, SITE_NAME } from '../../router.js';
 import { useHeadroom } from '../../composables/useHeadroom.js';
 import ThemeToggle from './ThemeToggle.vue';
 import WipBadge from '../ui/WipBadge.vue';
@@ -14,7 +14,6 @@ const store = useTrackerStore();
 const el = ref(null);
 const { hidden, reveal } = useHeadroom(el);
 
-const links = routes.filter((r) => r.meta?.nav);
 </script>
 
 <template>
@@ -38,7 +37,7 @@ const links = routes.filter((r) => r.meta?.nav);
       <!-- Phones: the pages and theme are in the menu (MobileMenu), opened here. -->
       <nav aria-label="Main" class="flex gap-1 max-sm:hidden">
         <RouterLink
-          v-for="link in links"
+          v-for="link in navLinks"
           :key="link.path"
           :to="link.path"
           class="flex shrink-0 items-center gap-1.5 rounded-ctl px-3 py-1.5 text-[14.5px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"

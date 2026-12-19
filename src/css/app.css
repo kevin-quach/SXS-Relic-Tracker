@@ -35,6 +35,9 @@
   --font-display: "Spectral", "Spectral fallback", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Mono fallback", ui-monospace, Menlo, monospace;
 
+  /* Breakpoints of our own, beside Tailwind's (sm 640px, lg 1024px). Keep them the same as media.js. */
+  --breakpoint-dock: 1360px; /* the quick toolbar docks beside the page column, on the left */
+
   /* Page structure: lightness steps of the neutral (dark mode's page is the seed, #121617). */
   --color-ground: light-dark(oklch(0.951 var(--chroma-neutral) var(--hue-neutral)), oklch(0.196 var(--chroma-neutral) var(--hue-neutral))); /* page background */
   --color-surface: light-dark(oklch(0.992 var(--chroma-neutral) var(--hue-neutral)), oklch(0.232 var(--chroma-neutral) var(--hue-neutral))); /* cards, header */
@@ -85,9 +88,9 @@
 /*
  * Rarity colours, following the game's ladder: --star-1 to --star-4 (blue, purple, orange, yellow) are the quality
  * badges' colours, with --star-N-ink the text on them (QUALITY_COLORS), also the row names and the glow behind a
- * relic, and a ticked box's border. Star levels 0–5 have no colour of their own (see star-style.js); awakened (6)
+ * relic, and a ticked box's border. Star levels 0–5 have no colour of their own (a box's badge takes its rarity's); awakened (6)
  * stands out: --star-holo (the gradient border), --star-holo-wash (a pale version, for the box behind the icon)
- * and --star-6, a solid stand-in for its glow and text. Used from inline styles in RelicTick and RelicPopover.
+ * and --star-6, a solid stand-in for its glow and text. Used from inline styles in RelicTick and StarIcon.
  */
 :root {
   --star-1: #81b2f7;
