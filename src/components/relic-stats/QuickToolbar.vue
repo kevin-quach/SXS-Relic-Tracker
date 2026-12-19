@@ -108,7 +108,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
       >
         <!-- The same menus as the toolbar, in the same order (TrackingPanel, ViewPanel, FilterPanel), opening beside
              the bar on wide screens and above it otherwise. -->
-        <DropdownMenu id="quick-tracking-menu" label="Tracking" width="w-80" :placement="menuAt">
+        <DropdownMenu id="quick-tracking-menu" label="Tracking" :placement="menuAt">
           <template #trigger="{ open, toggle, attrs }">
             <IconButton icon="list-check" label="Tracking" :tooltip="open ? 'none' : tip" :active="open" v-bind="attrs" data-quick-tracking @click="toggle" />
           </template>

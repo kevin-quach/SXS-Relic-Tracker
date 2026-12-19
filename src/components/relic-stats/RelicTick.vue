@@ -17,6 +17,8 @@ import { qualityGlow, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
 import { useTrackerStore } from '../../stores/tracker.js';
+import { starStyle } from './star-style.js';
+import AwakenedStar from '../ui/AwakenedStar.vue';
 
 const props = defineProps({
   item: { type: Object, required: true }, // from boxItem()
@@ -34,8 +36,7 @@ const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tick
 const glow = computed(() => qualityGlow(props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
 const awakened = computed(() => star.value === store.data.stars.length - 1);
 const tier = computed(() => `var(--star-${star.value})`);
-/** The badge's background: the tier colour, or the holographic gradient when awakened. */
-const paint = computed(() => (awakened.value ? 'var(--star-holo)' : tier.value));
+const badge = computed(() => starStyle(star.value, awakened.value, 6));
 const boxStyle = computed(() => {
   if (!ticked.value) return null;
   if (awakened.value)
@@ -169,11 +170,11 @@ function onKey(e) {
     </span>
     <span
       v-if="ticked"
-      class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center gap-px rounded-[3px] px-1 font-mono text-[9px] leading-none font-semibold shadow-card"
-      :style="{ background: paint, color: `var(--star-${star}-ink)` }"
+      class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center gap-px rounded-[3px] border px-1 font-mono text-[9px] leading-none font-semibold"
+      :style="badge"
       aria-hidden="true"
     >
-      <FaIcon v-if="awakened" icon="star" class="text-[11px]" data-awakened-star />
+      <AwakenedStar v-if="awakened" class="size-3" />
       <template v-else-if="star">{{ star }}<FaIcon icon="star" class="text-[7px]" /></template>
       <FaIcon v-else icon="check" />
     </span>

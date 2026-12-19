@@ -24,6 +24,8 @@ import {
   toValue,
   valueKey,
   visibleRows,
+  regionStatus,
+  setRegionCounted as setRegionIn,
 } from '../core/model.js';
 import { decode, encode } from '../core/codec.js';
 import { createStorage } from '../core/storage/index.js';
@@ -229,6 +231,13 @@ export const useTrackerStore = defineStore('tracker', () => {
     });
   }
 
+  /** How many of a region's relic series are switched on: { on, total } (Tracking menu, Regions). */
+  const regionCounted = (id) => regionStatus(data, state.value, id);
+  /** Switches all of a region's relic series on or off (and the shared ones that need it). Folding stays. */
+  function setRegionCounted(id, counted) {
+    return change((s) => setRegionIn(data, s, id, counted));
+  }
+
   const isRegionHidden = (key) => hiddenRegions.value.includes(key);
 
   /** Folds away (or brings back) the relic series under a region banner. Doesn't change the totals. */
@@ -263,6 +272,11 @@ export const useTrackerStore = defineStore('tracker', () => {
     const on = elementFilter.value.includes(element);
     // Kept in ELEMENTS order, so the saved list doesn't depend on the order they were picked in.
     elementFilter.value = ELEMENTS.filter((e) => (e === element ? !on : elementFilter.value.includes(e)));
+  }
+
+  /** The element filter's "All": no element picked, so every box shows. */
+  function clearElementFilter() {
+    elementFilter.value = [];
   }
 
   /** "Reset filters": everything shows again (Hide disabled off, no element picked). */
@@ -354,6 +368,8 @@ export const useTrackerStore = defineStore('tracker', () => {
     setValue,
     resetValues,
     setSeriesCounted,
+    regionCounted,
+    setRegionCounted,
     hideDisabled,
     iconSize,
     seriesView,
@@ -374,6 +390,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     elementFilter,
     activeFilters,
     toggleElementFilter,
+    clearElementFilter,
     resetFilters,
     toggleSetBonuses,
     resetProgress,

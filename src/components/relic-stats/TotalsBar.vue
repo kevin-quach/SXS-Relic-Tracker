@@ -6,8 +6,9 @@
  * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
  * From 900px (where table view is offered, useWide) it's one row laid out like the relic series tables: a
  * w-32 label column, then the 9 stats in equal columns padded like the table cells, so each total sits right
- * above its column. Same in Cards view, so nothing moves when you switch. The tables sit in region cards, so here
- * the card is inset by the region card's padding and border (--region-pad + 1px) to line up with them.
+ * above its column. Same in Cards view, so nothing moves when you switch. The card spans the full width like the
+ * region cards; the tables sit inside those, so the card's row is padded by the region card's padding and border
+ * (--region-pad + 1px) to line up with them.
  * It sticks just below the site header while that shows (--header-offset, useHeadroom), sliding up with it.
  * While it's kept at the top, its height is published as --totals-h on <html>, so other sticky things (the
  * relic series table headers) stop just below it.
@@ -52,7 +53,7 @@ onBeforeUnmount(() => {
     <section
       aria-label="Stat totals"
       class="card flex bg-frost! backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pr-0 max-sm:pl-3"
-      :class="[condensed ? 'py-2' : 'py-3', aligned ? 'mx-[calc(var(--region-pad)+1px)] px-0' : 'px-4']"
+      :class="[condensed ? 'py-2' : 'py-3', aligned ? 'px-0' : 'px-4']"
     >
       <!-- Phones: one row, dragged sideways (overflow hidden, so only the drag moves it), from the card's left edge,
            with fades on the sides that have more. Wider: a grid of 5; from 900px the table-aligned row. -->
@@ -61,7 +62,9 @@ onBeforeUnmount(() => {
         data-stat-row
         class="min-w-0 flex-1 max-sm:-my-1.5 max-sm:-ml-3 max-sm:flex max-sm:touch-pan-y max-sm:overflow-x-hidden max-sm:py-1.5 max-sm:pr-1.5 max-sm:pl-3 max-sm:select-none sm:grid"
         :class="[
-          aligned ? 'grid-cols-[8rem_repeat(var(--stat-count),minmax(0,1fr))] gap-y-0' : 'gap-x-4 sm:grid-cols-5',
+          aligned
+            ? 'grid-cols-[8rem_repeat(var(--stat-count),minmax(0,1fr))] gap-y-0 px-[calc(var(--region-pad)+1px)]'
+            : 'gap-x-4 sm:grid-cols-5',
           aligned ? '' : condensed ? 'gap-y-2' : 'gap-y-3',
           { 'fade-start': !atStart, 'fade-end': !atEnd },
         ]"

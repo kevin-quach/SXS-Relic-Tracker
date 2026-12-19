@@ -17,6 +17,8 @@ import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
 import ElementIcon from '../ui/ElementIcon.vue';
 import QualityBadge from '../ui/QualityBadge.vue';
+import { starStyle } from './star-style.js';
+import AwakenedStar from '../ui/AwakenedStar.vue';
 
 const store = useTrackerStore();
 const { tip, host, keep, hide, hideSoon } = useRelicTip();
@@ -321,14 +323,15 @@ watch(
                 :aria-pressed="String(ticked && star === n)"
                 class="flex h-9 flex-1 items-center justify-center rounded-ctl border font-mono text-xs font-semibold transition-colors"
                 :class="ticked && star === n ? '' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
-                :style="
-                  ticked && star === n
-                    ? { background: n === max ? 'var(--star-holo)' : `var(--star-${n})`, color: `var(--star-${n}-ink)`, borderColor: 'transparent' }
-                    : null
-                "
+                :style="ticked && star === n ? starStyle(n, n === max) : null"
                 @click="store.setStar(tip.key, n)"
               >
-                <FaIcon v-if="n === max" icon="star" class="text-base" data-awakened-star />
+                <AwakenedStar
+                  v-if="n === max"
+                  class="size-5"
+                  :class="{ 'opacity-60 grayscale': !(ticked && star === n) }"
+                  :glow="ticked && star === n"
+                />
                 <template v-else>{{ n }}<FaIcon v-if="n" icon="star" class="ml-px text-[8px]" /></template>
               </button>
             </div>

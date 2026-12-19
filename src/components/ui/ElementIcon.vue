@@ -14,7 +14,10 @@ const style = computed(() => {
   const mask = `url(${import.meta.env.BASE_URL}icons/${key.value}.svg) center / contain no-repeat`;
   return { mask, WebkitMask: mask, background: `var(--element-${key.value})` };
 });
-const glow = computed(() => ({ filter: `drop-shadow(0 0 1px var(--element-${key.value}-glow))` }));
+// 6px, at 80% opacity.
+const glow = computed(() => ({
+  filter: `drop-shadow(0 0 6px color-mix(in oklab, var(--element-${key.value}-glow) 80%, transparent))`,
+}));
 </script>
 
 <template>

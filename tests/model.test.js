@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, boxShown, computeTotals, count, defaultState, nextTap, prevTap, rate, rowsOf, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
+import { allKeys, boxShown, computeTotals, count, defaultState, nextTap, prevTap, rate, regionStatus, rowsOf, setRegionCounted, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
 import { data } from '../src/data/index.js';
 import { fixtureData } from './helpers/fixture-data.js';
 
@@ -121,6 +121,39 @@ describe('defaultState', () => {
     expect(on).toEqual(['syl', 'vc', 'mac']);
     expect(startHiddenRegions(data)).not.toContain('verdantglade');
     expect(startHiddenRegions(data)).toContain('aqualis');
+  });
+});
+
+describe('region switches', () => {
+  const extra = [
+    { id: 'three', name: 'Three', region: 'q', rows: ['m'], counts: {} },
+    { id: 'both', name: 'Both', region: ['r', 'q'], rows: ['m'], counts: {} },
+    { id: 'lone', name: 'Lone', region: ['p', 'q'], rows: ['m'], counts: {} },
+  ];
+  const d = fixtureData(extra);
+  const off = () => ({ ...defaultState(d), x: { one: 1, two: 1, three: 1, both: 1, lone: 1 } });
+
+  it('counts a region by its own relic series, not the shared ones', () => {
+    const s = off();
+    delete s.x.one;
+    expect(regionStatus(d, s, 'r')).toEqual({ on: 1, total: 2 });
+    expect(regionStatus(d, s, 'q')).toEqual({ on: 0, total: 1 });
+  });
+  it('a region with only shared relic series stands for those', () => {
+    expect(regionStatus(d, off(), 'p')).toEqual({ on: 0, total: 1 });
+  });
+  it('switches a region on: its relic series, and shared ones once all their regions are on', () => {
+    const s = off();
+    setRegionCounted(d, s, 'r', true);
+    expect(s.x).toEqual({ three: 1, both: 1, lone: 1 });
+    setRegionCounted(d, s, 'q', true);
+    expect(s.x).toEqual({ lone: 1 });
+  });
+  it('switches a region off with the shared relic series that need it', () => {
+    const s = { ...defaultState(d), x: {} };
+    setRegionCounted(d, s, 'q', false);
+    expect(s.x).toEqual({ three: 1, both: 1, lone: 1 });
+    expect(regionStatus(d, s, 'r')).toEqual({ on: 2, total: 2 });
   });
 });
 

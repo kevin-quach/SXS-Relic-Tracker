@@ -10,7 +10,7 @@
       the One tap interaction mode (under Tracking), a tap collects it and adds stars instead; press and hold for its
       details.
     </li>
-    <li>Switch a relic series off to leave it out of the totals. Select a region's banner to fold its relic series away or bring them back.</li>
+    <li>Switch on the regions your server has reached under Tracking, or switch a single relic series off to leave it out of the totals. Select a region's banner to fold its relic series away or bring them back.</li>
     <li>Stat totals are base values (at 0★); the green +% next to one is the extra from stars. Select a stat total for its details.</li>
   </ul>
 </template>

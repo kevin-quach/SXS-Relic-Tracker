@@ -28,7 +28,7 @@ const action =
 <template>
   <section :class="section" aria-labelledby="menu-tracking">
     <h3 id="menu-tracking" :class="heading">Tracking</h3>
-    <TrackingPanel id="menu" />
+    <TrackingPanel id="menu" size="lg" />
   </section>
 
   <section :class="section" aria-labelledby="menu-view">

@@ -27,6 +27,39 @@ export function isStartSeries(data, series) {
   return !start?.length || [].concat(series.region || []).every((r) => start.includes(r));
 }
 
+/**
+ * The relic series a region's switch (Tracking menu) stands for: those of that region alone, or, for a region
+ * that only has shared relic series, every one it's in.
+ */
+export function regionSeries(data, region) {
+  const own = data.series.filter((s) => regionKey(s) === region);
+  return own.length ? own : data.series.filter((s) => [].concat(s.region || []).includes(region));
+}
+
+/** How many of a region's relic series (regionSeries) are switched on: { on, total }. */
+export function regionStatus(data, state, region) {
+  const list = regionSeries(data, region);
+  return { on: list.filter((s) => !state.x[s.id]).length, total: list.length };
+}
+
+/**
+ * Switches a region on or off (in state.x): all of its relic series, and the shared relic series it's part of.
+ * A shared relic series needs all its regions, as on a new server (isStartSeries): it's switched on once every
+ * one of its regions is fully on, and off with any of them.
+ */
+export function setRegionCounted(data, state, region, counted) {
+  const set = (s, on) => (on ? delete state.x[s.id] : (state.x[s.id] = 1));
+  for (const s of regionSeries(data, region)) set(s, counted);
+  const full = (r) => {
+    const { on, total } = regionStatus(data, state, r);
+    return on === total;
+  };
+  for (const s of data.series) {
+    const regions = [].concat(s.region || []);
+    if (regions.length > 1 && regions.includes(region)) set(s, counted && regions.every(full));
+  }
+}
+
 /** The region keys hidden from the start: those of every relic series that isn't a start series. */
 export const startHiddenRegions = (data) => [
   ...new Set(data.series.filter((s) => !isStartSeries(data, s)).map(regionKey)),

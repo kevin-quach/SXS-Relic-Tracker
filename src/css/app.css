@@ -85,9 +85,10 @@
 /*
  * Ticked relics by star level, following the game's rarity ladder: 0★ grey, then blue, purple, orange,
  * yellow, red, and a holographic gradient when awakened (6). Blue to yellow match the quality badges.
- * --star-N is the colour, --star-N-ink the text on it (star badges, the popover's star buttons).
- * Awakened also has --star-holo (the gradient) and --star-holo-wash (a pale version, for the box behind
- * the icon); --star-6 is a solid stand-in for its glow. Used from inline styles in RelicTick and RelicPopover.
+ * --star-N is the colour (a ticked box's border and tint; the star badge's and chosen star button's border, text
+ * and glow, see star-style.js), --star-N-ink the text on it (the quality badges, QUALITY_COLORS). Awakened also has
+ * --star-holo (the gradient) and --star-holo-wash (a pale version, for the box behind the icon); --star-6 is a
+ * solid stand-in for its glow and text. Used from inline styles in RelicTick and RelicPopover.
  */
 :root {
   --star-0: light-dark(#8a8073, #cfc6b8);
@@ -102,9 +103,17 @@
   --star-4-ink: #4f3f02;
   --star-5: #ee6a6a;
   --star-5-ink: #4f0d0d;
-  --star-6: #e2b4f2;
+  --star-6: light-dark(#9a5fc9, #e2b4f2);
   --star-6-ink: #3a2457;
-  --star-holo: linear-gradient(135deg, #fff, #f1e6bf 24%, #efbbc3 40%, #b7aaf8 56%, #aafaf5 80%);
+  /* Deeper stops in light mode, where the pale ones would fade into the page. */
+  --star-holo: linear-gradient(
+    135deg,
+    light-dark(#e6bd4f, #fff),
+    light-dark(#e3a35a, #f1e6bf) 24%,
+    light-dark(#e07f98, #efbbc3) 40%,
+    light-dark(#8b76ea, #b7aaf8) 56%,
+    light-dark(#35bfb6, #aafaf5) 80%
+  );
   --star-holo-wash: linear-gradient(
     135deg,
     color-mix(in oklab, #fff 24%, var(--color-surface)),

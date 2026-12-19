@@ -21,7 +21,7 @@ const HELP = {
   filter: 'Choose what the page shows. Hide disabled folds away the relic series you’ve switched off (their headers stay, so you can switch them back on): useful for regions your server hasn’t reached yet. Elements shows only relics and sets of the elements you pick. Reset filters shows everything again. Your totals don’t change. Just for this browser.',
   view: 'How the page looks, just for this browser. Relic series: Cards, or Table (wide screens), which lines the 9 stats up in columns so you can read one stat down the page. Icon size of the relics and sets. Stat totals: Full, Condensed or Hidden; each total is the base value of what you’ve collected (as if every relic were 0★) out of the most it can be, and the green +% is the extra your relics’ stars add on top.',
   tracking:
-    'What counts and how you collect. Set bonuses: whether complete-set, 3-star and awakened bonuses count toward the totals and show in the relic series cards (choose Relics only to track just relics). On a touch screen, the interaction mode: Default (a tap opens a relic’s details, where you collect it) or One tap (a tap collects it and adds stars; press and hold for details; just for this browser).',
+    'What counts and how you collect. Set bonuses: whether complete-set, 3-star and awakened bonuses count toward the totals and show in the relic series cards (choose Relics only to track just relics). Regions: switch on the regions your server has reached, and all their relic series count (a region’s relic series can still be switched one by one on their cards; relic series shared by two regions count once both are on). On a touch screen, the interaction mode: Default (a tap opens a relic’s details, where you collect it) or One tap (a tap collects it and adds stars; press and hold for details; just for this browser).',
   progress: `Your progress saves automatically in this browser. Export / import gives you a code to keep a copy, share it, or move to another device or browser, and loads a code. Reset goes back to the state of a fresh server: clears what you’ve collected and all stars, and turns set bonuses on${
     startRegionsText ? `, with ${startRegionsText} unlocked and every other region hidden and switched off` : ''
   }. It asks first.`,
@@ -33,7 +33,7 @@ const HELP = {
     <!-- Menus, in this order: Tracking (what counts and how you collect), View (how the page looks), Filter (what
          shows; its badge counts the filters that are on). -->
     <ToolField id="tracking" label="Tracking" :help="HELP.tracking">
-      <DropdownMenu id="tracking-menu" label="Tracking" width="w-80">
+      <DropdownMenu id="tracking-menu" label="Tracking">
         <template #trigger="{ open, toggle, attrs }">
           <BaseButton icon="list-check" v-bind="attrs" :class="{ 'pressed border': open }" aria-describedby="tracking-tip" data-tracking-button @click="toggle">
             Tracking
