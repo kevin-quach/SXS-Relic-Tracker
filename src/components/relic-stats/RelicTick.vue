@@ -1,8 +1,9 @@
 <script setup>
 /**
  * A box with a relic (or set) bound to it: shows the relic's icon, or the set's four icons.
- * Greyed out until ticked. A ticked box takes its star tier's colour (--star-N in app.css; grey at 0★) and a
- * badge; an awakened relic gets the holographic gradient border, wash and badge.
+ * Greyed out until ticked. A ticked box gets a border in its rarity's colour (Mythic, Legendary, Epic:
+ * QUALITY_COLORS, like its glow) and a badge with its stars, its border in the same colour; star levels don't
+ * change the colours. An awakened relic gets the holographic gradient border, wash, glow and badge.
  * With a mouse, a click steps the box on (store.cycleTick): a relic goes off → 0★ → 1★ … → awakened → off, so
  * each new star is one more click; a set ticks on and off. A right-click steps it back (store.stepBackTick): one
  * star down, then off; it does nothing to an unticked box. Hover or focus shows its details (RelicPopover, where
@@ -13,12 +14,12 @@
  * opens the sheet.
  */
 import { computed } from 'vue';
-import { qualityGlow, relicIcon } from '../../data/index.js';
+import { QUALITY_COLORS, qualityGlow, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { starStyle } from './star-style.js';
-import AwakenedStar from '../ui/AwakenedStar.vue';
+import StarIcon from '../ui/StarIcon.vue';
 
 const props = defineProps({
   item: { type: Object, required: true }, // from boxItem()
@@ -33,10 +34,11 @@ const { tip, show, hide, hideSoon, holdOpen } = useRelicTip();
 const ticked = computed(() => store.isTicked(props.tickKey));
 const inSheet = computed(() => tip.value?.sheet && tip.value.key === props.tickKey);
 const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tickKey) : 0));
-const glow = computed(() => qualityGlow(props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
+const quality = computed(() => (props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
+const glow = computed(() => qualityGlow(quality.value));
+const rarity = computed(() => QUALITY_COLORS[quality.value]?.color ?? 'var(--color-muted)');
 const awakened = computed(() => star.value === store.data.stars.length - 1);
-const tier = computed(() => `var(--star-${star.value})`);
-const badge = computed(() => starStyle(star.value, awakened.value, 6));
+const badge = computed(() => (awakened.value ? starStyle(true, 6) : { ...starStyle(false), borderColor: rarity.value }));
 const boxStyle = computed(() => {
   if (!ticked.value) return null;
   if (awakened.value)
@@ -45,10 +47,7 @@ const boxStyle = computed(() => {
       background: 'var(--star-holo-wash) padding-box, var(--star-holo) border-box',
       boxShadow: '0 0 10px color-mix(in oklab, var(--star-6) 75%, transparent)',
     };
-  return {
-    borderColor: tier.value,
-    background: `color-mix(in oklab, ${tier.value} ${star.value ? 18 : 10}%, var(--color-surface))`,
-  };
+  return { borderColor: rarity.value };
 });
 
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
@@ -131,8 +130,8 @@ function onKey(e) {
     @click="onClick"
   >
     <span
-      class="pointer-events-none absolute inset-0 -z-10 rounded-ctl transition-opacity"
-      :class="ticked ? 'opacity-100' : 'opacity-30'"
+      class="pointer-events-none absolute inset-0 -z-10 rounded-ctl transition-[opacity,filter]"
+      :class="ticked ? 'opacity-100' : 'opacity-30 grayscale'"
       :style="{ background: glow }"
       aria-hidden="true"
     />
@@ -174,8 +173,8 @@ function onKey(e) {
       :style="badge"
       aria-hidden="true"
     >
-      <AwakenedStar v-if="awakened" class="size-3" />
-      <template v-else-if="star">{{ star }}<FaIcon icon="star" class="text-[7px]" /></template>
+      <StarIcon v-if="awakened" prismatic class="size-3" />
+      <template v-else-if="star">{{ star }}<StarIcon class="size-2.5" :glow="false" /></template>
       <FaIcon v-else icon="check" />
     </span>
   </label>

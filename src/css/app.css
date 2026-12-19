@@ -83,16 +83,13 @@
 }
 
 /*
- * Ticked relics by star level, following the game's rarity ladder: 0★ grey, then blue, purple, orange,
- * yellow, red, and a holographic gradient when awakened (6). Blue to yellow match the quality badges.
- * --star-N is the colour (a ticked box's border and tint; the star badge's and chosen star button's border, text
- * and glow, see star-style.js), --star-N-ink the text on it (the quality badges, QUALITY_COLORS). Awakened also has
- * --star-holo (the gradient) and --star-holo-wash (a pale version, for the box behind the icon); --star-6 is a
- * solid stand-in for its glow and text. Used from inline styles in RelicTick and RelicPopover.
+ * Rarity colours, following the game's ladder: --star-1 to --star-4 (blue, purple, orange, yellow) are the quality
+ * badges' colours, with --star-N-ink the text on them (QUALITY_COLORS), also the row names and the glow behind a
+ * relic, and a ticked box's border. Star levels 0–5 have no colour of their own (see star-style.js); awakened (6)
+ * stands out: --star-holo (the gradient border), --star-holo-wash (a pale version, for the box behind the icon)
+ * and --star-6, a solid stand-in for its glow and text. Used from inline styles in RelicTick and RelicPopover.
  */
 :root {
-  --star-0: light-dark(#8a8073, #cfc6b8);
-  --star-0-ink: light-dark(#fff, #1c1813);
   --star-1: #81b2f7;
   --star-1-ink: #1f3a5e;
   --star-2: #bf80f3;
@@ -101,10 +98,7 @@
   --star-3-ink: #5a2a0b;
   --star-4: #e8cc5a;
   --star-4-ink: #4f3f02;
-  --star-5: #ee6a6a;
-  --star-5-ink: #4f0d0d;
   --star-6: light-dark(#9a5fc9, #e2b4f2);
-  --star-6-ink: #3a2457;
   /* Deeper stops in light mode, where the pale ones would fade into the page. */
   --star-holo: linear-gradient(
     135deg,

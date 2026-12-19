@@ -5,10 +5,12 @@ import { regionKey } from '../core/model.js';
 
 /**
  * Jumping to a relic series card (from the popover's "From" link): shows its region if its banner folded it away,
- * closes the stat details and the popover, scrolls the card in below the sticky totals card, and makes it glow
+ * closes the stat details and the popover, scrolls the card to the middle of the screen below the sticky totals
+ * card (or in just below it, if it's too tall to fit), and makes it glow
  * for a few seconds (`flashing`, read by SeriesGroup; the glow is `series-flash` in app.css).
  * The card's element id is seriesAnchor(id).
- * scrollToCard(el) is the scroll on its own (also used when a region banner unfolds its region).
+ * scrollToCard(el, { center }) is the scroll on its own (also used, without center, when a region banner unfolds
+ * its region).
  */
 const flashing = ref(null); // a series id, or null
 let timer = 0;
@@ -20,12 +22,36 @@ export function useSeriesJump() {
   const store = useTrackerStore();
   const { quietWhileScrolling } = useRelicTip();
 
-  /** Scrolls el in just below the sticky totals card (and the site header, when scrolling up brings it back). */
-  function scrollToCard(el) {
+  /**
+   * Scrolls el in just below the sticky totals card (and the site header, when scrolling up brings it back), or with
+   * `center`, into the middle of the screen left below them when it fits there (eyes find it more easily).
+   * Where the totals card ends up depends on the scroll itself (near the top of the page it isn't stuck yet), so the
+   * position is found in a few steps: each guess says where the totals card would be, which gives a better guess.
+   */
+  function scrollToCard(el, { center = false } = {}) {
     quietWhileScrolling();
-    const totals = document.querySelector('section[aria-label="Stat totals"]')?.parentElement;
-    let top = el.getBoundingClientRect().top + window.scrollY - (totals?.offsetHeight ?? 0) - 12;
-    if (top < window.scrollY) top -= document.querySelector('[data-site-header]')?.offsetHeight ?? 0;
+    const wrap = document.querySelector('section[aria-label="Stat totals"]')?.parentElement;
+    const header = document.querySelector('[data-site-header]')?.offsetHeight ?? 0;
+    // The totals card's place in the page when not stuck (measured unstuck for a moment; nothing paints meanwhile).
+    let natural = 0;
+    if (wrap) {
+      wrap.style.position = 'static';
+      natural = wrap.getBoundingClientRect().top + window.scrollY;
+      wrap.style.position = '';
+    }
+    const r = el.getBoundingClientRect();
+    const elTop = r.top + window.scrollY;
+    // The scroll position that puts el below what covers the top of the screen at that position.
+    const place = (s) => {
+      const head = s < window.scrollY ? header : 0; // scrolling up brings the header back
+      const covered = wrap ? Math.max(head, natural - s) + wrap.offsetHeight : head;
+      const room = window.innerHeight - covered;
+      const gap = center && r.height <= room - 24 ? (room - r.height) / 2 : 12;
+      return Math.max(0, elTop - covered - gap); // (the browser stops it at the bottom: a region may still be opening)
+    };
+    let top = window.scrollY;
+    // Each step halves the error at worst (while the totals card isn't stuck, it moves with the scroll).
+    for (let i = 0; i < 24; i++) top = place(top);
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
   }
@@ -40,7 +66,7 @@ export function useSeriesJump() {
     await nextTick();
     const el = document.getElementById(seriesAnchor(id));
     if (!el) return;
-    scrollToCard(el);
+    scrollToCard(el, { center: true });
     // Restart the glow if the same card is already glowing.
     clearTimeout(timer);
     flashing.value = null;

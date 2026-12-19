@@ -1,7 +1,7 @@
 /**
  * Font Awesome icons used on the site. Only icons registered here are bundled.
  *
- * Use one in a template with <FaIcon icon="star" />. To use a new icon, import it below and add it
+ * Use one in a template with <FaIcon icon="check" />. To use a new icon, import it below and add it
  * to library.add(). Browse names at
  * https://fontawesome.com/search?ic=free (free, solid).
  */
@@ -28,7 +28,6 @@ import {
   faMoon,
   faRotateLeft,
   faSliders,
-  faStar,
   faSun,
   faTable,
   faGrip,
@@ -61,7 +60,6 @@ library.add(
   faMoon,
   faRotateLeft,
   faSliders,
-  faStar,
   faSun,
   faTable,
   faGrip,

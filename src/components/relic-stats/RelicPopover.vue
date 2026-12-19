@@ -1,7 +1,10 @@
 <script setup>
 /**
  * The details card for the relic or set under the pointer (or focused). Place once per page.
- * For a relic it has a star picker: choosing a star ticks the relic and adds the star bonus to the totals.
+ * For a relic it has a star rating, as in the game: five stars that light up to its star level (hovering previews),
+ * then the awakened star; awakened turns all five prismatic too. Choosing one ticks the relic and adds the star bonus to the totals; choosing the highest
+ * lit star again goes back to 0★. Collected (relics and sets) ticks it on or off: a collected relic with no lit
+ * star is 0★.
  * Behind the content, the relic series' region picture (if any) shows faintly at the top, fading out by
  * about 58% of the card's height.
  * Opened by a tap on a touch screen (tip.sheet), it's a sheet at the bottom of the screen instead, like Google Maps'
@@ -17,8 +20,7 @@ import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
 import ElementIcon from '../ui/ElementIcon.vue';
 import QualityBadge from '../ui/QualityBadge.vue';
-import { starStyle } from './star-style.js';
-import AwakenedStar from '../ui/AwakenedStar.vue';
+import StarIcon from '../ui/StarIcon.vue';
 
 const store = useTrackerStore();
 const { tip, host, keep, hide, hideSoon } = useRelicTip();
@@ -35,11 +37,17 @@ const series = computed(() => tip.value && data.seriesById[tip.value.key.split('
 const pic = computed(() => series.value && bannerPicture(regionsOf(data, series.value)));
 
 const max = data.stars.length - 1;
-const levels = Array.from({ length: max + 1 }, (_, n) => n);
-const starLabel = (n) => (n === max ? 'Awakened' : n === 0 ? 'No stars' : `${n} star${n > 1 ? 's' : ''}`);
+const stars = Array.from({ length: max - 1 }, (_, i) => i + 1); // 1★ … 5★; max is awakened
+const starLabel = (n) => (n === max ? 'Awakened' : `${n} star${n > 1 ? 's' : ''}`);
 
 const star = computed(() => (tip.value ? store.star(tip.value.key) : 0));
 const ticked = computed(() => tip.value && store.isTicked(tip.value.key));
+// The star rating: the star under the pointer (a preview of what choosing it lights), else the relic's own.
+const preview = ref(null);
+const shown = computed(() => preview.value ?? (ticked.value ? star.value : 0));
+const lit = (n) => shown.value >= n; // awakened lights all five too
+/** Choosing the highest lit star again goes back to 0★ (still collected). */
+const pick = (n) => store.setStar(tip.value.key, ticked.value && star.value === n ? (n === max ? max - 1 : 0) : n);
 const base = computed(() => (tip.value ? store.rate(tip.value.row.key, tip.value.stat.key) : null));
 const value = computed(() => (tip.value ? store.valueAt(tip.value.row.key, tip.value.stat.key, star.value) : 0));
 // For a set box: the bonus it counts (its row: Complete set, 3-star or Awakened), and the set's other bonuses.
@@ -313,26 +321,33 @@ watch(
           </dl>
           <div class="mt-4">
             <p class="mb-2 text-xs font-semibold text-muted">Stars</p>
-            <div class="flex gap-1.5" role="group" aria-label="Stars">
+            <div class="flex items-center" role="group" aria-label="Stars" data-star-rating @pointerleave="preview = null">
               <button
-                v-for="n in levels"
+                v-for="n in stars"
                 :key="n"
                 type="button"
                 :aria-label="starLabel(n)"
                 :title="starLabel(n)"
                 :aria-pressed="String(ticked && star === n)"
-                class="flex h-9 flex-1 items-center justify-center rounded-ctl border font-mono text-xs font-semibold transition-colors"
-                :class="ticked && star === n ? '' : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'"
-                :style="ticked && star === n ? starStyle(n, n === max) : null"
-                @click="store.setStar(tip.key, n)"
+                class="flex size-9 items-center justify-center rounded-ctl"
+                :data-lit="lit(n) || undefined"
+                @pointerenter="(e) => e.pointerType === 'mouse' && (preview = n)"
+                @click="pick(n)"
               >
-                <AwakenedStar
-                  v-if="n === max"
-                  class="size-5"
-                  :class="{ 'opacity-60 grayscale': !(ticked && star === n) }"
-                  :glow="ticked && star === n"
-                />
-                <template v-else>{{ n }}<FaIcon v-if="n" icon="star" class="ml-px text-[8px]" /></template>
+                <StarIcon class="size-6" :prismatic="shown === max" :lit="lit(n)" />
+              </button>
+              <span class="mx-2 h-6 w-px bg-line" aria-hidden="true" />
+              <button
+                type="button"
+                :aria-label="starLabel(max)"
+                :title="starLabel(max)"
+                :aria-pressed="String(ticked && star === max)"
+                class="flex size-9 items-center justify-center rounded-ctl"
+                :data-lit="shown === max || undefined"
+                @pointerenter="(e) => e.pointerType === 'mouse' && (preview = max)"
+                @click="pick(max)"
+              >
+                <StarIcon class="size-6" prismatic :lit="shown === max" />
               </button>
             </div>
           </div>
@@ -371,11 +386,9 @@ watch(
             </dl>
           </template>
         </template>
-        <!-- Collects the set bonus, or the relic in the sheet (on a touch screen a tap only opens this card; with a mouse a
-             relic is collected by clicking its box, and the popover stays short enough to fit above or below it). A
-             toggle with a fixed label, like the other toggle buttons: pressed (with a check) while collected. -->
+        <!-- Collects the set bonus or the relic (a collected relic with no lit star is 0★). A toggle with a fixed label,
+             like the other toggle buttons: pressed (with a check) while collected. -->
         <button
-          v-if="item.kind === 'set' || asSheet"
           type="button"
           :aria-pressed="String(!!ticked)"
           data-collected
