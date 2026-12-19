@@ -15,11 +15,20 @@ const host = ref(null);
 
 let timer = 0;
 let quiet = false;
+// Set when press and hold opens the sheet: the click that ends that press is swallowed. The sheet scrolls the
+// box clear of itself, so the finger is over something else by then, which that click would close or tick.
+let swallow = false;
 let listening = false;
 
 function hide() {
   clearTimeout(timer);
   tip.value = null;
+}
+/** box: { item, row, stat, key }, el: the element to place the popover next to; sheet: show it as a sheet */
+function show(box, el, { sheet = false } = {}) {
+  if (quiet) return;
+  keep();
+  tip.value = { ...box, el, rect: el.getBoundingClientRect(), sheet };
 }
 function keep() {
   clearTimeout(timer);
@@ -53,17 +62,28 @@ export function useRelicTip() {
     // that scrolls the page leaves it open.
     const outside = (e) => !e.target.closest?.('[data-relic-box], [data-relic-popover]');
     window.addEventListener('pointerdown', (e) => !tip.value?.sheet && outside(e) && hide(), { capture: true });
-    window.addEventListener('click', (e) => tip.value?.sheet && outside(e) && hide(), { capture: true });
+    window.addEventListener('pointerdown', () => (swallow = false), { capture: true }); // a new press
+    window.addEventListener(
+      'click',
+      (e) => {
+        if (swallow) {
+          swallow = false;
+          e.preventDefault();
+          e.stopPropagation();
+        } else if (tip.value?.sheet && outside(e)) hide();
+      },
+      { capture: true },
+    );
     listening = true;
   }
   return {
     tip,
     host,
-    /** box: { item, row, stat, key }, el: the element to place the popover next to; sheet: show it as a sheet */
-    show(box, el, { sheet = false } = {}) {
-      if (quiet) return;
-      keep();
-      tip.value = { ...box, el, rect: el.getBoundingClientRect(), sheet };
+    show,
+    /** Opens a box's sheet from press and hold (One-tap mode), swallowing the click that ends the press. */
+    holdOpen(box, el) {
+      swallow = true;
+      show(box, el, { sheet: true });
     },
     hide,
     hideSoon,

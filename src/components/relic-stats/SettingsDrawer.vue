@@ -29,7 +29,7 @@ const groups = computed(() =>
 </script>
 
 <template>
-  <SideDrawer v-model:open="store.settingsOpen" title="Settings">
+  <SideDrawer v-model:open="store.settingsOpen" title="Admin settings">
     <section class="mb-7">
       <h3 class="eyebrow mb-3">Box counts</h3>
       <ToggleSwitch v-model="editCounts" label="Edit box counts" />

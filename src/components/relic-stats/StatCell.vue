@@ -37,8 +37,10 @@ const tickLabel = (j) => {
 <template>
   <!-- Cells with no boxes (or none left by the element filter) are hidden (a dash in the table), except in edit
        mode where every stat can be given boxes. -->
+  <!-- On phones the card row stacks its stats, so the name takes a fixed, narrow width to line the boxes up
+       (two-word names like Healing Boost wrap onto two lines). -->
   <div v-if="shown.length || store.editMode" class="flex items-center gap-1.5" :class="{ 'flex-wrap justify-center': bare }">
-    <span v-if="!bare" class="mr-0.5 text-[13px] text-muted">{{ stat.label }}</span>
+    <span v-if="!bare" class="mr-0.5 w-18 shrink-0 text-[13px] leading-tight text-muted sm:w-auto sm:leading-normal">{{ stat.label }}</span>
     <NumberInput
       v-if="store.editMode"
       :value="n"
@@ -50,7 +52,7 @@ const tickLabel = (j) => {
       :aria-label="`${series.name} ${rowType.label} ${stat.label} count`"
       @commit="store.setCount(series.id, rowType.key, stat.key, $event)"
     />
-    <template v-else>
+    <span v-else class="flex flex-wrap gap-1.5" :class="{ 'justify-center': bare }">
       <template v-for="{ item, j } in shown" :key="j">
         <RelicTick
           v-if="item"
@@ -67,7 +69,7 @@ const tickLabel = (j) => {
           @update:model-value="store.setTick(`${id}-${j}`, $event)"
         />
       </template>
-    </template>
+    </span>
   </div>
   <span v-else-if="bare" class="block text-center text-faint" aria-hidden="true">–</span>
 </template>

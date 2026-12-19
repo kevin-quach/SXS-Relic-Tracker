@@ -5,6 +5,9 @@
  * a small tab brings it back, and the choice is remembered.
  * Phones get a floating "Settings" button at the bottom right instead (the toolbar drawer with the tracker's
  * options, TrackerDrawer); the site menu is the header's hamburger, which comes back on any scroll up (useHeadroom).
+ * So do touch devices of any size (hasTouch: touch is the main input): the quick toolbar's icons explain
+ * themselves only in hover tooltips, which touch doesn't have, while the button says "Settings" and its drawer
+ * labels every option. From 640px the page has its toolbar, so there the button shows once that's scrolled away.
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import IconButton from '../ui/IconButton.vue';
@@ -16,8 +19,9 @@ import { useAdmin } from '../../composables/useAdmin.js';
 import { useWide } from '../../composables/useWide.js';
 import { useMobile } from '../../composables/useMobile.js';
 import { useScrollDirection } from '../../composables/useScrollDirection.js';
+import { hasTouch } from '../../composables/useTouch.js';
 
-defineProps({ show: { type: Boolean, default: false } });
+const props = defineProps({ show: { type: Boolean, default: false } });
 const store = useTrackerStore();
 const hidden = usePersistentRef('quick-toolbar-hidden', false);
 const { active: admin } = useAdmin();
@@ -26,6 +30,10 @@ const { mobile } = useMobile();
 const { down, y } = useScrollDirection();
 // The phone's floating button shrinks to its icon while scrolling down (not at the very top).
 const collapsed = computed(() => down.value && y.value > 0);
+// The floating Settings button instead of the icon toolbar: phones (always, as they have no toolbar on the page)
+// and touch devices (once the page's toolbar has scrolled away).
+const fab = computed(() => mobile.value || hasTouch.value);
+const fabShown = computed(() => mobile.value || props.show);
 
 // Wide enough for a bar beside the 1240px page column: dock left, tooltips to the right.
 const wide = ref(false);
@@ -48,35 +56,43 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
 </script>
 
 <template>
-  <!-- Phones: a floating "Settings" button at the bottom right (like Gmail's Compose), in thumb reach; it opens the
+  <!-- Phones and touch devices: a floating "Settings" button at the bottom right (like Gmail's Compose), in thumb reach; it opens the
        toolbar drawer (TrackerDrawer). A card like the desktop quick toolbar, so it follows the theme. It shows its
        label at the top of the page and after a scroll up, and shrinks to its icon while scrolling down, leaving more
        room to read. The label shrinks with a grid column (0fr ↔ 1fr), so the width animates without measuring it. -->
-  <button
-    v-if="mobile"
-    type="button"
-    class="card fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex h-12 items-center px-[13px] text-sm font-semibold text-ink active:bg-raised"
-    aria-haspopup="dialog"
-    :aria-expanded="String(store.toolsOpen)"
-    data-open-toolbar
-    :data-collapsed="collapsed || null"
-    @click="store.toolsOpen = true"
+  <Transition
+    v-if="fab"
+    enter-from-class="opacity-0 scale-95"
+    leave-to-class="opacity-0 scale-95"
+    enter-active-class="transition duration-150"
+    leave-active-class="transition duration-100"
   >
-    <span class="flex w-5 shrink-0 justify-center"><FaIcon icon="gear" class="text-base" /></span>
-    <span
-      class="grid transition-[grid-template-columns,margin] duration-200 ease-out motion-reduce:transition-none"
-      :class="collapsed ? 'ml-0 grid-cols-[0fr]' : 'ml-2 grid-cols-[1fr]'"
+    <button
+      v-if="fabShown"
+      type="button"
+      class="card fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex h-12 items-center px-[13px] text-sm font-semibold text-ink active:bg-raised"
+      aria-haspopup="dialog"
+      :aria-expanded="String(store.toolsOpen)"
+      data-open-toolbar
+      :data-collapsed="collapsed || null"
+      @click="store.toolsOpen = true"
     >
-      <span class="overflow-hidden whitespace-nowrap">Settings</span>
-    </span>
-    <span
-      v-if="store.activeFilters"
-      class="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-xs bg-accent px-1 font-mono text-[11px] text-surface shadow-card"
-      :aria-label="`${store.activeFilters} filters on`"
-    >
-      {{ store.activeFilters }}
-    </span>
-  </button>
+      <span class="flex w-5 shrink-0 justify-center"><FaIcon icon="gear" class="text-base" /></span>
+      <span
+        class="grid transition-[grid-template-columns,margin] duration-200 ease-out motion-reduce:transition-none"
+        :class="collapsed ? 'ml-0 grid-cols-[0fr]' : 'ml-2 grid-cols-[1fr]'"
+      >
+        <span class="overflow-hidden whitespace-nowrap">Settings</span>
+      </span>
+      <span
+        v-if="store.activeFilters"
+        class="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-xs bg-accent px-1 font-mono text-[11px] text-surface shadow-card"
+        :aria-label="`${store.activeFilters} filters on`"
+      >
+        {{ store.activeFilters }}
+      </span>
+    </button>
+  </Transition>
   <template v-else>
   <Transition
       enter-from-class="opacity-0 scale-95"
@@ -142,7 +158,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         <span class="bg-line" :class="rule" aria-hidden="true" />
         <IconButton icon="file-export" label="Export / import" :tooltip="tip" aria-haspopup="dialog" @click="store.exportOpen = true" />
         <IconButton icon="rotate-left" label="Reset" :tooltip="tip" :disabled="!store.canReset" aria-haspopup="dialog" @click="store.resetOpen = true" />
-        <IconButton v-if="admin" icon="sliders" label="Settings" :tooltip="tip" aria-haspopup="dialog" @click="store.settingsOpen = true" />
+        <IconButton v-if="admin" icon="sliders" label="Admin settings" :tooltip="tip" aria-haspopup="dialog" @click="store.settingsOpen = true" />
         <IconButton icon="arrow-up" label="Back to top" :tooltip="tip" @click="toTop" />
         <span class="bg-line" :class="rule" aria-hidden="true" />
         <!-- A chevron toward the edge it hides into (the eye is for showing and hiding content, e.g. the totals card). -->

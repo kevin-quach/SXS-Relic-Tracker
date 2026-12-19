@@ -35,8 +35,8 @@ const tally = (kind) => {
 const figures = computed(() => [
   { key: 'remaining', label: 'Remaining', value: percent(t.value.total - t.value.obtained) },
   { key: 'total', label: 'Total', value: percent(t.value.total) },
-  { key: 'relics', label: 'Relics collected', ...tally('relic') },
-  { key: 'sets', label: 'Set bonuses', ...tally('set') },
+  { key: 'relics', label: 'Relics collected', short: 'Relics', ...tally('relic') },
+  { key: 'sets', label: 'Set bonuses', short: 'Sets', ...tally('set') },
 ]
   .filter((f) => f.boxes == null || f.boxes > 0) // no Set bonuses figure when no set adds to this stat (or set bonuses are off)
   .map(({ have, boxes, ...f }) => (boxes == null ? f : { ...f, value: have, of: boxes })));
@@ -92,9 +92,9 @@ function label(row, b, item) {
 </script>
 
 <template>
-  <CenterModal ref="modal" v-model:open="open" :title="stat ? `${stat.label} details` : 'Stat details'">
+  <CenterModal ref="modal" v-model:open="open" full :title="stat ? `${stat.label} details` : 'Stat details'">
     <template v-if="stat" #header>
-      <h2 class="text-2xl">{{ stat.label }}</h2>
+      <h2 class="pr-10 text-2xl">{{ stat.label }}</h2>
       <p class="mt-2 flex flex-wrap items-baseline gap-x-2">
         <b class="font-display text-3xl font-semibold">{{ t.total ? percent(t.obtained) : '–' }}</b>
         <span v-if="t.bonus > 0" class="font-mono text-sm font-semibold text-good">+{{ percent(t.bonus) }} from stars</span>
@@ -140,15 +140,23 @@ function label(row, b, item) {
           </li>
         </ul>
       </div>
-      <dl class="mt-3 grid grid-cols-2 gap-y-3 sm:flex" data-stat-figures>
+      <!-- One row everywhere, the figures sharing the width evenly. On phones: tighter, with short labels ("Relics", "Sets"), and swiped sideways if it
+           still doesn't fit (the row runs to the screen's edges). -->
+      <dl
+        class="mt-3 flex max-sm:-mx-5 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-5 max-sm:[scrollbar-width:none]"
+        data-stat-figures
+      >
         <div
           v-for="f in figures"
           :key="f.key"
           :data-figure="f.key"
-          class="flex min-w-0 flex-col gap-0.5 border-line pr-4 max-sm:even:border-l max-sm:even:pl-4 sm:pr-6 sm:not-first:border-l sm:not-first:pl-6"
+          class="flex flex-1 shrink-0 flex-col gap-0.5 border-line pr-3 not-first:border-l not-first:pl-3 sm:pr-6 sm:not-first:pl-6"
         >
-          <dt class="eyebrow">{{ f.label }}</dt>
-          <dd class="mt-auto font-mono text-sm font-semibold text-ink">
+          <dt class="eyebrow whitespace-nowrap">
+            <template v-if="f.short"><span class="sm:hidden">{{ f.short }}</span><span class="max-sm:hidden">{{ f.label }}</span></template>
+            <template v-else>{{ f.label }}</template>
+          </dt>
+          <dd class="mt-auto font-mono text-sm font-semibold whitespace-nowrap text-ink">
             {{ f.value }}<span v-if="f.of != null" class="font-normal text-muted"> / {{ f.of }}</span>
           </dd>
         </div>

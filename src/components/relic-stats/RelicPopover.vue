@@ -105,17 +105,57 @@ const drag = useDragDismiss(card, 'y', hide);
 // When its content fits (no scrolling), a drag down anywhere on the sheet closes it; otherwise only the handle does.
 const body = ref(null);
 const fits = ref(true);
+// What scrolls the box: its nearest scrolling ancestor (in a modal, e.g. stat details, the modal's content), else
+// the page. Never the page from inside a modal: it's locked behind the modal and must stay where it was.
+function scrollerOf(el) {
+  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+    if (/(auto|scroll)/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight) return p;
+    if (p.tagName === 'DIALOG') return null;
+  }
+  return window;
+}
+// A modal's content can run out of room to lift a box near its end above the sheet: it gets extra space at the
+// bottom while the sheet is open (`extra` px on `padded`). Switching boxes only ever adds to it, so the content
+// doesn't drop and slide back up; when the sheet closes the content slides back down with it, smoothly, and the
+// space goes once that's done (removing it at once would make the content snap).
+let padded = null;
+let extra = 0;
+function unpad() {
+  const s = padded;
+  if (!s) return;
+  padded = null;
+  const done = () => !padded && (s.style.paddingBottom = '');
+  const max = s.scrollHeight - extra - s.clientHeight;
+  extra = 0;
+  if (s.scrollTop <= max) return done();
+  s.scrollTo({ top: max, behavior: 'smooth' });
+  s.addEventListener('scrollend', done, { once: true });
+  setTimeout(done, 600); // in case there's no scrollend event
+}
 // Scroll the box clear of the sheet when a new box opens in it.
 watch(
   () => tip.value?.sheet && tip.value.key,
   async (key) => {
-    if (!key) return;
+    if (!key) return unpad();
     await nextTick();
     fits.value = body.value ? body.value.scrollHeight <= body.value.clientHeight : true;
     const t = tip.value;
     const top = window.innerHeight - (card.value?.offsetHeight ?? 0) - 12;
-    const r = t.el.getBoundingClientRect();
-    if (r.bottom > top) window.scrollBy({ top: r.bottom - top, behavior: 'smooth' });
+    const need = t.el.getBoundingClientRect().bottom - top;
+    if (need <= 0) return;
+    const s = scrollerOf(t.el);
+    if (s && s !== window) {
+      if (padded && padded !== s) unpad();
+      const room = s.scrollHeight - s.clientHeight - s.scrollTop;
+      if (need > room) {
+        if (!padded) extra = 0;
+        const base = parseFloat(getComputedStyle(s).paddingBottom) - extra;
+        extra += need - room;
+        s.style.paddingBottom = `${base + extra}px`;
+        padded = s;
+      }
+    }
+    s?.scrollBy({ top: need, behavior: 'smooth' });
   },
 );
 </script>

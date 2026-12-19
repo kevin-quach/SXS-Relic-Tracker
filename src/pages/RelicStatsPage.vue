@@ -17,6 +17,7 @@ import { ref, watch } from 'vue';
 import { useAdmin } from '../composables/useAdmin.js';
 import { useInView } from '../composables/useInView.js';
 import { useMobile } from '../composables/useMobile.js';
+import { hasTouch } from '../composables/useTouch.js';
 import { useTrackerStore } from '../stores/tracker.js';
 import { data } from '../data/index.js';
 
@@ -60,7 +61,8 @@ watch(admin, (on) => {
     <ExportModal />
     <ResetModal />
     <QuickToolbar :show="!toolbarInView" />
-    <TrackerDrawer v-if="mobile" />
+    <!-- Its drawer: phones, and touch devices of any size (the floating Settings button, see QuickToolbar). -->
+    <TrackerDrawer v-if="mobile || hasTouch" />
     <RelicPopover />
   </main>
 </template>

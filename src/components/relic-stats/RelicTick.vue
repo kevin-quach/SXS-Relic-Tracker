@@ -9,12 +9,13 @@
  * stars can also be chosen). Space on a focused box just ticks it on or off, and keys 0–6 set stars.
  * On a touch screen (decided per press, by pointerType) a tap only opens the details, as a sheet at the bottom
  * of the screen; collecting and stars are chosen there, so a stray tap never changes anything. The box shown in
- * the sheet is outlined.
+ * the sheet is outlined. With One-tap on (store.oneTap), a tap steps the box like a click and press and hold
+ * opens the sheet.
  */
 import { computed } from 'vue';
 import { qualityGlow, relicIcon } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
-import { isTouch } from '../../composables/useTouch.js';
+import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 const props = defineProps({
@@ -25,7 +26,7 @@ const props = defineProps({
   label: { type: String, required: true },
 });
 const store = useTrackerStore();
-const { tip, show, hideSoon } = useRelicTip();
+const { tip, show, hide, hideSoon, holdOpen } = useRelicTip();
 
 const ticked = computed(() => store.isTicked(props.tickKey));
 const inSheet = computed(() => tip.value?.sheet && tip.value.key === props.tickKey);
@@ -52,10 +53,25 @@ const boxStyle = computed(() => {
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
 const open = (el) => show(box(), el);
 
-// The pointer type of the press in progress: a touch opens the sheet, a mouse ticks.
-let pressType = '';
+// The press in progress: its pointer type (a touch opens the sheet, a mouse ticks), where it started, and
+// whether it became a long press (One-tap mode).
+let press = { type: '', x: 0, y: 0, long: false };
+let holdTimer = 0;
+const endHold = () => clearTimeout(holdTimer);
+const sheet = (el) => show(box(), el, { sheet: true });
+
 function onPointerDown(e) {
-  pressType = e.pointerType;
+  endHold();
+  press = { type: e.pointerType, x: e.clientX, y: e.clientY, long: false };
+  if (!isTouch(e.pointerType) || !store.oneTap) return;
+  const el = e.currentTarget;
+  holdTimer = setTimeout(() => {
+    press.long = true;
+    holdOpen(box(), el);
+  }, LONG_PRESS_MS);
+}
+function onPointerMove(e) {
+  if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > MOVE_TOLERANCE) endHold();
 }
 // Hover only for a mouse: a tap's emulated hover would open the popover.
 function onEnter(e) {
@@ -66,22 +82,27 @@ function onLeave(e) {
 }
 // The label's click is what toggles its checkbox: prevent that and step the box instead.
 function onClick(e) {
+  endHold();
   if (e.detail === 0) return open(e.currentTarget); // keyboard (Space): the checkbox ticks on/off as usual
   e.preventDefault();
-  if (isTouch(pressType)) return show(box(), e.currentTarget, { sheet: true });
+  const touch = isTouch(press.type);
+  if (touch && !store.oneTap) return sheet(e.currentTarget);
   store.cycleTick(props.tickKey, props.item.kind === 'relic');
-  open(e.currentTarget); // keeps the hovered popover open, showing the new star
+  // A mouse keeps the hovered popover open, showing the new star. A tap keeps this box's sheet if it's open
+  // (showing the new star) and closes another's.
+  if (!touch) open(e.currentTarget);
+  else if (tip.value?.sheet && !inSheet.value) hide();
 }
 // No browser menu over a box (a long press on touch would open one); with a mouse, a right-click steps it back.
 function onContextMenu(e) {
   e.preventDefault();
-  if (isTouch(pressType)) return;
+  if (isTouch(press.type)) return;
   store.stepBackTick(props.tickKey);
   open(e.currentTarget);
 }
 function onFocus(e) {
-  // A tap focuses the box too: it opens the sheet on its click instead.
-  if (isTouch(pressType)) return;
+  // A tap focuses the box too: its click decides what happens instead.
+  if (isTouch(press.type)) return;
   open(e.target.parentElement);
 }
 
@@ -100,6 +121,9 @@ function onKey(e) {
     :style="boxStyle"
     data-relic-box
     @pointerdown="onPointerDown"
+    @pointermove="onPointerMove"
+    @pointerup="endHold"
+    @pointercancel="endHold"
     @pointerenter="onEnter"
     @pointerleave="onLeave"
     @contextmenu="onContextMenu"

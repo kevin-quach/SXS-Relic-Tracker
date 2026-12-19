@@ -11,6 +11,7 @@
 const DECIDE = 10; // px moved before deciding between a drag and a scroll
 const FLICK = 0.6; // px per ms
 const SHARE = 0.3; // of the panel's size
+const BACK = 'translate 0.2s cubic-bezier(0.2, 0, 0, 1)'; // sliding back into place after a short drag
 
 export function useDragDismiss(panel, axis, close) {
   let press = null; // where it started, and whether it became a drag
@@ -47,9 +48,27 @@ export function useDragDismiss(panel, axis, close) {
     press = null;
     if (!dragging) return;
     ended = performance.now();
-    const size = axis === 'x' ? panel.value?.offsetWidth : panel.value?.offsetHeight;
-    shift(null); // slides back, or out from here if closing
-    if (d / Math.max(1, e.timeStamp - t) > FLICK || d > (size ?? 0) * SHARE) close();
+    const el = panel.value;
+    const size = axis === 'x' ? el?.offsetWidth : el?.offsetHeight;
+    if (!(d / Math.max(1, e.timeStamp - t) > FLICK || d > (size ?? 0) * SHARE)) {
+      // Slide back into place (the sheet has no transition of its own while open, so it would snap back).
+      if (!el) return;
+      el.style.transition = BACK;
+      el.style.translate = '';
+      setTimeout(() => !press && (el.style.transition = ''), 250);
+      return;
+    }
+    // Closing: slide out from where the finger let go, with the panel's own closing transition (the drawer's CSS,
+    // the sheet's Vue leave transition). Snapping back first and then sliding out would make it jump. The panel
+    // stays where it was let go until the next frame, when that transition is in place (Vue adds the leave
+    // transition just after close()), then moves off screen; the leftover style is cleared once it's gone.
+    if (el) el.style.transition = ''; // back to its own transitions first: the drawer's keep it shown while it slides
+    close();
+    if (!el) return;
+    requestAnimationFrame(() => {
+      el.style.translate = axis === 'x' ? '100% 0' : '0 100%';
+      setTimeout(() => !press && (el.style.translate = ''), 500);
+    });
   }
   /** True (once) for the click that ends a drag, within 400ms. */
   function dragged() {

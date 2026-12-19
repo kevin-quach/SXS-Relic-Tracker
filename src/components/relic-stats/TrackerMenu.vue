@@ -1,13 +1,13 @@
 <script setup>
 /**
- * The phone toolbar's content (TrackerDrawer): everything the toolbar has (set bonuses, the filters, icon size,
- * export / import, reset, settings on the admin page), the stat totals card's view, and how to use it.
- * Choosing an action closes the drawer first.
+ * The Settings drawer's content (TrackerDrawer): everything the toolbar has (tracking, view, filters,
+ * export / import, reset, admin settings on the admin page) and how to use it. Phones, and touch devices of any
+ * size, open it from the floating Settings button. Choosing an action closes the drawer first.
  */
-import ToggleSwitch from '../ui/ToggleSwitch.vue';
 import UsageHint from './UsageHint.vue';
 import FilterPanel from './FilterPanel.vue';
-import SegmentedControl from '../ui/SegmentedControl.vue';
+import TrackingPanel from './TrackingPanel.vue';
+import ViewPanel from './ViewPanel.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
 
@@ -20,53 +20,25 @@ function run(open) {
 }
 
 const section = 'mt-6 first:mt-0';
-const heading = 'eyebrow mb-2';
-const row = 'flex min-h-12 items-center gap-3 border-b border-line py-2 last:border-b-0';
-const SIZES = store.iconSizes.map((s) => ({ key: s.key, label: s.name }));
-const TOTALS = store.totalsModes.map((m) => ({ key: m.key, label: m.name }));
+const heading = 'eyebrow mb-3';
 const action =
   'flex min-h-12 w-full items-center gap-3 border-b border-line py-2 text-left font-semibold last:border-b-0 disabled:opacity-45';
 </script>
 
 <template>
-  <section :class="section" aria-labelledby="menu-tracker">
-    <h3 id="menu-tracker" :class="heading">Tracker</h3>
-    <div :class="row">
-      <span class="flex-1">
-        <span class="block font-semibold">Set bonuses</span>
-        <span class="block text-xs text-muted">Count complete-set, 3-star and awakened bonuses.</span>
-      </span>
-      <ToggleSwitch :model-value="store.state.sb" aria-label="Set bonuses" @update:model-value="store.toggleSetBonuses()" />
-    </div>
-    <div class="py-3">
-      <span class="mb-2 block font-semibold" id="menu-icon-size">Icon size</span>
-      <SegmentedControl
-        :model-value="store.iconSize"
-        :options="SIZES"
-        size="lg"
-        item="icon-size"
-        aria-labelledby="menu-icon-size"
-        @update:model-value="store.setIconSize"
-      />
-    </div>
+  <section :class="section" aria-labelledby="menu-tracking">
+    <h3 id="menu-tracking" :class="heading">Tracking</h3>
+    <TrackingPanel id="menu" />
+  </section>
+
+  <section :class="section" aria-labelledby="menu-view">
+    <h3 id="menu-view" :class="heading">View</h3>
+    <ViewPanel id="menu" size="lg" />
   </section>
 
   <section :class="section" aria-labelledby="menu-filter">
     <h3 id="menu-filter" :class="heading">Filter</h3>
     <FilterPanel />
-  </section>
-
-  <section :class="section" aria-labelledby="menu-totals">
-    <h3 id="menu-totals" :class="heading">Stat totals</h3>
-    <SegmentedControl
-      :model-value="store.totalsMode"
-      :options="TOTALS"
-      size="lg"
-      item="totals-mode"
-      aria-labelledby="menu-totals"
-      @update:model-value="store.setTotalsMode"
-    />
-    <p class="mt-2 text-xs text-muted">Full and Condensed stay at the top of the screen while you scroll.</p>
   </section>
 
   <section :class="section" aria-labelledby="menu-progress">
@@ -84,7 +56,7 @@ const action =
     </button>
     <button v-if="admin" type="button" :class="action" aria-haspopup="dialog" @click="run(() => (store.settingsOpen = true))">
       <FaIcon icon="sliders" class="w-5 text-muted" />
-      <span class="flex-1">Settings</span>
+      <span class="flex-1">Admin settings</span>
     </button>
   </section>
 

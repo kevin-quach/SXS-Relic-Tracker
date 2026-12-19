@@ -4,6 +4,7 @@
  * { open, toggle, attrs }: bind `attrs` to the button (aria-expanded, aria-controls) and call `toggle` on click.
  * The panel closes on a click outside, on Escape (focus goes back to the button) or when focus leaves it.
  *   placement: "bottom" (under the button, left-aligned; default), "top" (above, centred) or "right" (beside it)
+ *   width: the panel's width class (w-72 by default)
  */
 import { computed, onBeforeUnmount, ref } from 'vue';
 
@@ -11,6 +12,7 @@ const props = defineProps({
   id: { type: String, required: true },
   label: { type: String, required: true }, // the panel's accessible name
   placement: { type: String, default: 'bottom' },
+  width: { type: String, default: 'w-72' },
 });
 
 const root = ref(null);
@@ -61,8 +63,8 @@ const PLACEMENT = {
         role="group"
         :aria-label="label"
         data-dropdown
-        class="absolute z-40 w-72 max-w-[calc(100vw-16px)] rounded-card border border-line bg-surface p-4 text-left font-sans text-sm font-normal tracking-normal text-ink normal-case shadow-card"
-        :class="PLACEMENT[placement]"
+        class="absolute z-40 max-w-[calc(100vw-16px)] rounded-card border border-line bg-surface p-4 text-left font-sans text-sm font-normal tracking-normal text-ink normal-case shadow-card"
+        :class="[PLACEMENT[placement], width]"
       >
         <slot :close="close" />
       </div>

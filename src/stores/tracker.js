@@ -74,6 +74,9 @@ export const useTrackerStore = defineStore('tracker', () => {
   const iconSize = usePersistentRef('icon-size', 'md');
   // How relic series show: 'cards' (default) or 'table' (wide screens only, see useWide). A view preference.
   const seriesView = usePersistentRef('series-view', 'cards');
+  // One-tap collecting on a touch screen: a tap steps the box on like a mouse click, and press and hold opens
+  // its sheet. Off (default): a tap only opens the sheet. A preference, remembered per browser.
+  const oneTap = usePersistentRef('one-tap', false);
   // The stat totals card: 'full', 'condensed' (one line and a bar per stat) or 'hidden'. A view preference.
   const totalsMode = usePersistentRef('totals-mode', 'full');
   // The phone menu drawer (MobileMenu.vue: pages and theme). Not saved.
@@ -248,6 +251,11 @@ export const useTrackerStore = defineStore('tracker', () => {
     seriesView.value = view;
   }
 
+  /** The interaction mode on a touch screen: true for One tap, false for Default. */
+  function setOneTap(on) {
+    oneTap.value = on;
+  }
+
   function setIconSize(size) {
     iconSize.value = size;
   }
@@ -359,6 +367,8 @@ export const useTrackerStore = defineStore('tracker', () => {
     hideDisabled,
     iconSize,
     seriesView,
+    oneTap,
+    setOneTap,
     totalsModes: TOTALS_MODES,
     totalsMode,
     setTotalsMode,
