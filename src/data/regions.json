@@ -41,6 +41,18 @@
     "background": "Hapardia.webp",
     "backgroundPosition": "center 45%"
   },
-  { "id": "ignis", "name": "Ignis", "color": "#b13a25" },
-  { "id": "aeperis", "name": "Aeperis", "color": "#a6306b" }
+  {
+    "id": "ignis",
+    "name": "Ignis",
+    "color": "#4b3b8f",
+    "background": "Ignis.webp",
+    "backgroundPosition": "center 30%"
+  },
+  {
+    "id": "aeperis",
+    "name": "Aeperis",
+    "color": "#3a1f7a",
+    "background": "Aeperis.webp",
+    "backgroundPosition": "center 45%"
+  }
 ]
