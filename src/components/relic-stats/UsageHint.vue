@@ -6,7 +6,11 @@
   <ul class="list-disc space-y-1.5 pl-4 marker:text-faint" data-usage-hint>
     <li>Click a relic or set bonus to collect it. Click a relic again for each new star; after awakened it's no longer collected. Right-click goes back a star. Hover for its details.</li>
     <li>
-      On a touch screen, tap a relic or set bonus for its details, then collect it and choose its stars there. With
+      In a relic's details, select a star to set how many it has (select the last lit star again for none), or the
+      prismatic star at the end for awakened. Collected collects it with no stars, or uncollects it.
+    </li>
+    <li>
+      On a touch screen, tap a relic or set bonus for its details, then collect it and set its stars there. With
       the One tap interaction mode (under Tracking), a tap collects it and adds stars instead; press and hold for its
       details.
     </li>

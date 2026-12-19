@@ -235,12 +235,14 @@ export function boxShown(data, seriesId, rowKey, statKey, j, elements) {
 /**
  * The rows to show for a series.
  * Set bonus rows are hidden while set bonuses are off. Apart from that, in edit mode every row
- * shows; otherwise rows with no boxes are hidden, and so are rows with no box left by the element filter.
+ * shows; otherwise rows with no boxes are hidden, and so are rows of a rarity not picked in the rarity filter
+ * (`qualities`; empty shows all) and rows with no box left by the element filter.
  */
-export function visibleRows(data, state, series, { editMode = false, elements = [] } = {}) {
+export function visibleRows(data, state, series, { editMode = false, elements = [], qualities = [] } = {}) {
   return rowsOf(data, series).filter((r) => {
     if (!state.sb && isSetRow(data, r)) return false;
     if (editMode) return true;
+    if (qualities.length && !qualities.includes(data.rowType[r].quality)) return false;
     return data.stats.some((s) => {
       const n = count(state, series, r, s.key);
       for (let j = 0; j < n; j++) if (boxShown(data, series.id, r, s.key, j, elements)) return true;

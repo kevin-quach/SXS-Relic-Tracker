@@ -7,7 +7,7 @@
  * (--totals-h, below the site header when it shows: --header-offset) while the table scrolls by.
  */
 import StatCell from './StatCell.vue';
-import { nameColor, opensRarity, rowName } from './row-names.js';
+import { nameColor } from './row-names.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 defineProps({
@@ -39,18 +39,18 @@ const type = (row) => store.data.rowType[row];
     </thead>
     <tbody>
       <tr
-        v-for="(row, i) in rows"
+        v-for="row in rows"
         :key="row"
         class="border-b border-line last:border-b-0"
         :class="{ '[&>*]:opacity-40': !store.rowIncluded(series.id, row) }"
       >
         <th
           scope="row"
-          class="border-r border-line bg-raised px-3 py-2 text-left font-sans text-sm leading-tight font-semibold"
+          class="border-r border-line bg-raised px-3 py-2 text-left font-sans text-[13px] leading-tight font-semibold tracking-[0.08em] uppercase"
           :style="nameColor(type(row).quality)"
           data-row-strip
         >
-          {{ rowName(type(row), opensRarity(rows, i, store.data.rowType)) }}
+          {{ type(row).label }}
         </th>
         <td v-for="stat in store.data.stats" :key="stat.key" class="border-l border-line/60 px-1.5 py-2 align-middle">
           <StatCell bare :series="series" :row-type="type(row)" :stat="stat" />

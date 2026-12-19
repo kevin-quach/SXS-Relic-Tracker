@@ -4,7 +4,7 @@
  */
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef, watch } from 'vue';
-import { ELEMENTS, data } from '../data/index.js';
+import { ELEMENTS, QUALITIES, data } from '../data/index.js';
 import {
   cellKey,
   computeTotals,
@@ -65,8 +65,14 @@ export const useTrackerStore = defineStore('tracker', () => {
   // don't change, and it's remembered per browser. Edit mode ignores it.
   const elementFilter = usePersistentRef('element-filter', []);
   const elementsShown = computed(() => (editMode.value ? [] : elementFilter.value));
-  // How many filters are on (Hide disabled counts as one, each picked element as one): the Filter button's badge.
-  const activeFilters = computed(() => (hideDisabled.value ? 1 : 0) + elementFilter.value.length);
+  // The rarity filter: rarities picked in the Filter menu (none picked shows all). Only rows of a picked rarity
+  // show (relic and set rows alike); relic series left empty fold away. Like the element filter otherwise.
+  const qualityFilter = usePersistentRef('quality-filter', []);
+  // How many filters are on (Hide disabled counts as one, each picked element or rarity as one): the Filter
+  // button's badge.
+  const activeFilters = computed(
+    () => (hideDisabled.value ? 1 : 0) + elementFilter.value.length + qualityFilter.value.length,
+  );
   // Region banners whose relic series are folded away (by banner key, e.g. "aqualis+loong-haven").
   // A view preference like hideDisabled: remembered per browser, not part of progress or export codes.
   // A new visitor starts with every region but the start regions (defaults.json) folded away.
@@ -120,7 +126,11 @@ export const useTrackerStore = defineStore('tracker', () => {
   /** What makes up a stat's total, by row type: see statBreakdown in core/model.js. */
   const breakdown = (stat) => statBreakdown(data, state.value, stat);
   const rowsToShow = (seriesId) =>
-    visibleRows(data, state.value, series(seriesId), { editMode: editMode.value, elements: elementsShown.value });
+    visibleRows(data, state.value, series(seriesId), {
+      editMode: editMode.value,
+      elements: elementsShown.value,
+      qualities: qualityFilter.value,
+    });
   /** Whether box j of a cell shows under the element filter. */
   const boxShown = (seriesId, row, stat, j) => boxShownIn(data, seriesId, row, stat, j, elementsShown.value);
 
@@ -279,10 +289,22 @@ export const useTrackerStore = defineStore('tracker', () => {
     elementFilter.value = [];
   }
 
-  /** "Reset filters": everything shows again (Hide disabled off, no element picked). */
+  function toggleQualityFilter(quality) {
+    const on = qualityFilter.value.includes(quality);
+    // Kept in QUALITIES order, like the element filter.
+    qualityFilter.value = QUALITIES.filter((q) => (q === quality ? !on : qualityFilter.value.includes(q)));
+  }
+
+  /** The rarity filter's "All": no rarity picked, so every row shows. */
+  function clearQualityFilter() {
+    qualityFilter.value = [];
+  }
+
+  /** "Reset filters": everything shows again (Hide disabled off, no element or rarity picked). */
   function resetFilters() {
     hideDisabled.value = false;
     elementFilter.value = [];
+    qualityFilter.value = [];
   }
 
   function toggleSetBonuses() {
@@ -391,6 +413,10 @@ export const useTrackerStore = defineStore('tracker', () => {
     activeFilters,
     toggleElementFilter,
     clearElementFilter,
+    qualities: QUALITIES,
+    qualityFilter,
+    toggleQualityFilter,
+    clearQualityFilter,
     resetFilters,
     toggleSetBonuses,
     resetProgress,

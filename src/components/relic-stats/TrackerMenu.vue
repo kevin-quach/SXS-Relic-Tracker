@@ -19,7 +19,8 @@ function run(open) {
   open();
 }
 
-const section = 'mt-6 first:mt-0';
+// A line above each section's heading but the first, like the gaps between the toolbar's buttons on wide screens.
+const section = 'mt-6 border-t border-line pt-6 first:mt-0 first:border-t-0 first:pt-0';
 const heading = 'eyebrow mb-3';
 const action =
   'flex min-h-12 w-full items-center gap-3 border-b border-line py-2 text-left font-semibold last:border-b-0 disabled:opacity-45';

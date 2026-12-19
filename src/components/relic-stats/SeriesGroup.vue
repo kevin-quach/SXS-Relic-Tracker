@@ -8,7 +8,6 @@ import { computed } from 'vue';
 import SeriesHeader from './SeriesHeader.vue';
 import SeriesRow from './SeriesRow.vue';
 import SeriesTable from './SeriesTable.vue';
-import { opensRarity } from './row-names.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useWide } from '../../composables/useWide.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
@@ -29,7 +28,7 @@ const tableView = computed(() => store.seriesView === 'table' && wide.value);
     <SeriesHeader :series="series" :class="{ 'border-b border-line': rows.length }" />
     <SeriesTable v-if="tableView && rows.length" :series="series" :rows="rows" />
     <template v-else>
-      <SeriesRow v-for="(row, i) in rows" :key="row" :series="series" :row="row" :badge="opensRarity(rows, i, store.data.rowType)" />
+      <SeriesRow v-for="row in rows" :key="row" :series="series" :row="row" />
     </template>
   </section>
 </template>

@@ -321,7 +321,15 @@ watch(
           </dl>
           <div class="mt-4">
             <p class="mb-2 text-xs font-semibold text-muted">Stars</p>
-            <div class="flex items-center" role="group" aria-label="Stars" data-star-rating @pointerleave="preview = null">
+            <!-- Centred; in the touch sheet spread across its width, with finger-sized (44px) buttons. -->
+            <div
+              class="flex items-center"
+              :class="asSheet ? 'justify-evenly' : 'justify-center gap-1'"
+              role="group"
+              aria-label="Stars"
+              data-star-rating
+              @pointerleave="preview = null"
+            >
               <button
                 v-for="n in stars"
                 :key="n"
@@ -329,7 +337,8 @@ watch(
                 :aria-label="starLabel(n)"
                 :title="starLabel(n)"
                 :aria-pressed="String(ticked && star === n)"
-                class="flex size-9 items-center justify-center rounded-ctl"
+                class="flex items-center justify-center rounded-ctl"
+                :class="asSheet ? 'size-11' : 'size-9'"
                 :data-lit="lit(n) || undefined"
                 @pointerenter="(e) => e.pointerType === 'mouse' && (preview = n)"
                 @click="pick(n)"
@@ -342,7 +351,8 @@ watch(
                 :aria-label="starLabel(max)"
                 :title="starLabel(max)"
                 :aria-pressed="String(ticked && star === max)"
-                class="flex size-9 items-center justify-center rounded-ctl"
+                class="flex items-center justify-center rounded-ctl"
+                :class="asSheet ? 'size-11' : 'size-9'"
                 :data-lit="shown === max || undefined"
                 @pointerenter="(e) => e.pointerType === 'mouse' && (preview = max)"
                 @click="pick(max)"

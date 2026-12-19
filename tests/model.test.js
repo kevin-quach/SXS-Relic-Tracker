@@ -171,6 +171,26 @@ describe('visibleRows', () => {
   });
 });
 
+describe('rarity filter', () => {
+  const rowTypes = [
+    { key: 'm', label: 'Mythic', fullName: 'Mythic', kind: 'relic', quality: 'Mythic' },
+    { key: 'l', label: 'Legendary', fullName: 'Legendary', kind: 'relic', quality: 'Legendary' },
+    { key: 'ms', label: 'Complete set', fullName: 'Mythic complete set', kind: 'set', quality: 'Mythic' },
+  ];
+  const d = { ...fx, rowTypes, rowType: Object.fromEntries(rowTypes.map((r) => [r.key, r])) };
+  const series = { id: 'q', rows: ['m', 'l', 'ms'], counts: { m: { aa: 1 }, l: { aa: 1 }, ms: { aa: 1 } } };
+  const s = defaultState(d);
+  it('shows every row with nothing picked', () => {
+    expect(visibleRows(d, s, series, { qualities: [] })).toEqual(['m', 'l', 'ms']);
+  });
+  it('shows only rows (relic and set) of the picked rarities, but every row in edit mode', () => {
+    expect(visibleRows(d, s, series, { qualities: ['Mythic'] })).toEqual(['m', 'ms']);
+    expect(visibleRows(d, s, series, { qualities: ['Legendary', 'Epic'] })).toEqual(['l']);
+    expect(visibleRows(d, s, series, { qualities: ['Epic'] })).toEqual([]);
+    expect(visibleRows(d, s, series, { qualities: ['Epic'], editMode: true })).toEqual(['m', 'l', 'ms']);
+  });
+});
+
 describe('element filter', () => {
   // Series "one": m/aa has a Fire relic and a Water relic, m/bb a Water relic; its set (ms/aa) is all Fire.
   const fe = {

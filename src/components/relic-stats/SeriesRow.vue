@@ -1,26 +1,24 @@
 <script setup>
 /**
  * One row of a relic series card: a neutral strip down its left edge with the row's name in its rarity colour
- * (set rows too, e.g. "3-star" in the mythic colour; "Epic 3-star" where a set row opens its rarity), then its
- * stats. The name is written vertically in a narrow strip on phones and mid-size screens, and across in a wider one
- * from 1024px. On phones the stats are stacked one per line; from 640px they sit side by side.
+ * (set rows too, e.g. "3-star" in the mythic colour: the colour says the rarity), then its
+ * stats. The name is written vertically in a narrow strip on phones and mid-size screens (in capitals, slightly
+ * spaced: easier to read sideways), and across in a wider one from 1024px. On phones the stats are stacked one per line; from 640px they sit side by side.
  */
 import { computed } from 'vue';
 import StatCell from './StatCell.vue';
-import { nameColor, rowName } from './row-names.js';
+import { nameColor } from './row-names.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 const props = defineProps({
   series: { type: Object, required: true },
   row: { type: String, required: true },
-  badge: { type: Boolean, default: false }, // a set row that opens its rarity (row-names.js opensRarity)
 });
 const store = useTrackerStore();
 
 const type = computed(() => store.data.rowType[props.row]);
 const included = computed(() => store.rowIncluded(props.series.id, props.row));
 const strip = computed(() => nameColor(type.value.quality));
-const stripText = computed(() => rowName(type.value, props.badge));
 </script>
 
 <template>
@@ -31,9 +29,9 @@ const stripText = computed(() => rowName(type.value, props.badge));
       data-row-strip
     >
       <span
-        class="rotate-180 font-sans text-[11px] leading-none font-semibold whitespace-nowrap [writing-mode:vertical-rl] sm:text-xs lg:rotate-0 lg:text-sm lg:leading-tight lg:whitespace-normal lg:[writing-mode:horizontal-tb]"
+        class="rotate-180 font-sans text-xs leading-none font-semibold tracking-[0.08em] whitespace-nowrap uppercase [writing-mode:vertical-rl] sm:text-[13px] lg:rotate-0 lg:leading-tight lg:whitespace-normal lg:[writing-mode:horizontal-tb]"
       >
-        {{ stripText }}
+        {{ type.label }}
       </span>
     </span>
     <div
