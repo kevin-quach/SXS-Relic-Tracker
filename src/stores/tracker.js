@@ -31,16 +31,16 @@ import { usePersistentRef } from '../composables/usePersistentRef.js';
 
 /** The icon size choices (store.iconSize); sizes themselves are --relic-box in app.css. */
 const ICON_SIZES = [
-  { key: 'sm', label: 'S', name: 'Small' },
-  { key: 'md', label: 'M', name: 'Medium' },
-  { key: 'lg', label: 'L', name: 'Large' },
+  { key: 'sm', name: 'Small' },
+  { key: 'md', name: 'Medium' },
+  { key: 'lg', name: 'Large' },
 ];
 
 /** How the stat totals card shows (store.totalsMode). Full and Condensed stay at the top while scrolling. */
 const TOTALS_MODES = [
-  { key: 'full', name: 'Full', icon: 'expand' },
-  { key: 'condensed', name: 'Condensed', icon: 'compress' },
-  { key: 'hidden', name: 'Hidden', icon: 'eye-slash' },
+  { key: 'full', name: 'Full' },
+  { key: 'condensed', name: 'Condensed' },
+  { key: 'hidden', name: 'Hidden' },
 ];
 
 export const useTrackerStore = defineStore('tracker', () => {
@@ -241,11 +241,6 @@ export const useTrackerStore = defineStore('tracker', () => {
   function setTotalsMode(mode) {
     totalsMode.value = mode;
   }
-  /** Full → Condensed → Hidden → Full (the quick toolbar's single button). */
-  function cycleTotalsMode() {
-    const i = TOTALS_MODES.findIndex((m) => m.key === totalsMode.value);
-    totalsMode.value = TOTALS_MODES[(i + 1) % TOTALS_MODES.length].key;
-  }
 
   function setSeriesView(view) {
     seriesView.value = view;
@@ -258,11 +253,6 @@ export const useTrackerStore = defineStore('tracker', () => {
 
   function setIconSize(size) {
     iconSize.value = size;
-  }
-  /** Small → Medium → Large → Small (the quick toolbar's single button). */
-  function cycleIconSize() {
-    const i = ICON_SIZES.findIndex((s) => s.key === iconSize.value);
-    iconSize.value = ICON_SIZES[(i + 1) % ICON_SIZES.length].key;
   }
 
   function toggleHideDisabled() {
@@ -372,13 +362,11 @@ export const useTrackerStore = defineStore('tracker', () => {
     totalsModes: TOTALS_MODES,
     totalsMode,
     setTotalsMode,
-    cycleTotalsMode,
     menuOpen,
     toolsOpen,
     setSeriesView,
     iconSizes: ICON_SIZES,
     setIconSize,
-    cycleIconSize,
     isRegionHidden,
     toggleRegionHidden,
     toggleHideDisabled,

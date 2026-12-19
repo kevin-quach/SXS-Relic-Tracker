@@ -12,7 +12,7 @@
  *                     Icons are in public/relics/<id>.webp. Don't edit by hand; re-run the import.
  *
  * @typedef {{ key: string, label: string }} Stat
- * @typedef {{ key: string, quality: string, label: string, fullName: string, kind: 'relic'|'set', tone: string, valueLabel?: string }} RowType
+ * @typedef {{ key: string, quality: string, label: string, fullName: string, kind: 'relic'|'set', valueLabel?: string }} RowType
  * @typedef {{ id: string, name: string, color: string, background?: string, backgroundPosition?: string }} Region
  * @typedef {{ id: string, name: string, region: string|string[], pools?: number[], note?: string, rows: string[], counts: Record<string, Record<string, number>> }} Series
  * @typedef {{ name: string, quality: string, element: string, elementStat: { name: string, value: number, unit: string } | null, effect: string, set: string, from: string }} Relic

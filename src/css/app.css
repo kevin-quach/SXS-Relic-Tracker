@@ -76,14 +76,6 @@
   --color-legendary: light-dark(#c2762a, #e6a054);
   --color-epic: light-dark(#8a4fc4, #b98ae6);
 
-  /* Row backgrounds (row-types.json "tone"): 1 = relic row, 2 = set bonus rows. */
-  --color-tone-m1: color-mix(in oklab, var(--color-mythic) 16%, var(--color-surface));
-  --color-tone-m2: color-mix(in oklab, var(--color-mythic) 6%, var(--color-surface));
-  --color-tone-l1: color-mix(in oklab, var(--color-legendary) 16%, var(--color-surface));
-  --color-tone-l2: color-mix(in oklab, var(--color-legendary) 6%, var(--color-surface));
-  --color-tone-e1: color-mix(in oklab, var(--color-epic) 14%, var(--color-surface));
-  --color-tone-e2: color-mix(in oklab, var(--color-epic) 5%, var(--color-surface));
-
   --shadow-card: 0 1px 2px var(--color-shadow), 0 4px 14px var(--color-shadow);
   /* Sharp corners: cards, popovers and modals (rounded-card); buttons, inputs and segments (rounded-ctl). */
   --radius-card: 6px;

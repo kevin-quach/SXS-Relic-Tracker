@@ -13,10 +13,11 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import IconButton from '../ui/IconButton.vue';
 import DropdownMenu from '../ui/DropdownMenu.vue';
 import FilterPanel from './FilterPanel.vue';
+import TrackingPanel from './TrackingPanel.vue';
+import ViewPanel from './ViewPanel.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
-import { useWide } from '../../composables/useWide.js';
 import { useMobile } from '../../composables/useMobile.js';
 import { useScrollDirection } from '../../composables/useScrollDirection.js';
 import { hasTouch } from '../../composables/useTouch.js';
@@ -25,7 +26,6 @@ const props = defineProps({ show: { type: Boolean, default: false } });
 const store = useTrackerStore();
 const hidden = usePersistentRef('quick-toolbar-hidden', false);
 const { active: admin } = useAdmin();
-const { wide: tableFits } = useWide();
 const { mobile } = useMobile();
 const { down, y } = useScrollDirection();
 // The phone's floating button shrinks to its icon while scrolling down (not at the very top).
@@ -46,9 +46,8 @@ onMounted(() => {
 });
 onBeforeUnmount(() => mq?.removeEventListener('change', onMq));
 const tip = computed(() => (wide.value ? 'right' : 'top'));
+const menuAt = computed(() => (wide.value ? 'right' : 'top'));
 
-const totals = computed(() => store.totalsModes.find((m) => m.key === store.totalsMode) ?? store.totalsModes[0]);
-const iconSize = computed(() => store.iconSizes.find((s) => s.key === store.iconSize) ?? store.iconSizes[1]);
 
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 // The dividers between groups of buttons: across the bar when it's a column, down it when it's a row.
@@ -107,15 +106,21 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         class="card fixed z-30 flex gap-1 p-1.5"
         :class="wide ? 'top-1/2 left-4 -translate-y-1/2 flex-col' : 'bottom-4 left-1/2 -translate-x-1/2 flex-row'"
       >
-        <IconButton
-          icon="layer-group"
-          label="Set bonuses"
-          :pressed="store.state.sb"
-          :tooltip="tip"
-          @click="store.toggleSetBonuses()"
-        />
-        <!-- The Filter menu (FilterPanel), opening beside the bar on wide screens and above it otherwise. -->
-        <DropdownMenu id="quick-filter-menu" label="Filter" :placement="wide ? 'right' : 'top'">
+        <!-- The same menus as the toolbar, in the same order (TrackingPanel, ViewPanel, FilterPanel), opening beside
+             the bar on wide screens and above it otherwise. -->
+        <DropdownMenu id="quick-tracking-menu" label="Tracking" width="w-80" :placement="menuAt">
+          <template #trigger="{ open, toggle, attrs }">
+            <IconButton icon="list-check" label="Tracking" :tooltip="open ? 'none' : tip" :active="open" v-bind="attrs" data-quick-tracking @click="toggle" />
+          </template>
+          <TrackingPanel id="quick" />
+        </DropdownMenu>
+        <DropdownMenu id="quick-view-menu" label="View" :placement="menuAt">
+          <template #trigger="{ open, toggle, attrs }">
+            <IconButton icon="eye" label="View" :tooltip="open ? 'none' : tip" :active="open" v-bind="attrs" data-quick-view @click="toggle" />
+          </template>
+          <ViewPanel id="quick" />
+        </DropdownMenu>
+        <DropdownMenu id="quick-filter-menu" label="Filter" :placement="menuAt">
           <template #trigger="{ open, toggle, attrs }">
             <IconButton
               icon="filter"
@@ -129,32 +134,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
           </template>
           <FilterPanel />
         </DropdownMenu>
-        <!-- Switches Cards ↔ Table (wide screens only); its icon shows the current view. -->
-        <IconButton
-          v-if="tableFits"
-          :icon="store.seriesView === 'table' ? 'table' : 'grip'"
-          :label="`View: ${store.seriesView === 'table' ? 'Table' : 'Cards'}`"
-          :tooltip="tip"
-          data-series-view-cycle
-          @click="store.setSeriesView(store.seriesView === 'table' ? 'cards' : 'table')"
-        />
-        <!-- One button that steps through the sizes; it shows the current one (S, M or L). -->
-        <IconButton
-          :text="iconSize.label"
-          :label="`Icon size: ${iconSize.name}`"
-          :tooltip="tip"
-          data-icon-size-cycle
-          @click="store.cycleIconSize()"
-        />
-        <!-- Steps Full → Condensed → Hidden; its icon shows the current one. -->
-        <IconButton
-          :icon="totals.icon"
-          :label="`Stat totals: ${totals.name}`"
-          :tooltip="tip"
-          data-totals-mode-cycle
-          @click="store.cycleTotalsMode()"
-        />
-        <!-- Above: how things are shown. Below: your data and progress. -->
+        <!-- Above: the menus. Below: your data and progress. -->
         <span class="bg-line" :class="rule" aria-hidden="true" />
         <IconButton icon="file-export" label="Export / import" :tooltip="tip" aria-haspopup="dialog" @click="store.exportOpen = true" />
         <IconButton icon="rotate-left" label="Reset" :tooltip="tip" :disabled="!store.canReset" aria-haspopup="dialog" @click="store.resetOpen = true" />

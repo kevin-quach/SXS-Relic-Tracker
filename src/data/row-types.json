@@ -5,7 +5,6 @@
     "label": "Mythic",
     "fullName": "Mythic",
     "kind": "relic",
-    "tone": "m1",
     "valueLabel": "Each mythic relic"
   },
   {
@@ -13,24 +12,21 @@
     "quality": "Mythic",
     "label": "Complete set",
     "fullName": "Mythic complete set",
-    "kind": "set",
-    "tone": "m2"
+    "kind": "set"
   },
   {
     "key": "m3",
     "quality": "Mythic",
     "label": "3-star",
     "fullName": "Mythic 3-star",
-    "kind": "set",
-    "tone": "m2"
+    "kind": "set"
   },
   {
     "key": "ma",
     "quality": "Mythic",
     "label": "Awakened",
     "fullName": "Mythic awakened",
-    "kind": "set",
-    "tone": "m2"
+    "kind": "set"
   },
   {
     "key": "l",
@@ -38,7 +34,6 @@
     "label": "Legendary",
     "fullName": "Legendary",
     "kind": "relic",
-    "tone": "l1",
     "valueLabel": "Each legendary relic"
   },
   {
@@ -46,24 +41,21 @@
     "quality": "Legendary",
     "label": "Complete set",
     "fullName": "Legendary complete set",
-    "kind": "set",
-    "tone": "l2"
+    "kind": "set"
   },
   {
     "key": "l3",
     "quality": "Legendary",
     "label": "3-star",
     "fullName": "Legendary 3-star",
-    "kind": "set",
-    "tone": "l2"
+    "kind": "set"
   },
   {
     "key": "la",
     "quality": "Legendary",
     "label": "Awakened",
     "fullName": "Legendary awakened",
-    "kind": "set",
-    "tone": "l2"
+    "kind": "set"
   },
   {
     "key": "e",
@@ -71,7 +63,6 @@
     "label": "Epic",
     "fullName": "Epic",
     "kind": "relic",
-    "tone": "e1",
     "valueLabel": "Each epic relic"
   },
   {
@@ -79,7 +70,6 @@
     "quality": "Epic",
     "label": "3-star",
     "fullName": "Epic 3-star",
-    "kind": "set",
-    "tone": "e2"
+    "kind": "set"
   }
 ]

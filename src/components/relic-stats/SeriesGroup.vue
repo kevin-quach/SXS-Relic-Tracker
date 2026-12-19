@@ -8,7 +8,7 @@ import { computed } from 'vue';
 import SeriesHeader from './SeriesHeader.vue';
 import SeriesRow from './SeriesRow.vue';
 import SeriesTable from './SeriesTable.vue';
-import { opensRarity } from './row-tones.js';
+import { opensRarity } from './row-names.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useWide } from '../../composables/useWide.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';

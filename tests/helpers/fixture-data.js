@@ -5,8 +5,8 @@ export const fixtureData = (extraSeries = [], defaults = {}) =>
   buildData({
     stats: [{ key: 'aa', label: 'Alpha' }, { key: 'bb', label: 'Beta' }],
     rowTypes: [
-      { key: 'm', label: 'Mythic', fullName: 'Mythic', kind: 'relic', tone: 'm1' },
-      { key: 'ms', label: 'Complete set', fullName: 'Mythic complete set', kind: 'set', tone: 'm2' },
+      { key: 'm', label: 'Mythic', fullName: 'Mythic', kind: 'relic' },
+      { key: 'ms', label: 'Complete set', fullName: 'Mythic complete set', kind: 'set' },
     ],
     defaults: {
       setBonuses: true,
