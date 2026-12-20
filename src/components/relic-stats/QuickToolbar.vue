@@ -56,7 +56,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
       :aria-expanded="String(store.toolsOpen)"
       data-open-toolbar
       :data-collapsed="collapsed || null"
-      @click="store.toolsOpen = true"
+      @click="store.openTools()"
     >
       <span class="flex w-5 shrink-0 justify-center"><FaIcon icon="gear" class="text-base" /></span>
       <span

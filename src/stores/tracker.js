@@ -25,8 +25,11 @@ import {
   toValue,
   valueKey,
   visibleRows,
-  regionStatus,
-  setRegionCounted as setRegionIn,
+  progressLine,
+  regionStatus as regionStatusIn,
+  serverProgress as serverProgressIn,
+  setServerProgress as setServerProgressIn,
+  collect,
 } from '../core/model.js';
 import { decode, encode } from '../core/codec.js';
 import { createStorage } from '../core/storage/index.js';
@@ -81,20 +84,31 @@ export const useTrackerStore = defineStore('tracker', () => {
   // How big relic and set boxes are: "sm", "md" (default) or "lg". A view preference; applied as
   // data-icon-size on <html>, which sets --relic-box in app.css.
   const iconSize = usePersistentRef('icon-size', 'md');
-  // How relic series show: 'cards' (default) or 'table' (wide screens only: `wide` in composables/media.js). A view preference.
-  const seriesView = usePersistentRef('series-view', 'cards');
+  // How relic series show: 'list' (default) or 'table' (wide screens only: `wide` in composables/media.js). A view preference.
+  const seriesView = usePersistentRef('series-view', 'list');
   // One-tap collecting on a touch screen: a tap steps the box on like a mouse click, and press and hold opens
   // its sheet. Off (default): a tap only opens the sheet. A preference, remembered per browser.
   const oneTap = usePersistentRef('one-tap', false);
+  // Where a relic's details show on hover (mouse only): 'anchored' (next to the relic, default) or 'corner'
+  // (fixed at the bottom right of the screen, kept until closed). A view preference.
+  const popoverPlace = usePersistentRef('popover-place', 'anchored');
   // The stat totals card: 'full', 'condensed' (one line and a bar per stat) or 'hidden'. A view preference.
   const totalsMode = usePersistentRef('totals-mode', 'full');
   // The phone menu drawer (MobileMenu.vue: pages and theme). Not saved.
   const menuOpen = ref(false);
   // The phone toolbar drawer (TrackerDrawer.vue: the tracker's options), from the floating Toolbar button. Not saved.
   const toolsOpen = ref(false);
+  // The drawer's section to scroll to as it opens ('tracking', 'view', 'filter'), or null for the top.
+  const toolsSection = ref(null);
+  // Open the Settings drawer, at one section: on touch screens the toolbar's menus open it rather than a dropdown.
+  function openTools(section = null) {
+    toolsSection.value = section;
+    toolsOpen.value = true;
+  }
   watch(iconSize, (v) => (document.documentElement.dataset.iconSize = v), { immediate: true });
 
-  const saveStatus = ref('');
+  // What saving is doing, for the toolbar's Progress: { tone: 'pending' | 'good' | 'warn', text } or null.
+  const saveStatus = ref(null);
   const storage = shallowRef(createStorage(data));
 
   // ── getters ──────────────────────────────────────────────────────────
@@ -139,20 +153,32 @@ export const useTrackerStore = defineStore('tracker', () => {
   let saving = null;
   let dirty = false;
 
+  /** How long "Saving…" shows at least (ms), so a quick save reads as one step rather than a flicker. */
+  const SAVING_MIN_MS = 400;
+
   /** Saves now; overlapping calls are coalesced into one more save. */
   async function persist() {
     dirty = true;
     if (saving) return saving;
     saving = (async () => {
-      while (dirty) {
-        dirty = false;
-        try {
-          await storage.value.save(state.value);
-          saveStatus.value = `Saved in ${storage.value.label}.`;
-        } catch {
-          saveStatus.value = 'This browser is blocking saving.';
+      const start = performance.now();
+      saveStatus.value = { tone: 'pending', text: 'Saving…' };
+      let done = null;
+      // A change made while "Saving…" is still showing is saved in the same round.
+      do {
+        while (dirty) {
+          dirty = false;
+          try {
+            await storage.value.save(state.value);
+            done = { tone: 'good', text: `Saved in ${storage.value.label}` };
+          } catch {
+            done = { tone: 'warn', text: 'This browser is blocking saving' };
+          }
         }
-      }
+        const wait = SAVING_MIN_MS - (performance.now() - start);
+        if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+      } while (dirty);
+      saveStatus.value = done;
       saving = null;
     })();
     return saving;
@@ -172,7 +198,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   // ── actions ──────────────────────────────────────────────────────────
   function setTick(key, on) {
     change((s) => {
-      if (on) s.on[key] = 1;
+      if (on) collect(data, s, key);
       else {
         delete s.on[key];
         delete s.st[key];
@@ -190,7 +216,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     if (n === 0 && on && !star(key)) return setTick(key, false);
     if (on && n === star(key)) return;
     change((s) => {
-      s.on[key] = 1;
+      collect(data, s, key);
       if (n > 0) s.st[key] = n;
       else delete s.st[key];
     });
@@ -242,12 +268,16 @@ export const useTrackerStore = defineStore('tracker', () => {
     });
   }
 
-  /** How many of a region's relic series are switched on: { on, total } (Tracking menu, Regions). */
-  const regionCounted = (id) => regionStatus(data, state.value, id);
-  /** Switches all of a region's relic series on or off (and the shared ones that need it). Folding stays. */
-  function setRegionCounted(id, counted) {
-    return change((s) => setRegionIn(data, s, id, counted));
+  /** The relic series a server unlocks after the start, in order (Tracking menu, Server progress). */
+  const unlockLine = progressLine(data);
+  /** How far the server has got along unlockLine (0: just the start), or null for Custom (serverProgress). */
+  const serverProgress = computed(() => serverProgressIn(data, state.value));
+  /** Unlocks the start and unlockLine's first p relic series, and locks the rest. Folding stays. */
+  function setServerProgress(p) {
+    return change((s) => setServerProgressIn(data, s, p));
   }
+  /** A region's relic series on and off, for the read-only list under Server progress (regionStatus). */
+  const regionStatus = (id) => regionStatusIn(data, state.value, id);
 
   const isRegionHidden = (key) => hiddenRegions.value.includes(key);
 
@@ -295,7 +325,7 @@ export const useTrackerStore = defineStore('tracker', () => {
       s.sb = start.sb;
       s.x = start.x;
     });
-    saveStatus.value = 'Progress reset.';
+    saveStatus.value = { tone: 'good', text: 'Progress reset' };
   }
 
   /**
@@ -357,16 +387,21 @@ export const useTrackerStore = defineStore('tracker', () => {
     setValue,
     resetValues,
     setSeriesCounted,
-    regionCounted,
-    setRegionCounted,
+    unlockLine,
+    serverProgress,
+    setServerProgress,
+    regionStatus,
     hideDisabled,
     iconSize,
     seriesView,
     oneTap,
+    popoverPlace,
     totalsModes: TOTALS_MODES,
     totalsMode,
     menuOpen,
     toolsOpen,
+    toolsSection,
+    openTools,
     iconSizes: ICON_SIZES,
     isRegionHidden,
     toggleRegionHidden,

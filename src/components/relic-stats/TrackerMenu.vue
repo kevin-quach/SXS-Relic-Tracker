@@ -4,6 +4,7 @@
  * export / import, reset, admin settings on the admin page) and how to use it. Phones, and touch devices of any
  * size, open it from the floating Settings button. Choosing an action closes the drawer first.
  */
+import { nextTick, watch } from 'vue';
 import UsageHint from './UsageHint.vue';
 import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
@@ -12,13 +13,25 @@ import { useAdmin } from '../../composables/useAdmin.js';
 const store = useTrackerStore();
 const { active: admin } = useAdmin();
 
+// Opened from a toolbar menu on a touch screen (store.openTools): start at that menu's section; otherwise where
+// it was left.
+watch(
+  () => store.toolsOpen,
+  async (open) => {
+    if (!open || !store.toolsSection) return;
+    await nextTick();
+    document.getElementById(`menu-${store.toolsSection}`)?.closest('section').scrollIntoView({ block: 'start' });
+  },
+  { immediate: true },
+);
+
 function run(action) {
   store.toolsOpen = false;
   action.open();
 }
 
 // A line above each section's heading but the first, like the gaps between the toolbar's buttons on wide screens.
-const section = 'mt-6 border-t border-line pt-6 first:mt-0 first:border-t-0 first:pt-0';
+const section = 'scroll-mt-5 mt-6 border-t border-line pt-6 first:mt-0 first:border-t-0 first:pt-0';
 const heading = 'eyebrow mb-3';
 const action =
   'flex min-h-12 w-full items-center gap-3 border-b border-line py-2 text-left font-semibold last:border-b-0 disabled:opacity-45';

@@ -3,8 +3,9 @@
  * Table view of a relic series: one row per row type, one column per stat (all 9, in stats.json order, so
  * the columns line up from one relic series to the next). Cells are the same StatCell as the cards, without
  * their stat name; an empty cell shows a faint dash. The first column is the cards' neutral strip: each row's
- * name in its rarity's colour. The row of stat names sticks below the stat totals card
- * (--totals-h, below the site header when it shows: --header-offset) while the table scrolls by.
+ * name in its rarity's colour. The row of stat names stays at the top of the table: the base totals card above
+ * already names the columns as you scroll. Only with that card hidden does it stick (below the site header when
+ * that shows: --header-offset) while the table scrolls by.
  */
 import StatCell from './StatCell.vue';
 import { nameColor, nameText } from './row-names.js';
@@ -24,7 +25,11 @@ const type = (row) => store.data.rowType[row];
       <col class="w-32" />
       <col v-for="stat in store.data.stats" :key="stat.key" />
     </colgroup>
-    <thead class="sticky top-[calc(var(--header-offset)+var(--totals-h))] z-[5] transition-[top] duration-200 ease-out bg-surface shadow-[inset_0_-1px_0_var(--color-line)]" data-series-thead>
+    <thead
+      class="bg-surface shadow-[inset_0_-1px_0_var(--color-line)]"
+      :class="{ 'sticky top-(--header-offset) z-[5] transition-[top] duration-200 ease-out': store.totalsMode === 'hidden' }"
+      data-series-thead
+    >
       <tr>
         <td />
         <th

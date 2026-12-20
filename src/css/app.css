@@ -19,6 +19,7 @@
   --hue-accent: var(--hue-neutral);
   --hue-warn: 34; /* brick red */
   --hue-good: 145; /* green */
+  --hue-pending: 85; /* amber: something in progress, e.g. "Saving…" */
   /* How colourful the coloured tokens are (accent when tinted, warn, good): 1 = full, 0 = grey. */
   --saturation: 0.75;
 }
@@ -61,7 +62,8 @@
   --color-accent-wash: light-dark(oklch(0.92 calc(var(--chroma-neutral) + 0.03 * var(--saturation) * var(--tint-accent)) var(--hue-accent)), oklch(0.34 calc(var(--chroma-neutral) + 0.03 * var(--saturation) * var(--tint-accent)) var(--hue-accent)));
   --color-warn: light-dark(oklch(0.489 calc(0.148 * var(--saturation)) var(--hue-warn)), oklch(0.736 calc(0.129 * var(--saturation)) var(--hue-warn)));
   --color-warn-wash: light-dark(oklch(0.947 calc(0.021 * var(--saturation)) var(--hue-warn)), oklch(0.224 calc(0.036 * var(--saturation)) var(--hue-warn)));
-  /* Star bonus in the totals */
+  --color-pending: light-dark(oklch(0.56 calc(0.12 * var(--saturation)) var(--hue-pending)), oklch(0.83 calc(0.13 * var(--saturation)) var(--hue-pending)));
+  /* Star bonus in the totals; "Saved" */
   --color-good: light-dark(oklch(0.523 calc(0.135 * var(--saturation)) var(--hue-good)), oklch(0.788 calc(0.149 * var(--saturation)) var(--hue-good)));
 
   /* Set bonuses' share of a stat (stat details bar), next to the rarity colours. */
@@ -197,6 +199,39 @@
   animation: series-flash 3s ease-in-out;
 }
 
+/* One tap mode's label above a tapped box (RelicTick.vue): rises in, holds, then fades away. Centred on the box. */
+@keyframes tap-echo {
+  0% {
+    opacity: 0;
+    translate: -50% 4px;
+  }
+  12%,
+  70% {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  100% {
+    opacity: 0;
+    translate: -50% -4px;
+  }
+}
+@utility tap-echo {
+  translate: -50% 0;
+  animation: tap-echo 1.1s ease-out forwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: fade-out;
+  }
+}
+@keyframes fade-out {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* A sideways row fading out at an edge that has more to drag in (fade-start: left, fade-end: right; both work together). */
 @utility fade-start {
   --fade-start: 1.75rem;
@@ -267,8 +302,6 @@
   }
   :root {
     --relic-box: 2.75rem;
-    /* Height of the sticky stat totals card (TotalsBar.vue sets it; 0 when hidden). */
-    --totals-h: 0px;
     /* How much of the sticky site header shows (useHeadroom: its height, or 0 while hidden). */
     --header-offset: 0px;
   }

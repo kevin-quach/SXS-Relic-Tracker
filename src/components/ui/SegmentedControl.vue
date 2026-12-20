@@ -1,6 +1,6 @@
 <script setup>
 /**
- * A button group where one choice is always pressed (aria-pressed), e.g. Cards | Table or S | M | L.
+ * A button group where one choice is always pressed (aria-pressed), e.g. List | Table or S | M | L.
  * Name it with aria-labelledby or aria-label (passed through to the group).
  *   options  [{ key, label, name?, icon? }]: label is shown; name (if given) is the accessible name and tooltip
  *   size     "md" or "lg" (taller, for fingers: the phone drawer). It always fills its container's width, a

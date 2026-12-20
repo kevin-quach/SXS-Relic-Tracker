@@ -3,9 +3,14 @@
  * One stat in the totals card; a button that opens its details (StatDetails.vue).
  * Condensed: just a smaller name, the amount and the bar. The faint chevron after the name says it opens
  * something (there's no hover on touch to hint at it).
+ * It lights up while a relic or set that adds to it is hovered (or shown in the relic sheet), so you can see which
+ * total a box counts toward. When the total changes it counts to the new value (useCountUp, one decimal on the way)
+ * and its bar grows or shrinks with it, both green going up and red going down; the green +% from stars counts too.
  */
 import { computed } from 'vue';
 import { useTrackerStore } from '../../stores/tracker.js';
+import { useRelicTip } from '../../composables/useRelicTip.js';
+import { useCountUp } from '../../composables/useCountUp.js';
 import { percent } from '../../core/format.js';
 
 const props = defineProps({ stat: { type: Object, required: true }, condensed: { type: Boolean, default: false } });
@@ -14,28 +19,54 @@ const store = useTrackerStore();
 const t = computed(() => store.totals.stats[props.stat.key]);
 const has = computed(() => t.value.total > 0);
 const chevron = 'shrink-0 text-[8px] text-faint transition-colors group-hover:text-accent group-focus-visible:text-accent';
-const width = computed(() => (has.value ? (t.value.obtained / t.value.total) * 100 : 0) + '%');
+
+const { tip } = useRelicTip();
+const lit = computed(() => tip.value?.stat?.key === props.stat.key);
+const obtained = useCountUp(() => t.value.obtained);
+const bonus = useCountUp(() => t.value.bonus);
+// The bar follows the number as it counts.
+const width = computed(() => (has.value ? (obtained.shown.value / t.value.total) * 100 : 0) + '%');
+// The colours while a number counts: green up, red down.
+const TREND = { up: 'text-good', down: 'text-warn' };
+const BAR = { up: 'bg-good', down: 'bg-warn' };
 </script>
 
 <template>
   <button
     type="button"
     aria-haspopup="dialog"
-    class="group -m-1.5 block w-[calc(100%+0.75rem)] min-w-0 cursor-pointer rounded-ctl p-1.5 text-left leading-tight whitespace-nowrap transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-accent"
-    :title="`${has ? `${percent(t.obtained)} of ${percent(t.total)}${t.bonus > 0 ? `, +${percent(t.bonus)} from stars` : ''}. ` : ''}Show ${stat.label} details`"
+    class="group -m-1.5 block w-[calc(100%+0.75rem)] min-w-0 cursor-pointer rounded-ctl p-1.5 text-left leading-tight whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-accent"
+    :class="lit ? 'bg-accent-wash' : 'hover:bg-ink/5'"
+    :data-lit="lit || null"
+    :title="`${has ? `Base total ${percent(t.obtained)} of ${percent(t.total)}${t.bonus > 0 ? `, +${percent(t.bonus)} from stars` : ''}. ` : ''}Show ${stat.label} details`"
     @click="store.openStat = stat.key"
   >
     <span class="flex items-center gap-1 font-sans font-semibold text-muted" :class="condensed ? 'text-[11px]' : 'text-[12.5px]'">
       <span class="min-w-0 truncate">{{ stat.label }}</span><FaIcon icon="chevron-right" :class="chevron" aria-hidden="true" />
     </span>
     <span class="flex items-baseline" :class="condensed ? 'gap-1' : 'gap-1.5'">
-      <b class="font-display font-semibold text-ink" :class="condensed ? 'text-[15px]' : 'text-lg lg:text-xl'">{{ has ? percent(t.obtained) : '–' }}</b>
-      <span v-if="t.bonus > 0" class="font-mono font-semibold text-good" :class="condensed ? 'truncate text-[10px]' : 'text-xs'">+{{ percent(t.bonus) }}</span>
+      <b
+        class="font-display font-semibold tabular-nums transition-colors duration-300"
+        :class="[condensed ? 'text-[15px]' : 'text-lg lg:text-xl', TREND[obtained.trend.value] ?? 'text-ink']"
+        :data-trend="obtained.trend.value"
+        >{{ has ? obtained.text() : '–' }}</b
+      >
+      <span
+        v-if="bonus.shown.value > 0.005"
+        class="font-mono font-semibold transition-colors duration-300"
+        :class="[condensed ? 'truncate text-[10px]' : 'text-xs', bonus.trend.value === 'down' ? 'text-warn' : 'text-good']"
+        >+{{ bonus.text() }}</span
+      >
     </span>
     <!-- Condensed leaves out what it's out of. -->
     <span v-if="!condensed" class="block truncate font-mono text-[11px] text-muted">{{ has ? `of ${percent(t.total)}` : 'no value' }}</span>
     <span class="block overflow-hidden rounded-none bg-raised" :class="condensed ? 'mt-1 h-0.5' : 'mt-1.5 h-1'">
-      <i class="block h-full rounded-none bg-accent-rail transition-[width] duration-300" :style="{ width }" />
+      <i
+        class="block h-full rounded-none transition-colors duration-300"
+        :class="BAR[obtained.trend.value] ?? 'bg-accent-rail'"
+        :style="{ width }"
+        data-total-bar
+      />
     </span>
   </button>
 </template>

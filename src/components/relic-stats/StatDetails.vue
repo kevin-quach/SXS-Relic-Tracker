@@ -13,6 +13,7 @@ import { QUALITIES, QUALITY_COLORS } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { percent } from '../../core/format.js';
+import { useCountUp } from '../../composables/useCountUp.js';
 
 const store = useTrackerStore();
 const { host, hide } = useRelicTip();
@@ -25,6 +26,10 @@ const open = computed({
 const stat = computed(() => store.data.stats.find((s) => s.key === store.openStat));
 const t = computed(() => stat.value && store.totals.stats[stat.value.key]);
 const rows = computed(() => (stat.value ? store.breakdown(stat.value.key) : []));
+// The big number and the stars' +% count to new values as you collect here, like the totals card (no colours here);
+// opening another stat shows its figures at once.
+const obtained = useCountUp(() => t.value?.obtained ?? 0, () => store.openStat);
+const bonus = useCountUp(() => t.value?.bonus ?? 0, () => store.openStat);
 // Collected / all boxes, for relic rows or set rows only.
 const tally = (kind) => {
   const of = rows.value.filter((r) => store.data.rowType[r.row].kind === kind);
@@ -34,7 +39,7 @@ const tally = (kind) => {
 // The big number above is what's obtained.
 const figures = computed(() => [
   { key: 'remaining', label: 'Remaining', value: percent(t.value.total - t.value.obtained) },
-  { key: 'total', label: 'Total', value: percent(t.value.total) },
+  { key: 'total', label: 'Base total', value: percent(t.value.total) },
   { key: 'relics', label: 'Relics collected', short: 'Relics', ...tally('relic') },
   { key: 'sets', label: 'Set bonuses', short: 'Sets', ...tally('set') },
 ]
@@ -88,8 +93,9 @@ watch(open, (v) => {
     <template v-if="stat" #header>
       <h2 class="pr-10 text-2xl">{{ stat.label }}</h2>
       <p class="mt-2 flex flex-wrap items-baseline gap-x-2">
-        <b class="font-display text-3xl font-semibold">{{ t.total ? percent(t.obtained) : '–' }}</b>
-        <span v-if="t.bonus > 0" class="font-mono text-sm font-semibold text-good">+{{ percent(t.bonus) }} from stars</span>
+        <b class="font-display text-3xl font-semibold">{{ t.total ? obtained.text() : '–' }}</b>
+        <span class="text-sm text-muted">collected</span>
+        <span v-if="bonus.shown.value > 0.005" class="font-mono text-sm font-semibold text-good">+{{ bonus.text() }} from stars</span>
       </p>
       <!-- Hover (or keyboard focus) grows the bar to show each segment's % where it fits, and opens a legend
            under it with every part, so narrow segments are covered too. -->
@@ -185,7 +191,7 @@ watch(open, (v) => {
         </div>
       </section>
       <p v-if="excluded || !store.state.sb" class="mt-6 border-t border-line pt-3 text-xs text-faint">
-        Only what counts toward the totals is shown<template v-if="excluded">: {{ excluded }} relic series switched off</template
+        Only what counts toward the base totals is shown<template v-if="excluded">: {{ excluded }} relic series switched off</template
         ><template v-if="!store.state.sb">{{ excluded ? ', and' : ':' }} set bonuses off</template>.
       </p>
     </template>

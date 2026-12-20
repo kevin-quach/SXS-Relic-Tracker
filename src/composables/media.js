@@ -7,7 +7,7 @@ import { ref } from 'vue';
 
 /** Phone layout (Tailwind's `max-sm`): the hamburger menu, the floating Settings button, no toolbar on the page. */
 export const PHONE_QUERY = '(max-width: 639.98px)';
-/** Wide enough for the 9-column relic series table (Table view). Under this, the cards always show. */
+/** Wide enough for the 9-column relic series table (Table view). Under this, the list (List view) always shows. */
 export const TABLE_MIN_WIDTH = 900;
 /** Wide enough for the quick toolbar to dock beside the page column, on the left. */
 export const DOCK_MIN_WIDTH = 1360;

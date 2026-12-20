@@ -1,13 +1,12 @@
 <script setup>
 /**
- * A small "?" that explains something, in a card styled like the relic popovers (title, a sentence or two, an
- * arrow pointing at the "?"). Unlike the relic popovers it's a plain tooltip: the card can't be hovered or
+ * A small "?" that explains something, in a card styled like the relic popovers: a title, then the default slot
+ * (usually a BulletList of short points), and an arrow pointing at the "?". Unlike the relic popovers it's a plain tooltip: the card can't be hovered or
  * clicked (pointer-events: none). With a mouse it shows while the pointer is on the "?" and closes as soon as it
  * leaves; a click pins it open. A tap (touch) or keyboard toggles it. Clicking elsewhere, Escape or tabbing away
  * closes it. Centred under the "?", nudged sideways to stay inside the window. Point the control it explains
  * at it with `aria-describedby` and the same `id`, so screen readers read the text with the control too.
- * With `label` the "?" is a small text button instead (e.g. "How to use"), and the card is wider; longer help
- * (a list) goes in the default slot instead of `text`.
+ * With `label` the "?" is a small text button instead (e.g. "How to use"), and the card is wider.
  */
 import { nextTick, ref } from 'vue';
 import FadeTransition from './FadeTransition.vue';
@@ -17,7 +16,6 @@ import { useDismiss } from '../../composables/useDismiss.js';
 const props = defineProps({
   id: { type: String, required: true },
   title: { type: String, required: true },
-  text: { type: String, default: '' },
   label: { type: String, default: '' },
 });
 
@@ -98,7 +96,7 @@ const onFocusOut = (e) => !root.value?.contains(e.relatedTarget) && hide();
         <PopoverArrow class="top-[calc(0.625rem-8px)]" :style="{ left: `calc(50% - ${shift}px)` }" />
         <span class="block rounded-card border border-line bg-surface p-4 shadow-card">
           <b class="block font-display text-lg leading-tight font-semibold">{{ title }}</b>
-          <span class="mt-2 block text-[13px] leading-relaxed text-muted"><slot>{{ text }}</slot></span>
+          <span class="mt-2 block text-[13px] leading-relaxed text-muted"><slot /></span>
         </span>
       </span>
     </FadeTransition>

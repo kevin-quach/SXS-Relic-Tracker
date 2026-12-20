@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, boxShown, computeTotals, count, defaultState, nextTap, prevTap, rate, regionStatus, rowsOf, setRegionCounted, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
+import { allKeys, boxShown, collect, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
 import { data } from '../src/data/index.js';
 import { fixtureData } from './helpers/fixture-data.js';
 
@@ -124,36 +124,75 @@ describe('defaultState', () => {
   });
 });
 
-describe('region switches', () => {
+describe('server progress', () => {
+  // r is the start region (one, two); then a (three, four) and b (five); shared ra (r + a) and ab (a + b).
   const extra = [
-    { id: 'three', name: 'Three', region: 'q', rows: ['m'], counts: {} },
-    { id: 'both', name: 'Both', region: ['r', 'q'], rows: ['m'], counts: {} },
-    { id: 'lone', name: 'Lone', region: ['p', 'q'], rows: ['m'], counts: {} },
+    { id: 'three', name: 'Three', region: 'a', rows: ['m'], counts: {} },
+    { id: 'four', name: 'Four', region: 'a', rows: ['m'], counts: {} },
+    { id: 'five', name: 'Five', region: 'b', rows: ['m'], counts: {} },
+    { id: 'ra', name: 'RA', region: ['r', 'a'], rows: ['m'], counts: {} },
+    { id: 'ab', name: 'AB', region: ['a', 'b'], rows: ['m'], counts: {} },
   ];
-  const d = fixtureData(extra);
-  const off = () => ({ ...defaultState(d), x: { one: 1, two: 1, three: 1, both: 1, lone: 1 } });
+  const d = fixtureData(extra, { startRegions: ['r'] });
+  d.regions = [{ id: 'r' }, { id: 'a' }, { id: 'b' }];
+  d.regionById = Object.fromEntries(d.regions.map((r) => [r.id, r]));
+  const at = (p) => {
+    const s = defaultState(d);
+    setServerProgress(d, s, p);
+    return s;
+  };
 
-  it('counts a region by its own relic series, not the shared ones', () => {
-    const s = off();
-    delete s.x.one;
-    expect(regionStatus(d, s, 'r')).toEqual({ on: 1, total: 2 });
-    expect(regionStatus(d, s, 'q')).toEqual({ on: 0, total: 1 });
+  it('unlocks in one line after the start: regions in map order, their relic series in order', () => {
+    expect(progressLine(d).map((s) => s.id)).toEqual(['three', 'four', 'five']);
   });
-  it('a region with only shared relic series stands for those', () => {
-    expect(regionStatus(d, off(), 'p')).toEqual({ on: 0, total: 1 });
+  it('a new server is at the start', () => {
+    expect(serverProgress(d, defaultState(d))).toBe(0);
+    expect(defaultState(d).x).toEqual(at(0).x);
   });
-  it('switches a region on: its relic series, and shared ones once all their regions are on', () => {
-    const s = off();
-    setRegionCounted(d, s, 'r', true);
-    expect(s.x).toEqual({ three: 1, both: 1, lone: 1 });
-    setRegionCounted(d, s, 'q', true);
-    expect(s.x).toEqual({ lone: 1 });
+  it('a point unlocks everything before it and locks everything after', () => {
+    expect(at(1).x).toEqual({ four: 1, five: 1, ab: 1 }); // a reached: ra on; b not: ab off
+    expect(at(2).x).toEqual({ five: 1, ab: 1 });
+    expect(at(3).x).toEqual({});
+    const s = at(3);
+    setServerProgress(d, s, 1);
+    expect(s.x).toEqual(at(1).x);
+    expect(serverProgress(d, s)).toBe(1);
   });
-  it('switches a region off with the shared relic series that need it', () => {
-    const s = { ...defaultState(d), x: {} };
-    setRegionCounted(d, s, 'q', false);
-    expect(s.x).toEqual({ three: 1, both: 1, lone: 1 });
-    expect(regionStatus(d, s, 'r')).toEqual({ on: 2, total: 2 });
+  it('is Custom (null) when switched by hand off the line', () => {
+    const s = at(2);
+    delete s.x.five; // five on, but ab still off
+    expect(serverProgress(d, s)).toBeNull();
+    const t = at(2);
+    t.x.one = 1; // a start relic series switched off
+    expect(serverProgress(d, t)).toBeNull();
+  });
+  it('numbers seasons from map order after the start regions', () => {
+    expect(['r', 'a', 'b'].map((r) => regionSeason(d, r))).toEqual([null, 1, 2]);
+  });
+  it('lists a region’s own relic series on and off', () => {
+    expect(regionStatus(d, at(1), 'a')).toEqual({ start: false, season: 1, flags: [true, false], on: 1, total: 2 });
+    expect(regionStatus(d, at(0), 'r')).toMatchObject({ start: true, on: 2, total: 2 });
+  });
+
+  it('collecting unlocks everything up to it, and shared relic series newly reached', () => {
+    const s = at(0);
+    collect(d, s, 'five-m-aa-0');
+    expect(s.on).toEqual({ 'five-m-aa-0': 1 });
+    expect(s.x).toEqual({});
+  });
+  it('collecting in a shared relic series unlocks up to the first of each of its regions', () => {
+    const s = at(0);
+    collect(d, s, 'ra-m-aa-0');
+    expect(s.x).toEqual({ four: 1, five: 1, ab: 1 });
+  });
+  it('collecting never switches anything off, nor back on what was switched off by hand before', () => {
+    const s = at(2);
+    s.x.ra = 1; // switched off by hand
+    collect(d, s, 'five-m-aa-0');
+    expect(s.x).toEqual({ ra: 1 }); // ab on: b newly reached
+    const t = at(1);
+    collect(d, t, 'three-m-aa-0'); // already unlocked: nothing to switch
+    expect(t.x).toEqual(at(1).x);
   });
 });
 

@@ -1,6 +1,6 @@
 <script setup>
 /**
- * One relic series card: its header, then its rows as cards (SeriesRow) or, in Table view on a wide screen, a
+ * One relic series card: its header, then its rows as a list (SeriesRow, List view) or, in Table view on a wide screen, a
  * table (SeriesTable) with sticky stat names. overflow-clip (not hidden) keeps the rounded corners without
  * making the card a scroll box, which would stop those stat names sticking.
  */
@@ -18,7 +18,7 @@ defineProps({
 });
 const store = useTrackerStore();
 const { flashing } = useSeriesJump();
-// Table view only on wide screens; narrower ones always get the card rows.
+// Table view only on wide screens; narrower ones always get the list.
 const tableView = computed(() => store.seriesView === 'table' && wide.value);
 </script>
 

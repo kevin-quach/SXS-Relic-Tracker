@@ -61,7 +61,7 @@ const uid = (part) => `${props.id}-${part}`;
     </FieldGroup>
 
     <div class="flex items-center justify-between gap-3 border-t border-line pt-3">
-      <span class="text-xs text-faint">Totals don't change.</span>
+      <span class="text-xs text-faint">Base totals don't change.</span>
       <BaseButton icon="rotate-left" :disabled="!store.activeFilters" data-reset-filters @click="store.resetFilters()">
         Reset filters
       </BaseButton>

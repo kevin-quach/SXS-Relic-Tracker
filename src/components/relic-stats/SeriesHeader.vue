@@ -30,6 +30,6 @@ const done = computed(() => p.value.total > 0 && p.value.have === p.value.total)
     <span class="ml-auto rounded-ctl px-2 py-0.5 font-mono text-xs font-medium" :class="done ? 'bg-accent-wash text-accent' : 'text-muted'">
       {{ progress }}
     </span>
-    <ToggleSwitch v-model="counted" size="sm" :aria-label="`Include ${series.name}, ${where}, in the totals`" />
+    <ToggleSwitch v-model="counted" size="sm" :aria-label="`Include ${series.name}, ${where}, in the base totals`" />
   </h2>
 </template>

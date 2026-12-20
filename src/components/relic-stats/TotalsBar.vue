@@ -6,14 +6,12 @@
  * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
  * From 900px (where table view is offered: `wide` in media.js) it's one row laid out like the relic series tables: a
  * w-32 label column, then the 9 stats in equal columns padded like the table cells, so each total sits right
- * above its column. Same in Cards view, so nothing moves when you switch. The card spans the full width like the
+ * above its column. Same in List view, so nothing moves when you switch. The card spans the full width like the
  * region cards; the tables sit inside those, so the card's row is padded by the region card's padding and border
  * (--region-pad + 1px) to line up with them.
  * It sticks just below the site header while that shows (--header-offset, useHeadroom), sliding up with it.
- * While it's kept at the top, its height is published as --totals-h on <html>, so other sticky things (the
- * relic series table headers) stop just below it.
  */
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import StatTotal from './StatTotal.vue';
 import { data } from '../../data/index.js';
 import { useTrackerStore } from '../../stores/tracker.js';
@@ -25,21 +23,6 @@ const { atStart, atEnd, handlers } = useDragScroll(row);
 
 const store = useTrackerStore();
 const condensed = computed(() => store.totalsMode === 'condensed');
-
-const stuck = ref(null);
-// Up to the card's bottom edge: the wrapper's clear bottom padding can sit over whatever sticks below it.
-const cardBottom = (el) => (el ? el.offsetHeight - parseFloat(getComputedStyle(el).paddingBottom) : 0);
-const setTop = (px) => document.documentElement.style.setProperty('--totals-h', `${px}px`);
-const sizer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => setTop(cardBottom(stuck.value))) : null;
-watch(stuck, (el, old) => {
-  if (old) sizer?.unobserve(old);
-  if (el) sizer?.observe(el);
-  setTop(cardBottom(el)); // hidden: not at the top, so nothing to stay below
-});
-onBeforeUnmount(() => {
-  sizer?.disconnect();
-  setTop(0);
-});
 </script>
 
 <template>
@@ -47,11 +30,10 @@ onBeforeUnmount(() => {
   <!-- Phones: flush to the top and the screen edges (out of the page margin), square, like an app bar. -->
   <div
     v-if="store.totalsMode !== 'hidden'"
-    ref="stuck"
     data-totals
     class="sticky top-(--header-offset) z-10 py-2 transition-[top] duration-200 ease-out max-sm:-mx-3 max-sm:py-0">
     <section
-      aria-label="Stat totals"
+      aria-label="Base totals"
       class="card flex bg-frost! backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pr-0 max-sm:pl-3"
       :class="[condensed ? 'py-2' : 'py-3', aligned ? 'px-0' : 'px-4']"
     >
@@ -73,8 +55,8 @@ onBeforeUnmount(() => {
       >
         <!-- The table's row-name column: what this is, and that a stat opens its details. -->
         <div v-if="aligned" class="flex min-w-0 flex-col justify-center pr-2 pl-4" data-totals-lead>
-          <span class="font-display leading-tight font-semibold text-ink" :class="condensed ? 'text-[15px]' : 'text-lg'">Stat totals</span>
-          <span v-if="!condensed" class="mt-1 text-xs leading-snug text-faint">Select a stat for details</span>
+          <span class="font-display leading-tight font-semibold text-ink" :class="condensed ? 'text-[15px]' : 'text-lg'">Base totals</span>
+          <span v-if="!condensed" class="mt-1 text-xs leading-snug text-faint">At 0★, before stars. Select one for details</span>
         </div>
         <div
           v-for="stat in data.stats"

@@ -8,8 +8,13 @@ import { ref } from 'vue';
  * On a touch screen a tap opens it as a sheet instead (show(..., { sheet: true })), at the bottom of the screen
  * like Google Maps' place sheet. The page stays usable: scrolling keeps it open and a tap on another box shows
  * that one. It closes on its close button, a drag down, Escape, or a tap anywhere else; never on a delay.
+ * With the details set to the bottom right (store.popoverPlace, mouse only: show(..., { corner: true })), the card
+ * sits in the screen's corner and stays, showing the last box hovered, until its close button, Escape or a click
+ * anywhere else; so the pointer can travel to it.
+ * A press that closes the sheet or the corner card on a region banner only closes it: the banner doesn't fold or
+ * unfold (GUARDED), so tapping away from the details can't fold a region by accident.
  */
-const tip = ref(null); // { item, row, stat, key, el, rect, sheet } or null
+const tip = ref(null); // { item, row, stat, key, el, rect, sheet, corner } or null
 // Where the popover is drawn: the page body, or an open modal <dialog> (the page outside one is inert).
 const host = ref(null);
 
@@ -18,23 +23,29 @@ let quiet = false;
 // Set when press and hold opens the sheet: the click that ends that press is swallowed. The sheet scrolls the
 // box clear of itself, so the finger is over something else by then, which that click would close or tick.
 let swallow = false;
+// What a press closing the sheet or corner card only closes: its click is swallowed.
+const GUARDED = '[data-region-toggle]';
+let guard = false;
 let listening = false;
 
 function hide() {
   clearTimeout(timer);
   tip.value = null;
 }
-/** box: { item, row, stat, key }, el: the element to place the popover next to; sheet: show it as a sheet */
-function show(box, el, { sheet = false } = {}) {
+/**
+ * box: { item, row, stat, key }, el: the element to place the popover next to; sheet: show it as a sheet; corner:
+ * show it at the bottom right instead
+ */
+function show(box, el, { sheet = false, corner = false } = {}) {
   if (quiet) return;
   keep();
-  tip.value = { ...box, el, rect: el.getBoundingClientRect(), sheet };
+  tip.value = { ...box, el, rect: el.getBoundingClientRect(), sheet, corner: !sheet && corner };
 }
 function keep() {
   clearTimeout(timer);
 }
 function hideSoon(ms = 150) {
-  if (tip.value?.sheet) return;
+  if (tip.value?.sheet || tip.value?.corner) return;
   clearTimeout(timer);
   timer = setTimeout(hide, ms);
 }
@@ -46,9 +57,10 @@ function follow() {
   frame = requestAnimationFrame(() => {
     frame = 0;
     const t = tip.value;
-    if (!t) return;
+    if (!t || t.corner) return; // the corner doesn't follow its box
     const rect = t.el.getBoundingClientRect();
-    if (!t.el.isConnected || (!t.sheet && (rect.bottom < 0 || rect.top > window.innerHeight))) hide();
+    const anchored = !t.sheet && !t.corner;
+    if (!t.el.isConnected || (anchored && (rect.bottom < 0 || rect.top > window.innerHeight))) hide();
     else tip.value = { ...t, rect };
   });
 }
@@ -61,16 +73,31 @@ export function useRelicTip() {
     // A press anywhere but a relic box or the popover closes it. The sheet waits for a tap (a click), so a swipe
     // that scrolls the page leaves it open.
     const outside = (e) => !e.target.closest?.('[data-relic-box], [data-relic-popover]');
-    window.addEventListener('pointerdown', (e) => !tip.value?.sheet && outside(e) && hide(), { capture: true });
-    window.addEventListener('pointerdown', () => (swallow = false), { capture: true }); // a new press
+    const stop = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    window.addEventListener(
+      'pointerdown',
+      (e) => {
+        swallow = false; // a new press
+        guard = !!(tip.value?.sheet || tip.value?.corner) && !!e.target.closest?.(GUARDED);
+        if (!tip.value?.sheet && outside(e)) hide();
+      },
+      { capture: true },
+    );
     window.addEventListener(
       'click',
       (e) => {
         if (swallow) {
           swallow = false;
-          e.preventDefault();
-          e.stopPropagation();
-        } else if (tip.value?.sheet && outside(e)) hide();
+          return stop(e);
+        }
+        if (tip.value?.sheet && outside(e)) hide();
+        if (guard) {
+          guard = false;
+          stop(e);
+        }
       },
       { capture: true },
     );

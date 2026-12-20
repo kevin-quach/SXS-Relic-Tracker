@@ -11,9 +11,10 @@
  * On a touch screen (decided per press, by pointerType) a tap only opens the details, as a sheet at the bottom
  * of the screen; collecting and stars are chosen there, so a stray tap never changes anything. The box shown in
  * the sheet is outlined. With One-tap on (store.oneTap), a tap steps the box like a click and press and hold
- * opens the sheet.
+ * opens the sheet; each tap shows what it did in a short label above the box ("Collected", "2★", "Awakened",
+ * "Removed"), so the cycle is clear where the finger is, and going back to nothing can't be missed.
  */
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { QUALITY_COLORS, qualityGlow } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
@@ -63,7 +64,19 @@ const badge = computed(() =>
 const label = computed(() => (star.value ? `${props.label}, ${starLabel(star.value, max).toLowerCase()}` : props.label));
 
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
-const open = (el) => show(box(), el);
+const open = (el) => show(box(), el, { corner: store.popoverPlace === 'corner' });
+
+// One tap's label above the box: what the last tap did. `n` restarts its animation on every tap.
+const ECHO_MS = 1100; // as long as the tap-echo animation (app.css)
+const echo = ref(null);
+let echoTimer = 0;
+function showEcho() {
+  const relic = props.item.kind === 'relic';
+  const text = !ticked.value ? 'Removed' : !relic || !star.value ? 'Collected' : awakened.value ? 'Awakened' : `${star.value}★`;
+  echo.value = { text, removed: !ticked.value, n: (echo.value?.n ?? 0) + 1 };
+  clearTimeout(echoTimer);
+  echoTimer = setTimeout(() => (echo.value = null), ECHO_MS);
+}
 
 // The press in progress: its pointer type (a touch opens the sheet, a mouse ticks), where it started, and
 // whether it became a long press (One-tap mode).
@@ -102,8 +115,9 @@ function onClick(e) {
   store.cycleTick(props.tickKey, props.item.kind === 'relic');
   // A mouse keeps the hovered popover open, showing the new star. A tap keeps this box's sheet if it's open
   // (showing the new star) and closes another's.
-  if (!touch) open(e.currentTarget);
-  else if (tip.value?.sheet && !inSheet.value) hide();
+  if (!touch) return open(e.currentTarget);
+  showEcho();
+  if (tip.value?.sheet && !inSheet.value) hide();
 }
 // No browser menu over a box (a long press on touch would open one); with a mouse, a right-click steps it back.
 function onContextMenu(e) {
@@ -129,7 +143,7 @@ function onKey(e) {
 <template>
   <label
     class="relative isolate flex size-(--relic-box) shrink-0 cursor-pointer select-none [-webkit-touch-callout:none] items-center justify-center rounded-ctl border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
-    :class="[ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail', inSheet && 'outline-2 outline-offset-2 outline-accent']"
+    :class="[ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail', inSheet && 'outline-2 outline-offset-2 outline-accent', echo && 'z-20']"
     :style="boxStyle"
     data-relic-box
     @pointerdown="onPointerDown"
@@ -176,6 +190,16 @@ function onKey(e) {
       <StarIcon v-if="awakened" prismatic class="size-3" />
       <template v-else-if="star">{{ star }}<StarIcon class="size-2.5" :glow="false" /></template>
       <FaIcon v-else icon="check" />
+    </span>
+    <span
+      v-if="echo"
+      :key="echo.n"
+      class="tap-echo pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 rounded-xs px-1.5 py-0.5 text-[11px] leading-4 font-semibold whitespace-nowrap text-surface shadow-card"
+      :class="echo.removed ? 'bg-warn' : 'bg-ink'"
+      aria-hidden="true"
+      data-tap-echo
+    >
+      {{ echo.text }}
     </span>
   </label>
 </template>

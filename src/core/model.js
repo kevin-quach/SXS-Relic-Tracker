@@ -28,36 +28,70 @@ export function isStartSeries(data, series) {
 }
 
 /**
- * The relic series a region's switch (Tracking menu) stands for: those of that region alone, or, for a region
- * that only has shared relic series, every one it's in.
+ * The relic series a region's progress (Tracking menu) steps through, in unlock order (series.json order): those of
+ * that region alone, or, for a region that only has shared relic series, every one it's in.
  */
 export function regionSeries(data, region) {
   const own = data.series.filter((s) => regionKey(s) === region);
   return own.length ? own : data.series.filter((s) => [].concat(s.region || []).includes(region));
 }
 
-/** How many of a region's relic series (regionSeries) are switched on: { on, total }. */
-export function regionStatus(data, state, region) {
-  const list = regionSeries(data, region);
-  return { on: list.filter((s) => !state.x[s.id]).length, total: list.length };
+const setCounted = (state, series, on) => (on ? delete state.x[series.id] : (state.x[series.id] = 1));
+const isStartRegion = (data, region) => !data.defaults.startRegions?.length || data.defaults.startRegions.includes(region);
+const isShared = (series) => [].concat(series.region || []).length > 1;
+
+/**
+ * A server unlocks relic series in one line: the start regions' all at once, then region by region in map order
+ * (regions.json), each region's relic series in series.json order. This is that line after the start: the relic
+ * series a server's progress steps through (shared ones aren't on it: they follow their regions).
+ */
+export const progressLine = (data) =>
+  data.regions.filter((r) => !isStartRegion(data, r.id)).flatMap((r) => regionSeries(data, r.id).filter((s) => !isShared(s)));
+
+/** Whether a region has been reached: a start region, or one with any of its relic series on. */
+const isReached = (data, state, region) =>
+  isStartRegion(data, region) || regionSeries(data, region).some((s) => !isShared(s) && !state.x[s.id]);
+
+/** What state.x is at progress p: the start's relic series and the line's first p on; shared ones once all their regions are reached. */
+function progressX(data, p) {
+  const line = progressLine(data);
+  const reached = new Set(data.regions.filter((r) => isStartRegion(data, r.id)).map((r) => r.id));
+  line.slice(0, p).forEach((s) => reached.add(regionKey(s)));
+  const off = (s) =>
+    isShared(s) ? ![].concat(s.region).every((r) => reached.has(r)) : !isStartSeries(data, s) && line.indexOf(s) >= p;
+  return Object.fromEntries(data.series.filter(off).map((s) => [s.id, 1]));
 }
 
 /**
- * Switches a region on or off (in state.x): all of its relic series, and the shared relic series it's part of.
- * A shared relic series needs all its regions, as on a new server (isStartSeries): it's switched on once every
- * one of its regions is fully on, and off with any of them.
+ * How far a server has got: p, how many relic series of the progress line are unlocked (0 = only the start), or null
+ * (Custom) when what's switched on isn't one point of the line (relic series switched by hand on their cards).
  */
-export function setRegionCounted(data, state, region, counted) {
-  const set = (s, on) => (on ? delete state.x[s.id] : (state.x[s.id] = 1));
-  for (const s of regionSeries(data, region)) set(s, counted);
-  const full = (r) => {
-    const { on, total } = regionStatus(data, state, r);
-    return on === total;
-  };
-  for (const s of data.series) {
-    const regions = [].concat(s.region || []);
-    if (regions.length > 1 && regions.includes(region)) set(s, counted && regions.every(full));
-  }
+export function serverProgress(data, state) {
+  const line = progressLine(data);
+  const p = line.filter((s) => !state.x[s.id]).length;
+  const want = progressX(data, p);
+  return data.series.every((s) => !!state.x[s.id] === !!want[s.id]) ? p : null;
+}
+
+/** Sets how far a server has got (state.x): everything up to the line's p-th relic series on, the rest off. */
+export function setServerProgress(data, state, p) {
+  state.x = progressX(data, p);
+}
+
+/**
+ * A region's season: each season opens one region, in map order after the start regions (Aqualis is Season 1).
+ * Null for a start region (they're just "Start").
+ */
+export function regionSeason(data, region) {
+  if (isStartRegion(data, region)) return null;
+  return data.regions.filter((r) => !isStartRegion(data, r.id)).findIndex((r) => r.id === region) + 1;
+}
+
+/** A region's relic series (its own, not shared), each on or off, and its season, for the list under Server progress. */
+export function regionStatus(data, state, region) {
+  const list = regionSeries(data, region).filter((s) => !isShared(s));
+  const flags = list.map((s) => !state.x[s.id]);
+  return { start: isStartRegion(data, region), season: regionSeason(data, region), flags, on: flags.filter(Boolean).length, total: list.length };
 }
 
 /** The region keys hidden from the start: those of every relic series that isn't a start series. */
@@ -91,6 +125,33 @@ export const isSetRow = (data, rowKey) => data.rowType[rowKey]?.kind === 'set';
 export const rowsOf = (data, series) => data.rowTypes.filter((r) => series.rows.includes(r.key)).map((r) => r.key);
 
 export const cellKey = (seriesId, rowKey, statKey) => `${seriesId}-${rowKey}-${statKey}`;
+/** The relic series a tick key (`syl-m-cr-0`) belongs to: its first part. */
+export const seriesOfKey = (key) => key.split('-')[0];
+
+/**
+ * Collects a box (in state.on). Having it means the server has got that far, so a switched-off relic series is
+ * switched on with everything before it on the progress line (for a shared one: up to each of its regions' first
+ * relic series), and shared relic series whose regions are all reached by that are switched on too. It only ever
+ * switches on, never off: anything switched off by hand before that stays as it is unless it's on the way.
+ */
+export function collect(data, state, key) {
+  state.on[key] = 1;
+  const series = data.seriesById[seriesOfKey(key)];
+  if (!series || !state.x[series.id]) return;
+  const line = progressLine(data);
+  const regions = [].concat(series.region || []);
+  const was = new Set(data.regions.filter((r) => isReached(data, state, r.id)).map((r) => r.id));
+  // Everything up to it: the line up to this relic series, or up to the first of each of its regions.
+  const upTo = isShared(series)
+    ? Math.max(0, ...regions.map((r) => line.findIndex((s) => regionKey(s) === r) + 1))
+    : line.indexOf(series) + 1;
+  line.slice(0, upTo).forEach((s) => setCounted(state, s, true));
+  setCounted(state, series, true);
+  for (const s of data.series) {
+    const rs = [].concat(s.region || []);
+    if (isShared(s) && rs.every((r) => isReached(data, state, r)) && !rs.every((r) => was.has(r))) setCounted(state, s, true);
+  }
+}
 export const valueKey = (rowKey, statKey) => `${rowKey}-${statKey}`;
 
 /** The highest star level: awakened. */

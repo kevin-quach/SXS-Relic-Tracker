@@ -1,8 +1,10 @@
 <script setup>
 /**
  * The toolbar above the relic series: Tracking, View and Filter, each a menu (DropdownMenu with its panel, as in
- * the quick toolbar and the Settings drawer: tools.js), then Progress. Each has a "?".
+ * the quick toolbar and the Settings drawer: tools.js), then Progress. Each has a "?". On touch screens a menu's
+ * button opens the Settings drawer at that menu's section instead, so touch always uses the drawer.
  */
+import { computed } from 'vue';
 import BaseButton from '../ui/BaseButton.vue';
 import ToolField from '../ui/ToolField.vue';
 import DropdownMenu from '../ui/DropdownMenu.vue';
@@ -10,20 +12,38 @@ import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
 import { startRegionsText } from './reset.js';
+import { hasTouch } from '../../composables/media.js';
 
 const store = useTrackerStore();
 const { active: admin } = useAdmin();
 
-// What each item is for, shown by the "?" after its label.
-const HELP = {
-  filter: 'Choose what the page shows. Hide disabled folds away the relic series you’ve switched off (their headers stay, so you can switch them back on): useful for regions your server hasn’t reached yet. Elements shows only relics and sets of the elements you pick, and Rarity only those of the rarities you pick (Mythic, Legendary, Epic). Reset filters shows everything again. Your totals don’t change. Just for this browser.',
-  view: 'How the page looks, just for this browser. Relic series: Cards, or Table (wide screens), which lines the 9 stats up in columns so you can read one stat down the page. Icon size of the relics and sets. Stat totals: Full, Condensed or Hidden; each total is the base value of what you’ve collected (as if every relic were 0★) out of the most it can be, and the green +% is the extra your relics’ stars add on top.',
-  tracking:
-    'What counts and how you collect. Set bonuses: whether complete-set, 3-star and awakened bonuses count toward the totals and show in the relic series cards (choose Relics only to track just relics). Regions: switch on the regions your server has reached, and all their relic series count (a region’s relic series can still be switched one by one on their cards; relic series shared by two regions count once both are on). On a touch screen, the interaction mode: Default (a tap opens a relic’s details, where you collect it) or One tap (a tap collects it and adds stars; press and hold for details; just for this browser).',
-  progress: `Your progress saves automatically in this browser. Export / import gives you a code to keep a copy, share it, or move to another device or browser, and loads a code. Reset goes back to the state of a fresh server: clears what you’ve collected and all stars, and turns set bonuses on${
-    startRegionsText ? `, with ${startRegionsText} unlocked and every other region hidden and switched off` : ''
-  }. It asks first.`,
-};
+// What each item is for, shown by the "?" after its label: a few short points each.
+const HELP = computed(() => ({
+  tracking: [
+    'Set bonuses: count set bonuses, or track relics only.',
+    'Server progress: the latest relic series your server has unlocked; everything before it counts.',
+    'You can also switch a single relic series on or off on its card.',
+    ...(hasTouch.value ? ['Interaction mode: tap for details (Default), or tap to collect and hold for details (One tap).'] : []),
+  ],
+  view: [
+    'Relic series: List, or Table to line the stats up in columns (wide screens).',
+    ...(hasTouch.value ? [] : ['Relic details: next to the relic you hover, or pinned at the bottom right.']),
+    'Icon size: Small, Medium or Large.',
+    'Base totals: Full, Condensed or Hidden.',
+    'Just for this browser.',
+  ],
+  filter: [
+    'Hide disabled: fold away relic series you’ve switched off.',
+    'Elements and Rarity: show only what you pick.',
+    'Reset filters shows everything again.',
+    'Your base totals don’t change.',
+  ],
+  progress: [
+    'Your progress saves in this browser as you go.',
+    'Export / import: a code to back up, share or move your progress.',
+    `Reset: start over like a fresh server${startRegionsText ? `, with only ${startRegionsText} on` : ''}. It asks first.`,
+  ],
+}));
 </script>
 
 <template>
@@ -35,10 +55,10 @@ const HELP = {
         <template #trigger="{ open, toggle, attrs }">
           <BaseButton
             :icon="m.icon"
-            v-bind="{ ...attrs, [`data-${m.key}-button`]: '' }"
+            v-bind="{ ...(hasTouch ? { 'aria-haspopup': 'dialog' } : attrs), [`data-${m.key}-button`]: '' }"
             :class="{ 'pressed border': open || m.count?.(store) }"
             :aria-describedby="`${m.key}-tip`"
-            @click="toggle"
+            @click="hasTouch ? store.openTools(m.key) : toggle()"
           >
             {{ m.label }}
             <span v-if="m.count?.(store)" class="rounded-xs bg-accent px-1 font-mono text-[10px] leading-4 text-surface" :data-filter-count="m.key === 'filter' || null">
