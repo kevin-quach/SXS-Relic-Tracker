@@ -7,8 +7,8 @@ defineProps({ label: { type: String, required: true } });
 </script>
 
 <template>
-  <div class="mt-4 border-y border-line py-3" data-relic-effect>
-    <p class="eyebrow">{{ label }}</p>
+  <div class="mt-4 border-y border-detail-rule py-3" data-relic-effect>
+    <p class="eyebrow text-detail-label!">{{ label }}</p>
     <p class="mt-1 flex flex-wrap items-baseline gap-x-2 font-display text-xl leading-tight font-semibold"><slot /></p>
     <p v-if="$slots.sub" class="mt-1 text-sm" data-relic-effect-sub><slot name="sub" /></p>
   </div>

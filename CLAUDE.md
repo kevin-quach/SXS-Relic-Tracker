@@ -32,6 +32,7 @@ A static Vite + Vue 3 + Pinia + Tailwind v4 site of trackers for relics in the g
 
 - **Purrwikimania (https://www.purrwikimania.com/relics) is the source of truth.** `npm run import:relics` syncs `series.json` (names, rows, counts, and new relic series), `defaults.json` `statValues`, `relics.json` and the icons in `public/relics/`. Don't edit those by hand. Use `npm run import:relics -- --check` to compare against the wiki; `npm test` fails if they drift.
 - Hand-edited: `regions.json` (banner colour and picture), `banners.json` (shared banner pictures), and a series' `id`, `region` and `note`.
+- Banner pictures: the site uses `.webp` files in `public/backgrounds/` (about 1600px wide); their full-size originals (`.png`) live in `art/backgrounds/`, outside `public/`, so they aren't copied into the built site.
 - No legacy or backwards compatibility is needed; keep the code lean.
 
 ## Conventions

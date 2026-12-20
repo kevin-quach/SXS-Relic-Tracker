@@ -77,6 +77,10 @@
   --color-image-wash: oklch(0 0 0 / 0.3);
   /* The shade behind a region banner's name, fading out to the right over the picture. */
   --color-image-shade: oklch(0 0 0 / 0.6);
+  /* The relic details' Effect lines and label, over the card's faint region picture: white in the dark theme (20% for
+     the lines; the label stronger, to read), the usual line and muted text in the light one, where white wouldn't show. */
+  --color-detail-rule: light-dark(var(--color-line), color-mix(in oklab, var(--color-on-image) 20%, transparent));
+  --color-detail-label: light-dark(var(--color-muted), color-mix(in oklab, var(--color-on-image) 70%, transparent));
 
   /* Rarities */
   --color-mythic: light-dark(#c9a227, #e8cc5a);

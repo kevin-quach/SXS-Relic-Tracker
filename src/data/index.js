@@ -137,11 +137,16 @@ export const QUALITY_COLORS = {
   Rare: { color: "var(--star-1)", text: "var(--star-1-ink)" },
 };
 
+// Where the glow's fade is half done, as a share of the way to the box's nearest side (a CSS colour hint; 50% is an
+// even fade). Further out, the glow looks about a fifth larger, yet it still ends at the edge, so the box (whose
+// background it is) never cuts it off.
+const GLOW_MIDPOINT = "60%";
+
 /** A soft radial glow in a quality's colour, as a CSS background, for behind a relic icon. */
-export function qualityGlow(quality, strength = 56) {
+export function qualityGlow(quality, strength = 40) {
   const c = QUALITY_COLORS[quality]?.color;
   return c
-    ? `radial-gradient(closest-side, color-mix(in oklab, ${c} ${strength}%, transparent), transparent)`
+    ? `radial-gradient(closest-side, color-mix(in oklab, ${c} ${strength}%, transparent), ${GLOW_MIDPOINT}, transparent)`
     : "none";
 }
 

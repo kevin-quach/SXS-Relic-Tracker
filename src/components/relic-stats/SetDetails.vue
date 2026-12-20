@@ -40,7 +40,7 @@ const relicName = (id) => store.data.relics.relics[id]?.name ?? '';
 
   <ul class="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
     <li v-for="id in set.relics" :key="id" class="flex min-w-0 items-center gap-2 text-xs">
-      <RelicImage :id="id" class="h-7 w-8 shrink-0" :style="{ background: qualityGlow(set.quality, 49) }" />
+      <RelicImage :id="id" class="h-7 w-8 shrink-0" :style="{ background: qualityGlow(set.quality, 35) }" />
       <span class="truncate">{{ relicName(id) }}</span>
     </li>
   </ul>
