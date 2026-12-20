@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, boxShown, collect, collectedHidden, isUnlocked, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
+import { allKeys, boxShown, seriesProgress, collect, collectedHidden, isUnlocked, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
 import { data } from '../src/data/index.js';
 import { fixtureData } from './helpers/fixture-data.js';
 
@@ -75,8 +75,8 @@ describe('computeTotals', () => {
     expect(t.stats.aa).toEqual({ obtained: 12, total: 32, bonus: 0 });
     // bb has no relic value: boxes count as ticks but add 0%
     expect(t.stats.bb).toEqual({ obtained: 0, total: 0, bonus: 0 });
-    expect(t.series.one).toEqual({ have: 3, total: 4 });
-    expect(t.series.two).toEqual({ have: 0, total: 1 });
+    expect(seriesProgress(fx, s, one)).toEqual({ have: 3, total: 4 });
+    expect(seriesProgress(fx, s, fx.seriesById.two)).toEqual({ have: 0, total: 1 });
   });
   it('adds star bonuses separately, for ticked relics only', () => {
     const s = defaultState(fx);
@@ -91,8 +91,8 @@ describe('computeTotals', () => {
     const s = { ...defaultState(fx), sb: false, x: { two: 1 } };
     const t = computeTotals(fx, s);
     expect(t.stats.aa.total).toBe(20);
-    expect(t.series.one.total).toBe(3);
-    expect(t.series.two.total).toBe(0);
+    expect(seriesProgress(fx, s, one).total).toBe(3);
+    expect(seriesProgress(fx, s, fx.seriesById.two).total).toBe(0);
   });
   it('totals the real data without errors', () => {
     const t = computeTotals(data, defaultState(data));
@@ -246,6 +246,29 @@ describe('rarity filter', () => {
     expect(visibleRows(d, s, series, { qualities: ['Legendary', 'Epic'] })).toEqual(['l']);
     expect(visibleRows(d, s, series, { qualities: ['Epic'] })).toEqual([]);
     expect(visibleRows(d, s, series, { qualities: ['Epic'], editMode: true })).toEqual(['m', 'l', 'ms']);
+  });
+});
+
+describe('stat filter', () => {
+  const rowTypes = [
+    { key: 'm', label: 'Mythic', fullName: 'Mythic', kind: 'relic', quality: 'Mythic' },
+    { key: 'l', label: 'Legendary', fullName: 'Legendary', kind: 'relic', quality: 'Legendary' },
+  ];
+  const d = { ...fx, rowTypes, rowType: Object.fromEntries(rowTypes.map((r) => [r.key, r])) };
+  // m has boxes for aa only; l for bb only.
+  const series = { id: 'q', rows: ['m', 'l'], counts: { m: { aa: 1 }, l: { bb: 2 } } };
+  const s = defaultState(d);
+  it('shows only rows with boxes in the picked stats, every row with none picked or in edit mode', () => {
+    expect(visibleRows(d, s, series, { stats: [] })).toEqual(['m', 'l']);
+    expect(visibleRows(d, s, series, { stats: ['aa'] })).toEqual(['m']);
+    expect(visibleRows(d, s, series, { stats: ['bb'] })).toEqual(['l']);
+    expect(visibleRows(d, s, series, { stats: ['bb'], editMode: true })).toEqual(['m', 'l']);
+  });
+  it("counts a relic series' progress over the picked stats and rarities only", () => {
+    const t = { ...s, on: { 'q-m-aa-0': 1 } };
+    expect(seriesProgress(d, t, series)).toEqual({ have: 1, total: 3 });
+    expect(seriesProgress(d, t, series, { stats: ['aa'] })).toEqual({ have: 1, total: 1 });
+    expect(seriesProgress(d, t, series, { qualities: ['Legendary'] })).toEqual({ have: 0, total: 2 });
   });
 });
 

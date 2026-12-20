@@ -6,6 +6,7 @@ import ResetModal from '../components/relic-stats/ResetModal.vue';
 import TotalsBar from '../components/relic-stats/TotalsBar.vue';
 import StatDetails from '../components/relic-stats/StatDetails.vue';
 import SeriesList from '../components/relic-stats/SeriesList.vue';
+import ActiveFilters from '../components/relic-stats/ActiveFilters.vue';
 import SettingsDrawer from '../components/relic-stats/SettingsDrawer.vue';
 import QuickToolbar from '../components/relic-stats/QuickToolbar.vue';
 import TrackerDrawer from '../components/relic-stats/TrackerDrawer.vue';
@@ -51,6 +52,7 @@ watch(admin, (on) => {
     </PageHeader>
     <div class="wrap">
       <TotalsBar />
+      <ActiveFilters />
       <SeriesList />
     </div>
     <SettingsDrawer v-if="admin" />

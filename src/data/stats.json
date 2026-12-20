@@ -1,35 +1,43 @@
 [
   {
     "key": "cr",
-    "label": "Crit Rate"
+    "label": "Crit Rate",
+    "group": "Offense"
   },
   {
     "key": "cd",
-    "label": "Crit DMG"
+    "label": "Crit DMG",
+    "group": "Offense"
   },
   {
     "key": "cs",
-    "label": "Crit RES"
+    "label": "Crit RES",
+    "group": "Survival"
   },
   {
     "key": "ac",
-    "label": "Accuracy"
+    "label": "Accuracy",
+    "group": "Offense"
   },
   {
     "key": "bl",
-    "label": "Block"
+    "label": "Block",
+    "group": "Survival"
   },
   {
     "key": "be",
-    "label": "Block Efficiency"
+    "label": "Block Efficiency",
+    "group": "Survival"
   },
   {
     "key": "db",
-    "label": "DMG Boost"
+    "label": "DMG Boost",
+    "group": "Offense"
   },
   {
     "key": "dr",
-    "label": "DMG RES"
+    "label": "DMG RES",
+    "group": "Survival"
   },
   {
     "key": "hb",

@@ -13,7 +13,6 @@
  */
 import { computed, ref } from 'vue';
 import StatTotal from './StatTotal.vue';
-import { data } from '../../data/index.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useDragScroll } from '../../composables/useDragScroll.js';
 import { wide as aligned } from '../../composables/media.js';
@@ -50,7 +49,7 @@ const condensed = computed(() => store.totalsMode === 'condensed');
           aligned ? '' : condensed ? 'gap-y-2' : 'gap-y-3',
           { 'fade-start': !atStart, 'fade-end': !atEnd },
         ]"
-        :style="{ '--stat-count': data.stats.length }"
+        :style="{ '--stat-count': store.statsShown.length }"
         v-on="handlers"
       >
         <!-- The table's row-name column: what this is, and that a stat opens its details. -->
@@ -59,7 +58,7 @@ const condensed = computed(() => store.totalsMode === 'condensed');
           <span v-if="!condensed" class="mt-1 text-xs leading-snug text-faint">At 0★, before stars. Select one for details</span>
         </div>
         <div
-          v-for="stat in data.stats"
+          v-for="stat in store.statsShown"
           :key="stat.key"
           class="min-w-0 max-sm:shrink-0"
           :class="[condensed ? 'max-sm:w-[22%]' : 'max-sm:w-[28%]', { 'border-l border-line/60 px-1.5 lg:px-3': aligned }]"

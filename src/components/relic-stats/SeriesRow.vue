@@ -38,7 +38,7 @@ const strip = computed(() => nameColor(type.value.quality));
     <div
       class="flex min-w-0 flex-1 flex-col gap-2 px-3 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2 sm:px-4 sm:py-2.5"
     >
-      <StatCell v-for="stat in store.data.stats" :key="stat.key" :series="series" :row-type="type" :stat="stat" />
+      <StatCell v-for="stat in store.statsShown" :key="stat.key" :series="series" :row-type="type" :stat="stat" />
     </div>
   </div>
 </template>

@@ -85,7 +85,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
       >
         <!-- The same menus as the toolbar, in the same order (tools.js), opening beside the bar on wide screens and
              above it otherwise. -->
-        <DropdownMenu v-for="m in MENUS" :id="`quick-${m.key}-menu`" :key="m.key" :label="m.label" :placement="tip">
+        <DropdownMenu v-for="m in MENUS" :id="`quick-${m.key}-menu`" :key="m.key" :label="m.label" :placement="tip" :wide="m.wide">
           <template #trigger="{ open, toggle, attrs }">
             <IconButton
               :icon="m.icon"

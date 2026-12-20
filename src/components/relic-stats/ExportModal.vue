@@ -2,7 +2,8 @@
 /**
  * Export / import as a centred modal: copy your progress code, or paste one to load it. Loading over progress
  * you already have asks first, right there: a warning under the code, and Load code becomes Cancel / Go ahead!
- * A finished import closes the modal and shows an "Import Complete" toast.
+ * A finished import closes the modal and shows an "Import Complete" toast. At the bottom, apart from the rest (it's
+ * rare and can't be undone), Start over: Reset progress opens its confirmation (ResetModal) in place of this modal.
  */
 import { ref, watch } from 'vue';
 import BaseButton from '../ui/BaseButton.vue';
@@ -10,6 +11,7 @@ import CenterModal from '../ui/CenterModal.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { PREFIX } from '../../core/codec.js';
 import { useToast } from '../../composables/useToast.js';
+import { startRegionsText } from './reset.js';
 
 const store = useTrackerStore();
 const { toast } = useToast();
@@ -63,6 +65,11 @@ function cancel() {
   loadMsg.value = 'Nothing was changed.';
 }
 
+function startOver() {
+  store.exportOpen = false;
+  store.resetOpen = true;
+}
+
 const field =
   'field mb-3 block w-full resize-y font-mono text-[13px] leading-snug [overflow-wrap:anywhere]';
 </script>
@@ -108,6 +115,15 @@ const field =
           </template>
         </div>
       </div>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-4" data-start-over>
+      <div class="min-w-0 flex-1 basis-60">
+        <h3 class="eyebrow mb-1">Start over</h3>
+        <p class="text-sm text-muted">
+          Back to a fresh server: nothing collected{{ startRegionsText ? `, only ${startRegionsText} on` : '' }}. Export a code first to keep a copy.
+        </p>
+      </div>
+      <BaseButton variant="danger" icon="rotate-left" :disabled="!store.canReset" data-reset-progress @click="startOver">Reset progress</BaseButton>
     </div>
   </CenterModal>
 </template>

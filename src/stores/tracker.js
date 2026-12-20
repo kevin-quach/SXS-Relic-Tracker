@@ -5,9 +5,13 @@
 import { defineStore } from 'pinia';
 import { computed, ref, shallowRef, watch } from 'vue';
 import { ELEMENTS, QUALITIES, data } from '../data/index.js';
+
+/** Every stat's key, in display order (stats.json). */
+const STAT_KEYS = data.stats.map((s) => s.key);
 import {
   cellKey,
   computeTotals,
+  seriesProgress,
   statBreakdown,
   count as countOf,
   defaultState,
@@ -77,12 +81,22 @@ export const useTrackerStore = defineStore('tracker', () => {
   // The rarity filter: rarities picked in the Filter menu (none picked shows all). Only rows of a picked rarity
   // show (relic and set rows alike); relic series left empty fold away. Like the element filter otherwise.
   const qualityFilter = usePersistentRef('quality-filter', []);
+  // The stat filter: stat keys picked in the Filter menu (none picked shows all). Only those stats show, in the base
+  // totals card, the cards and the tables (statsShown), for a role that only cares about some (a DPS: Offense).
+  // View only (each base total is its own stat, so none changes), remembered per browser; edit mode ignores it.
+  const statFilter = usePersistentRef('stat-filter', []);
+  const statsShown = computed(() =>
+    editMode.value || !statFilter.value.length ? data.stats : data.stats.filter((s) => statFilter.value.includes(s.key)),
+  );
   const kept = shallowRef(new Set());
   watch(hideCollected, () => (kept.value = new Set()));
   const keep = (key) => hideCollected.value && !kept.value.has(key) && (kept.value = new Set([...kept.value, key]));
   // How many filters are on (Hide collected counts as one, each picked element or rarity as one): the Filter
   // button's badge.
-  const activeFilters = computed(() => (hideCollected.value ? 1 : 0) + elementFilter.value.length + qualityFilter.value.length);
+  // The stat filter counts once, however many stats are picked (Offense alone is four).
+  const activeFilters = computed(
+    () => (hideCollected.value ? 1 : 0) + elementFilter.value.length + qualityFilter.value.length + (statFilter.value.length ? 1 : 0),
+  );
   // Region banners whose relic series are folded away (by banner key, e.g. "aqualis+loong-haven").
   // A view preference: remembered per browser, not part of progress or export codes.
   // A new visitor starts with every region but the start regions (defaults.json) folded away.
@@ -154,8 +168,16 @@ export const useTrackerStore = defineStore('tracker', () => {
       editMode: editMode.value,
       elements: elementsShown.value,
       qualities: qualityFilter.value,
+      stats: statFilter.value,
       hideCollected: hideCollected.value && !editMode.value,
       kept: kept.value,
+    });
+  /** A relic series card's "12 / 40", over what the element, rarity and stat filters show (seriesProgress). */
+  const progressOf = (seriesId) =>
+    seriesProgress(data, state.value, series(seriesId), {
+      elements: elementsShown.value,
+      qualities: editMode.value ? [] : qualityFilter.value,
+      stats: editMode.value ? [] : statFilter.value,
     });
   /** Whether box j of a cell shows under the element filter and Hide collected (both ignored in edit mode). */
   const boxShown = (seriesId, row, stat, j) =>
@@ -342,12 +364,16 @@ export const useTrackerStore = defineStore('tracker', () => {
     (list.value = options.filter((o) => (o === item ? !list.value.includes(o) : list.value.includes(o))));
   const toggleElementFilter = (element) => toggleIn(elementFilter, ELEMENTS, element);
   const toggleQualityFilter = (quality) => toggleIn(qualityFilter, QUALITIES, quality);
+  const toggleStatFilter = (key) => toggleIn(statFilter, STAT_KEYS, key);
+  /** Picks exactly these stats (a quick pick: Offense, Survival). */
+  const setStatFilter = (keys) => (statFilter.value = STAT_KEYS.filter((k) => keys.includes(k)));
 
-  /** The Filter menu's Reset: everything shows again (Hide collected off, no element or rarity picked). */
+  /** The Filter menu's Reset: everything shows again (Hide collected off, no element, rarity or stat picked). */
   function resetFilters() {
     hideCollected.value = false;
     elementFilter.value = [];
     qualityFilter.value = [];
+    statFilter.value = [];
   }
 
   function toggleSetBonuses() {
@@ -424,6 +450,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     rowIncluded,
     breakdown,
     rowsToShow,
+    progressOf,
     boxShown,
     init,
     setTick,
@@ -461,6 +488,10 @@ export const useTrackerStore = defineStore('tracker', () => {
     hideCollected,
     qualityFilter,
     toggleQualityFilter,
+    statFilter,
+    statsShown,
+    toggleStatFilter,
+    setStatFilter,
     resetFilters,
     toggleSetBonuses,
     resetProgress,

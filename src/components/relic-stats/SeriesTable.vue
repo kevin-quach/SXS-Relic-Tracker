@@ -23,7 +23,7 @@ const type = (row) => store.data.rowType[row];
   <table class="w-full table-fixed border-collapse text-sm" data-series-table>
     <colgroup>
       <col class="w-32" />
-      <col v-for="stat in store.data.stats" :key="stat.key" />
+      <col v-for="stat in store.statsShown" :key="stat.key" />
     </colgroup>
     <thead
       class="bg-surface shadow-[inset_0_-1px_0_var(--color-line)]"
@@ -33,7 +33,7 @@ const type = (row) => store.data.rowType[row];
       <tr>
         <td />
         <th
-          v-for="stat in store.data.stats"
+          v-for="stat in store.statsShown"
           :key="stat.key"
           scope="col"
           class="border-l border-line/60 px-1.5 py-2 text-center font-sans text-xs leading-tight font-semibold text-muted"
@@ -58,7 +58,7 @@ const type = (row) => store.data.rowType[row];
         >
           {{ type(row).label }}
         </th>
-        <td v-for="stat in store.data.stats" :key="stat.key" class="border-l border-line/60 px-1.5 py-2 align-middle">
+        <td v-for="stat in store.statsShown" :key="stat.key" class="border-l border-line/60 px-1.5 py-2 align-middle">
           <StatCell bare :series="series" :row-type="type(row)" :stat="stat" />
         </td>
       </tr>

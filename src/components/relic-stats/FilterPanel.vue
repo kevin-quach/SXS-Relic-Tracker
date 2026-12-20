@@ -1,70 +1,132 @@
 <script setup>
 /**
  * The filter options: Hide collected (only what you're missing), the element filter, the rarity filter (whole rows
- * of the picked rarities; both ChipFilter: All, then one chip each) and Reset. In the toolbar's and quick toolbar's Filter menu
+ * of the picked rarities), the stat filter (only the picked stats, with Offense and Survival quick picks; all three
+ * ChipFilter: All, then one chip each) and Reset filters. Given the room (32rem: the toolbar's wide dropdown, not the
+ * Settings drawer), it's two columns, a container query: Hide collected, Elements and Rarity, then Stats beside them. In the toolbar's and quick toolbar's Filter menu
  * and the Settings drawer (tools.js). View only: what's shown changes, the totals don't. To add a filter, add its
  * state and its part of activeFilters / resetFilters in the store, and its section here.
  */
-import ToggleSwitch from '../ui/ToggleSwitch.vue';
-import ElementIcon from '../ui/ElementIcon.vue';
-import BaseButton from '../ui/BaseButton.vue';
-import ChipFilter from '../ui/ChipFilter.vue';
-import FieldGroup from '../ui/FieldGroup.vue';
-import ColorSwatch from '../ui/ColorSwatch.vue';
-import { useTrackerStore } from '../../stores/tracker.js';
-import { ELEMENTS, QUALITIES, QUALITY_COLORS } from '../../data/index.js';
+import ToggleSwitch from "../ui/ToggleSwitch.vue";
+import ElementIcon from "../ui/ElementIcon.vue";
+import BaseButton from "../ui/BaseButton.vue";
+import ChipFilter from "../ui/ChipFilter.vue";
+import FieldGroup from "../ui/FieldGroup.vue";
+import ColorSwatch from "../ui/ColorSwatch.vue";
+import { useTrackerStore } from "../../stores/tracker.js";
+import {
+  ELEMENTS,
+  QUALITIES,
+  QUALITY_COLORS,
+  STAT_GROUPS,
+  data,
+} from "../../data/index.js";
 
 const props = defineProps({
   id: { type: String, required: true }, // its element ids' prefix (the toolbar's and the drawer's can both be there)
-  size: { type: String, default: 'md' },
+  size: { type: String, default: "md" },
 });
 const store = useTrackerStore();
 const uid = (part) => `${props.id}-${part}`;
+const statKeys = data.stats.map((s) => s.key);
+const statLabels = Object.fromEntries(data.stats.map((s) => [s.key, s.label]));
 </script>
 
 <template>
-  <div class="space-y-4" data-filter-panel>
-    <div class="flex items-center gap-3">
-      <span class="flex-1">
-        <span class="block font-semibold text-ink">Hide collected</span>
-        <span class="block text-xs text-muted">Show only what you're missing. What you collect stays until you switch this off.</span>
-      </span>
-      <ToggleSwitch v-model="store.hideCollected" aria-label="Hide collected" data-hide-collected />
+  <div class="@container space-y-4" data-filter-panel>
+    <div class="grid gap-4 @lg:grid-cols-2 @lg:gap-x-6">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="flex-1">
+            <span class="block font-semibold text-ink">Hide collected</span>
+            <span class="block text-xs text-muted"
+              >Show only what you're missing. What you collect stays until you
+              switch this off.</span
+            >
+          </span>
+          <ToggleSwitch
+            v-model="store.hideCollected"
+            aria-label="Hide collected"
+            data-hide-collected
+          />
+        </div>
+
+        <FieldGroup
+          :id="uid('elements')"
+          group
+          title="Elements"
+          hint="Show only relics and sets of the elements you pick."
+        >
+          <ChipFilter
+            :options="ELEMENTS"
+            :picked="store.elementFilter"
+            item="element-filter"
+            :size="size"
+            @toggle="store.toggleElementFilter"
+            @clear="store.elementFilter = []"
+          >
+            <template #default="{ option }"
+              ><ElementIcon :element="option" aria-hidden="true"
+            /></template>
+          </ChipFilter>
+        </FieldGroup>
+
+        <!-- Two to a row: "Legendary" needs the width. -->
+        <FieldGroup
+          :id="uid('rarity')"
+          group
+          title="Rarity"
+          hint="Show only relics and sets of the rarities you pick."
+        >
+          <ChipFilter
+            :options="QUALITIES"
+            :picked="store.qualityFilter"
+            :per-row="2"
+            item="quality-filter"
+            :size="size"
+            @toggle="store.toggleQualityFilter"
+            @clear="store.qualityFilter = []"
+          >
+            <template #default="{ option }"
+              ><ColorSwatch :color="QUALITY_COLORS[option].color"
+            /></template>
+          </ChipFilter>
+        </FieldGroup>
+      </div>
+
+      <!-- Two to a row: "Block Efficiency" needs the width. -->
+      <FieldGroup
+        :id="uid('stats')"
+        group
+        title="Stats"
+        hint="Show only the stats you pick, such as Offense for a DPS."
+      >
+        <ChipFilter
+          :options="statKeys"
+          :picked="store.statFilter"
+          :presets="STAT_GROUPS"
+          :labels="statLabels"
+          :per-row="2"
+          item="stat-filter"
+          :size="size"
+          @toggle="store.toggleStatFilter"
+          @set="store.setStatFilter"
+          @clear="store.statFilter = []"
+        />
+      </FieldGroup>
     </div>
 
-    <FieldGroup :id="uid('elements')" group title="Elements" hint="Show only relics and sets of the elements you pick.">
-      <ChipFilter
-        :options="ELEMENTS"
-        :picked="store.elementFilter"
-        item="element-filter"
-        :size="size"
-        @toggle="store.toggleElementFilter"
-        @clear="store.elementFilter = []"
-      >
-        <template #default="{ option }"><ElementIcon :element="option" aria-hidden="true" /></template>
-      </ChipFilter>
-    </FieldGroup>
-
-    <!-- Two to a row: "Legendary" needs the width. -->
-    <FieldGroup :id="uid('rarity')" group title="Rarity" hint="Show only relics and sets of the rarities you pick.">
-      <ChipFilter
-        :options="QUALITIES"
-        :picked="store.qualityFilter"
-        :per-row="2"
-        item="quality-filter"
-        :size="size"
-        @toggle="store.toggleQualityFilter"
-        @clear="store.qualityFilter = []"
-      >
-        <template #default="{ option }"><ColorSwatch :color="QUALITY_COLORS[option].color" /></template>
-      </ChipFilter>
-    </FieldGroup>
-
-
-    <div class="flex items-center justify-between gap-3 border-t border-line pt-3">
+    <div
+      class="flex items-center justify-between gap-3 border-t border-line pt-3"
+    >
       <span class="text-xs text-faint">Base totals don't change.</span>
-      <BaseButton icon="rotate-left" :disabled="!store.activeFilters" data-reset-filters @click="store.resetFilters()">
-        Reset
+      <BaseButton
+        icon="rotate-left"
+        :disabled="!store.activeFilters"
+        data-reset-filters
+        @click="store.resetFilters()"
+      >
+        Reset filters
       </BaseButton>
     </div>
   </div>

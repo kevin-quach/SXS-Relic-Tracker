@@ -10,15 +10,19 @@ import FilterPanel from './FilterPanel.vue';
 /**
  * The menus: Tracking (what counts and how you collect), View (how the page looks), Filter (what shows). Each
  * panel takes an `id` (its element ids' prefix: the forms can be on the page together) and a `size`.
- * `count`: the number on the menu's button (the filters that are on), if any.
+ * `count`: the number on the menu's button (the filters that are on), if any. `wide`: its dropdown is twice as wide,
+ * for a panel that lays itself out in two columns when it has the room (FilterPanel).
  */
 export const MENUS = [
   { key: 'tracking', label: 'Tracking', icon: 'list-check', panel: markRaw(TrackingPanel) },
   { key: 'view', label: 'View', icon: 'eye', panel: markRaw(ViewPanel) },
-  { key: 'filter', label: 'Filter', icon: 'filter', panel: markRaw(FilterPanel), count: (store) => store.activeFilters },
+  { key: 'filter', label: 'Filter', icon: 'filter', panel: markRaw(FilterPanel), wide: true, count: (store) => store.activeFilters },
 ];
 
-/** The Progress actions, each opening its modal or drawer; Admin settings only on the unlocked admin page. */
+/**
+ * The Progress actions, each opening its modal or drawer; Admin settings only on the unlocked admin page. Reset
+ * (start over) isn't one: it's rare and can't be undone, so it's at the bottom of Export / import (ExportModal).
+ */
 export const progressActions = (store, admin) => [
   {
     key: 'export',
@@ -27,6 +31,5 @@ export const progressActions = (store, admin) => [
     hint: 'Saved in this browser; use a code to move or share it.',
     open: () => (store.exportOpen = true),
   },
-  { key: 'reset', label: 'Reset', icon: 'rotate-left', disabled: !store.canReset, open: () => (store.resetOpen = true) },
   ...(admin ? [{ key: 'admin', label: 'Admin settings', icon: 'sliders', open: () => (store.settingsOpen = true) }] : []),
 ];

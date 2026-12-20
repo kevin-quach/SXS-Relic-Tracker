@@ -11,7 +11,6 @@ import DropdownMenu from '../ui/DropdownMenu.vue';
 import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { useAdmin } from '../../composables/useAdmin.js';
-import { startRegionsText } from './reset.js';
 import { hasTouch } from '../../composables/media.js';
 
 const store = useTrackerStore();
@@ -34,14 +33,14 @@ const HELP = computed(() => ({
   ],
   filter: [
     'Hide collected: show only what you’re missing (pick an element too, for an elemental summon).',
-    'Elements and Rarity: show only what you pick.',
-    'Reset shows everything again.',
+    'Elements, Rarity and Stats: show only what you pick (Stats: Offense or Survival in one go).',
+    'Reset filters shows everything again.',
     'Your base totals don’t change.',
   ],
   progress: [
     'Your progress saves in this browser as you go.',
     'Export / import: a code to back up, share or move your progress.',
-    `Reset: start over like a fresh server${startRegionsText ? `, with only ${startRegionsText} on` : ''}. It asks first.`,
+    'To start over, use Reset progress at the bottom of Export / import. It asks first.',
   ],
 }));
 </script>
@@ -49,9 +48,10 @@ const HELP = computed(() => ({
 <template>
   <div class="flex flex-wrap items-start gap-x-5 gap-y-3">
     <!-- The menus (tools.js): Tracking, View, Filter. Each button is pressed while its menu is open (Filter also
-         while filters are on, with their count). -->
+         while filters are on, with their count). The chevron promises a dropdown, so touch, where the button
+         opens the Settings drawer instead, has none. -->
     <ToolField v-for="m in MENUS" :id="m.key" :key="m.key" :label="m.label" :help="HELP[m.key]">
-      <DropdownMenu :id="`${m.key}-menu`" :label="m.label">
+      <DropdownMenu :id="`${m.key}-menu`" :label="m.label" :wide="m.wide">
         <template #trigger="{ open, toggle, attrs }">
           <BaseButton
             :icon="m.icon"
@@ -64,13 +64,13 @@ const HELP = computed(() => ({
             <span v-if="m.count?.(store)" class="rounded-xs bg-accent px-1 font-mono text-[10px] leading-4 text-surface" :data-filter-count="m.key === 'filter' || null">
               {{ m.count(store) }}
             </span>
-            <FaIcon icon="chevron-down" class="text-[10px] transition-transform" :class="{ 'rotate-180': open }" aria-hidden="true" />
+            <FaIcon v-if="!hasTouch" icon="chevron-down" class="text-[10px] transition-transform" :class="{ 'rotate-180': open }" aria-hidden="true" />
           </BaseButton>
         </template>
         <component :is="m.panel" id="toolbar" />
       </DropdownMenu>
     </ToolField>
-    <ToolField id="progress" label="Progress" help-title="Export / import and Reset" :help="HELP.progress" :status="store.saveStatus">
+    <ToolField id="progress" label="Progress" help-title="Export / import" :help="HELP.progress" :status="store.saveStatus">
       <BaseButton
         v-for="a in progressActions(store, admin)"
         :key="a.key"

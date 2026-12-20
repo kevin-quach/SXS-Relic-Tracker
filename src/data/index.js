@@ -88,6 +88,15 @@ export function bannerPicture(regions) {
 /** The game's elements, in the order the element filter lists them. Each has public/icons/<element>.svg. */
 export const ELEMENTS = ['Light', 'Dark', 'Wind', 'Water', 'Fire'];
 
+/**
+ * The stat filter's quick picks (stats.json `group`): Offense (Crit Rate, Crit DMG, Accuracy, DMG Boost) and Survival
+ * (Crit RES, Block, Block Efficiency, DMG RES). A stat in neither (Healing Boost) is picked on its own.
+ */
+export const STAT_GROUPS = ['Offense', 'Survival'].map((name) => ({
+  name,
+  options: stats.filter((s) => s.group === name).map((s) => s.key),
+}));
+
 /** The rarities a row can have (row-types.json `quality`), in the order the rarity filter lists them. */
 export const QUALITIES = ['Mythic', 'Legendary', 'Epic'];
 

@@ -20,7 +20,7 @@ const counted = computed({
   get: () => !off.value,
   set: (v) => store.setSeriesCounted(props.series.id, v),
 });
-const p = computed(() => store.totals.series[props.series.id]);
+const p = computed(() => store.progressOf(props.series.id));
 const progress = computed(() => {
   if (p.value.total) return `${p.value.have} / ${p.value.total}`;
   if (off.value) return 'Not counted';

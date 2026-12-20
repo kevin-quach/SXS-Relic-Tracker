@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Asks before Reset (toolbar and quick toolbar) goes back to a fresh server. Reset stays disabled until RESET is
+ * Asks before Reset progress (at the bottom of Export / import) goes back to a fresh server. Reset stays disabled until RESET is
  * typed (as GitHub asks for a repository's name before deleting it), so a stray tap or Enter can't wipe progress.
  */
 import { ref, watch } from 'vue';

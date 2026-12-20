@@ -227,17 +227,14 @@ export const allKeys = (data, state) => data.series.flatMap((s) => seriesKeys(da
 export const isIncluded = (data, state, series, rowKey) => !state.x[series.id] && (state.sb || !isSetRow(data, rowKey));
 
 /**
- * Totals per stat and progress per series.
+ * Totals per stat (never filtered: special stats are account-wide).
  *   obtained / total  the % from ticked boxes / all boxes, at 0★
  *   bonus             the extra % that ticked relics' stars add on top of obtained
- * @returns {{ stats: Record<string, { obtained: number, total: number, bonus: number }>, series: Record<string, { have: number, total: number }> }}
+ * @returns {{ stats: Record<string, { obtained: number, total: number, bonus: number }> }}
  */
 export function computeTotals(data, state) {
   const stats = Object.fromEntries(data.stats.map((s) => [s.key, { obtained: 0, total: 0, bonus: 0 }]));
-  const series = {};
   for (const g of data.series) {
-    let have = 0;
-    let total = 0;
     for (const r of rowsOf(data, g)) {
       if (!isIncluded(data, state, g, r)) continue;
       for (const { key: s } of data.stats) {
@@ -250,14 +247,37 @@ export function computeTotals(data, state) {
           if (y && relicRow && state.st[k]) stats[s].bonus += v * (starMultiplier(data, state.st[k]) - 1);
           stats[s].obtained += y * v;
           stats[s].total += v;
-          have += y;
-          total++;
         }
       }
     }
-    series[g.id] = { have, total };
   }
-  return { stats, series };
+  return { stats };
+}
+
+/**
+ * A relic series' progress, its card's "12 / 40": boxes collected out of those that count (none when it's switched
+ * off; no set rows while set bonuses are off), and of those only what the element, rarity and stat filters show
+ * (`elements`, `qualities`, `stats`; empty shows all, as in visibleRows), so having everything you can see reads as
+ * done. Hide collected isn't one of them: it hides what you have, so it would always read 0.
+ * @returns {{ have: number, total: number }}
+ */
+export function seriesProgress(data, state, series, { elements = [], qualities = [], stats = [] } = {}) {
+  let have = 0;
+  let total = 0;
+  for (const r of rowsOf(data, series)) {
+    if (!isIncluded(data, state, series, r)) continue;
+    if (qualities.length && !qualities.includes(data.rowType[r].quality)) continue;
+    for (const { key: s } of data.stats) {
+      if (stats.length && !stats.includes(s)) continue;
+      const c = count(state, series, r, s);
+      for (let j = 0; j < c; j++) {
+        if (!boxShown(data, series.id, r, s, j, elements)) continue;
+        total++;
+        if (state.on[`${cellKey(series.id, r, s)}-${j}`]) have++;
+      }
+    }
+  }
+  return { have, total };
 }
 
 /**
@@ -315,15 +335,16 @@ export const collectedHidden = (state, key, kept) => !!state.on[key] && !kept?.h
  * The rows to show for a series.
  * Set bonus rows are hidden while set bonuses are off. Apart from that, in edit mode every row
  * shows; otherwise rows with no boxes are hidden, and so are rows of a rarity not picked in the rarity filter
- * (`qualities`; empty shows all) and rows with no box left by the element filter or Hide collected
- * (`hideCollected`, with `kept`: collectedHidden).
+ * (`qualities`; empty shows all) and rows with no box left by the stat filter (`stats`, stat keys; empty shows all),
+ * the element filter or Hide collected (`hideCollected`, with `kept`: collectedHidden).
  */
-export function visibleRows(data, state, series, { editMode = false, elements = [], qualities = [], hideCollected = false, kept } = {}) {
+export function visibleRows(data, state, series, { editMode = false, elements = [], qualities = [], stats = [], hideCollected = false, kept } = {}) {
   return rowsOf(data, series).filter((r) => {
     if (!state.sb && isSetRow(data, r)) return false;
     if (editMode) return true;
     if (qualities.length && !qualities.includes(data.rowType[r].quality)) return false;
     return data.stats.some((s) => {
+      if (stats.length && !stats.includes(s.key)) return false;
       const n = count(state, series, r, s.key);
       for (let j = 0; j < n; j++) {
         const hidden = hideCollected && collectedHidden(state, `${cellKey(series.id, r, s.key)}-${j}`, kept);
