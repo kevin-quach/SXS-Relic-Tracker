@@ -260,6 +260,15 @@
     translate: 100% 0;
   }
 }
+/* From the left (SideDrawer side="left": the phone menu, under the header's hamburger). */
+.drawer-left:not([open]) {
+  translate: -100% 0;
+}
+@starting-style {
+  .drawer-left[open] {
+    translate: -100% 0;
+  }
+}
 .drawer::backdrop {
   background: transparent;
   transition:

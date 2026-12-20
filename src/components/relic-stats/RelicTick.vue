@@ -35,7 +35,9 @@ const store = useTrackerStore();
 const { tip, show, hide, hideSoon, holdOpen } = useRelicTip();
 
 const ticked = computed(() => store.isTicked(props.tickKey));
-const inSheet = computed(() => tip.value?.sheet && tip.value.key === props.tickKey);
+// Outlined while its details are in the relic sheet or the stat details' side panel, which stay put: so it's clear
+// which box they're about.
+const inSheet = computed(() => (tip.value?.sheet || tip.value?.pane) && tip.value.key === props.tickKey);
 const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tickKey) : 0));
 const quality = computed(() => (props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
 const glow = computed(() => qualityGlow(quality.value));

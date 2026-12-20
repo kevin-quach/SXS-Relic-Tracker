@@ -11,10 +11,15 @@ import { ref } from 'vue';
  * With the details set to the bottom right (store.popoverPlace, mouse only: show(..., { corner: true })), the card
  * sits in the screen's corner and stays, showing the last box hovered, until its close button, Escape or a click
  * anywhere else; so the pointer can travel to it.
+ * In the stat details on a wide screen with a mouse (pane, set by StatDetails), the details show in the modal's side
+ * panel instead (tip.pane): they stay there, showing the last box hovered, until another box, a click anywhere else
+ * or the modal closes.
  * A press that closes the sheet or the corner card on a region banner or a relic series header only closes it: it
  * doesn't fold or unfold (GUARDED), so tapping away from the details can't fold anything by accident.
  */
-const tip = ref(null); // { item, row, stat, key, el, rect, sheet, corner } or null
+const tip = ref(null); // { item, row, stat, key, el, rect, sheet, corner, pane } or null
+// Set while the stat details show a side panel for the details (a wide screen with a mouse).
+const pane = ref(false);
 // Where the popover is drawn: the page body, or an open modal <dialog> (the page outside one is inert).
 const host = ref(null);
 
@@ -39,13 +44,14 @@ function hide() {
 function show(box, el, { sheet = false, corner = false } = {}) {
   if (quiet) return;
   keep();
-  tip.value = { ...box, el, rect: el.getBoundingClientRect(), sheet, corner: !sheet && corner };
+  const inPane = !sheet && pane.value;
+  tip.value = { ...box, el, rect: el.getBoundingClientRect(), sheet, corner: !sheet && !inPane && corner, pane: inPane };
 }
 function keep() {
   clearTimeout(timer);
 }
 function hideSoon(ms = 150) {
-  if (tip.value?.sheet || tip.value?.corner) return;
+  if (tip.value?.sheet || tip.value?.corner || tip.value?.pane) return;
   clearTimeout(timer);
   timer = setTimeout(hide, ms);
 }
@@ -57,7 +63,7 @@ function follow() {
   frame = requestAnimationFrame(() => {
     frame = 0;
     const t = tip.value;
-    if (!t || t.corner) return; // the corner doesn't follow its box
+    if (!t || t.corner || t.pane) return; // the corner and the side panel don't follow their box
     const rect = t.el.getBoundingClientRect();
     const anchored = !t.sheet && !t.corner;
     if (!t.el.isConnected || (anchored && (rect.bottom < 0 || rect.top > window.innerHeight))) hide();
@@ -72,7 +78,7 @@ export function useRelicTip() {
     window.addEventListener('keydown', (e) => e.key === 'Escape' && hide());
     // A press anywhere but a relic box or the popover closes it. The sheet waits for a tap (a click), so a swipe
     // that scrolls the page leaves it open.
-    const outside = (e) => !e.target.closest?.('[data-relic-box], [data-relic-popover]');
+    const outside = (e) => !e.target.closest?.('[data-relic-box], [data-relic-popover], [data-stat-pane]');
     const stop = (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -106,6 +112,7 @@ export function useRelicTip() {
   return {
     tip,
     host,
+    pane,
     show,
     /** Opens a box's sheet from press and hold (One-tap mode), swallowing the click that ends the press. */
     holdOpen(box, el) {

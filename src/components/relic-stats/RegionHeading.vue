@@ -39,7 +39,7 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
       :aria-expanded="String(!hidden)"
       :title="action"
       data-region-toggle
-      @click="$emit('toggle', $event.currentTarget)"
+      @click="$emit('toggle')"
     >
       <img
         v-if="pic"

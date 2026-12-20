@@ -22,19 +22,26 @@
  * @typedef {{ setBonuses: boolean, startRegions?: string[], editMode: boolean, statValues: StatValues }} Defaults
  * @typedef {{ stats: Stat[], rowTypes: RowType[], defaults: Defaults, values: StatValues, series: Series[], regions: Region[], regionById: Record<string, Region>, rowType: Record<string, RowType>, seriesById: Record<string, Series>, relics: RelicData, stars: number[] }} TrackerData
  */
-import stats from './stats.json';
-import rowTypes from './row-types.json';
-import defaults from './defaults.json';
-import series from './series.json';
-import regions from './regions.json';
-import banners from './banners.json';
-import relics from './relics.json';
+import stats from "./stats.json";
+import rowTypes from "./row-types.json";
+import defaults from "./defaults.json";
+import series from "./series.json";
+import regions from "./regions.json";
+import banners from "./banners.json";
+import relics from "./relics.json";
 
 /**
  * Builds the lookup tables for a data set. Exported so tests can build one from fixtures.
  * @returns {TrackerData}
  */
-export function buildData({ stats, rowTypes, defaults, series, regions = [], relics = { relics: {}, sets: {}, cells: {} } }) {
+export function buildData({
+  stats,
+  rowTypes,
+  defaults,
+  series,
+  regions = [],
+  relics = { relics: {}, sets: {}, cells: {} },
+}) {
   return {
     stats,
     rowTypes,
@@ -51,15 +58,22 @@ export function buildData({ stats, rowTypes, defaults, series, regions = [], rel
   };
 }
 
-export const data = buildData({ stats, rowTypes, defaults, series, regions, relics });
+export const data = buildData({
+  stats,
+  rowTypes,
+  defaults,
+  series,
+  regions,
+  relics,
+});
 export default data;
 
 /** The region objects of a series (a shared series has more than one). */
 export const regionsOf = (d, series) =>
-  [].concat(series.region || []).map((id) => d.regionById[id]).filter(Boolean);
-
-/** "Verdantglade + Cinder Ridge" */
-export const regionLabel = (d, series) => regionsOf(d, series).map((r) => r.name).join(' + ');
+  []
+    .concat(series.region || [])
+    .map((id) => d.regionById[id])
+    .filter(Boolean);
 
 /**
  * What box j of a cell stands for: { kind: 'relic', id, relic } or { kind: 'set', id, set }, or null when
@@ -68,12 +82,18 @@ export const regionLabel = (d, series) => regionsOf(d, series).map((r) => r.name
 export function boxItem(d, seriesId, row, stat, j) {
   const id = d.relics.cells[seriesId]?.[row]?.[stat]?.[j];
   if (!id) return null;
-  if (d.rowType[row]?.kind === 'set') return d.relics.sets[id] ? { kind: 'set', id, set: d.relics.sets[id] } : null;
-  return d.relics.relics[id] ? { kind: 'relic', id, relic: d.relics.relics[id] } : null;
+  if (d.rowType[row]?.kind === "set")
+    return d.relics.sets[id]
+      ? { kind: "set", id, set: d.relics.sets[id] }
+      : null;
+  return d.relics.relics[id]
+    ? { kind: "relic", id, relic: d.relics.relics[id] }
+    : null;
 }
 
 /** URL of a region background picture in public/backgrounds/. */
-export const backgroundUrl = (file) => `${import.meta.env.BASE_URL}backgrounds/${file}`;
+export const backgroundUrl = (file) =>
+  `${import.meta.env.BASE_URL}backgrounds/${file}`;
 
 /**
  * The picture for a banner of these regions, as { background, backgroundPosition? }, or undefined.
@@ -81,41 +101,53 @@ export const backgroundUrl = (file) => `${import.meta.env.BASE_URL}backgrounds/$
  */
 export function bannerPicture(regions) {
   const ids = regions.map((r) => r.id);
-  const shared = ids.length > 1 && banners.find((b) => b.regions.length === ids.length && b.regions.every((id) => ids.includes(id)));
+  const shared =
+    ids.length > 1 &&
+    banners.find(
+      (b) =>
+        b.regions.length === ids.length &&
+        b.regions.every((id) => ids.includes(id)),
+    );
   return shared || regions.find((r) => r.background);
 }
 
 /** The game's elements, in the order the element filter lists them. Each has public/icons/<element>.svg. */
-export const ELEMENTS = ['Light', 'Dark', 'Wind', 'Water', 'Fire'];
+export const ELEMENTS = ["Light", "Dark", "Wind", "Water", "Fire"];
 
 /**
  * The stat filter's quick picks (stats.json `group`): Offense (Crit Rate, Crit DMG, Accuracy, DMG Boost) and Survival
  * (Crit RES, Block, Block Efficiency, DMG RES). A stat in neither (Healing Boost) is picked on its own.
  */
-export const STAT_GROUPS = ['Offense', 'Survival'].map((name) => ({
+export const STAT_GROUPS = ["Offense", "Survival"].map((name) => ({
   name,
   options: stats.filter((s) => s.group === name).map((s) => s.key),
 }));
 
 /** The rarities a row can have (row-types.json `quality`), in the order the rarity filter lists them. */
-export const QUALITIES = ['Mythic', 'Legendary', 'Epic'];
+export const QUALITIES = ["Mythic", "Legendary", "Epic"];
 
 /**
  * Colours of each relic quality: `color` is the badge background and the icon glow, `text` the badge text.
  * Same in light and dark mode.
  */
 export const QUALITY_COLORS = {
-  Mythic: { color: 'var(--star-4)', text: 'var(--star-4-ink)' },
-  Legendary: { color: 'var(--star-3)', text: 'var(--star-3-ink)' },
-  Epic: { color: 'var(--star-2)', text: 'var(--star-2-ink)' },
-  Rare: { color: 'var(--star-1)', text: 'var(--star-1-ink)' },
+  Mythic: { color: "var(--star-4)", text: "var(--star-4-ink)" },
+  Legendary: { color: "var(--star-3)", text: "var(--star-3-ink)" },
+  Epic: { color: "var(--star-2)", text: "var(--star-2-ink)" },
+  Rare: { color: "var(--star-1)", text: "var(--star-1-ink)" },
 };
 
 /** A soft radial glow in a quality's colour, as a CSS background, for behind a relic icon. */
 export function qualityGlow(quality, strength = 56) {
   const c = QUALITY_COLORS[quality]?.color;
-  return c ? `radial-gradient(closest-side, color-mix(in oklab, ${c} ${strength}%, transparent), transparent)` : 'none';
+  return c
+    ? `radial-gradient(closest-side, color-mix(in oklab, ${c} ${strength}%, transparent), transparent)`
+    : "none";
 }
 
 /** URL of a relic's icon in public/relics/. */
 export const relicIcon = (id) => `${import.meta.env.BASE_URL}relics/${id}.webp`;
+
+/** "Aqualis, Loong Haven and Aethyris": names joined for a sentence. */
+export const listText = (names) =>
+  names.join(", ").replace(/, (?=[^,]*$)/, " and ");

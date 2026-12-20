@@ -1,16 +1,22 @@
 <script setup>
 /**
- * The site header: logo, pages and theme (on phones, a hamburger for the menu). It sticks to the top, hides while
+ * The site header: logo and pages (the theme is in the footer). On phones: a hamburger at the top left for the menu (the pages) and, on
+ * a page with the tracker's Settings (route meta.settings), a gear at the top right for them, where people look for
+ * settings first; the floating Settings button stays for reach further down. It sticks to the top, hides while
  * scrolling down and comes back on any scroll up (useHeadroom), so the pages stay in reach further down the page.
  */
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useRoute } from 'vue-router';
+import CountBadge from '../ui/CountBadge.vue';
 import { navLinks, SITE_NAME } from '../../router.js';
 import { useHeadroom } from '../../composables/useHeadroom.js';
-import ThemeToggle from './ThemeToggle.vue';
 import WipBadge from '../ui/WipBadge.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
 
 const store = useTrackerStore();
+const route = useRoute();
+// The tracker page (and its admin twin) has the Settings drawer; the gear shows only there.
+const hasSettings = computed(() => !!route.meta.settings);
 const el = ref(null);
 const { hidden, reveal } = useHeadroom(el);
 
@@ -24,8 +30,19 @@ const { hidden, reveal } = useHeadroom(el);
     data-site-header
     @focusin="reveal"
   >
-    <div class="wrap flex h-14 items-center gap-x-6">
-      <RouterLink to="/" class="flex items-center gap-2.5 font-display text-xl font-semibold text-ink max-sm:mr-auto">
+    <div class="wrap flex h-14 items-center gap-x-6 max-sm:gap-x-2">
+      <!-- Phones: the hamburger first, top left, opening the menu from that side (Settings is the gear, bottom right). -->
+      <button
+        type="button"
+        class="-ml-2.5 flex size-11 items-center justify-center rounded-ctl text-ink sm:hidden"
+        aria-label="Menu"
+        aria-haspopup="dialog"
+        :aria-expanded="String(store.menuOpen)"
+        @click="store.menuOpen = true"
+      >
+        <FaIcon icon="bars" class="text-xl" />
+      </button>
+      <RouterLink to="/" class="flex items-center gap-2.5 font-display text-xl font-semibold text-ink">
         <svg viewBox="0 0 32 32" class="size-7" aria-hidden="true">
           <rect width="32" height="32" rx="8" class="fill-ink" />
           <path d="M16 6l8.5 8.5L16 26 7.5 14.5z" class="fill-accent-rail" />
@@ -48,16 +65,18 @@ const { hidden, reveal } = useHeadroom(el);
         </RouterLink>
       </nav>
 
-      <ThemeToggle class="ml-auto max-sm:hidden" />
       <button
+        v-if="hasSettings"
         type="button"
-        class="-mr-1.5 flex size-11 items-center justify-center rounded-ctl text-ink sm:hidden"
-        aria-label="Menu"
+        class="relative -mr-2.5 ml-auto flex size-11 items-center justify-center rounded-ctl text-ink sm:hidden"
+        aria-label="Settings"
         aria-haspopup="dialog"
-        :aria-expanded="String(store.menuOpen)"
-        @click="store.menuOpen = true"
+        :aria-expanded="String(store.toolsOpen)"
+        data-header-settings
+        @click="store.openTools()"
       >
-        <FaIcon icon="bars" class="text-xl" />
+        <FaIcon icon="gear" class="text-xl" />
+        <CountBadge v-if="store.activeFilters" inset :count="store.activeFilters" :label="`${store.activeFilters} filters on`" />
       </button>
     </div>
   </header>

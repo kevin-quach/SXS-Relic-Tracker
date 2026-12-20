@@ -1,0 +1,86 @@
+<script setup>
+/**
+ * What the relic details show, wherever they're drawn (RelicPopover's card and sheet, the stat details' side
+ * panel): the relic series' region picture faint at the top (fading out by about 58% of the height), RelicDetails
+ * (with StarRating) or SetDetails, then the Collect / Collected button, which collects or uncollects either (a collected
+ * relic with no lit star is 0★). Extra content (the sheet's One tap offer) goes in the default slot.
+ * The parent draws the box around it, `relative overflow-hidden` with its padding, so the picture fills it.
+ *   tip: the box shown (useRelicTip); sheet: larger star buttons; closable: a close button sits at the top right;
+ *   fill: fills a taller parent (a flex column), the Collect button at its foot, so it's in the same place for a
+ *   set as for a relic (the stat details' side panel)
+ */
+import { computed } from "vue";
+import {
+  backgroundUrl,
+  data,
+  regionsOf,
+  bannerPicture,
+} from "../../data/index.js";
+import { useTrackerStore } from "../../stores/tracker.js";
+import { seriesOfKey } from "../../core/model.js";
+import RelicDetails from "./RelicDetails.vue";
+import SetDetails from "./SetDetails.vue";
+
+const props = defineProps({
+  tip: { type: Object, required: true },
+  sheet: { type: Boolean, default: false },
+  closable: { type: Boolean, default: false },
+  fill: { type: Boolean, default: false },
+});
+const store = useTrackerStore();
+const item = computed(() => props.tip.item);
+const ticked = computed(() => store.isTicked(props.tip.key));
+const series = computed(() => data.seriesById[seriesOfKey(props.tip.key)]);
+const pic = computed(
+  () => series.value && bannerPicture(regionsOf(data, series.value)),
+);
+</script>
+
+<template>
+  <!-- The picture is moved up by 30% of the box's height; the fade stays where it is. -->
+  <div
+    v-if="pic"
+    class="pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,#000,transparent_58%)]"
+  >
+    <img
+      :src="backgroundUrl(pic.background)"
+      alt=""
+      class="size-full -translate-y-[30%] object-cover"
+      :style="{ objectPosition: pic.backgroundPosition || 'center' }"
+    />
+  </div>
+  <div class="relative" :class="fill && 'flex flex-1 flex-col'">
+    <RelicDetails
+      v-if="item.kind === 'relic'"
+      :tip="tip"
+      :series="series"
+      :sheet="sheet"
+      :closable="closable"
+    />
+    <SetDetails v-else :tip="tip" :closable="closable" />
+    <!-- Says what it does: "Collect", then "Collected" (pressed, with a check) once it is. For screen readers it's one
+         toggle named "Collected", pressed or not ("Collect" is in that name, so what's seen matches what's heard). -->
+    <!-- Only in a flex column (fill): takes the spare height, so the button sits at the foot. -->
+    <span v-if="fill" class="flex-1" aria-hidden="true" />
+    <button
+      type="button"
+      aria-label="Collected"
+      :aria-pressed="String(!!ticked)"
+      data-collected
+      class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-ctl border text-[13px] font-semibold transition-colors"
+      :class="
+        ticked
+          ? 'border-transparent bg-accent text-surface'
+          : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'
+      "
+      @click="store.setTick(tip.key, !ticked)"
+    >
+      <FaIcon
+        :icon="ticked ? 'check' : item.kind === 'relic' ? 'gem' : 'layer-group'"
+        class="text-xs"
+      />
+      {{ ticked ? "Collected" : "Collect" }}
+    </button>
+    <slot />
+  </div>
+</template>

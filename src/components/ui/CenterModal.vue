@@ -5,7 +5,7 @@
  * over its top right corner, so the header's content gets the full width: keep its first line clear with pr-10,
  * as the plain title does); the dialog element
  * is exposed as `el`, for things that must be drawn inside it (the page outside a modal dialog is inert).
- *   size: "lg" (default, 768px wide) or "sm" (384px)
+ *   size: "lg" (default, 768px wide), "xl" (1024px) or "sm" (384px)
  *   full: fills the screen on phones (under 640px), for long content such as the stat details
  */
 import { ref } from 'vue';
@@ -32,7 +32,7 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
     ref="dialog"
     class="m-auto flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-card border border-line bg-surface p-0 text-ink shadow-card backdrop:bg-scrim backdrop:backdrop-blur-[2px] [&:not([open])]:hidden"
     :class="[
-      size === 'sm' ? 'max-w-sm' : 'max-w-3xl',
+      { sm: 'max-w-sm', lg: 'max-w-3xl', xl: 'max-w-5xl' }[size],
       full && 'max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0',
     ]"
     :aria-label="title"

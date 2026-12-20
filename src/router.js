@@ -2,7 +2,8 @@
  * Pages and the main navigation.
  *
  * To add a page: create it in src/pages/, then add a route here. Every route with `meta.nav`
- * appears in the top navigation, in this order. `meta.wip: true` shows a "WIP" badge next to it.
+ * appears in the top navigation, in this order. `meta.wip: true` shows a "WIP" badge next to it. `meta.settings: true`
+ * marks a page with the tracker's Settings drawer: on phones, the header shows a gear for it.
  *
  * Hash URLs (/#/stars) are used so the built site works on any static host without server setup.
  */
@@ -18,14 +19,14 @@ export const routes = [
     path: '/stats',
     name: 'relic-stats',
     component: RelicStatsPage,
-    meta: { nav: 'Relic Special Stat Tracker', title: 'Relic Special Stat Tracker' },
+    meta: { nav: 'Relic Special Stat Tracker', title: 'Relic Special Stat Tracker', settings: true },
   },
   // The same page with Settings, after a password (see admin.config.js). Not in the navigation.
   {
     path: ADMIN_PATH,
     name: 'admin',
     component: RelicStatsPage,
-    meta: { title: 'Admin', admin: true },
+    meta: { title: 'Admin', admin: true, settings: true },
   },
   {
     path: '/stars',

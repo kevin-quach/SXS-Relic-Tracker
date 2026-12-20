@@ -1,11 +1,11 @@
 /**
- * Drag a panel to close it, on a touch screen: SideDrawer (toward the right, axis "x") and the relic sheet
- * (down, axis "y"). The panel follows the finger and closes past 30% of its size or on a quick flick; otherwise
+ * Drag a panel to close it, on a touch screen: SideDrawer (toward its edge, axis "x": the right, or the left with
+ * sign -1) and the relic sheet (down, axis "y"). The panel follows the finger and closes past 30% of its size or on a quick flick; otherwise
  * it slides back. A move mostly along the other axis is left alone (a scroll), so set touch-action to allow only
  * that axis (pan-y for "x"); the browser only looks up to the nearest scroll container, so set it there too.
  * With the pointer captured, the click that ends a drag lands on the panel itself: dragged() says to ignore it.
  *
- *   const drag = useDragDismiss(panelRef, 'x', () => (open.value = false));
+ *   const drag = useDragDismiss(panelRef, 'x', () => (open.value = false));   // sign -1: toward the left
  *   <el @pointerdown="drag.down" @pointermove="drag.move" @pointerup="drag.up" @pointercancel="drag.up">
  */
 import { EASE_OUT } from './media.js';
@@ -17,7 +17,7 @@ const BACK_MS = 200; // sliding back into place after a short drag
 const OUT_MS = 500; // longer than the panels' closing transitions, after which the drag's leftover style goes
 const CLICK_MS = 400; // how soon after a drag ends its click arrives
 
-export function useDragDismiss(panel, axis, close) {
+export function useDragDismiss(panel, axis, close, sign = 1) {
   let press = null; // where it started, and whether it became a drag
   let ended = -Infinity; // when the last drag ended (performance.now())
   const along = (e) => (axis === 'x' ? e.clientX : e.clientY);
@@ -26,7 +26,7 @@ export function useDragDismiss(panel, axis, close) {
     const el = panel.value;
     if (!el) return;
     el.style.transition = px == null ? '' : 'none';
-    el.style.translate = px == null ? '' : axis === 'x' ? `${px}px 0` : `0 ${px}px`;
+    el.style.translate = px == null ? '' : axis === 'x' ? `${px * sign}px 0` : `0 ${px}px`;
   };
 
   function down(e) {
@@ -35,7 +35,7 @@ export function useDragDismiss(panel, axis, close) {
   }
   function move(e) {
     if (!press || e.pointerId !== press.id) return;
-    const d = along(e) - press.a;
+    const d = (along(e) - press.a) * sign;
     const other = Math.abs(across(e) - press.b);
     if (!press.dragging) {
       if (other > DECIDE && other >= Math.abs(d)) return (press = null); // a scroll
@@ -70,7 +70,7 @@ export function useDragDismiss(panel, axis, close) {
     close();
     if (!el) return;
     requestAnimationFrame(() => {
-      el.style.translate = axis === 'x' ? '100% 0' : '0 100%';
+      el.style.translate = axis === 'x' ? `${100 * sign}% 0` : '0 100%';
       setTimeout(() => !press && (el.style.translate = ''), OUT_MS);
     });
   }

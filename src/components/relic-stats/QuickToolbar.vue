@@ -13,6 +13,7 @@ import { computed } from 'vue';
 import IconButton from '../ui/IconButton.vue';
 import DropdownMenu from '../ui/DropdownMenu.vue';
 import FadeTransition from '../ui/FadeTransition.vue';
+import CountBadge from '../ui/CountBadge.vue';
 import HoverLabel from '../ui/HoverLabel.vue';
 import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
@@ -20,6 +21,7 @@ import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
 import { docked as wide, hasTouch, mobile } from '../../composables/media.js';
 import { useScrollDirection } from '../../composables/useScrollDirection.js';
+import { useFooterLift } from '../../composables/useFooterLift.js';
 
 const props = defineProps({ show: { type: Boolean, default: false } });
 const store = useTrackerStore();
@@ -37,6 +39,12 @@ const fabShown = computed(() => mobile.value || props.show);
 const tip = computed(() => (wide.value ? 'right' : 'top'));
 const menuLabel = (m) => (m.count?.(store) ? `${m.label} (${m.count(store)} on)` : m.label);
 
+// At the bottom of the page the bar, its tab and the Settings button sit on top of the footer, clear of its text
+// and the theme switch. The Settings button also keeps clear of the phone's home indicator (safe area).
+const footerLift = useFooterLift();
+const bottom = computed(() => ({ bottom: `calc(1rem + ${footerLift.value}px)` }));
+const fabBottom = computed(() => ({ bottom: `calc(1rem + max(env(safe-area-inset-bottom, 0px), ${footerLift.value}px))` }));
+
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 // The dividers between groups of buttons: across the bar when it's a column, down it when it's a row.
 const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px'));
@@ -51,9 +59,10 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
     <button
       v-if="fabShown"
       type="button"
-      class="card fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex h-12 items-center px-[13px] text-sm font-semibold text-ink active:bg-raised"
+      class="card fixed right-4 z-30 flex h-12 items-center px-[13px] text-sm font-semibold text-ink active:bg-raised"
       aria-haspopup="dialog"
       :aria-expanded="String(store.toolsOpen)"
+      :style="fabBottom"
       data-open-toolbar
       :data-collapsed="collapsed || null"
       @click="store.openTools()"
@@ -65,13 +74,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
       >
         <span class="overflow-hidden whitespace-nowrap">Settings</span>
       </span>
-      <span
-        v-if="store.activeFilters"
-        class="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-xs bg-accent px-1 font-mono text-[11px] text-surface shadow-card"
-        :aria-label="`${store.activeFilters} filters on`"
-      >
-        {{ store.activeFilters }}
-      </span>
+      <CountBadge v-if="store.activeFilters" :count="store.activeFilters" :label="`${store.activeFilters} filters on`" />
     </button>
   </FadeTransition>
   <template v-else>
@@ -81,7 +84,8 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         role="toolbar"
         aria-label="Quick toolbar"
         class="card fixed z-30 flex gap-1 p-1.5"
-        :class="wide ? 'top-1/2 left-4 -translate-y-1/2 flex-col' : 'bottom-4 left-1/2 -translate-x-1/2 flex-row'"
+        :class="wide ? 'top-1/2 left-4 -translate-y-1/2 flex-col' : 'left-1/2 -translate-x-1/2 flex-row'"
+        :style="wide ? undefined : bottom"
       >
         <!-- The same menus as the toolbar, in the same order (tools.js), opening beside the bar on wide screens and
              above it otherwise. -->
@@ -118,7 +122,7 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
     </FadeTransition>
 
     <!-- When hidden, a small tab on the left edge brings it back. -->
-    <div v-if="show && hidden" class="fixed bottom-4 left-0 z-30">
+    <div v-if="show && hidden" class="fixed left-0 z-30" :style="bottom" data-quick-tab>
       <span class="group relative inline-flex">
         <button
           type="button"

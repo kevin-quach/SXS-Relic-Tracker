@@ -5,7 +5,7 @@
  * something (there's no hover on touch to hint at it).
  * It lights up while a relic or set that adds to it is hovered (or shown in the relic sheet), so you can see which
  * total a box counts toward. When the total changes it counts to the new value (useCountUp, one decimal on the way)
- * and its bar grows or shrinks with it, both green going up and red going down; the green +% from stars counts too.
+ * and its bar grows or shrinks with it, both green going up and red going down; the green +% from stars and awakening counts too.
  */
 import { computed } from 'vue';
 import { useTrackerStore } from '../../stores/tracker.js';
@@ -38,7 +38,7 @@ const BAR = { up: 'bg-good', down: 'bg-warn' };
     class="group -m-1.5 block w-[calc(100%+0.75rem)] min-w-0 cursor-pointer rounded-ctl p-1.5 text-left leading-tight whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-accent"
     :class="lit ? 'bg-accent-wash' : 'hover:bg-ink/5'"
     :data-lit="lit || null"
-    :title="`${has ? `Base total ${percent(t.obtained)} of ${percent(t.total)}${t.bonus > 0 ? `, +${percent(t.bonus)} from stars` : ''}. ` : ''}Show ${stat.label} details`"
+    :title="`${has ? `Base total ${percent(t.obtained)} of ${percent(t.total)}${t.bonus > 0 ? `, +${percent(t.bonus)} from stars and awakening` : ''}. ` : ''}Show ${stat.label} details`"
     @click="store.openStat = stat.key"
   >
     <span class="flex items-center gap-1 font-sans font-semibold text-muted" :class="condensed ? 'text-[11px]' : 'text-[12.5px]'">

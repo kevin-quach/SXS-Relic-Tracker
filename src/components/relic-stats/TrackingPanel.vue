@@ -99,7 +99,7 @@ const uid = (part) => `${props.id}-${part}`;
     </FieldGroup>
     <FieldGroup v-if="store.unlockLine.length" :id="uid('server-progress')" title="Server progress" hint="The latest relic series your server has unlocked.">
       <NativeSelect v-model="progress" :size="size" :aria-labelledby="uid('server-progress')" data-server-progress>
-        <option v-if="store.serverProgress === null" value="" disabled>Custom (switched on cards)</option>
+        <option v-if="store.serverProgress === null" value="" disabled>Custom</option>
         <option value="0">Start regions only</option>
         <optgroup v-for="g in groups" :key="g.region.id" :label="`Season ${store.regionStatus(g.region.id).season} · ${g.region.name}`">
           <option v-for="o in g.options" :key="o.value" :value="o.value">{{ g.region.name }} · {{ o.label }}</option>

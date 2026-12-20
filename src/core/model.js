@@ -229,7 +229,7 @@ export const isIncluded = (data, state, series, rowKey) => !state.x[series.id] &
 /**
  * Totals per stat (never filtered: special stats are account-wide).
  *   obtained / total  the % from ticked boxes / all boxes, at 0★
- *   bonus             the extra % that ticked relics' stars add on top of obtained
+ *   bonus             the extra % that ticked relics' stars and awakening add on top of obtained
  * @returns {{ stats: Record<string, { obtained: number, total: number, bonus: number }> }}
  */
 export function computeTotals(data, state) {
