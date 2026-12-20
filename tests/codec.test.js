@@ -10,7 +10,7 @@ const sample = () => ({
   n: { 'syl-m-cr': 3, 'uki-l-db': 2 },
   v: { 'm-hb': 1.5, 'ms-cr': null },
   st: { 'syl-m-cr-2': 3, 'eth-l3-bl-1': 2 },
-  x: { vc: 1 },
+  x: { ac: 1 },
   sb: false,
 });
 
@@ -25,6 +25,10 @@ describe('export codes', () => {
   it('ignore whitespace from copy and paste', () => {
     const code = encode(data, sample());
     expect(decode(`  ${code.slice(0, 20)}\n${code.slice(20)} `, data).state).toEqual(loaded());
+  });
+  it('never switch off a start series (always unlocked)', () => {
+    const code = encode(data, { ...sample(), x: { syl: 1, vc: 1, ac: 1 } });
+    expect(decode(code, data).state.x).toEqual({ ac: 1 });
   });
   it('still load after a series is added', () => {
     const s = { ...defaultState(fixtureData()), on: { 'one-m-aa-1': 1, 'two-m-aa-0': 1 } };

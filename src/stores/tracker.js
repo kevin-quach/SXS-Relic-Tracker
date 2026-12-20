@@ -20,16 +20,20 @@ import {
   starMultiplier,
   starOf,
   boxShown as boxShownIn,
+  collectedHidden,
   toCount,
   toStar,
   toValue,
   valueKey,
   visibleRows,
   progressLine,
+  isUnlocked,
+  regionKey,
   regionStatus as regionStatusIn,
   serverProgress as serverProgressIn,
   setServerProgress as setServerProgressIn,
   collect,
+  switchable,
 } from '../core/model.js';
 import { decode, encode } from '../core/codec.js';
 import { createStorage } from '../core/storage/index.js';
@@ -61,26 +65,30 @@ export const useTrackerStore = defineStore('tracker', () => {
   const settingsOpen = ref(false);
   // The stat whose details modal is open (a stat key), or null.
   const openStat = ref(null);
-  // "Hide disabled": folds away the rows of relic series that are switched off (their header stays, to switch
-  // them back on). A preference, remembered per browser.
-  const hideDisabled = usePersistentRef('hide-disabled-series', false);
   // The element filter: element names picked in the Filter menu (none picked shows every box). Only boxes of a
-  // picked element show; rows and relic series left empty fold away. View only, like hideDisabled: the totals
+  // picked element show; rows and relic series left empty fold away. View only: the totals
   // don't change, and it's remembered per browser. Edit mode ignores it.
   const elementFilter = usePersistentRef('element-filter', []);
   const elementsShown = computed(() => (editMode.value ? [] : elementFilter.value));
+  // "Hide collected": only what you're missing shows (with an element picked, what an elemental summon can still
+  // give you). Boxes collected while it's on stay (`kept`, not saved) until it's switched off and on, so stars can
+  // still be added. Like the element filter otherwise.
+  const hideCollected = usePersistentRef('hide-collected', false);
   // The rarity filter: rarities picked in the Filter menu (none picked shows all). Only rows of a picked rarity
   // show (relic and set rows alike); relic series left empty fold away. Like the element filter otherwise.
   const qualityFilter = usePersistentRef('quality-filter', []);
-  // How many filters are on (Hide disabled counts as one, each picked element or rarity as one): the Filter
+  const kept = shallowRef(new Set());
+  watch(hideCollected, () => (kept.value = new Set()));
+  const keep = (key) => hideCollected.value && !kept.value.has(key) && (kept.value = new Set([...kept.value, key]));
+  // How many filters are on (Hide collected counts as one, each picked element or rarity as one): the Filter
   // button's badge.
-  const activeFilters = computed(
-    () => (hideDisabled.value ? 1 : 0) + elementFilter.value.length + qualityFilter.value.length,
-  );
+  const activeFilters = computed(() => (hideCollected.value ? 1 : 0) + elementFilter.value.length + qualityFilter.value.length);
   // Region banners whose relic series are folded away (by banner key, e.g. "aqualis+loong-haven").
-  // A view preference like hideDisabled: remembered per browser, not part of progress or export codes.
+  // A view preference: remembered per browser, not part of progress or export codes.
   // A new visitor starts with every region but the start regions (defaults.json) folded away.
   const hiddenRegions = usePersistentRef('hidden-regions', startHiddenRegions(data));
+  // Relic series cards folded to their header (by selecting the header), by id. Like hiddenRegions.
+  const foldedSeries = usePersistentRef('folded-series', []);
   // How big relic and set boxes are: "sm", "md" (default) or "lg". A view preference; applied as
   // data-icon-size on <html>, which sets --relic-box in app.css.
   const iconSize = usePersistentRef('icon-size', 'md');
@@ -116,7 +124,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   const exportCode = computed(() => encode(data, state.value));
   const hasEditedValues = computed(() => Object.keys(state.value.v).length > 0);
   const hasTicks = computed(() => Object.keys(state.value.on).length > 0);
-  /** Whether Reset would change anything: ticks, set bonuses, series switches or folded regions. */
+  /** Whether Reset would change anything: ticks, set bonuses, series switches, folded regions or relic series. */
   const canReset = computed(() => {
     const start = defaultState(data);
     const same = (a, b) => a.length === b.length && a.every((k) => b.includes(k));
@@ -124,7 +132,8 @@ export const useTrackerStore = defineStore('tracker', () => {
       hasTicks.value ||
       state.value.sb !== start.sb ||
       !same(Object.keys(state.value.x), Object.keys(start.x)) ||
-      !same(hiddenRegions.value, startHiddenRegions(data))
+      !same(hiddenRegions.value, startHiddenRegions(data)) ||
+      foldedSeries.value.length > 0
     );
   });
 
@@ -145,9 +154,13 @@ export const useTrackerStore = defineStore('tracker', () => {
       editMode: editMode.value,
       elements: elementsShown.value,
       qualities: qualityFilter.value,
+      hideCollected: hideCollected.value && !editMode.value,
+      kept: kept.value,
     });
-  /** Whether box j of a cell shows under the element filter. */
-  const boxShown = (seriesId, row, stat, j) => boxShownIn(data, seriesId, row, stat, j, elementsShown.value);
+  /** Whether box j of a cell shows under the element filter and Hide collected (both ignored in edit mode). */
+  const boxShown = (seriesId, row, stat, j) =>
+    boxShownIn(data, seriesId, row, stat, j, elementsShown.value) &&
+    !(hideCollected.value && !editMode.value && collectedHidden(state.value, `${cellKey(seriesId, row, stat)}-${j}`, kept.value));
 
   // ── saving ───────────────────────────────────────────────────────────
   let saving = null;
@@ -197,7 +210,8 @@ export const useTrackerStore = defineStore('tracker', () => {
 
   // ── actions ──────────────────────────────────────────────────────────
   function setTick(key, on) {
-    change((s) => {
+    if (on) keep(key); // stays shown under Hide collected
+    changeUnlocks((s) => {
       if (on) collect(data, s, key);
       else {
         delete s.on[key];
@@ -215,7 +229,8 @@ export const useTrackerStore = defineStore('tracker', () => {
     const on = !!state.value.on[key];
     if (n === 0 && on && !star(key)) return setTick(key, false);
     if (on && n === star(key)) return;
-    change((s) => {
+    keep(key);
+    changeUnlocks((s) => {
       collect(data, s, key);
       if (n > 0) s.st[key] = n;
       else delete s.st[key];
@@ -260,8 +275,12 @@ export const useTrackerStore = defineStore('tracker', () => {
     });
   }
 
-  /** Switches a relic series on (counted in the totals) or off. */
+  /** Whether a relic series has a switch: not a start series (those always count). */
+  const isSwitchable = (seriesId) => switchable(data, seriesId);
+
+  /** Switches a relic series on (counted in the totals) or off; a start series always stays on. */
   function setSeriesCounted(seriesId, counted) {
+    if (!isSwitchable(seriesId)) return;
     change((s) => {
       if (counted) delete s.x[seriesId];
       else s.x[seriesId] = 1;
@@ -272,9 +291,30 @@ export const useTrackerStore = defineStore('tracker', () => {
   const unlockLine = progressLine(data);
   /** How far the server has got along unlockLine (0: just the start), or null for Custom (serverProgress). */
   const serverProgress = computed(() => serverProgressIn(data, state.value));
-  /** Unlocks the start and unlockLine's first p relic series, and locks the rest. Folding stays. */
+  /**
+   * Makes a change that can unlock or lock regions (Server progress, collecting), and folds the region banners to
+   * match: one it unlocks opens, one it locks folds; the others stay as they were folded by hand.
+   */
+  const bannerKeys = [...new Set(data.series.map(regionKey))];
+  function changeUnlocks(fn) {
+    const was = new Set(bannerKeys.filter((k) => isUnlocked(data, state.value, k)));
+    const done = change(fn);
+    const hidden = new Set(hiddenRegions.value);
+    for (const k of bannerKeys) {
+      const now = isUnlocked(data, state.value, k);
+      if (now && !was.has(k)) hidden.delete(k);
+      else if (!now && was.has(k)) hidden.add(k);
+    }
+    if (hidden.size !== hiddenRegions.value.length || [...hidden].some((k) => !hiddenRegions.value.includes(k)))
+      hiddenRegions.value = [...hidden];
+    return done;
+  }
+  /** Whether a region banner (by key) has been unlocked: one that isn't says "Locked". */
+  const isRegionUnlocked = (key) => isUnlocked(data, state.value, key);
+
+  /** Unlocks the start and unlockLine's first p relic series, and locks the rest; their banners open or fold to match. */
   function setServerProgress(p) {
-    return change((s) => setServerProgressIn(data, s, p));
+    return changeUnlocks((s) => setServerProgressIn(data, s, p));
   }
   /** A region's relic series on and off, for the read-only list under Server progress (regionStatus). */
   const regionStatus = (id) => regionStatusIn(data, state.value, id);
@@ -288,6 +328,12 @@ export const useTrackerStore = defineStore('tracker', () => {
       : [...hiddenRegions.value, key];
   }
 
+  const isSeriesFolded = (id) => foldedSeries.value.includes(id);
+  /** Folds a relic series card to its header (or opens it again). Doesn't change the totals. */
+  function toggleSeriesFolded(id) {
+    foldedSeries.value = isSeriesFolded(id) ? foldedSeries.value.filter((k) => k !== id) : [...foldedSeries.value, id];
+  }
+
   /**
    * Picks or unpicks one option of a filter (a list ref). The list is kept in the options' order, so the saved
    * list doesn't depend on the order they were picked in. Unpicking all ("All") is setting it to [].
@@ -297,9 +343,9 @@ export const useTrackerStore = defineStore('tracker', () => {
   const toggleElementFilter = (element) => toggleIn(elementFilter, ELEMENTS, element);
   const toggleQualityFilter = (quality) => toggleIn(qualityFilter, QUALITIES, quality);
 
-  /** "Reset filters": everything shows again (Hide disabled off, no element or rarity picked). */
+  /** The Filter menu's Reset: everything shows again (Hide collected off, no element or rarity picked). */
   function resetFilters() {
-    hideDisabled.value = false;
+    hideCollected.value = false;
     elementFilter.value = [];
     qualityFilter.value = [];
   }
@@ -319,6 +365,7 @@ export const useTrackerStore = defineStore('tracker', () => {
     if (!canReset.value) return;
     const start = defaultState(data);
     hiddenRegions.value = startHiddenRegions(data);
+    foldedSeries.value = [];
     await change((s) => {
       s.on = {};
       s.st = {};
@@ -387,11 +434,13 @@ export const useTrackerStore = defineStore('tracker', () => {
     setValue,
     resetValues,
     setSeriesCounted,
+    isSwitchable,
     unlockLine,
     serverProgress,
     setServerProgress,
     regionStatus,
-    hideDisabled,
+    isSeriesFolded,
+    toggleSeriesFolded,
     iconSize,
     seriesView,
     oneTap,
@@ -404,10 +453,12 @@ export const useTrackerStore = defineStore('tracker', () => {
     openTools,
     iconSizes: ICON_SIZES,
     isRegionHidden,
+    isRegionUnlocked,
     toggleRegionHidden,
     elementFilter,
     activeFilters,
     toggleElementFilter,
+    hideCollected,
     qualityFilter,
     toggleQualityFilter,
     resetFilters,

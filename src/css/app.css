@@ -50,6 +50,8 @@
   /* Behind modals and drawers, and card shadows. */
   --color-scrim: light-dark(oklch(0.25 var(--chroma-neutral) var(--hue-neutral) / 0.42), oklch(0 0 0 / 0.55));
   --color-shadow: light-dark(oklch(0.25 var(--chroma-neutral) var(--hue-neutral) / 0.07), oklch(0 0 0 / 0.45));
+  /* The slightly darker page under "Not yet unlocked" (regions the server hasn't reached). */
+  --color-locked: color-mix(in oklab, var(--color-scrim) 30%, transparent);
 
   /* Text */
   --color-ink: light-dark(oklch(0.228 var(--chroma-neutral) var(--hue-neutral)), oklch(0.955 var(--chroma-neutral) var(--hue-neutral)));
@@ -326,6 +328,8 @@
   }
   body {
     @apply bg-ground font-sans text-ink;
+    /* Full-width bands (the locked regions' tint) reach 100vw, scrollbar included: no sideways scrolling. */
+    overflow-x: clip;
     font-size: 16px;
     line-height: 1.45;
     font-variant-numeric: lining-nums tabular-nums;

@@ -7,7 +7,9 @@
  *
  * The whole banner is one button (inside the heading, as accordions do) that folds the relic series under it away
  * or brings them back; it doesn't change the totals. aria-expanded says which. With a mouse, hovering brightens the
- * picture a little to show it can be clicked (hover: only applies on devices that can hover).
+ * picture a little to show it can be clicked (hover: only applies on devices that can hover). A chevron at its right
+ * end turns with it (down: open, right: folded), like a relic series header's. Regions the server hasn't reached
+ * yet come last, under the "Not yet unlocked" divider (SeriesList.vue).
  */
 import { computed } from 'vue';
 import { backgroundUrl, bannerPicture } from '../../data/index.js';
@@ -53,8 +55,17 @@ const action = computed(() => `${props.hidden ? 'Show' : 'Hide'} the relic serie
         class="absolute inset-0 bg-[linear-gradient(to_right,var(--color-image-shade),transparent_75%)]"
         data-banner-shade
       />
+      <!-- The same shade from the right, behind the chevron. -->
+      <span
+        v-if="pic"
+        aria-hidden="true"
+        class="absolute inset-0 bg-[linear-gradient(to_left,var(--color-image-shade),transparent_30%)]"
+      />
       <span class="relative text-xl tracking-tight text-on-image [text-shadow:0_1px_3px_var(--color-image-wash)] sm:text-[1.75rem]">
         {{ name }}
+      </span>
+      <span class="relative ml-auto shrink-0 pl-3 text-sm text-on-image [filter:drop-shadow(0_1px_2px_var(--color-image-wash))] sm:text-base">
+        <FaIcon icon="chevron-down" class="transition-transform" :class="{ '-rotate-90': hidden }" aria-hidden="true" />
       </span>
     </button>
   </h2>

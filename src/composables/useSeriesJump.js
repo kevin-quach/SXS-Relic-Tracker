@@ -64,6 +64,7 @@ export function useSeriesJump() {
     if (!series) return;
     const region = regionKey(series);
     if (store.isRegionHidden(region)) store.toggleRegionHidden(region);
+    if (store.isSeriesFolded(id)) store.toggleSeriesFolded(id);
     store.openStat = null;
     quietWhileScrolling();
     await nextTick();

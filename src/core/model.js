@@ -28,6 +28,12 @@ export function isStartSeries(data, series) {
 }
 
 /**
+ * Whether a relic series (by id) can be switched off: a known one that isn't a start series. Start series are always
+ * unlocked, so they always count: their cards have no switch, and saved progress or codes can't switch them off.
+ */
+export const switchable = (data, id) => id in data.seriesById && !isStartSeries(data, data.seriesById[id]);
+
+/**
  * The relic series a region's progress (Tracking menu) steps through, in unlock order (series.json order): those of
  * that region alone, or, for a region that only has shared relic series, every one it's in.
  */
@@ -51,6 +57,12 @@ export const progressLine = (data) =>
 /** Whether a region has been reached: a start region, or one with any of its relic series on. */
 const isReached = (data, state, region) =>
   isStartRegion(data, region) || regionSeries(data, region).some((s) => !isShared(s) && !state.x[s.id]);
+
+/**
+ * Whether a region banner's regions have all been reached (by its key: "aqualis", or "aqualis+loong-haven" for a
+ * shared banner). A banner not unlocked yet goes under the "Not yet unlocked" divider, and Server progress folds and unfolds it.
+ */
+export const isUnlocked = (data, state, key) => key.split('+').every((r) => isReached(data, state, r));
 
 /** What state.x is at progress p: the start's relic series and the line's first p on; shared ones once all their regions are reached. */
 function progressX(data, p) {
@@ -294,19 +306,29 @@ export function boxShown(data, seriesId, rowKey, statKey, j, elements) {
 }
 
 /**
+ * Whether Hide collected hides a box (its tick key): it's collected, and not one of `kept`, those collected since
+ * the filter was switched on (they stay, so stars can still be added and their details stay open).
+ */
+export const collectedHidden = (state, key, kept) => !!state.on[key] && !kept?.has(key);
+
+/**
  * The rows to show for a series.
  * Set bonus rows are hidden while set bonuses are off. Apart from that, in edit mode every row
  * shows; otherwise rows with no boxes are hidden, and so are rows of a rarity not picked in the rarity filter
- * (`qualities`; empty shows all) and rows with no box left by the element filter.
+ * (`qualities`; empty shows all) and rows with no box left by the element filter or Hide collected
+ * (`hideCollected`, with `kept`: collectedHidden).
  */
-export function visibleRows(data, state, series, { editMode = false, elements = [], qualities = [] } = {}) {
+export function visibleRows(data, state, series, { editMode = false, elements = [], qualities = [], hideCollected = false, kept } = {}) {
   return rowsOf(data, series).filter((r) => {
     if (!state.sb && isSetRow(data, r)) return false;
     if (editMode) return true;
     if (qualities.length && !qualities.includes(data.rowType[r].quality)) return false;
     return data.stats.some((s) => {
       const n = count(state, series, r, s.key);
-      for (let j = 0; j < n; j++) if (boxShown(data, series.id, r, s.key, j, elements)) return true;
+      for (let j = 0; j < n; j++) {
+        const hidden = hideCollected && collectedHidden(state, `${cellKey(series.id, r, s.key)}-${j}`, kept);
+        if (!hidden && boxShown(data, series.id, r, s.key, j, elements)) return true;
+      }
       return false;
     });
   });

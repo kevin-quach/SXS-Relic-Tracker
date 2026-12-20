@@ -13,7 +13,7 @@
  * series is skipped on import, and its name is reported.
  */
 import { keyPatterns, pickNumbers, pickStars } from './state.js';
-import { defaultState, seriesKeys } from './model.js';
+import { defaultState, seriesKeys, switchable } from './model.js';
 
 export const PREFIX = 'RELIC';
 
@@ -65,7 +65,7 @@ export function decode(text, data) {
       n: pickNumbers(q.n, re.count),
       v: pickNumbers(q.v, re.value),
       st: {},
-      x: Object.fromEntries((Array.isArray(q.x) ? q.x : []).filter((id) => id in data.seriesById).map((id) => [id, 1])),
+      x: Object.fromEntries((Array.isArray(q.x) ? q.x : []).filter((id) => switchable(data, id)).map((id) => [id, 1])),
       sb: typeof q.sb === 'boolean' ? q.sb : defaultState(data).sb,
     };
     const skipped = [];

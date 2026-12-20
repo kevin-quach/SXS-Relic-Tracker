@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, boxShown, collect, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
+import { allKeys, boxShown, collect, collectedHidden, isUnlocked, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
 import { data } from '../src/data/index.js';
 import { fixtureData } from './helpers/fixture-data.js';
 
@@ -166,6 +166,10 @@ describe('server progress', () => {
     t.x.one = 1; // a start relic series switched off
     expect(serverProgress(d, t)).toBeNull();
   });
+  it('knows which banners are unlocked: all of their regions reached', () => {
+    expect(['r', 'a', 'b', 'r+a', 'a+b'].map((k) => isUnlocked(d, at(0), k))).toEqual([true, false, false, false, false]);
+    expect(['r', 'a', 'b', 'r+a', 'a+b'].map((k) => isUnlocked(d, at(1), k))).toEqual([true, true, false, true, false]);
+  });
   it('numbers seasons from map order after the start regions', () => {
     expect(['r', 'a', 'b'].map((r) => regionSeason(d, r))).toEqual([null, 1, 2]);
   });
@@ -207,6 +211,21 @@ describe('visibleRows', () => {
     const s = { ...defaultState(fx), sb: false };
     expect(visibleRows(fx, s, one)).toEqual(['m']);
     expect(visibleRows(fx, s, one, { editMode: true })).toEqual(['m']);
+  });
+});
+
+describe('hide collected', () => {
+  const s = { ...defaultState(fx), on: { 'one-m-aa-0': 1, 'one-m-aa-1': 1, 'one-m-bb-0': 1 } };
+  const one = fx.series[0];
+  it('hides collected boxes, but not those kept (collected since it was switched on)', () => {
+    expect(collectedHidden(s, 'one-m-aa-0')).toBe(true);
+    expect(collectedHidden(s, 'one-m-aa-0', new Set(['one-m-aa-0']))).toBe(false);
+    expect(collectedHidden(s, 'one-ms-aa-0')).toBe(false);
+  });
+  it('drops rows with nothing left to collect, but not in edit mode', () => {
+    expect(visibleRows(fx, s, one, { hideCollected: true })).toEqual(['ms']);
+    expect(visibleRows(fx, s, one, { hideCollected: true, kept: new Set(['one-m-bb-0']) })).toEqual(['m', 'ms']);
+    expect(visibleRows(fx, s, one, { hideCollected: true, editMode: true })).toEqual(['m', 'ms']);
   });
 });
 

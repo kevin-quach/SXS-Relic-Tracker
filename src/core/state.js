@@ -1,7 +1,7 @@
 /**
  * Turning untrusted saved data (localStorage, export codes) into a clean TrackerState.
  */
-import { defaultState, maxStar } from './model.js';
+import { defaultState, maxStar, switchable } from './model.js';
 
 const alt = (xs) => xs.join('|');
 
@@ -49,7 +49,7 @@ export function deserialize(data, d) {
     n: pickNumbers(d.n, re.count),
     v: pickNumbers(d.v, re.value),
     st: Object.fromEntries(Object.entries(pickStars(data, d.st, re.star)).filter(([k]) => on[k])),
-    x: Array.isArray(d.x) ? toSet(d.x, (k) => k in data.seriesById) : base.x,
+    x: Array.isArray(d.x) ? toSet(d.x, (k) => switchable(data, k)) : base.x,
     sb: typeof d.sb === 'boolean' ? d.sb : base.sb,
   };
 }

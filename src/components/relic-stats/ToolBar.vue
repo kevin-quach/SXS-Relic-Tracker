@@ -33,9 +33,9 @@ const HELP = computed(() => ({
     'Just for this browser.',
   ],
   filter: [
-    'Hide disabled: fold away relic series you’ve switched off.',
+    'Hide collected: show only what you’re missing (pick an element too, for an elemental summon).',
     'Elements and Rarity: show only what you pick.',
-    'Reset filters shows everything again.',
+    'Reset shows everything again.',
     'Your base totals don’t change.',
   ],
   progress: [

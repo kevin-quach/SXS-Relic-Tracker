@@ -11,8 +11,8 @@ import { ref } from 'vue';
  * With the details set to the bottom right (store.popoverPlace, mouse only: show(..., { corner: true })), the card
  * sits in the screen's corner and stays, showing the last box hovered, until its close button, Escape or a click
  * anywhere else; so the pointer can travel to it.
- * A press that closes the sheet or the corner card on a region banner only closes it: the banner doesn't fold or
- * unfold (GUARDED), so tapping away from the details can't fold a region by accident.
+ * A press that closes the sheet or the corner card on a region banner or a relic series header only closes it: it
+ * doesn't fold or unfold (GUARDED), so tapping away from the details can't fold anything by accident.
  */
 const tip = ref(null); // { item, row, stat, key, el, rect, sheet, corner } or null
 // Where the popover is drawn: the page body, or an open modal <dialog> (the page outside one is inert).
@@ -24,7 +24,7 @@ let quiet = false;
 // box clear of itself, so the finger is over something else by then, which that click would close or tick.
 let swallow = false;
 // What a press closing the sheet or corner card only closes: its click is swallowed.
-const GUARDED = '[data-region-toggle]';
+const GUARDED = '[data-region-toggle], [data-series-toggle]';
 let guard = false;
 let listening = false;
 
