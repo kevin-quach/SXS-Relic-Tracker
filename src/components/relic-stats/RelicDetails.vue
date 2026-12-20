@@ -46,7 +46,7 @@ const element = computed(() => {
 </script>
 
 <template>
-  <div class="flex items-center gap-3.5" :class="{ 'pr-8': closable }">
+  <div class="flex items-center gap-3.5" :class="closable && 'pr-8 pointer-coarse:pr-10'">
     <RelicImage :id="tip.item.id" class="h-14 w-16 shrink-0" :style="{ background: qualityGlow(relic.quality) }" />
     <div class="min-w-0">
       <p class="font-display text-lg leading-tight font-semibold">{{ relic.name }}</p>

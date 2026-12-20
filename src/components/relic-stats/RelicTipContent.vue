@@ -67,7 +67,7 @@ const pic = computed(
       aria-label="Collected"
       :aria-pressed="String(!!ticked)"
       data-collected
-      class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-ctl border text-[13px] font-semibold transition-colors"
+      class="mt-4 flex h-9 w-full pointer-coarse:h-11 items-center justify-center gap-2 rounded-ctl border text-[13px] font-semibold transition-colors"
       :class="
         ticked
           ? 'border-transparent bg-accent text-surface'

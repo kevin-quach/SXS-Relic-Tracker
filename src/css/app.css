@@ -44,11 +44,17 @@
   --color-surface: light-dark(oklch(0.992 var(--chroma-neutral) var(--hue-neutral)), oklch(0.232 var(--chroma-neutral) var(--hue-neutral))); /* cards, header */
   --color-raised: light-dark(oklch(0.957 var(--chroma-neutral) var(--hue-neutral)), oklch(0.268 var(--chroma-neutral) var(--hue-neutral))); /* hover, insets */
   --color-line: light-dark(oklch(0.883 var(--chroma-neutral) var(--hue-neutral)), oklch(0.325 var(--chroma-neutral) var(--hue-neutral))); /* borders */
-  --color-line-strong: light-dark(oklch(0.774 var(--chroma-neutral) var(--hue-neutral)), oklch(0.385 var(--chroma-neutral) var(--hue-neutral)));
+  --color-line-strong: light-dark(oklch(0.62 var(--chroma-neutral) var(--hue-neutral)), oklch(0.56 var(--chroma-neutral) var(--hue-neutral))); /* control borders: at least 3:1 on surface and raised (WCAG 1.4.11) */
   /* Frosted glass over a blur: mutes what's behind so the text on it stays readable. */
   --color-frost: light-dark(color-mix(in oklab, var(--color-surface) 70%, transparent), color-mix(in oklab, var(--color-ground) 74%, transparent));
   /* Behind modals and drawers, and card shadows. */
   --color-scrim: light-dark(oklch(0.25 var(--chroma-neutral) var(--hue-neutral) / 0.42), oklch(0 0 0 / 0.55));
+  /* The page under the scrim, as one solid colour (the scrim's colour and strength, blended onto ground), for what the
+     backdrop of a modal doesn't cover: the scrollbar's room at the right edge. */
+  --color-scrim-on-ground: light-dark(
+    color-mix(in srgb, oklch(0.25 var(--chroma-neutral) var(--hue-neutral)) 42%, oklch(0.951 var(--chroma-neutral) var(--hue-neutral))),
+    color-mix(in srgb, oklch(0 0 0) 55%, oklch(0.196 var(--chroma-neutral) var(--hue-neutral)))
+  );
   --color-shadow: light-dark(oklch(0.25 var(--chroma-neutral) var(--hue-neutral) / 0.07), oklch(0 0 0 / 0.45));
   /* The slightly darker page under "Not yet unlocked" (regions the server hasn't reached). */
   --color-locked: color-mix(in oklab, var(--color-scrim) 30%, transparent);
@@ -56,7 +62,7 @@
   /* Text */
   --color-ink: light-dark(oklch(0.228 var(--chroma-neutral) var(--hue-neutral)), oklch(0.955 var(--chroma-neutral) var(--hue-neutral)));
   --color-muted: light-dark(oklch(0.487 var(--chroma-neutral) var(--hue-neutral)), oklch(0.75 var(--chroma-neutral) var(--hue-neutral)));
-  --color-faint: light-dark(oklch(0.628 var(--chroma-neutral) var(--hue-neutral)), oklch(0.58 var(--chroma-neutral) var(--hue-neutral)));
+  --color-faint: light-dark(oklch(0.52 var(--chroma-neutral) var(--hue-neutral)), oklch(0.66 var(--chroma-neutral) var(--hue-neutral))); /* at least 4.5:1 on ground, surface and raised (WCAG 1.4.3), still lighter than muted */
 
   /* Accents */
   --color-accent: light-dark(oklch(0.25 calc(var(--chroma-neutral) + 0.06 * var(--saturation) * var(--tint-accent)) var(--hue-accent)), oklch(0.93 calc(var(--chroma-neutral) + 0.06 * var(--saturation) * var(--tint-accent)) var(--hue-accent)));
@@ -77,6 +83,9 @@
   --color-image-wash: oklch(0 0 0 / 0.3);
   /* The shade behind a region banner's name, fading out to the right over the picture. */
   --color-image-shade: oklch(0 0 0 / 0.6);
+  /* Scrollbars: a thumb in the text colour, see-through, on no track (as on a Mac); stronger while hovered. */
+  --color-scrollbar: color-mix(in oklab, var(--color-ink) 28%, transparent);
+  --color-scrollbar-hover: color-mix(in oklab, var(--color-ink) 48%, transparent);
   /* The relic details' Effect lines and label, over the card's faint region picture: white in the dark theme (20% for
      the lines; the label stronger, to read), the usual line and muted text in the light one, where white wouldn't show. */
   --color-detail-rule: light-dark(var(--color-line), color-mix(in oklab, var(--color-on-image) 20%, transparent));
@@ -298,6 +307,34 @@
 }
 
 @layer base {
+  /* Scrollbars that look the same in every browser, like a Mac's: a thin rounded thumb on a transparent track, kept
+     off the edge by a transparent border (background-clip), darker on hover. Chrome, Edge and Safari style the
+     ::-webkit-scrollbar parts; Firefox only takes a width and colours, so it gets the thin one in the same colours
+     (only there: Chrome would let these override the parts above). An element with scrollbar-width: none still hides
+     its own. */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--color-scrollbar) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-scrollbar-hover);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-scrollbar) transparent;
+    }
+  }
   :root {
     color-scheme: light dark;
     /* Keep the scrollbar's room even when it's hidden below, so the page doesn't shift sideways. */
@@ -326,9 +363,12 @@
   :root[data-icon-size="lg"] {
     --relic-box: 3.5rem;
   }
-  /* No page scrolling behind an open modal or drawer (they're all <dialog>s). */
+  /* No page scrolling behind an open modal or drawer (they're all <dialog>s). The scrollbar's room stays
+     (scrollbar-gutter), so the page doesn't shift; the backdrop doesn't reach over it, so the page's own background
+     (which fills it, as a solid colour only) takes the same shade, so it doesn't show as a light bar at the right edge. */
   :root:has(dialog[open]) {
     overflow: hidden;
+    background-color: var(--color-scrim-on-ground);
   }
   :root[data-theme="light"] {
     color-scheme: light;

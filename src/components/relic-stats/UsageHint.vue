@@ -9,7 +9,7 @@ import { hasTouch } from '../../composables/media.js';
 
 const MOUSE = [
   'Click a relic or set bonus to collect it.',
-  'Click a relic again to add a star; right-click to take one off.',
+  'Click a relic again to add a star, up to awakened; right-click to take one off or remove it.',
   'Hover a relic for its details: pick its stars there, or Collected for none.',
 ];
 const TOUCH = [

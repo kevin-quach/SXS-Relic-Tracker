@@ -180,13 +180,14 @@ export const starOf = (data, state, key) => (state.on[key] ? toStar(data, state.
 
 /** How many boxes a cell has: the edited count if there is one, else the default from series.json. */
 /**
- * What a click or tap does to a box. Returns its next star level, or null for unticked.
- * A relic goes off → 0★ → 1★ … → maxStar (awakened) → off; a set (no stars) goes off ↔ on (0).
+ * What a click or tap does to a box: its next star level, or null to uncollect it. A relic goes off → 0★ → 1★ …
+ * → maxStar (awakened) and stays there (one click too many would lose all its stars: removing it is a right-click,
+ * prevTap, or the details' Collected button); a set (no stars, nothing to lose) toggles off ↔ on (0).
  */
 export function nextTap(isRelic, on, star, maxStar) {
   if (!on) return 0;
-  if (!isRelic || star >= maxStar) return null;
-  return star + 1;
+  if (!isRelic) return null;
+  return Math.min(star + 1, maxStar);
 }
 
 /**

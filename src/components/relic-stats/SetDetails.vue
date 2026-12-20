@@ -26,7 +26,7 @@ const relicName = (id) => store.data.relics.relics[id]?.name ?? '';
 </script>
 
 <template>
-  <p class="font-display text-lg leading-tight font-semibold" :class="{ 'pr-8': closable }">{{ set.name }}</p>
+  <p class="font-display text-lg leading-tight font-semibold" :class="closable && 'pr-8 pointer-coarse:pr-10'">{{ set.name }}</p>
   <p class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted">
     <QualityBadge :quality="set.quality" />
     <FaIcon icon="layer-group" class="text-[13px]" aria-hidden="true" />

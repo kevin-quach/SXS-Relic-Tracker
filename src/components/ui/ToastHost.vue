@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Shows the toasts from useToast(). Mounted once in App.vue.
+ * Shows the toasts from useToast(). Mounted once in App.vue. A toast's timer pauses while it's hovered or focused.
  * Bottom left (top right was easy to miss); on phones across the bottom, just above the floating Settings button.
  * It's a manual popover so it sits in the top layer, above open modals.
  * The top layer stacks by opening order, so it's raised again whenever a
@@ -18,7 +18,7 @@ const bottom = computed(() => ({
   bottom: `calc(${mobile.value ? "4.5rem" : "1rem"} + max(env(safe-area-inset-bottom, 0px), ${footerLift.value}px))`,
 }));
 
-const { toasts, dismiss } = useToast();
+const { toasts, dismiss, pause, resume } = useToast();
 const host = ref(null);
 
 function raise() {
@@ -65,6 +65,10 @@ onBeforeUnmount(() => document.removeEventListener("toggle", onToggle, true));
         v-for="t in toasts"
         :key="t.id"
         data-toast
+        @mouseenter="pause(t.id)"
+        @mouseleave="resume(t.id)"
+        @focusin="pause(t.id)"
+        @focusout="resume(t.id)"
         class="pointer-events-auto flex items-start gap-3 rounded-card border border-line bg-surface p-3 pr-2 text-ink shadow-card"
       >
         <span

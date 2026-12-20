@@ -24,7 +24,7 @@ const folded = computed(() => store.isSeriesFolded(props.series.id));
 </script>
 
 <template>
-  <h2>
+  <h3>
     <button
       type="button"
       class="flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 text-left transition-colors hover:bg-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-4 sm:py-3"
@@ -42,5 +42,5 @@ const folded = computed(() => store.isSeriesFolded(props.series.id));
         <FaIcon icon="chevron-down" class="text-xs text-muted transition-transform" :class="{ '-rotate-90': folded }" aria-hidden="true" />
       </span>
     </button>
-  </h2>
+  </h3>
 </template>

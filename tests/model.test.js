@@ -7,17 +7,17 @@ const fx = fixtureData();
 const one = fx.seriesById.one;
 
 describe('nextTap (a click on a box)', () => {
-  it('walks a relic from off through every star, then back off', () => {
+  it('walks a relic from off through every star and stops at awakened', () => {
     const seq = [];
     let on = false;
     let star = 0;
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
       const n = nextTap(true, on, star, 6);
       seq.push(n);
-      on = n !== null;
-      star = n ?? 0;
+      on = true;
+      star = n;
     }
-    expect(seq).toEqual([0, 1, 2, 3, 4, 5, 6, null]);
+    expect(seq).toEqual([0, 1, 2, 3, 4, 5, 6, 6, 6]);
   });
   it('toggles a set', () => {
     expect(nextTap(false, false, 0, 6)).toBe(0);

@@ -4,15 +4,17 @@
  * Greyed out until ticked. A ticked box gets a border in its rarity's colour (Mythic, Legendary, Epic:
  * QUALITY_COLORS, like its glow) and a badge with its stars, its border in the same colour; star levels don't
  * change the colours. An awakened relic gets the holographic gradient border, wash, glow and badge.
- * With a mouse, a click steps the box on (store.cycleTick): a relic goes off → 0★ → 1★ … → awakened → off, so
- * each new star is one more click; a set ticks on and off. A right-click steps it back (store.stepBackTick): one
+ * With a mouse, a click steps the box on (store.cycleTick): a relic goes off → 0★ → 1★ … → awakened, so each new
+ * star is one more click, and stops there (one click too many would lose every star); a set ticks on and off. A
+ * right-click steps it back (store.stepBackTick): one
  * star down, then off; it does nothing to an unticked box. Hover or focus shows its details (RelicPopover, where
  * stars can also be chosen). Space on a focused box just ticks it on or off, and keys 0–6 set stars.
  * On a touch screen (decided per press, by pointerType) a tap only opens the details, as a sheet at the bottom
  * of the screen; collecting and stars are chosen there, so a stray tap never changes anything. The box shown in
  * the sheet is outlined. With One-tap on (store.oneTap), a tap steps the box like a click and press and hold
- * opens the sheet; each tap shows what it did in a short label above the box ("Collected", "2★", "Awakened",
- * "Removed"), so the cycle is clear where the finger is, and going back to nothing can't be missed.
+ * opens the sheet; each tap shows what it did in a short label above the box ("Collected", "2★", "Awakened", or
+ * "Removed" for a set tapped off), so the steps are clear where the finger is; a tap on an awakened relic shows
+ * Awakened again.
  */
 import { computed, ref } from 'vue';
 import { QUALITY_COLORS, qualityGlow } from '../../data/index.js';

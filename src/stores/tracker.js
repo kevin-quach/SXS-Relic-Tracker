@@ -288,10 +288,12 @@ export const useTrackerStore = defineStore("tracker", () => {
     });
   }
 
-  /** A click on a box: ticks it, then steps its stars up to awakened, then unticks it (nextTap). */
+  /** A click on a box: a relic steps up to awakened and stops there; a set toggles (nextTap). */
   function cycleTick(key, isRelic) {
-    const next = nextTap(isRelic, isTicked(key), star(key), maxStar(data));
+    const on = isTicked(key);
+    const next = nextTap(isRelic, on, star(key), maxStar(data));
     if (next === null) setTick(key, false);
+    else if (on && next === star(key)) return; // an awakened relic: nothing to do
     else if (next === 0) setTick(key, true);
     else setStar(key, next);
   }

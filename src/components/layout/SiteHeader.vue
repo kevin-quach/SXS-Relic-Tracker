@@ -42,7 +42,7 @@ const { hidden, reveal } = useHeadroom(el);
       >
         <FaIcon icon="bars" class="text-xl" />
       </button>
-      <RouterLink to="/" class="flex items-center gap-2.5 font-display text-xl font-semibold text-ink">
+      <RouterLink to="/" class="flex items-center gap-2.5 pointer-coarse:py-2 font-display text-xl font-semibold text-ink">
         <svg viewBox="0 0 32 32" class="size-7" aria-hidden="true">
           <rect width="32" height="32" rx="8" class="fill-ink" />
           <path d="M16 6l8.5 8.5L16 26 7.5 14.5z" class="fill-accent-rail" />
