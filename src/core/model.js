@@ -258,7 +258,7 @@ export function computeTotals(data, state) {
  * A relic series' progress, its card's "12 / 40": boxes collected out of those that count (none when it's switched
  * off; no set rows while set bonuses are off), and of those only what the element, rarity and stat filters show
  * (`elements`, `qualities`, `stats`; empty shows all, as in visibleRows), so having everything you can see reads as
- * done. Hide collected isn't one of them: it hides what you have, so it would always read 0.
+ * done. Missing only isn't one of them: it hides what you have, so it would always read 0.
  * @returns {{ have: number, total: number }}
  */
 export function seriesProgress(data, state, series, { elements = [], qualities = [], stats = [] } = {}) {
@@ -326,7 +326,7 @@ export function boxShown(data, seriesId, rowKey, statKey, j, elements) {
 }
 
 /**
- * Whether Hide collected hides a box (its tick key): it's collected, and not one of `kept`, those collected since
+ * Whether Missing only hides a box (its tick key): it's collected, and not one of `kept`, those collected since
  * the filter was switched on (they stay, so stars can still be added and their details stay open).
  */
 export const collectedHidden = (state, key, kept) => !!state.on[key] && !kept?.has(key);
@@ -336,7 +336,7 @@ export const collectedHidden = (state, key, kept) => !!state.on[key] && !kept?.h
  * Set bonus rows are hidden while set bonuses are off. Apart from that, in edit mode every row
  * shows; otherwise rows with no boxes are hidden, and so are rows of a rarity not picked in the rarity filter
  * (`qualities`; empty shows all) and rows with no box left by the stat filter (`stats`, stat keys; empty shows all),
- * the element filter or Hide collected (`hideCollected`, with `kept`: collectedHidden).
+ * the element filter or Missing only (`hideCollected`, with `kept`: collectedHidden).
  */
 export function visibleRows(data, state, series, { editMode = false, elements = [], qualities = [], stats = [], hideCollected = false, kept } = {}) {
   return rowsOf(data, series).filter((r) => {

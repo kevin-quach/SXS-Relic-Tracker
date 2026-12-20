@@ -1,8 +1,9 @@
 <script setup>
 /**
  * The active filters bar, under the base totals card, shown only while a filter is on (not in edit mode, which
- * ignores them). Filters are remembered per browser, so this says on every visit what's being left out: one chip per
- * filter (Hide collected, each element, each rarity, each stat: by name, not
+ * ignores them). Filters are remembered per browser, so this says on every visit what's being left out: "Filters" (not "Showing", which read as a double negative beside the old "Hide collected"),
+ * then one chip per
+ * filter (Missing only, each element, each rarity, each stat: by name, not
  * its quick pick's), each removed with its ×, then that the base totals still count everything (they're account-wide, while a
  * relic series card's count follows the filters), and Reset filters.
  */
@@ -15,7 +16,7 @@ import { QUALITY_COLORS } from '../../data/index.js';
 const store = useTrackerStore();
 
 const chips = computed(() => [
-  ...(store.hideCollected ? [{ key: 'hide', label: 'Hide collected', remove: () => (store.hideCollected = false) }] : []),
+  ...(store.hideCollected ? [{ key: 'hide', label: 'Missing only', remove: () => (store.hideCollected = false) }] : []),
   ...store.elementFilter.map((e) => ({ key: `el-${e}`, label: e, element: e, remove: () => store.toggleElementFilter(e) })),
   ...store.qualityFilter.map((q) => ({ key: `q-${q}`, label: q, color: QUALITY_COLORS[q].color, remove: () => store.toggleQualityFilter(q) })),
   ...store.statFilter.map((k) => ({
@@ -34,7 +35,7 @@ const chips = computed(() => [
     data-active-filters
   >
     <span class="flex items-center gap-1.5 font-semibold text-muted">
-      <FaIcon icon="filter" class="text-xs" aria-hidden="true" />Showing
+      <FaIcon icon="filter" class="text-xs" aria-hidden="true" />Filters
     </span>
     <ul class="flex flex-wrap items-center gap-1.5">
       <li v-for="c in chips" :key="c.key">

@@ -32,7 +32,7 @@ const HELP = computed(() => ({
     'Just for this browser.',
   ],
   filter: [
-    'Hide collected: show only what you’re missing (pick an element too, for an elemental summon).',
+    'Missing only: just what you haven’t collected (pick an element too, for an elemental summon).',
     'Elements, Rarity and Stats: show only what you pick (Stats: Offense or Survival in one go).',
     'Reset filters shows everything again.',
     'Your base totals don’t change.',

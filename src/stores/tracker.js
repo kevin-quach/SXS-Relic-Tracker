@@ -74,7 +74,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   // don't change, and it's remembered per browser. Edit mode ignores it.
   const elementFilter = usePersistentRef('element-filter', []);
   const elementsShown = computed(() => (editMode.value ? [] : elementFilter.value));
-  // "Hide collected": only what you're missing shows (with an element picked, what an elemental summon can still
+  // "Missing only": only what you're missing shows (with an element picked, what an elemental summon can still
   // give you). Boxes collected while it's on stay (`kept`, not saved) until it's switched off and on, so stars can
   // still be added. Like the element filter otherwise.
   const hideCollected = usePersistentRef('hide-collected', false);
@@ -91,7 +91,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   const kept = shallowRef(new Set());
   watch(hideCollected, () => (kept.value = new Set()));
   const keep = (key) => hideCollected.value && !kept.value.has(key) && (kept.value = new Set([...kept.value, key]));
-  // How many filters are on (Hide collected counts as one, each picked element or rarity as one): the Filter
+  // How many filters are on (Missing only counts as one, each picked element or rarity as one): the Filter
   // button's badge.
   // The stat filter counts once, however many stats are picked (Offense alone is four).
   const activeFilters = computed(
@@ -179,7 +179,7 @@ export const useTrackerStore = defineStore('tracker', () => {
       qualities: editMode.value ? [] : qualityFilter.value,
       stats: editMode.value ? [] : statFilter.value,
     });
-  /** Whether box j of a cell shows under the element filter and Hide collected (both ignored in edit mode). */
+  /** Whether box j of a cell shows under the element filter and Missing only (both ignored in edit mode). */
   const boxShown = (seriesId, row, stat, j) =>
     boxShownIn(data, seriesId, row, stat, j, elementsShown.value) &&
     !(hideCollected.value && !editMode.value && collectedHidden(state.value, `${cellKey(seriesId, row, stat)}-${j}`, kept.value));
@@ -232,7 +232,7 @@ export const useTrackerStore = defineStore('tracker', () => {
 
   // ── actions ──────────────────────────────────────────────────────────
   function setTick(key, on) {
-    if (on) keep(key); // stays shown under Hide collected
+    if (on) keep(key); // stays shown under Missing only
     changeUnlocks((s) => {
       if (on) collect(data, s, key);
       else {
@@ -368,7 +368,7 @@ export const useTrackerStore = defineStore('tracker', () => {
   /** Picks exactly these stats (a quick pick: Offense, Survival). */
   const setStatFilter = (keys) => (statFilter.value = STAT_KEYS.filter((k) => keys.includes(k)));
 
-  /** The Filter menu's Reset: everything shows again (Hide collected off, no element, rarity or stat picked). */
+  /** The Filter menu's Reset: everything shows again (Missing only off, no element, rarity or stat picked). */
   function resetFilters() {
     hideCollected.value = false;
     elementFilter.value = [];

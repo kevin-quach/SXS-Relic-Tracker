@@ -1,9 +1,9 @@
 <script setup>
 /**
- * The filter options: Hide collected (only what you're missing), the element filter, the rarity filter (whole rows
+ * The filter options: Missing only (only what you're missing), the element filter, the rarity filter (whole rows
  * of the picked rarities), the stat filter (only the picked stats, with Offense and Survival quick picks; all three
  * ChipFilter: All, then one chip each) and Reset filters. Given the room (32rem: the toolbar's wide dropdown, not the
- * Settings drawer), it's two columns, a container query: Hide collected, Elements and Rarity, then Stats beside them. In the toolbar's and quick toolbar's Filter menu
+ * Settings drawer), it's two columns, a container query: Missing only, Elements and Rarity, then Stats beside them. In the toolbar's and quick toolbar's Filter menu
  * and the Settings drawer (tools.js). View only: what's shown changes, the totals don't. To add a filter, add its
  * state and its part of activeFilters / resetFilters in the store, and its section here.
  */
@@ -38,15 +38,15 @@ const statLabels = Object.fromEntries(data.stats.map((s) => [s.key, s.label]));
       <div class="space-y-4">
         <div class="flex items-center gap-3">
           <span class="flex-1">
-            <span class="block font-semibold text-ink">Hide collected</span>
+            <span class="block font-semibold text-ink">Missing only</span>
             <span class="block text-xs text-muted"
-              >Show only what you're missing. What you collect stays until you
-              switch this off.</span
+              >Only what you haven't collected shows. What you collect stays until
+              you switch this off.</span
             >
           </span>
           <ToggleSwitch
             v-model="store.hideCollected"
-            aria-label="Hide collected"
+            aria-label="Missing only"
             data-hide-collected
           />
         </div>
