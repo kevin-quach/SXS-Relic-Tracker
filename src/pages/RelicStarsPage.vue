@@ -17,14 +17,14 @@ import WipBadge from '../components/ui/WipBadge.vue';
         <p class="eyebrow">Work in progress</p>
         <h2 class="text-2xl">This tracker is being built</h2>
         <p class="max-w-[60ch] text-muted">
-          The Relic Star Tracker isn't ready yet. In the meantime, the Relic Special Stat Tracker shows which relics you own and
+          The Relic Star Tracker isn't ready yet. In the meantime, the Relic Stat Tracker shows which relics you own and
           what they add to each stat.
         </p>
         <RouterLink
           to="/stats"
           class="mt-1 rounded-ctl bg-ink px-4 py-2 text-sm font-semibold text-surface transition-opacity hover:opacity-90"
         >
-          Open the Relic Special Stat Tracker
+          Open the Relic Stat Tracker
         </RouterLink>
       </section>
     </div>

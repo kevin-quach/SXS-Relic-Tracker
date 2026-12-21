@@ -1,6 +1,6 @@
 {
   "source": "https://www.purrwikimania.com/relics",
-  "version": "dc6d48c9",
+  "version": "c9298e07",
   "stars": [
     1,
     1.2,
@@ -20,7 +20,11 @@
       "be": 7.5,
       "db": 2.5,
       "dr": 2.5,
-      "hb": null
+      "hb": null,
+      "ap": 12.5,
+      "dp": 12.5,
+      "pp": 12.5,
+      "sp": 12.5
     },
     "ms": {
       "cr": 1.2,
@@ -31,7 +35,11 @@
       "be": null,
       "db": 0.6,
       "dr": 0.6,
-      "hb": 0.6
+      "hb": 0.6,
+      "ap": 3,
+      "dp": 3,
+      "pp": 3,
+      "sp": 3
     },
     "m3": {
       "cr": 1.4,
@@ -42,7 +50,11 @@
       "be": null,
       "db": 0.7,
       "dr": 0.7,
-      "hb": 0.7
+      "hb": 0.7,
+      "ap": 3.5,
+      "dp": 3.5,
+      "pp": 3.5,
+      "sp": 3.5
     },
     "ma": {
       "cr": 1.6,
@@ -53,7 +65,11 @@
       "be": null,
       "db": 0.8,
       "dr": 0.8,
-      "hb": 0.8
+      "hb": 0.8,
+      "ap": 4,
+      "dp": 4,
+      "pp": 4,
+      "sp": 4
     },
     "l": {
       "cr": 3,
@@ -64,7 +80,11 @@
       "be": 4.5,
       "db": 1.5,
       "dr": 1.5,
-      "hb": null
+      "hb": null,
+      "ap": 7.5,
+      "dp": 7.5,
+      "pp": 7.5,
+      "sp": 7.5
     },
     "ls": {
       "cr": 0.8,
@@ -75,7 +95,11 @@
       "be": null,
       "db": 0.4,
       "dr": 0.4,
-      "hb": 0.4
+      "hb": 0.4,
+      "ap": 2,
+      "dp": 2,
+      "pp": 2,
+      "sp": 2
     },
     "l3": {
       "cr": 0.8,
@@ -86,7 +110,11 @@
       "be": null,
       "db": 0.4,
       "dr": 0.4,
-      "hb": 0.4
+      "hb": 0.4,
+      "ap": 2,
+      "dp": 2,
+      "pp": 2,
+      "sp": 2
     },
     "la": {
       "cr": 1,
@@ -97,7 +125,11 @@
       "be": null,
       "db": 0.5,
       "dr": 0.5,
-      "hb": 0.5
+      "hb": 0.5,
+      "ap": 2.5,
+      "dp": 2.5,
+      "pp": 2.5,
+      "sp": 2.5
     },
     "e": {
       "cr": 2,
@@ -108,7 +140,26 @@
       "be": 3,
       "db": 1,
       "dr": 1,
-      "hb": null
+      "hb": null,
+      "ap": 5,
+      "dp": 5,
+      "pp": 5,
+      "sp": 5
+    },
+    "es": {
+      "cr": 0.6,
+      "cd": 1.2,
+      "cs": 0.6,
+      "ac": 0.6,
+      "bl": 0.6,
+      "be": null,
+      "db": 0.3,
+      "dr": 0.3,
+      "hb": 0.3,
+      "ap": 1.5,
+      "dp": 1.5,
+      "pp": 1.5,
+      "sp": 1.5
     },
     "e3": {
       "cr": 0.6,
@@ -119,7 +170,86 @@
       "be": null,
       "db": 0.3,
       "dr": 0.3,
-      "hb": 0.3
+      "hb": 0.3,
+      "ap": 1.5,
+      "dp": 1.5,
+      "pp": 1.5,
+      "sp": 1.5
+    },
+    "ea": {
+      "cr": 0.8,
+      "cd": 1.6,
+      "cs": 0.8,
+      "ac": 0.8,
+      "bl": 0.8,
+      "be": null,
+      "db": 0.4,
+      "dr": 0.4,
+      "hb": 0.4,
+      "ap": 2,
+      "dp": 2,
+      "pp": 2,
+      "sp": 2
+    },
+    "r": {
+      "cr": null,
+      "cd": null,
+      "cs": null,
+      "ac": null,
+      "bl": null,
+      "be": null,
+      "db": null,
+      "dr": null,
+      "hb": null,
+      "ap": null,
+      "dp": null,
+      "pp": null,
+      "sp": null
+    },
+    "rs": {
+      "cr": 0.4,
+      "cd": 0.8,
+      "cs": 0.4,
+      "ac": 0.4,
+      "bl": 0.4,
+      "be": null,
+      "db": 0.2,
+      "dr": 0.2,
+      "hb": 0.2,
+      "ap": 1,
+      "dp": 1,
+      "pp": 1,
+      "sp": 1
+    },
+    "r3": {
+      "cr": 0.4,
+      "cd": 0.8,
+      "cs": 0.4,
+      "ac": 0.4,
+      "bl": 0.4,
+      "be": null,
+      "db": 0.2,
+      "dr": 0.2,
+      "hb": 0.2,
+      "ap": 1,
+      "dp": 1,
+      "pp": 1,
+      "sp": 1
+    },
+    "ra": {
+      "cr": 0.6,
+      "cd": 1.2,
+      "cs": 0.6,
+      "ac": 0.6,
+      "bl": 0.6,
+      "be": null,
+      "db": 0.3,
+      "dr": 0.3,
+      "hb": 0.3,
+      "ap": 1.5,
+      "dp": 1.5,
+      "pp": 1.5,
+      "sp": 1.5
     }
   },
   "relics": {
@@ -2853,6 +2983,1046 @@
       "set": "Eternal Flame",
       "from": "Loong Haven · Celestial Crafts"
     },
+    "62501": {
+      "name": "Wealth Hoard",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Komorebi Glade",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62502": {
+      "name": "Paper Puppet",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Komorebi Glade",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62503": {
+      "name": "Master's Drum",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Komorebi Glade",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62504": {
+      "name": "Lunaglow Stone",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Komorebi Glade",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62505": {
+      "name": "Lunaglow Beacon",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Flicker Blink",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62506": {
+      "name": "Golden Ox Necklace",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Flicker Blink",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62507": {
+      "name": "Starlight Quill",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Flicker Blink",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62508": {
+      "name": "Radiant Orb",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Flicker Blink",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62509": {
+      "name": "Nightshine",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "First Lantern Glow",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62510": {
+      "name": "Golden Twig",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "First Lantern Glow",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62511": {
+      "name": "Silken Paper",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "First Lantern Glow",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62512": {
+      "name": "Festive Lantern",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "First Lantern Glow",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62513": {
+      "name": "Luminous Silhouette",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "To the Light",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62514": {
+      "name": "Star Ladybug",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "To the Light",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62515": {
+      "name": "Lunaglow Pendant",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "To the Light",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62516": {
+      "name": "Explorer's Lens",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "To the Light",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62601": {
+      "name": "Noh Mask",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Echoing Vale",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62602": {
+      "name": "Raven Feather",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Echoing Vale",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62603": {
+      "name": "Rusted Chainblade",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Echoing Vale",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62604": {
+      "name": "Centipede Charm",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Echoing Vale",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62605": {
+      "name": "Goblin's Fang",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Legend of the Goblin Sages",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62606": {
+      "name": "Goblin's Wig",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Legend of the Goblin Sages",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62607": {
+      "name": "Goblin Bone Armor",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Legend of the Goblin Sages",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62608": {
+      "name": "Goblin's Whiskers",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Legend of the Goblin Sages",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62609": {
+      "name": "Dark Gold Lockpick",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Flames of Discord",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62610": {
+      "name": "Mecha Wraith Drill",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Flames of Discord",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62611": {
+      "name": "Runic Wheel",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Flames of Discord",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62612": {
+      "name": "Golem's Broken Arm",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Flames of Discord",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62613": {
+      "name": "Judge's Brush",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Ink Elegance",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62614": {
+      "name": "Mystic Ink Stick",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Ink Elegance",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62615": {
+      "name": "Sandalwood Casket",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Ink Elegance",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62616": {
+      "name": "Mystic Inkstone",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Ink Elegance",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62701": {
+      "name": "Storm Leaf",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Yearning for Freedom",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62702": {
+      "name": "Traveler's Timepiece",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Yearning for Freedom",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62703": {
+      "name": "Windemon Graver",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Yearning for Freedom",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62704": {
+      "name": "Windchaser's Wings",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Yearning for Freedom",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62705": {
+      "name": "Fruit of Retribution",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Guarding Winds",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62706": {
+      "name": "Whispers of the Wind",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Guarding Winds",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62707": {
+      "name": "Wreath of Peace",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Guarding Winds",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62708": {
+      "name": "Leaf Windmill",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Guarding Winds",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62709": {
+      "name": "Flashing Kunai",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Galefeather",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62710": {
+      "name": "Bathhouse Cloth",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Galefeather",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62711": {
+      "name": "Pinwheel",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Galefeather",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62712": {
+      "name": "Bamboo Dragonfly",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Galefeather",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62713": {
+      "name": "Jade Bangle",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Spring's Awakening",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62714": {
+      "name": "Fortune Abacus",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Spring's Awakening",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62715": {
+      "name": "Breezeleaf Fan",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Spring's Awakening",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62716": {
+      "name": "Paper Kite",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Spring's Awakening",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62801": {
+      "name": "Mithril Flask",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Invisible Flows",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62802": {
+      "name": "Hot Spring Crab Shell",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Invisible Flows",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62803": {
+      "name": "Crystal Spiral Conch",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Invisible Flows",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62804": {
+      "name": "Oasis Pass",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Invisible Flows",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62805": {
+      "name": "Aqua Purse",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Cicada's Summer Rain",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62806": {
+      "name": "Shishi Odoshi",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Cicada's Summer Rain",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62807": {
+      "name": "Embroidered Ball",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Cicada's Summer Rain",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62808": {
+      "name": "Whetstone",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Cicada's Summer Rain",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62809": {
+      "name": "Pearl Bracelet",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Crystal Ripples",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62810": {
+      "name": "Ripple Stone",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Crystal Ripples",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62811": {
+      "name": "Drifting Bottle",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Crystal Ripples",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62812": {
+      "name": "Crystal Leaf",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Crystal Ripples",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62813": {
+      "name": "Serenity Kettle",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Moon Clarity",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62814": {
+      "name": "Rouge Casket",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Moon Clarity",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62815": {
+      "name": "Tripod Chalice",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Moon Clarity",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62816": {
+      "name": "Rattle Drum",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Moon Clarity",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62901": {
+      "name": "Muddy Wax Seal",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Searing Marks",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62902": {
+      "name": "Charstnut",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Searing Marks",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62903": {
+      "name": "Firebird Quill",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Searing Marks",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62904": {
+      "name": "Mystic Firestone",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Searing Marks",
+      "from": "Verdantglade · Sylvan Relics"
+    },
+    "62905": {
+      "name": "Searing Volcano",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Fire in Heart",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62906": {
+      "name": "Silence Bullet",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Fire in Heart",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62907": {
+      "name": "Ancient Beast Fossil",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Fire in Heart",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62908": {
+      "name": "Shattered Gear",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Fire in Heart",
+      "from": "Cinder Ridge · Machina Trove"
+    },
+    "62909": {
+      "name": "Explosive Charm",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Hanabi Festival",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62910": {
+      "name": "Firework Fan",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Hanabi Festival",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62911": {
+      "name": "Firework Tube",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Hanabi Festival",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62912": {
+      "name": "Flint Stone",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Hanabi Festival",
+      "from": "Aqualis · Ukiyo Tales"
+    },
+    "62913": {
+      "name": "Suona",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Vernal Warmth",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62914": {
+      "name": "Firecrackers",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Vernal Warmth",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62915": {
+      "name": "Tinder Box",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Vernal Warmth",
+      "from": "Loong Haven · Celestial Crafts"
+    },
+    "62916": {
+      "name": "Warm Burner",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Vernal Warmth",
+      "from": "Loong Haven · Celestial Crafts"
+    },
     "71000": {
       "name": "Skyward Tower",
       "quality": "Mythic",
@@ -4648,7 +5818,7 @@
       "from": "Ignis · Frostfire Rhapsody"
     },
     "71434": {
-      "name": "Gale Herald",
+      "name": "Windreaver Herald",
       "quality": "Mythic",
       "element": "Wind",
       "elementStat": {
@@ -8899,7 +10069,7 @@
       "from": "Aeperis · Hallowed Verses"
     },
     "72649": {
-      "name": "Abyssal Echo",
+      "name": "Deepsea Hymn",
       "quality": "Legendary",
       "element": "Water",
       "elementStat": {
@@ -12992,6 +14162,3386 @@
       "effect": "HP +115",
       "set": "Ember Artistry",
       "from": "Aeperis · Hallowed Verses"
+    },
+    "74000": {
+      "name": "Copper Lock",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Hustle of Life",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74001": {
+      "name": "Nightwatch Gong",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Hustle of Life",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74002": {
+      "name": "Wooden Horse",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Hustle of Life",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74003": {
+      "name": "Burr Puzzle",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Hustle of Life",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74004": {
+      "name": "Wingborn Fossil",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Gleam's Caress",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74005": {
+      "name": "Spiral Sapling",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Gleam's Caress",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74006": {
+      "name": "Ancient Core",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Gleam's Caress",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74007": {
+      "name": "Rabbit's Foot",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Gleam's Caress",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74008": {
+      "name": "Starlight Leaf",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Light's Wake",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74009": {
+      "name": "Spiral Seed",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Light's Wake",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74010": {
+      "name": "Glowing Horn",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Light's Wake",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74011": {
+      "name": "Fluorescent Woodwork",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Light's Wake",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74012": {
+      "name": "Starwing Bloom",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Genesis Gleam",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74013": {
+      "name": "Prophetic Tarot",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Genesis Gleam",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74014": {
+      "name": "Glowing Soil",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Genesis Gleam",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74015": {
+      "name": "Golden Apple",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Genesis Gleam",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74016": {
+      "name": "Captive Carousel",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Light Decoy",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74017": {
+      "name": "Hunger Trap",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Light Decoy",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74018": {
+      "name": "Lotus Glow",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Light Decoy",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74019": {
+      "name": "Lumi Mushroom",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Light Decoy",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74020": {
+      "name": "Star Earmuffs",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Memory Echo",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74021": {
+      "name": "Dune Echoes",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Memory Echo",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74022": {
+      "name": "Meow Gloves",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Memory Echo",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74023": {
+      "name": "Twisty Bricks",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Memory Echo",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74024": {
+      "name": "Fingertip Forte",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Monster Party",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74025": {
+      "name": "Twirling Mushroom",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Monster Party",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74026": {
+      "name": "Warty Starfish",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Monster Party",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74027": {
+      "name": "Monster Lamp",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Monster Party",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74028": {
+      "name": "Reveler's Mug",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Barkeep's Stash",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74029": {
+      "name": "Crescent Blade",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Barkeep's Stash",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74030": {
+      "name": "Runic Bone Flute",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Barkeep's Stash",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74031": {
+      "name": "Silver Tray",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Barkeep's Stash",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74032": {
+      "name": "Ancient Wooden Bowl",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Ancestral Heirloom",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74033": {
+      "name": "Luminous Panpipes",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Ancestral Heirloom",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74034": {
+      "name": "Luminous Cord",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Ancestral Heirloom",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74035": {
+      "name": "Ancient Tablet",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Ancestral Heirloom",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74036": {
+      "name": "Keepsake Coin",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Valor's Reward",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74037": {
+      "name": "Prey",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Valor's Reward",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74038": {
+      "name": "Votive Stele",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Valor's Reward",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74039": {
+      "name": "Boomerang",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Valor's Reward",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74040": {
+      "name": "Engraved Token",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Gilded Aegis",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74041": {
+      "name": "Amberwood Twig",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Gilded Aegis",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74042": {
+      "name": "Crystal Horn",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Gilded Aegis",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74043": {
+      "name": "Sunwarm Amulet",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Gilded Aegis",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74044": {
+      "name": "Blessed Plaque",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Humble Haven",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74045": {
+      "name": "Featherwing Carving",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Humble Haven",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74046": {
+      "name": "Sunflare Whistle",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Humble Haven",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74047": {
+      "name": "Cloudsoft Pouch",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Humble Haven",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74048": {
+      "name": "Carving Chisel",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Artisan Essentials",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74049": {
+      "name": "Wilds Chronicle",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Artisan Essentials",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74050": {
+      "name": "Ringwood",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Artisan Essentials",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74051": {
+      "name": "Lightspirit Ring",
+      "quality": "Rare",
+      "element": "Light",
+      "elementStat": {
+        "name": "Light Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Artisan Essentials",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74200": {
+      "name": "Bamboo Tube",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Earthly Dream",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74201": {
+      "name": "Eyebrow Pencil",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Earthly Dream",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74202": {
+      "name": "Dustveil",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Earthly Dream",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74203": {
+      "name": "Wooden Fish",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Earthly Dream",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74204": {
+      "name": "Midnight Horn",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Shadow's Wake",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74205": {
+      "name": "Sand of Stars",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Shadow's Wake",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74206": {
+      "name": "Alchemical Creation #8",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Shadow's Wake",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74207": {
+      "name": "Starlit Silk",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Shadow's Wake",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74208": {
+      "name": "Nocturnal Hook",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Ode to the Night",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74209": {
+      "name": "Eclipse Ink",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Ode to the Night",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74210": {
+      "name": "Homunculus",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Ode to the Night",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74211": {
+      "name": "Shadow Catcher",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Ode to the Night",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74212": {
+      "name": "Gemini Bloom",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Shadow of the Dark",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74213": {
+      "name": "Ghostfire",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Shadow of the Dark",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74214": {
+      "name": "Styx Water",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Shadow of the Dark",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74215": {
+      "name": "Soullight Herb",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Shadow of the Dark",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74216": {
+      "name": "Moonjelly Ballad",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Maturity Masquerade",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74217": {
+      "name": "Lumi Mayfly",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Maturity Masquerade",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74218": {
+      "name": "Dark Storm",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Maturity Masquerade",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74219": {
+      "name": "Bowknot Shark",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Maturity Masquerade",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74220": {
+      "name": "Prime Force",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Playtime Fantasia",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74221": {
+      "name": "Magic Hat",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Playtime Fantasia",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74222": {
+      "name": "Tasty Secret",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Playtime Fantasia",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74223": {
+      "name": "Everflake",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Playtime Fantasia",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74224": {
+      "name": "Button Spider",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Night Revenge",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74225": {
+      "name": "Shell Clip",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Night Revenge",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74226": {
+      "name": "Shark Opener",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Night Revenge",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74227": {
+      "name": "Bat Boomerang",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Night Revenge",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74228": {
+      "name": "Cage",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Penal Toil",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74229": {
+      "name": "Runic Tablet",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Penal Toil",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74230": {
+      "name": "Shackles",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Penal Toil",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74231": {
+      "name": "Stone Mortar",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Penal Toil",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74232": {
+      "name": "Spiked Plating",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Arcane Curio",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74233": {
+      "name": "Eerie Mask",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Arcane Curio",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74234": {
+      "name": "Ancient Idol",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Arcane Curio",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74235": {
+      "name": "Grindstone",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Arcane Curio",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74236": {
+      "name": "Brazier",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Campfire Tales",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74237": {
+      "name": "Ironspike Pinecone",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Campfire Tales",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74238": {
+      "name": "Spiral Token",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Campfire Tales",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74239": {
+      "name": "Skeletal Wolf Claw",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Campfire Tales",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74240": {
+      "name": "Rustnail Chain",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Spellbound Legacy",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74241": {
+      "name": "Duskcarved Fang",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Spellbound Legacy",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74242": {
+      "name": "Stormscar Timber",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Spellbound Legacy",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74243": {
+      "name": "Cracked Claypot",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Spellbound Legacy",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74244": {
+      "name": "Darkcrystal Hammer",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Midnight Hexes",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74245": {
+      "name": "Shadow Slate",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Midnight Hexes",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74246": {
+      "name": "Eerie Idol",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Midnight Hexes",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74247": {
+      "name": "Ghostorchid Elixir",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Midnight Hexes",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74248": {
+      "name": "Crystalbug Carapace",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Scavenger Trove",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74249": {
+      "name": "Blackiron Crown",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Scavenger Trove",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74250": {
+      "name": "Coral Pipes",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Scavenger Trove",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74251": {
+      "name": "Inkcrystal Jar",
+      "quality": "Rare",
+      "element": "Dark",
+      "elementStat": {
+        "name": "Dark Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Scavenger Trove",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74400": {
+      "name": "Soothing Plant",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Gentle Grace",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74401": {
+      "name": "Exotic Stone",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Gentle Grace",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74402": {
+      "name": "Herb Grinder",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Gentle Grace",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74403": {
+      "name": "Porcelain Cup",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Gentle Grace",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74404": {
+      "name": "Fey Amber",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Windward Angel",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74405": {
+      "name": "Verdant Meteor",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Windward Angel",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74406": {
+      "name": "Campanula",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Windward Angel",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74407": {
+      "name": "Breezy Bracelet",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Windward Angel",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74408": {
+      "name": "Whistling Blade",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Breeze's Blessing",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74409": {
+      "name": "Windstalker Slingshot",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Breeze's Blessing",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74410": {
+      "name": "Breezy Triangle",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Breeze's Blessing",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74411": {
+      "name": "Blooming Bookmark",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Breeze's Blessing",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74412": {
+      "name": "Lumileaf",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Zephyr Echo",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74413": {
+      "name": "Plumed Bloom",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Zephyr Echo",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74414": {
+      "name": "Flying Broom",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Zephyr Echo",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74415": {
+      "name": "Weathered Crystal",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Zephyr Echo",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74416": {
+      "name": "Aerial Bloom",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Mischief Parade",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74417": {
+      "name": "Snooze Button",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Mischief Parade",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74418": {
+      "name": "Prank",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Mischief Parade",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74419": {
+      "name": "Windward Balloon",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Mischief Parade",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74420": {
+      "name": "Slime Pillow",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Winds Unbound",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74421": {
+      "name": "Bionic Pill",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Winds Unbound",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74422": {
+      "name": "Tooting Horn",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Winds Unbound",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74423": {
+      "name": "Whisker Grass",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Winds Unbound",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74424": {
+      "name": "Spinning Top",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Airborne Equation",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74425": {
+      "name": "Speed Boots",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Airborne Equation",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74426": {
+      "name": "Wobbly Bird",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Airborne Equation",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74427": {
+      "name": "Air Dog",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Airborne Equation",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74428": {
+      "name": "Feathered Chime",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Spring's Blossom",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74429": {
+      "name": "Enigma Lock",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Spring's Blossom",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74430": {
+      "name": "Windrunner Fang",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Spring's Blossom",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74431": {
+      "name": "Clipped Leaf Bouquet",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Spring's Blossom",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74432": {
+      "name": "Zephyr Seed",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Forgotten Garden",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74433": {
+      "name": "Iris Sigil",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Forgotten Garden",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74434": {
+      "name": "Withered Bloom",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Forgotten Garden",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74435": {
+      "name": "Verdant Wreath",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Forgotten Garden",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74436": {
+      "name": "Weaver's Thread",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Scholar's Crest",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74437": {
+      "name": "Gale Goggles",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Scholar's Crest",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74438": {
+      "name": "Herbal Bundle",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Scholar's Crest",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74439": {
+      "name": "Lucky Charm",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Scholar's Crest",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74440": {
+      "name": "Windfaring Chest",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Verdant Bounty",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74441": {
+      "name": "Coolbreeze Soap",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Verdant Bounty",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74442": {
+      "name": "Rootresin Mesh",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Verdant Bounty",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74443": {
+      "name": "Pinecone Doll",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Verdant Bounty",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74444": {
+      "name": "Dewleaf Planter",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Meadow Days",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74445": {
+      "name": "Windguide Stone",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Meadow Days",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74446": {
+      "name": "Galebeak Amulet",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Meadow Days",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74447": {
+      "name": "Windrend Crystal",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Meadow Days",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74448": {
+      "name": "Raw Jade",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Wilderness Survivor",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74449": {
+      "name": "Gale Herald",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Wilderness Survivor",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74450": {
+      "name": "Sproutback Shell",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Wilderness Survivor",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74451": {
+      "name": "Gale Blade",
+      "quality": "Rare",
+      "element": "Wind",
+      "elementStat": {
+        "name": "Wind Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Wilderness Survivor",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74600": {
+      "name": "Oil-Paper Umbrella",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Misty Rain",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74601": {
+      "name": "Steel Fork",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Misty Rain",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74602": {
+      "name": "Bamboo Fish Basket",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Misty Rain",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74603": {
+      "name": "Sheepskin Water Bag",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Misty Rain",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74604": {
+      "name": "Aquamarine Earrings",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Hymn of Horizons",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74605": {
+      "name": "Star Conch",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Hymn of Horizons",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74606": {
+      "name": "Cloudew Coral",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Hymn of Horizons",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74607": {
+      "name": "Frost Dew",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Hymn of Horizons",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74608": {
+      "name": "Crystal Starfish",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Everpure Stream",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74609": {
+      "name": "Pure Dropper",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Everpure Stream",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74610": {
+      "name": "Dewlit Leaf",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Everpure Stream",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74611": {
+      "name": "Streaming Scarf",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Everpure Stream",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74612": {
+      "name": "Tidal Dagger",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Glacial Undertow",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74613": {
+      "name": "Hydrowood Tablet",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Glacial Undertow",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74614": {
+      "name": "Hadal Fin",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Glacial Undertow",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74615": {
+      "name": "Frost Twig",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Glacial Undertow",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74616": {
+      "name": "Whisper Wire",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Puzzle Play",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74617": {
+      "name": "Ripple Rider",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Puzzle Play",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74618": {
+      "name": "Squeaky Duck",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Puzzle Play",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74619": {
+      "name": "Prism Wanderer",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Puzzle Play",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74620": {
+      "name": "Aquatic Snail",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Frozen Shard",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74621": {
+      "name": "Fuzzy Fish",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Frozen Shard",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74622": {
+      "name": "Sand Bucket",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Frozen Shard",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74623": {
+      "name": "Resting Fish",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Frozen Shard",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74624": {
+      "name": "Duck Carrier",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Splashcraft Symphony",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74625": {
+      "name": "Rainy Leak",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Splashcraft Symphony",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74626": {
+      "name": "Bubble Octopus",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Splashcraft Symphony",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74627": {
+      "name": "Upright Shuttlecock",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Splashcraft Symphony",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74628": {
+      "name": "Snow Crystal",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Witch's Primer",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74629": {
+      "name": "Glacial Pendant",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Witch's Primer",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74630": {
+      "name": "Frozen Orb",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Witch's Primer",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74631": {
+      "name": "Astral Amulet",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Witch's Primer",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74632": {
+      "name": "Seaspirit Crystal",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Ocean's Boon",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74633": {
+      "name": "Ritual Disk",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Ocean's Boon",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74634": {
+      "name": "Crescent Stone",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Ocean's Boon",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74635": {
+      "name": "Dewdrop Amulet",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Ocean's Boon",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74636": {
+      "name": "Profound Ink",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Bard's Melody",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74637": {
+      "name": "Aquachord Harp",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Bard's Melody",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74638": {
+      "name": "Aqua Tuning Fork",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Bard's Melody",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74639": {
+      "name": "Rippled Cloth",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Bard's Melody",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74640": {
+      "name": "Crystal Conch",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Life Echoes",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74641": {
+      "name": "Stonebloom",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Life Echoes",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74642": {
+      "name": "Eldertrace Fossil",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Life Echoes",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74643": {
+      "name": "Tideglass Armor",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Life Echoes",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74644": {
+      "name": "Ocean Crest",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Sylvan Charms",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74645": {
+      "name": "Prismo Starfish",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Sylvan Charms",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74646": {
+      "name": "Crystal Sprig",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Sylvan Charms",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74647": {
+      "name": "Living Dewdrop",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Sylvan Charms",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74648": {
+      "name": "Crystal Spike",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Tidal Murmurs",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74649": {
+      "name": "Tidebound Stone",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Tidal Murmurs",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74650": {
+      "name": "Watercall Flute",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Tidal Murmurs",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74651": {
+      "name": "Rippleloop Bangle",
+      "quality": "Rare",
+      "element": "Water",
+      "elementStat": {
+        "name": "Water Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Tidal Murmurs",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74800": {
+      "name": "Caltrop",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Mortal Flame",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74801": {
+      "name": "Field Cauldron",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Mortal Flame",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74802": {
+      "name": "Royal Chef's Ladle",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Mortal Flame",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74803": {
+      "name": "Auspicious Knot",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Mortal Flame",
+      "from": "Loong Haven · Ethereal Oracle"
+    },
+    "74804": {
+      "name": "Fire Tongs",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Dance in Flames",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74805": {
+      "name": "Pyro Orb",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Dance in Flames",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74806": {
+      "name": "Lava Fish",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Dance in Flames",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74807": {
+      "name": "Spark Butterfly",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Dance in Flames",
+      "from": "Aethyris · Aurora Pact"
+    },
+    "74808": {
+      "name": "Fire Whistle",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Heartsearing Flame",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74809": {
+      "name": "Seal Stamp",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Heartsearing Flame",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74810": {
+      "name": "Infernal Shawl",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Heartsearing Flame",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74811": {
+      "name": "Flame Stone",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Heartsearing Flame",
+      "from": "Aethyris · Starfall Covenant"
+    },
+    "74812": {
+      "name": "Heartfire Tinder",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Ashen Fire",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74813": {
+      "name": "Fire Rhino Horn",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Ashen Fire",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74814": {
+      "name": "Ashes of Doom",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Ashen Fire",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74815": {
+      "name": "Unfading Fruit",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Ashen Fire",
+      "from": "Aethyris · Gloomlit Tenet"
+    },
+    "74816": {
+      "name": "Ladybug Stapler",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Emotion Control",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74817": {
+      "name": "Defiant Wick",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Emotion Control",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74818": {
+      "name": "Angry Joystick",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Emotion Control",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74819": {
+      "name": "Gallant Straw",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Emotion Control",
+      "from": "Harpadia · Jocular Feast"
+    },
+    "74820": {
+      "name": "Timed Blast",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Explosive Crisis",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74821": {
+      "name": "Hot Marble",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Explosive Crisis",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74822": {
+      "name": "Twinkling Drum",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Explosive Crisis",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74823": {
+      "name": "Magnet Stone",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Explosive Crisis",
+      "from": "Harpadia · Absurd Comedy"
+    },
+    "74824": {
+      "name": "Sweet Spark",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Fire Alarm",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74825": {
+      "name": "Fiery Heart",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Fire Alarm",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74826": {
+      "name": "Pip Trackball",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Fire Alarm",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74827": {
+      "name": "Danger Alert",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Fire Alarm",
+      "from": "Harpadia · Wondrous Musing"
+    },
+    "74828": {
+      "name": "Scaled Wyrmhorn",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Spark of Hope",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74829": {
+      "name": "Magma Ladle",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Spark of Hope",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74830": {
+      "name": "Wax Seal Stand",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Spark of Hope",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74831": {
+      "name": "Charcoal Stove",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Spark of Hope",
+      "from": "Ignis · Frostfire Waltz"
+    },
+    "74832": {
+      "name": "Ember Plume",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Oracle's Collection",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74833": {
+      "name": "Firemark Amulet",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Oracle's Collection",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74834": {
+      "name": "Wax Seal Stamp",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Oracle's Collection",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74835": {
+      "name": "Smoldering Pipe",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Oracle's Collection",
+      "from": "Ignis · Frostfire Rhapsody"
+    },
+    "74836": {
+      "name": "Crimson Helm Crest",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Embers of War",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74837": {
+      "name": "Hand of Glory",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Embers of War",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74838": {
+      "name": "Magma Bucket",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Embers of War",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74839": {
+      "name": "Cozy Hearth",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Embers of War",
+      "from": "Ignis · Equilibrium Axiom"
+    },
+    "74840": {
+      "name": "Everflame Candle",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Hearthside Table",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74841": {
+      "name": "Pocket Idol",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Hearthside Table",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74842": {
+      "name": "Ember Incense",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Hearthside Table",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74843": {
+      "name": "Crimson Firethread",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Hearthside Table",
+      "from": "Aeperis · Prismatic Radiance"
+    },
+    "74844": {
+      "name": "Flamebeast Bracer",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Hunter Cache",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74845": {
+      "name": "Rough Firestone",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Hunter Cache",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74846": {
+      "name": "Emberpupa Shell",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Hunter Cache",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74847": {
+      "name": "Fuel Canister",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Hunter Cache",
+      "from": "Aeperis · Everlasting Covenant"
+    },
+    "74848": {
+      "name": "Flareguard Visor",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "DEF +12",
+      "set": "Hearthside Respite",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74849": {
+      "name": "Scorch Whistle",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "ATK +12",
+      "set": "Hearthside Respite",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74850": {
+      "name": "Flamewood Claw",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Affinity",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "HP +58",
+      "set": "Hearthside Respite",
+      "from": "Aeperis · Hallowed Verses"
+    },
+    "74851": {
+      "name": "Crackleclay Lid",
+      "quality": "Rare",
+      "element": "Fire",
+      "elementStat": {
+        "name": "Fire Aegis",
+        "value": 40,
+        "unit": ""
+      },
+      "effect": "SPD +9",
+      "set": "Hearthside Respite",
+      "from": "Aeperis · Hallowed Verses"
     }
   },
   "sets": {
@@ -13523,6 +18073,126 @@
         }
       ]
     },
+    "60140": {
+      "name": "To the Light",
+      "quality": "Rare",
+      "relics": [
+        "62513",
+        "62514",
+        "62515",
+        "62516"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "60141": {
+      "name": "Legend of the Goblin Sages",
+      "quality": "Rare",
+      "relics": [
+        "62605",
+        "62606",
+        "62607",
+        "62608"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "60142": {
+      "name": "Guarding Winds",
+      "quality": "Rare",
+      "relics": [
+        "62705",
+        "62706",
+        "62707",
+        "62708"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "60143": {
+      "name": "Crystal Ripples",
+      "quality": "Rare",
+      "relics": [
+        "62809",
+        "62810",
+        "62811",
+        "62812"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "60144": {
+      "name": "Searing Marks",
+      "quality": "Rare",
+      "relics": [
+        "62901",
+        "62902",
+        "62903",
+        "62904"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
     "60200": {
       "name": "Solar Embrace",
       "quality": "Legendary",
@@ -13760,6 +18430,126 @@
         {
           "label": "Awakened",
           "effect": "DEF +2%"
+        }
+      ]
+    },
+    "60240": {
+      "name": "Flicker Blink",
+      "quality": "Rare",
+      "relics": [
+        "62505",
+        "62506",
+        "62507",
+        "62508"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "60241": {
+      "name": "Flames of Discord",
+      "quality": "Rare",
+      "relics": [
+        "62609",
+        "62610",
+        "62611",
+        "62612"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "60242": {
+      "name": "Yearning for Freedom",
+      "quality": "Rare",
+      "relics": [
+        "62701",
+        "62702",
+        "62703",
+        "62704"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "60243": {
+      "name": "Invisible Flows",
+      "quality": "Rare",
+      "relics": [
+        "62801",
+        "62802",
+        "62803",
+        "62804"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "60244": {
+      "name": "Fire in Heart",
+      "quality": "Rare",
+      "relics": [
+        "62905",
+        "62906",
+        "62907",
+        "62908"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
         }
       ]
     },
@@ -14003,6 +18793,126 @@
         }
       ]
     },
+    "60340": {
+      "name": "Komorebi Glade",
+      "quality": "Rare",
+      "relics": [
+        "62501",
+        "62502",
+        "62503",
+        "62504"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "60341": {
+      "name": "Echoing Vale",
+      "quality": "Rare",
+      "relics": [
+        "62601",
+        "62602",
+        "62603",
+        "62604"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "60342": {
+      "name": "Galefeather",
+      "quality": "Rare",
+      "relics": [
+        "62709",
+        "62710",
+        "62711",
+        "62712"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "60343": {
+      "name": "Cicada's Summer Rain",
+      "quality": "Rare",
+      "relics": [
+        "62805",
+        "62806",
+        "62807",
+        "62808"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "60344": {
+      "name": "Hanabi Festival",
+      "quality": "Rare",
+      "relics": [
+        "62909",
+        "62910",
+        "62911",
+        "62912"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
     "60400": {
       "name": "Ethereal Path",
       "quality": "Legendary",
@@ -14240,6 +19150,126 @@
         {
           "label": "Awakened",
           "effect": "SPD +2%"
+        }
+      ]
+    },
+    "60440": {
+      "name": "First Lantern Glow",
+      "quality": "Rare",
+      "relics": [
+        "62509",
+        "62510",
+        "62511",
+        "62512"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "60441": {
+      "name": "Ink Elegance",
+      "quality": "Rare",
+      "relics": [
+        "62613",
+        "62614",
+        "62615",
+        "62616"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "60442": {
+      "name": "Spring's Awakening",
+      "quality": "Rare",
+      "relics": [
+        "62713",
+        "62714",
+        "62715",
+        "62716"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "60443": {
+      "name": "Moon Clarity",
+      "quality": "Rare",
+      "relics": [
+        "62813",
+        "62814",
+        "62815",
+        "62816"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "60444": {
+      "name": "Vernal Warmth",
+      "quality": "Rare",
+      "relics": [
+        "62913",
+        "62914",
+        "62915",
+        "62916"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
         }
       ]
     },
@@ -18922,6 +23952,1566 @@
           "effect": "SPD +2%"
         }
       ]
+    },
+    "69200": {
+      "name": "Hustle of Life",
+      "quality": "Rare",
+      "relics": [
+        "74000",
+        "74001",
+        "74002",
+        "74003"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69201": {
+      "name": "Earthly Dream",
+      "quality": "Rare",
+      "relics": [
+        "74200",
+        "74201",
+        "74202",
+        "74203"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69202": {
+      "name": "Gentle Grace",
+      "quality": "Rare",
+      "relics": [
+        "74400",
+        "74401",
+        "74402",
+        "74403"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69203": {
+      "name": "Misty Rain",
+      "quality": "Rare",
+      "relics": [
+        "74600",
+        "74601",
+        "74602",
+        "74603"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69204": {
+      "name": "Mortal Flame",
+      "quality": "Rare",
+      "relics": [
+        "74800",
+        "74801",
+        "74802",
+        "74803"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69205": {
+      "name": "Gleam's Caress",
+      "quality": "Rare",
+      "relics": [
+        "74004",
+        "74005",
+        "74006",
+        "74007"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69206": {
+      "name": "Shadow's Wake",
+      "quality": "Rare",
+      "relics": [
+        "74204",
+        "74205",
+        "74206",
+        "74207"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69207": {
+      "name": "Windward Angel",
+      "quality": "Rare",
+      "relics": [
+        "74404",
+        "74405",
+        "74406",
+        "74407"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69208": {
+      "name": "Hymn of Horizons",
+      "quality": "Rare",
+      "relics": [
+        "74604",
+        "74605",
+        "74606",
+        "74607"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69209": {
+      "name": "Dance in Flames",
+      "quality": "Rare",
+      "relics": [
+        "74804",
+        "74805",
+        "74806",
+        "74807"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69210": {
+      "name": "Light's Wake",
+      "quality": "Rare",
+      "relics": [
+        "74008",
+        "74009",
+        "74010",
+        "74011"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69211": {
+      "name": "Ode to the Night",
+      "quality": "Rare",
+      "relics": [
+        "74208",
+        "74209",
+        "74210",
+        "74211"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69212": {
+      "name": "Breeze's Blessing",
+      "quality": "Rare",
+      "relics": [
+        "74408",
+        "74409",
+        "74410",
+        "74411"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69213": {
+      "name": "Everpure Stream",
+      "quality": "Rare",
+      "relics": [
+        "74608",
+        "74609",
+        "74610",
+        "74611"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69214": {
+      "name": "Heartsearing Flame",
+      "quality": "Rare",
+      "relics": [
+        "74808",
+        "74809",
+        "74810",
+        "74811"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69215": {
+      "name": "Genesis Gleam",
+      "quality": "Rare",
+      "relics": [
+        "74012",
+        "74013",
+        "74014",
+        "74015"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69216": {
+      "name": "Shadow of the Dark",
+      "quality": "Rare",
+      "relics": [
+        "74212",
+        "74213",
+        "74214",
+        "74215"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69217": {
+      "name": "Zephyr Echo",
+      "quality": "Rare",
+      "relics": [
+        "74412",
+        "74413",
+        "74414",
+        "74415"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69218": {
+      "name": "Glacial Undertow",
+      "quality": "Rare",
+      "relics": [
+        "74612",
+        "74613",
+        "74614",
+        "74615"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69219": {
+      "name": "Ashen Fire",
+      "quality": "Rare",
+      "relics": [
+        "74812",
+        "74813",
+        "74814",
+        "74815"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69220": {
+      "name": "Light Decoy",
+      "quality": "Rare",
+      "relics": [
+        "74016",
+        "74017",
+        "74018",
+        "74019"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69221": {
+      "name": "Maturity Masquerade",
+      "quality": "Rare",
+      "relics": [
+        "74216",
+        "74217",
+        "74218",
+        "74219"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69222": {
+      "name": "Mischief Parade",
+      "quality": "Rare",
+      "relics": [
+        "74416",
+        "74417",
+        "74418",
+        "74419"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69223": {
+      "name": "Puzzle Play",
+      "quality": "Rare",
+      "relics": [
+        "74616",
+        "74617",
+        "74618",
+        "74619"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69224": {
+      "name": "Emotion Control",
+      "quality": "Rare",
+      "relics": [
+        "74816",
+        "74817",
+        "74818",
+        "74819"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69225": {
+      "name": "Memory Echo",
+      "quality": "Rare",
+      "relics": [
+        "74020",
+        "74021",
+        "74022",
+        "74023"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69226": {
+      "name": "Playtime Fantasia",
+      "quality": "Rare",
+      "relics": [
+        "74220",
+        "74221",
+        "74222",
+        "74223"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69227": {
+      "name": "Winds Unbound",
+      "quality": "Rare",
+      "relics": [
+        "74420",
+        "74421",
+        "74422",
+        "74423"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69228": {
+      "name": "Frozen Shard",
+      "quality": "Rare",
+      "relics": [
+        "74620",
+        "74621",
+        "74622",
+        "74623"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69229": {
+      "name": "Explosive Crisis",
+      "quality": "Rare",
+      "relics": [
+        "74820",
+        "74821",
+        "74822",
+        "74823"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69230": {
+      "name": "Monster Party",
+      "quality": "Rare",
+      "relics": [
+        "74024",
+        "74025",
+        "74026",
+        "74027"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69231": {
+      "name": "Night Revenge",
+      "quality": "Rare",
+      "relics": [
+        "74224",
+        "74225",
+        "74226",
+        "74227"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69232": {
+      "name": "Airborne Equation",
+      "quality": "Rare",
+      "relics": [
+        "74424",
+        "74425",
+        "74426",
+        "74427"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69233": {
+      "name": "Splashcraft Symphony",
+      "quality": "Rare",
+      "relics": [
+        "74624",
+        "74625",
+        "74626",
+        "74627"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69234": {
+      "name": "Fire Alarm",
+      "quality": "Rare",
+      "relics": [
+        "74824",
+        "74825",
+        "74826",
+        "74827"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69235": {
+      "name": "Barkeep's Stash",
+      "quality": "Rare",
+      "relics": [
+        "74028",
+        "74029",
+        "74030",
+        "74031"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69236": {
+      "name": "Penal Toil",
+      "quality": "Rare",
+      "relics": [
+        "74228",
+        "74229",
+        "74230",
+        "74231"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69237": {
+      "name": "Spring's Blossom",
+      "quality": "Rare",
+      "relics": [
+        "74428",
+        "74429",
+        "74430",
+        "74431"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69238": {
+      "name": "Witch's Primer",
+      "quality": "Rare",
+      "relics": [
+        "74628",
+        "74629",
+        "74630",
+        "74631"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69239": {
+      "name": "Spark of Hope",
+      "quality": "Rare",
+      "relics": [
+        "74828",
+        "74829",
+        "74830",
+        "74831"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69240": {
+      "name": "Ancestral Heirloom",
+      "quality": "Rare",
+      "relics": [
+        "74032",
+        "74033",
+        "74034",
+        "74035"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69241": {
+      "name": "Arcane Curio",
+      "quality": "Rare",
+      "relics": [
+        "74232",
+        "74233",
+        "74234",
+        "74235"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69242": {
+      "name": "Forgotten Garden",
+      "quality": "Rare",
+      "relics": [
+        "74432",
+        "74433",
+        "74434",
+        "74435"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69243": {
+      "name": "Ocean's Boon",
+      "quality": "Rare",
+      "relics": [
+        "74632",
+        "74633",
+        "74634",
+        "74635"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69244": {
+      "name": "Oracle's Collection",
+      "quality": "Rare",
+      "relics": [
+        "74832",
+        "74833",
+        "74834",
+        "74835"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69245": {
+      "name": "Valor's Reward",
+      "quality": "Rare",
+      "relics": [
+        "74036",
+        "74037",
+        "74038",
+        "74039"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69246": {
+      "name": "Campfire Tales",
+      "quality": "Rare",
+      "relics": [
+        "74236",
+        "74237",
+        "74238",
+        "74239"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69247": {
+      "name": "Scholar's Crest",
+      "quality": "Rare",
+      "relics": [
+        "74436",
+        "74437",
+        "74438",
+        "74439"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69248": {
+      "name": "Bard's Melody",
+      "quality": "Rare",
+      "relics": [
+        "74636",
+        "74637",
+        "74638",
+        "74639"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69249": {
+      "name": "Embers of War",
+      "quality": "Rare",
+      "relics": [
+        "74836",
+        "74837",
+        "74838",
+        "74839"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69250": {
+      "name": "Gilded Aegis",
+      "quality": "Rare",
+      "relics": [
+        "74040",
+        "74041",
+        "74042",
+        "74043"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69251": {
+      "name": "Spellbound Legacy",
+      "quality": "Rare",
+      "relics": [
+        "74240",
+        "74241",
+        "74242",
+        "74243"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69252": {
+      "name": "Verdant Bounty",
+      "quality": "Rare",
+      "relics": [
+        "74440",
+        "74441",
+        "74442",
+        "74443"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69253": {
+      "name": "Life Echoes",
+      "quality": "Rare",
+      "relics": [
+        "74640",
+        "74641",
+        "74642",
+        "74643"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69254": {
+      "name": "Hearthside Table",
+      "quality": "Rare",
+      "relics": [
+        "74840",
+        "74841",
+        "74842",
+        "74843"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69255": {
+      "name": "Humble Haven",
+      "quality": "Rare",
+      "relics": [
+        "74044",
+        "74045",
+        "74046",
+        "74047"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "ATK +1.5%"
+        }
+      ]
+    },
+    "69256": {
+      "name": "Midnight Hexes",
+      "quality": "Rare",
+      "relics": [
+        "74244",
+        "74245",
+        "74246",
+        "74247"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69257": {
+      "name": "Meadow Days",
+      "quality": "Rare",
+      "relics": [
+        "74444",
+        "74445",
+        "74446",
+        "74447"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69258": {
+      "name": "Sylvan Charms",
+      "quality": "Rare",
+      "relics": [
+        "74644",
+        "74645",
+        "74646",
+        "74647"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69259": {
+      "name": "Hunter Cache",
+      "quality": "Rare",
+      "relics": [
+        "74844",
+        "74845",
+        "74846",
+        "74847"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69260": {
+      "name": "Artisan Essentials",
+      "quality": "Rare",
+      "relics": [
+        "74048",
+        "74049",
+        "74050",
+        "74051"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
+    },
+    "69261": {
+      "name": "Scavenger Trove",
+      "quality": "Rare",
+      "relics": [
+        "74248",
+        "74249",
+        "74250",
+        "74251"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69262": {
+      "name": "Wilderness Survivor",
+      "quality": "Rare",
+      "relics": [
+        "74448",
+        "74449",
+        "74450",
+        "74451"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "SPD +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "HP +1.5%"
+        }
+      ]
+    },
+    "69263": {
+      "name": "Tidal Murmurs",
+      "quality": "Rare",
+      "relics": [
+        "74648",
+        "74649",
+        "74650",
+        "74651"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "DEF +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "SPD +1.5%"
+        }
+      ]
+    },
+    "69264": {
+      "name": "Hearthside Respite",
+      "quality": "Rare",
+      "relics": [
+        "74848",
+        "74849",
+        "74850",
+        "74851"
+      ],
+      "bonuses": [
+        {
+          "label": "Complete set",
+          "effect": "HP +1%"
+        },
+        {
+          "label": "3-star",
+          "effect": "ATK +1%"
+        },
+        {
+          "label": "Awakened",
+          "effect": "DEF +1.5%"
+        }
+      ]
     }
   },
   "cells": {
@@ -18935,6 +25525,15 @@
         ],
         "db": [
           "61005"
+        ],
+        "ap": [
+          "61205"
+        ],
+        "pp": [
+          "61403"
+        ],
+        "sp": [
+          "61108"
         ]
       },
       "l": {
@@ -18943,6 +25542,25 @@
         ],
         "dr": [
           "61516"
+        ],
+        "pp": [
+          "61513"
+        ],
+        "sp": [
+          "61514"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "60100",
+          "60102"
+        ],
+        "dp": [
+          "60101",
+          "60103"
+        ],
+        "pp": [
+          "60104"
         ]
       },
       "l3": {
@@ -18969,6 +25587,33 @@
           "60102"
         ]
       },
+      "e": {
+        "ap": [
+          "62113"
+        ],
+        "dp": [
+          "62114"
+        ],
+        "pp": [
+          "62115"
+        ],
+        "sp": [
+          "62116"
+        ]
+      },
+      "es": {
+        "ap": [
+          "60124"
+        ],
+        "pp": [
+          "60120",
+          "60122"
+        ],
+        "sp": [
+          "60121",
+          "60123"
+        ]
+      },
       "e3": {
         "db": [
           "60120",
@@ -18980,6 +25625,64 @@
         ],
         "hb": [
           "60124"
+        ]
+      },
+      "ea": {
+        "dp": [
+          "60120",
+          "60122"
+        ],
+        "pp": [
+          "60121",
+          "60123"
+        ],
+        "sp": [
+          "60124"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "60143"
+        ],
+        "dp": [
+          "60141"
+        ],
+        "pp": [
+          "60144"
+        ],
+        "sp": [
+          "60140",
+          "60142"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "60144"
+        ],
+        "dp": [
+          "60143"
+        ],
+        "pp": [
+          "60140",
+          "60142"
+        ],
+        "sp": [
+          "60141"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "60140",
+          "60142"
+        ],
+        "dp": [
+          "60144"
+        ],
+        "pp": [
+          "60141"
+        ],
+        "sp": [
+          "60143"
         ]
       }
     },
@@ -19029,6 +25732,13 @@
         ],
         "bl": [
           "61304"
+        ],
+        "dp": [
+          "61206",
+          "61402"
+        ],
+        "pp": [
+          "61107"
         ]
       },
       "l": {
@@ -19043,6 +25753,19 @@
         ],
         "bl": [
           "61916"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "60204"
+        ],
+        "pp": [
+          "60200",
+          "60202"
+        ],
+        "sp": [
+          "60201",
+          "60203"
         ]
       },
       "l3": {
@@ -19069,6 +25792,33 @@
           "60204"
         ]
       },
+      "e": {
+        "ap": [
+          "62013"
+        ],
+        "dp": [
+          "62014"
+        ],
+        "pp": [
+          "62015"
+        ],
+        "sp": [
+          "62016"
+        ]
+      },
+      "es": {
+        "ap": [
+          "60220",
+          "60222"
+        ],
+        "dp": [
+          "60221",
+          "60223"
+        ],
+        "pp": [
+          "60224"
+        ]
+      },
       "e3": {
         "db": [
           "60223"
@@ -19081,12 +25831,107 @@
           "60222",
           "60224"
         ]
+      },
+      "ea": {
+        "ap": [
+          "60221",
+          "60223"
+        ],
+        "dp": [
+          "60224"
+        ],
+        "sp": [
+          "60220",
+          "60222"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "60241"
+        ],
+        "dp": [
+          "60243"
+        ],
+        "pp": [
+          "60240",
+          "60242"
+        ],
+        "sp": [
+          "60244"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "60240",
+          "60242"
+        ],
+        "dp": [
+          "60241"
+        ],
+        "pp": [
+          "60244"
+        ],
+        "sp": [
+          "60243"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "60244"
+        ],
+        "dp": [
+          "60240",
+          "60242"
+        ],
+        "pp": [
+          "60243"
+        ],
+        "sp": [
+          "60241"
+        ]
       }
     },
     "uki": {
       "m": {
         "ac": [
           "61303"
+        ],
+        "ap": [
+          "61401"
+        ],
+        "sp": [
+          "61404"
+        ]
+      },
+      "l": {
+        "ap": [
+          "61611",
+          "61809"
+        ],
+        "dp": [
+          "61612",
+          "61810"
+        ],
+        "pp": [
+          "61811"
+        ],
+        "sp": [
+          "61812"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "60303"
+        ],
+        "dp": [
+          "60302"
+        ],
+        "pp": [
+          "60300",
+          "60304"
+        ],
+        "sp": [
+          "60301"
         ]
       },
       "l3": {
@@ -19123,6 +25968,21 @@
           "62410"
         ]
       },
+      "es": {
+        "ap": [
+          "60323"
+        ],
+        "dp": [
+          "60322"
+        ],
+        "pp": [
+          "60320",
+          "60324"
+        ],
+        "sp": [
+          "60321"
+        ]
+      },
       "e3": {
         "db": [
           "60321",
@@ -19134,6 +25994,66 @@
         ],
         "hb": [
           "60322"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "60322"
+        ],
+        "dp": [
+          "60320",
+          "60324"
+        ],
+        "pp": [
+          "60321"
+        ],
+        "sp": [
+          "60323"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "60341"
+        ],
+        "dp": [
+          "60342"
+        ],
+        "pp": [
+          "60340",
+          "60344"
+        ],
+        "sp": [
+          "60343"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "60340",
+          "60344"
+        ],
+        "dp": [
+          "60341"
+        ],
+        "pp": [
+          "60343"
+        ],
+        "sp": [
+          "60342"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "60343"
+        ],
+        "dp": [
+          "60340",
+          "60344"
+        ],
+        "pp": [
+          "60342"
+        ],
+        "sp": [
+          "60341"
         ]
       }
     },
@@ -19197,6 +26117,22 @@
         "dr": [
           "61006",
           "61015"
+        ],
+        "ap": [
+          "61105",
+          "61214"
+        ],
+        "dp": [
+          "61106",
+          "61215"
+        ],
+        "pp": [
+          "61207",
+          "61414"
+        ],
+        "sp": [
+          "61208",
+          "61415"
         ]
       },
       "ms": {
@@ -19237,6 +26173,39 @@
         ],
         "dr": [
           "61616"
+        ],
+        "ap": [
+          "61511",
+          "61709",
+          "61909"
+        ],
+        "dp": [
+          "61512",
+          "61710",
+          "61910"
+        ],
+        "pp": [
+          "61613",
+          "61711",
+          "61911"
+        ],
+        "sp": [
+          "61614",
+          "61712",
+          "61912"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "60400",
+          "60402"
+        ],
+        "dp": [
+          "60401",
+          "60403"
+        ],
+        "pp": [
+          "60404"
         ]
       },
       "l3": {
@@ -19263,6 +26232,41 @@
           "60402"
         ]
       },
+      "e": {
+        "ap": [
+          "62213",
+          "62313",
+          "62413"
+        ],
+        "dp": [
+          "62214",
+          "62314",
+          "62414"
+        ],
+        "pp": [
+          "62215",
+          "62315",
+          "62415"
+        ],
+        "sp": [
+          "62216",
+          "62316",
+          "62416"
+        ]
+      },
+      "es": {
+        "ap": [
+          "60424"
+        ],
+        "pp": [
+          "60420",
+          "60422"
+        ],
+        "sp": [
+          "60421",
+          "60423"
+        ]
+      },
       "e3": {
         "db": [
           "60420",
@@ -19274,6 +26278,64 @@
         ],
         "hb": [
           "60424"
+        ]
+      },
+      "ea": {
+        "dp": [
+          "60420",
+          "60422"
+        ],
+        "pp": [
+          "60421",
+          "60423"
+        ],
+        "sp": [
+          "60424"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "60443"
+        ],
+        "dp": [
+          "60441"
+        ],
+        "pp": [
+          "60444"
+        ],
+        "sp": [
+          "60440",
+          "60442"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "60444"
+        ],
+        "dp": [
+          "60443"
+        ],
+        "pp": [
+          "60440",
+          "60442"
+        ],
+        "sp": [
+          "60441"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "60440",
+          "60442"
+        ],
+        "dp": [
+          "60444"
+        ],
+        "pp": [
+          "60441"
+        ],
+        "sp": [
+          "60443"
         ]
       }
     },
@@ -19298,6 +26360,26 @@
         ],
         "dr": [
           "71202"
+        ],
+        "ap": [
+          "71000",
+          "71600",
+          "71800"
+        ],
+        "dp": [
+          "71001",
+          "71601",
+          "71801"
+        ],
+        "pp": [
+          "71002",
+          "71402",
+          "71602"
+        ],
+        "sp": [
+          "71003",
+          "71403",
+          "71603"
         ]
       },
       "ms": {
@@ -19349,6 +26431,31 @@
         ],
         "bl": [
           "72403"
+        ],
+        "ap": [
+          "72800"
+        ],
+        "dp": [
+          "72801"
+        ],
+        "pp": [
+          "72802"
+        ],
+        "sp": [
+          "72803"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "68600",
+          "68602"
+        ],
+        "dp": [
+          "68601",
+          "68603"
+        ],
+        "pp": [
+          "68604"
         ]
       },
       "l3": {
@@ -19375,6 +26482,33 @@
           "68602"
         ]
       },
+      "e": {
+        "ap": [
+          "73200"
+        ],
+        "dp": [
+          "73201"
+        ],
+        "pp": [
+          "73202"
+        ],
+        "sp": [
+          "73203"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68904"
+        ],
+        "pp": [
+          "68900",
+          "68902"
+        ],
+        "sp": [
+          "68901",
+          "68903"
+        ]
+      },
       "e3": {
         "db": [
           "68900",
@@ -19386,6 +26520,64 @@
         ],
         "hb": [
           "68904"
+        ]
+      },
+      "ea": {
+        "dp": [
+          "68900",
+          "68902"
+        ],
+        "pp": [
+          "68901",
+          "68903"
+        ],
+        "sp": [
+          "68904"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69203"
+        ],
+        "dp": [
+          "69201"
+        ],
+        "pp": [
+          "69204"
+        ],
+        "sp": [
+          "69200",
+          "69202"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69204"
+        ],
+        "dp": [
+          "69203"
+        ],
+        "pp": [
+          "69200",
+          "69202"
+        ],
+        "sp": [
+          "69201"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69200",
+          "69202"
+        ],
+        "dp": [
+          "69204"
+        ],
+        "pp": [
+          "69201"
+        ],
+        "sp": [
+          "69203"
         ]
       }
     },
@@ -19455,6 +26647,21 @@
           "72805"
         ]
       },
+      "ls": {
+        "ap": [
+          "68607"
+        ],
+        "dp": [
+          "68608"
+        ],
+        "pp": [
+          "68609"
+        ],
+        "sp": [
+          "68605",
+          "68606"
+        ]
+      },
       "l3": {
         "cr": [
           "68608"
@@ -19484,6 +26691,21 @@
           "73007"
         ]
       },
+      "es": {
+        "ap": [
+          "68909"
+        ],
+        "dp": [
+          "68906",
+          "68907"
+        ],
+        "pp": [
+          "68905"
+        ],
+        "sp": [
+          "68908"
+        ]
+      },
       "e3": {
         "db": [
           "68905",
@@ -19493,6 +26715,62 @@
           "68907",
           "68908",
           "68909"
+        ]
+      },
+      "ea": {
+        "dp": [
+          "68905",
+          "68907"
+        ],
+        "pp": [
+          "68906",
+          "68908"
+        ],
+        "sp": [
+          "68909"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69207",
+          "69208"
+        ],
+        "dp": [
+          "69205",
+          "69206"
+        ],
+        "pp": [
+          "69209"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69209"
+        ],
+        "dp": [
+          "69208"
+        ],
+        "pp": [
+          "69207"
+        ],
+        "sp": [
+          "69205",
+          "69206"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69205",
+          "69207"
+        ],
+        "dp": [
+          "69209"
+        ],
+        "pp": [
+          "69206"
+        ],
+        "sp": [
+          "69208"
         ]
       }
     },
@@ -19561,6 +26839,21 @@
           "72611"
         ]
       },
+      "ls": {
+        "ap": [
+          "68610"
+        ],
+        "dp": [
+          "68611"
+        ],
+        "pp": [
+          "68614"
+        ],
+        "sp": [
+          "68612",
+          "68613"
+        ]
+      },
       "l3": {
         "ac": [
           "68613"
@@ -19592,6 +26885,19 @@
           "73208"
         ]
       },
+      "es": {
+        "ap": [
+          "68914"
+        ],
+        "pp": [
+          "68910",
+          "68912"
+        ],
+        "sp": [
+          "68911",
+          "68913"
+        ]
+      },
       "e3": {
         "db": [
           "68910",
@@ -19601,6 +26907,66 @@
         "dr": [
           "68912",
           "68913"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "68910",
+          "68911"
+        ],
+        "dp": [
+          "68912"
+        ],
+        "pp": [
+          "68913"
+        ],
+        "sp": [
+          "68914"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69213"
+        ],
+        "dp": [
+          "69211"
+        ],
+        "pp": [
+          "69210",
+          "69214"
+        ],
+        "sp": [
+          "69212"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69214"
+        ],
+        "dp": [
+          "69212",
+          "69213"
+        ],
+        "pp": [
+          "69210"
+        ],
+        "sp": [
+          "69211"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69210"
+        ],
+        "dp": [
+          "69214"
+        ],
+        "pp": [
+          "69211"
+        ],
+        "sp": [
+          "69212",
+          "69213"
         ]
       }
     },
@@ -19671,6 +27037,19 @@
           "72814"
         ]
       },
+      "ls": {
+        "ap": [
+          "68615",
+          "68617"
+        ],
+        "dp": [
+          "68616",
+          "68618"
+        ],
+        "pp": [
+          "68619"
+        ]
+      },
       "l3": {
         "cr": [
           "68615"
@@ -19699,6 +27078,21 @@
           "68617"
         ]
       },
+      "es": {
+        "ap": [
+          "68919"
+        ],
+        "dp": [
+          "68915",
+          "68916"
+        ],
+        "pp": [
+          "68917"
+        ],
+        "sp": [
+          "68918"
+        ]
+      },
       "e3": {
         "db": [
           "68915",
@@ -19710,6 +27104,64 @@
         ],
         "hb": [
           "68919"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "68916",
+          "68917"
+        ],
+        "dp": [
+          "68915"
+        ],
+        "pp": [
+          "68918"
+        ],
+        "sp": [
+          "68919"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69218"
+        ],
+        "dp": [
+          "69216"
+        ],
+        "pp": [
+          "69219"
+        ],
+        "sp": [
+          "69215",
+          "69217"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69217",
+          "69219"
+        ],
+        "dp": [
+          "69218"
+        ],
+        "pp": [
+          "69215"
+        ],
+        "sp": [
+          "69216"
+        ]
+      },
+      "ra": {
+        "dp": [
+          "69215",
+          "69219"
+        ],
+        "pp": [
+          "69216",
+          "69217"
+        ],
+        "sp": [
+          "69218"
         ]
       }
     },
@@ -19733,6 +27185,17 @@
         "dr": [
           "71217",
           "71616"
+        ],
+        "ap": [
+          "71019",
+          "71417"
+        ],
+        "dp": [
+          "71618"
+        ],
+        "sp": [
+          "71617",
+          "71819"
         ]
       },
       "ms": {
@@ -19784,6 +27247,25 @@
         "dr": [
           "72016",
           "72818"
+        ],
+        "dp": [
+          "72416"
+        ],
+        "pp": [
+          "72816"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "68622",
+          "68623"
+        ],
+        "pp": [
+          "68624"
+        ],
+        "sp": [
+          "68620",
+          "68621"
         ]
       },
       "l3": {
@@ -19813,6 +27295,27 @@
       "e": {
         "db": [
           "73218"
+        ],
+        "pp": [
+          "73819"
+        ],
+        "sp": [
+          "73016"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68924"
+        ],
+        "dp": [
+          "68921",
+          "68922"
+        ],
+        "pp": [
+          "68920"
+        ],
+        "sp": [
+          "68923"
         ]
       },
       "e3": {
@@ -19824,6 +27327,62 @@
           "68922",
           "68923",
           "68924"
+        ]
+      },
+      "ea": {
+        "dp": [
+          "68920",
+          "68922"
+        ],
+        "pp": [
+          "68921",
+          "68923"
+        ],
+        "sp": [
+          "68924"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69222",
+          "69223"
+        ],
+        "dp": [
+          "69220",
+          "69221"
+        ],
+        "pp": [
+          "69224"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69224"
+        ],
+        "dp": [
+          "69223"
+        ],
+        "pp": [
+          "69222"
+        ],
+        "sp": [
+          "69220",
+          "69221"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69220",
+          "69222"
+        ],
+        "dp": [
+          "69224"
+        ],
+        "pp": [
+          "69221"
+        ],
+        "sp": [
+          "69223"
         ]
       }
     },
@@ -19846,6 +27405,13 @@
         ],
         "dr": [
           "71823"
+        ],
+        "ap": [
+          "71223"
+        ],
+        "dp": [
+          "71423",
+          "71820"
         ]
       },
       "ms": {
@@ -19894,6 +27460,32 @@
         ],
         "bl": [
           "72821"
+        ],
+        "ap": [
+          "72021",
+          "72423"
+        ],
+        "dp": [
+          "72222"
+        ],
+        "pp": [
+          "72020"
+        ],
+        "sp": [
+          "72620"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "68625",
+          "68628"
+        ],
+        "dp": [
+          "68627"
+        ],
+        "pp": [
+          "68626",
+          "68629"
         ]
       },
       "l3": {
@@ -19922,6 +27514,30 @@
           "68628"
         ]
       },
+      "e": {
+        "ap": [
+          "73823"
+        ],
+        "dp": [
+          "73222"
+        ],
+        "sp": [
+          "73420"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68929"
+        ],
+        "pp": [
+          "68925",
+          "68927"
+        ],
+        "sp": [
+          "68926",
+          "68928"
+        ]
+      },
       "e3": {
         "db": [
           "68925",
@@ -19931,6 +27547,66 @@
         "dr": [
           "68927",
           "68928"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "68925",
+          "68926"
+        ],
+        "dp": [
+          "68927"
+        ],
+        "pp": [
+          "68928"
+        ],
+        "sp": [
+          "68929"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69228"
+        ],
+        "dp": [
+          "69226"
+        ],
+        "pp": [
+          "69225",
+          "69229"
+        ],
+        "sp": [
+          "69227"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69229"
+        ],
+        "dp": [
+          "69227",
+          "69228"
+        ],
+        "pp": [
+          "69225"
+        ],
+        "sp": [
+          "69226"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69225"
+        ],
+        "dp": [
+          "69229"
+        ],
+        "pp": [
+          "69226"
+        ],
+        "sp": [
+          "69227",
+          "69228"
         ]
       }
     },
@@ -19956,6 +27632,14 @@
         ],
         "dr": [
           "71024"
+        ],
+        "pp": [
+          "71026",
+          "71227",
+          "71626"
+        ],
+        "sp": [
+          "71224"
         ]
       },
       "ms": {
@@ -20002,6 +27686,20 @@
         ],
         "be": [
           "72424"
+        ],
+        "sp": [
+          "72427"
+        ]
+      },
+      "ls": {
+        "dp": [
+          "68631",
+          "68633",
+          "68634"
+        ],
+        "sp": [
+          "68630",
+          "68632"
         ]
       },
       "l3": {
@@ -20033,6 +27731,30 @@
       "e": {
         "dr": [
           "73025"
+        ],
+        "ap": [
+          "73426"
+        ],
+        "dp": [
+          "73024"
+        ],
+        "pp": [
+          "73227"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68934"
+        ],
+        "dp": [
+          "68930",
+          "68931"
+        ],
+        "pp": [
+          "68932"
+        ],
+        "sp": [
+          "68933"
         ]
       },
       "e3": {
@@ -20046,6 +27768,64 @@
         ],
         "hb": [
           "68934"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "68931",
+          "68932"
+        ],
+        "dp": [
+          "68930"
+        ],
+        "pp": [
+          "68933"
+        ],
+        "sp": [
+          "68934"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69233"
+        ],
+        "dp": [
+          "69231"
+        ],
+        "pp": [
+          "69234"
+        ],
+        "sp": [
+          "69230",
+          "69232"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69232",
+          "69234"
+        ],
+        "dp": [
+          "69233"
+        ],
+        "pp": [
+          "69230"
+        ],
+        "sp": [
+          "69231"
+        ]
+      },
+      "ra": {
+        "dp": [
+          "69230",
+          "69234"
+        ],
+        "pp": [
+          "69231",
+          "69232"
+        ],
+        "sp": [
+          "69233"
         ]
       }
     },
@@ -20066,6 +27846,14 @@
         ],
         "dr": [
           "71631"
+        ],
+        "ap": [
+          "71028",
+          "71229"
+        ],
+        "sp": [
+          "71029",
+          "71429"
         ]
       },
       "ms": {
@@ -20114,6 +27902,22 @@
         ],
         "db": [
           "72428"
+        ],
+        "dp": [
+          "72029"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "68637",
+          "68638"
+        ],
+        "pp": [
+          "68639"
+        ],
+        "sp": [
+          "68635",
+          "68636"
         ]
       },
       "l3": {
@@ -20145,6 +27949,21 @@
           "73428"
         ]
       },
+      "es": {
+        "ap": [
+          "68939"
+        ],
+        "dp": [
+          "68936",
+          "68937"
+        ],
+        "pp": [
+          "68935"
+        ],
+        "sp": [
+          "68938"
+        ]
+      },
       "e3": {
         "db": [
           "68935",
@@ -20154,6 +27973,62 @@
           "68937",
           "68938",
           "68939"
+        ]
+      },
+      "ea": {
+        "dp": [
+          "68935",
+          "68937"
+        ],
+        "pp": [
+          "68936",
+          "68938"
+        ],
+        "sp": [
+          "68939"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69237",
+          "69238"
+        ],
+        "dp": [
+          "69235",
+          "69236"
+        ],
+        "pp": [
+          "69239"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69239"
+        ],
+        "dp": [
+          "69238"
+        ],
+        "pp": [
+          "69237"
+        ],
+        "sp": [
+          "69235",
+          "69236"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69235",
+          "69237"
+        ],
+        "dp": [
+          "69239"
+        ],
+        "pp": [
+          "69236"
+        ],
+        "sp": [
+          "69238"
         ]
       }
     },
@@ -20176,6 +28051,12 @@
         ],
         "dr": [
           "71432"
+        ],
+        "dp": [
+          "71635"
+        ],
+        "sp": [
+          "71833"
         ]
       },
       "ms": {
@@ -20227,6 +28108,29 @@
         ],
         "db": [
           "72233"
+        ],
+        "ap": [
+          "72632"
+        ],
+        "pp": [
+          "72435"
+        ],
+        "sp": [
+          "72034",
+          "72234"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "68640",
+          "68643"
+        ],
+        "dp": [
+          "68642"
+        ],
+        "pp": [
+          "68641",
+          "68644"
         ]
       },
       "l3": {
@@ -20255,6 +28159,32 @@
           "68643"
         ]
       },
+      "e": {
+        "ap": [
+          "73035"
+        ],
+        "pp": [
+          "73034",
+          "73435"
+        ],
+        "sp": [
+          "73633",
+          "73834"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68944"
+        ],
+        "pp": [
+          "68940",
+          "68942"
+        ],
+        "sp": [
+          "68941",
+          "68943"
+        ]
+      },
       "e3": {
         "db": [
           "68940",
@@ -20264,6 +28194,66 @@
         "dr": [
           "68942",
           "68943"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "68940",
+          "68941"
+        ],
+        "dp": [
+          "68942"
+        ],
+        "pp": [
+          "68943"
+        ],
+        "sp": [
+          "68944"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69243"
+        ],
+        "dp": [
+          "69241"
+        ],
+        "pp": [
+          "69240",
+          "69244"
+        ],
+        "sp": [
+          "69242"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69244"
+        ],
+        "dp": [
+          "69242",
+          "69243"
+        ],
+        "pp": [
+          "69240"
+        ],
+        "sp": [
+          "69241"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69240"
+        ],
+        "dp": [
+          "69244"
+        ],
+        "pp": [
+          "69241"
+        ],
+        "sp": [
+          "69242",
+          "69243"
         ]
       }
     },
@@ -20286,6 +28276,18 @@
         ],
         "dr": [
           "71838"
+        ],
+        "ap": [
+          "71638"
+        ],
+        "dp": [
+          "71038",
+          "71236"
+        ],
+        "pp": [
+          "71238",
+          "71437",
+          "71839"
         ]
       },
       "ms": {
@@ -20333,6 +28335,26 @@
         "dr": [
           "72439",
           "72636"
+        ],
+        "ap": [
+          "72236"
+        ],
+        "dp": [
+          "72639"
+        ],
+        "pp": [
+          "72237"
+        ]
+      },
+      "ls": {
+        "dp": [
+          "68646",
+          "68648",
+          "68649"
+        ],
+        "sp": [
+          "68645",
+          "68647"
         ]
       },
       "l3": {
@@ -20364,6 +28386,28 @@
       "e": {
         "dr": [
           "73438"
+        ],
+        "ap": [
+          "73638"
+        ],
+        "dp": [
+          "73437",
+          "73837"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68949"
+        ],
+        "dp": [
+          "68945",
+          "68946"
+        ],
+        "pp": [
+          "68947"
+        ],
+        "sp": [
+          "68948"
         ]
       },
       "e3": {
@@ -20377,6 +28421,64 @@
         ],
         "hb": [
           "68949"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "68946",
+          "68947"
+        ],
+        "dp": [
+          "68945"
+        ],
+        "pp": [
+          "68948"
+        ],
+        "sp": [
+          "68949"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69248"
+        ],
+        "dp": [
+          "69246"
+        ],
+        "pp": [
+          "69249"
+        ],
+        "sp": [
+          "69245",
+          "69247"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69247",
+          "69249"
+        ],
+        "dp": [
+          "69248"
+        ],
+        "pp": [
+          "69245"
+        ],
+        "sp": [
+          "69246"
+        ]
+      },
+      "ra": {
+        "dp": [
+          "69245",
+          "69249"
+        ],
+        "pp": [
+          "69246",
+          "69247"
+        ],
+        "sp": [
+          "69248"
         ]
       }
     },
@@ -20400,6 +28502,19 @@
         ],
         "dr": [
           "71843"
+        ],
+        "ap": [
+          "71440"
+        ],
+        "dp": [
+          "71441"
+        ],
+        "pp": [
+          "71641"
+        ],
+        "sp": [
+          "71041",
+          "71242"
         ]
       },
       "ms": {
@@ -20452,6 +28567,28 @@
         ],
         "dr": [
           "72441"
+        ],
+        "ap": [
+          "72641"
+        ],
+        "dp": [
+          "72240"
+        ],
+        "pp": [
+          "72643"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "68652",
+          "68653"
+        ],
+        "pp": [
+          "68654"
+        ],
+        "sp": [
+          "68650",
+          "68651"
         ]
       },
       "l3": {
@@ -20481,6 +28618,27 @@
       "e": {
         "db": [
           "73642"
+        ],
+        "pp": [
+          "73842"
+        ],
+        "sp": [
+          "73641"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68954"
+        ],
+        "dp": [
+          "68951",
+          "68952"
+        ],
+        "pp": [
+          "68950"
+        ],
+        "sp": [
+          "68953"
         ]
       },
       "e3": {
@@ -20492,6 +28650,62 @@
           "68952",
           "68953",
           "68954"
+        ]
+      },
+      "ea": {
+        "dp": [
+          "68950",
+          "68952"
+        ],
+        "pp": [
+          "68951",
+          "68953"
+        ],
+        "sp": [
+          "68954"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69252",
+          "69253"
+        ],
+        "dp": [
+          "69250",
+          "69251"
+        ],
+        "pp": [
+          "69254"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69254"
+        ],
+        "dp": [
+          "69253"
+        ],
+        "pp": [
+          "69252"
+        ],
+        "sp": [
+          "69250",
+          "69251"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69250",
+          "69252"
+        ],
+        "dp": [
+          "69254"
+        ],
+        "pp": [
+          "69251"
+        ],
+        "sp": [
+          "69253"
         ]
       }
     },
@@ -20514,6 +28728,12 @@
         ],
         "dr": [
           "71647"
+        ],
+        "ap": [
+          "71047"
+        ],
+        "dp": [
+          "71046"
         ]
       },
       "ms": {
@@ -20565,6 +28785,31 @@
         ],
         "bl": [
           "72644"
+        ],
+        "ap": [
+          "72246"
+        ],
+        "dp": [
+          "72045"
+        ],
+        "pp": [
+          "72447"
+        ],
+        "sp": [
+          "72446"
+        ]
+      },
+      "ls": {
+        "ap": [
+          "68655",
+          "68658"
+        ],
+        "dp": [
+          "68657"
+        ],
+        "pp": [
+          "68656",
+          "68659"
         ]
       },
       "l3": {
@@ -20593,6 +28838,30 @@
           "68658"
         ]
       },
+      "e": {
+        "ap": [
+          "73444"
+        ],
+        "dp": [
+          "73445"
+        ],
+        "sp": [
+          "73044"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68959"
+        ],
+        "pp": [
+          "68955",
+          "68957"
+        ],
+        "sp": [
+          "68956",
+          "68958"
+        ]
+      },
       "e3": {
         "db": [
           "68955",
@@ -20602,6 +28871,66 @@
         "dr": [
           "68957",
           "68958"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "68955",
+          "68956"
+        ],
+        "dp": [
+          "68957"
+        ],
+        "pp": [
+          "68958"
+        ],
+        "sp": [
+          "68959"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69258"
+        ],
+        "dp": [
+          "69256"
+        ],
+        "pp": [
+          "69255",
+          "69259"
+        ],
+        "sp": [
+          "69257"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69259"
+        ],
+        "dp": [
+          "69257",
+          "69258"
+        ],
+        "pp": [
+          "69255"
+        ],
+        "sp": [
+          "69256"
+        ]
+      },
+      "ra": {
+        "ap": [
+          "69255"
+        ],
+        "dp": [
+          "69259"
+        ],
+        "pp": [
+          "69256"
+        ],
+        "sp": [
+          "69257",
+          "69258"
         ]
       }
     },
@@ -20627,6 +28956,19 @@
         ],
         "dr": [
           "71450"
+        ],
+        "ap": [
+          "71650"
+        ],
+        "dp": [
+          "71848"
+        ],
+        "pp": [
+          "71251",
+          "71851"
+        ],
+        "sp": [
+          "71448"
         ]
       },
       "ms": {
@@ -20679,6 +29021,20 @@
         ],
         "dr": [
           "72850"
+        ],
+        "sp": [
+          "72851"
+        ]
+      },
+      "ls": {
+        "dp": [
+          "68661",
+          "68663",
+          "68664"
+        ],
+        "sp": [
+          "68660",
+          "68662"
         ]
       },
       "l3": {
@@ -20710,6 +29066,30 @@
       "e": {
         "dr": [
           "73251"
+        ],
+        "ap": [
+          "73248"
+        ],
+        "dp": [
+          "73051"
+        ],
+        "pp": [
+          "73250"
+        ]
+      },
+      "es": {
+        "ap": [
+          "68964"
+        ],
+        "dp": [
+          "68960",
+          "68961"
+        ],
+        "pp": [
+          "68962"
+        ],
+        "sp": [
+          "68963"
         ]
       },
       "e3": {
@@ -20723,6 +29103,64 @@
         ],
         "hb": [
           "68964"
+        ]
+      },
+      "ea": {
+        "ap": [
+          "68961",
+          "68962"
+        ],
+        "dp": [
+          "68960"
+        ],
+        "pp": [
+          "68963"
+        ],
+        "sp": [
+          "68964"
+        ]
+      },
+      "rs": {
+        "ap": [
+          "69263"
+        ],
+        "dp": [
+          "69261"
+        ],
+        "pp": [
+          "69264"
+        ],
+        "sp": [
+          "69260",
+          "69262"
+        ]
+      },
+      "r3": {
+        "ap": [
+          "69262",
+          "69264"
+        ],
+        "dp": [
+          "69263"
+        ],
+        "pp": [
+          "69260"
+        ],
+        "sp": [
+          "69261"
+        ]
+      },
+      "ra": {
+        "dp": [
+          "69260",
+          "69264"
+        ],
+        "pp": [
+          "69261",
+          "69262"
+        ],
+        "sp": [
+          "69263"
         ]
       }
     }

@@ -115,16 +115,26 @@ export function bannerPicture(regions) {
 export const ELEMENTS = ["Light", "Dark", "Wind", "Water", "Fire"];
 
 /**
- * The stat filter's quick picks (stats.json `group`): Offense (Crit Rate, Crit DMG, Accuracy, DMG Boost) and Survival
- * (Crit RES, Block, Block Efficiency, DMG RES). A stat in neither (Healing Boost) is picked on its own.
+ * The stat filter's quick picks: Special (the 9 special stats, stats.json `special`), then by role (stats.json
+ * `group`): Offense (Crit Rate, Crit DMG, Accuracy, DMG Boost, ATK%) and Survival (Crit RES, Block, Block Efficiency,
+ * DMG RES, DEF%, HP%). A stat in neither (Healing Boost, SPD%) is picked on its own.
  */
-export const STAT_GROUPS = ["Offense", "Survival"].map((name) => ({
-  name,
-  options: stats.filter((s) => s.group === name).map((s) => s.key),
-}));
+export const STAT_GROUPS = [
+  { name: "Special", options: stats.filter((s) => s.special).map((s) => s.key) },
+  ...["Offense", "Survival"].map((name) => ({
+    name,
+    options: stats.filter((s) => s.group === name).map((s) => s.key),
+  })),
+];
+
+/**
+ * A stat's name in an effect line, before its value: the % stats drop their "%", which the value already has
+ * ("ATK +12.5%", not "ATK% +12.5%"); the rest keep their name ("Crit Rate +5%").
+ */
+export const effectLabel = (stat) => stat.label.replace(/%$/, "");
 
 /** The rarities a row can have (row-types.json `quality`), in the order the rarity filter lists them. */
-export const QUALITIES = ["Mythic", "Legendary", "Epic"];
+export const QUALITIES = ["Mythic", "Legendary", "Epic", "Rare"];
 
 /**
  * Colours of each relic quality: `color` is the badge background and the icon glow, `text` the badge text.

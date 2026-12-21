@@ -13,7 +13,14 @@ import { useRelicTip } from '../../composables/useRelicTip.js';
 import { useCountUp } from '../../composables/useCountUp.js';
 import { percent } from '../../core/format.js';
 
-const props = defineProps({ stat: { type: Object, required: true }, condensed: { type: Boolean, default: false } });
+const props = defineProps({
+  stat: { type: Object, required: true },
+  condensed: { type: Boolean, default: false },
+  // In narrow columns (the table-aligned row): the name wraps onto a second line rather than being cut off, and
+  // always takes two lines' room, so every column's number sits at the same height. No chevron there: the column
+  // needs the room, and the card's lead says to select one.
+  wrap: { type: Boolean, default: false },
+});
 const store = useTrackerStore();
 
 const t = computed(() => store.totals.stats[props.stat.key]);
@@ -41,8 +48,11 @@ const BAR = { up: 'bg-good', down: 'bg-warn' };
     :title="`${has ? `Base total ${percent(t.obtained)} of ${percent(t.total)}${t.bonus > 0 ? `, +${percent(t.bonus)} from stars and awakening` : ''}. ` : ''}Show ${stat.label} details`"
     @click="store.openStat = stat.key"
   >
-    <span class="flex items-center gap-1 font-sans font-semibold text-muted" :class="condensed ? 'text-[11px]' : 'text-[12.5px]'">
-      <span class="min-w-0 truncate">{{ stat.label }}</span><FaIcon icon="chevron-right" :class="chevron" aria-hidden="true" />
+    <span
+      class="flex gap-1 font-sans font-semibold text-muted"
+      :class="[condensed ? 'text-[11px]' : 'text-[12.5px]', wrap ? 'min-h-[2lh] items-start leading-tight whitespace-normal' : 'items-center']"
+    >
+      <span class="min-w-0" :class="wrap ? 'line-clamp-2 [overflow-wrap:anywhere]' : 'truncate'">{{ stat.label }}</span><FaIcon v-if="!wrap" icon="chevron-right" :class="chevron" aria-hidden="true" />
     </span>
     <span class="flex items-baseline" :class="condensed ? 'gap-1' : 'gap-1.5'">
       <b

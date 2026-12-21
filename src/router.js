@@ -19,7 +19,7 @@ export const routes = [
     path: '/stats',
     name: 'relic-stats',
     component: RelicStatsPage,
-    meta: { nav: 'Relic Special Stat Tracker', title: 'Relic Special Stat Tracker', settings: true },
+    meta: { nav: 'Relic Stat Tracker', title: 'Relic Stat Tracker', settings: true },
   },
   // The same page with Settings, after a password (see admin.config.js). Not in the navigation.
   {

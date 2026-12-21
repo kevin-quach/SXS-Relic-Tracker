@@ -42,6 +42,7 @@ import {
 import { decode, encode } from "../core/codec.js";
 import { createStorage } from "../core/storage/index.js";
 import { usePersistentRef } from "../composables/usePersistentRef.js";
+import { tableFits as fitsTable } from "../composables/media.js";
 
 /** The icon size choices (store.iconSize); sizes themselves are --relic-box in app.css. */
 const ICON_SIZES = [
@@ -94,6 +95,9 @@ export const useTrackerStore = defineStore("tracker", () => {
       ? data.stats
       : data.stats.filter((s) => statFilter.value.includes(s.key)),
   );
+  // Whether the stats shown fit across the relic series tables (and the base totals card lined up with them); if not,
+  // those rows are dragged sideways together (useDragScroll's `shared`). Picking fewer stats can make them fit.
+  const tableFits = computed(() => fitsTable(statsShown.value.length));
   const kept = shallowRef(new Set());
   watch(hideCollected, () => (kept.value = new Set()));
   const keep = (key) =>
@@ -566,6 +570,7 @@ export const useTrackerStore = defineStore("tracker", () => {
     toggleQualityFilter,
     statFilter,
     statsShown,
+    tableFits,
     toggleStatFilter,
     setStatFilter,
     resetFilters,

@@ -2,45 +2,73 @@
   {
     "key": "cr",
     "label": "Crit Rate",
-    "group": "Offense"
+    "group": "Offense",
+    "special": true
   },
   {
     "key": "cd",
     "label": "Crit DMG",
-    "group": "Offense"
+    "group": "Offense",
+    "special": true
   },
   {
     "key": "cs",
     "label": "Crit RES",
-    "group": "Survival"
+    "group": "Survival",
+    "special": true
   },
   {
     "key": "ac",
     "label": "Accuracy",
-    "group": "Offense"
+    "group": "Offense",
+    "special": true
   },
   {
     "key": "bl",
     "label": "Block",
-    "group": "Survival"
+    "group": "Survival",
+    "special": true
   },
   {
     "key": "be",
     "label": "Block Efficiency",
-    "group": "Survival"
+    "group": "Survival",
+    "special": true
   },
   {
     "key": "db",
     "label": "DMG Boost",
-    "group": "Offense"
+    "group": "Offense",
+    "special": true
   },
   {
     "key": "dr",
     "label": "DMG RES",
-    "group": "Survival"
+    "group": "Survival",
+    "special": true
   },
   {
     "key": "hb",
-    "label": "Healing Boost"
+    "label": "Healing Boost",
+    "special": true
+  },
+  {
+    "key": "ap",
+    "label": "ATK%",
+    "group": "Offense"
+  },
+  {
+    "key": "dp",
+    "label": "DEF%",
+    "group": "Survival"
+  },
+  {
+    "key": "pp",
+    "label": "HP%",
+    "group": "Survival"
+  },
+  {
+    "key": "sp",
+    "label": "SPD%"
   }
 ]

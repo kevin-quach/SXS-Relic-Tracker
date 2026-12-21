@@ -7,9 +7,10 @@
 import { computed } from 'vue';
 import SeriesHeader from './SeriesHeader.vue';
 import SeriesRow from './SeriesRow.vue';
+import { wide } from '../../composables/media.js';
+import { rowLabel } from './row-names.js';
 import SeriesTable from './SeriesTable.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { wide } from '../../composables/media.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 import { collapse } from '../../composables/useCollapse.js';
 
@@ -31,7 +32,7 @@ const open = computed(() => !store.isSeriesFolded(props.series.id));
       <div v-if="open && rows.length" class="border-t border-line" data-series-body>
         <SeriesTable v-if="tableView" :series="series" :rows="rows" />
         <template v-else>
-          <SeriesRow v-for="row in rows" :key="row" :series="series" :row="row" />
+          <SeriesRow v-for="(row, i) in rows" :key="row" :series="series" :row="row" :label="rowLabel(store.data, rows, i)" />
         </template>
       </div>
     </Transition>

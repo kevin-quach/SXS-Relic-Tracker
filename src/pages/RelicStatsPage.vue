@@ -25,7 +25,7 @@ import { data } from '../data/index.js';
 const store = useTrackerStore();
 // The tracked stats, from stats.json, so the intro always names exactly what's counted.
 const labels = data.stats.map((s) => s.label);
-const intro = `Select the relics and set bonuses you’ve collected to see the special stats they add up to: ${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}.`;
+const intro = `Select the relics and set bonuses you’ve collected to see the stats they add up to: ${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}.`;
 const toolbar = ref(null);
 const toolbarInView = useInView(toolbar);
 
@@ -42,7 +42,7 @@ watch(admin, (on) => {
   <main>
     <PageHeader
       eyebrow="Tracker"
-      title="Relic Special Stat Tracker"
+      title="Relic Stat Tracker"
       :intro="intro"
     >
       <!-- Phones: the toolbar and how to use are in the floating Toolbar button's drawer (TrackerDrawer) instead. -->

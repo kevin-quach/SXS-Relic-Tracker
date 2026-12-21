@@ -7,8 +7,24 @@ import { ref } from 'vue';
 
 /** Phone layout (Tailwind's `max-sm`): the hamburger menu, the floating Settings button, no toolbar on the page. */
 export const PHONE_QUERY = '(max-width: 639.98px)';
-/** Wide enough for the 9-column relic series table (Table view). Under this, the list (List view) always shows. */
+/**
+ * From here: Table view, the base totals card lined up with the tables, and the stat details' side panel. Below it,
+ * List view only.
+ */
 export const TABLE_MIN_WIDTH = 900;
+/**
+ * The narrowest a stat column gets, in the relic series tables and the base totals card lined up with them: the
+ * longest word of a stat name ("Efficiency", 56px) plus the totals cells' padding (2 × 8) and 2px to spare. With
+ * more stats than fit, the columns keep this width and the row is dragged sideways instead (tableFits).
+ */
+export const STAT_COL_MIN_PX = 74;
+/** The most stat columns shown at once, even on a wide screen: past this they're dragged sideways (8 read comfortably). */
+export const MAX_STAT_COLS = 8;
+// What's around the stat columns, in px: the row-name column (w-32), the page's side padding (2 × 16) and the region
+// card's padding and borders (2 × 13). The page column is at most WRAP_MAX wide (`wrap` in app.css).
+const TABLE_LABEL_PX = 128;
+const TABLE_CHROME_PX = 58;
+const WRAP_MAX = 1240;
 /** Wide enough for the quick toolbar to dock beside the page column, on the left. */
 export const DOCK_MIN_WIDTH = 1360;
 
@@ -23,6 +39,29 @@ function mediaRef(query) {
 export const mobile = mediaRef(PHONE_QUERY);
 export const wide = mediaRef(`(min-width: ${TABLE_MIN_WIDTH}px)`);
 export const docked = mediaRef(`(min-width: ${DOCK_MIN_WIDTH}px)`);
+
+/** The page's width (without the scrollbar), following resizes. */
+export const pageWidth = ref(typeof document === 'undefined' ? 0 : document.documentElement.clientWidth);
+if (typeof window !== 'undefined')
+  window.addEventListener('resize', () => (pageWidth.value = document.documentElement.clientWidth), { passive: true });
+
+/**
+ * Whether this many stat columns all show at once: at most MAX_STAT_COLS, each at least STAT_COL_MIN_PX wide. If not,
+ * the base totals card's row and the tables are dragged sideways. Reactive: call it inside a computed.
+ */
+export const tableFits = (columns) => columns <= MAX_STAT_COLS && statsRoom() >= columns * STAT_COL_MIN_PX;
+/** The page width left for the stat columns, beside the row names. */
+const statsRoom = () => Math.min(pageWidth.value, WRAP_MAX) - TABLE_CHROME_PX - TABLE_LABEL_PX;
+/** How much of the next stat column peeks in at the right when they're dragged sideways, to show there's more. */
+const PEEK_COLS = 0.5;
+/**
+ * A stat column's width when they're dragged sideways, given the room the row has for them (measured): as many as fit
+ * at STAT_COL_MIN_PX (MAX_STAT_COLS at most) share it with half of the next one (PEEK_COLS), e.g. 8½ columns.
+ */
+export const statColPx = (room) => {
+  const shown = Math.max(1, Math.min(MAX_STAT_COLS, Math.floor(room / STAT_COL_MIN_PX - PEEK_COLS)));
+  return Math.max(STAT_COL_MIN_PX, Math.floor(room / (shown + PEEK_COLS)));
+};
 /**
  * Whether touch is the main input (a phone or tablet): the One tap option and the Settings button are offered.
  * A computer with a mouse doesn't count, even with a touch screen too: it has hover and clicks. Follows a 2-in-1

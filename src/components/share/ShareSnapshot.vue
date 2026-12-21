@@ -113,7 +113,7 @@ const count = (t) => `${t.have} / ${t.total}`;
     <!-- Base totals: at 0★, with what stars and awakening add in green, as in the tracker. -->
     <section class="card p-5" aria-labelledby="share-totals" data-share-totals>
       <h2 id="share-totals" class="eyebrow mb-1">Base totals</h2>
-      <p class="mb-4 text-sm text-muted">Special stats from what’s collected, at 0★; green is what stars and awakening add.</p>
+      <p class="mb-4 text-sm text-muted">Stats from what’s collected, at 0★; green is what stars and awakening add.</p>
       <ul class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
         <li v-for="t in snapshot.totals" :key="t.key" class="min-w-0" :data-share-total="t.key">
           <p class="truncate text-[12.5px] font-semibold text-muted">{{ t.label }}</p>

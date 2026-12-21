@@ -5,12 +5,15 @@
  * its `labels` entry), after whatever the default slot puts there for it (an icon, a swatch):
  * <template #default="{ option }">.
  *   perRow   option chips to a row (they grow to fill it): 3 for short names, 2 for long ones
- *   presets  quick picks, [{ name, options }], three to a row with All: each picks exactly its options (emits set),
+ *   presets  quick picks, [{ name, options }], with All three to a row (two when that makes four): each picks exactly
+ *            its options (emits set),
  *            and is pressed while exactly those are picked
  *   labels   { option: name } for options that aren't their own name (stat keys)
  *   item     each chip gets data-<item>="<option>" (All: "all"; a quick pick: its name), for tests
  *   size     "md" or "lg" (taller, for fingers: the Settings drawer)
  */
+import { computed } from 'vue';
+
 const props = defineProps({
   options: { type: Array, required: true },
   picked: { type: Array, required: true },
@@ -23,6 +26,8 @@ const props = defineProps({
 defineEmits(['toggle', 'clear', 'set']);
 
 const isPreset = (p) => p.options.length === props.picked.length && p.options.every((o) => props.picked.includes(o));
+// All and the quick picks: three to a row, or two when there are four of them (so none sits alone on a row).
+const presetRow = computed(() => (props.presets.length === 3 ? 2 : 3));
 const chip = (on, perRow) => [
   'flex grow items-center justify-center gap-1.5 rounded-ctl border py-1 pr-2.5 pl-1.5 text-sm font-medium transition-colors',
   perRow === 3 ? 'basis-[30%]' : 'basis-[40%]',
@@ -37,7 +42,7 @@ const chip = (on, perRow) => [
       type="button"
       :aria-pressed="String(!picked.length)"
       v-bind="{ [`data-${item}`]: 'all' }"
-      :class="chip(!picked.length, presets.length ? 3 : perRow)"
+      :class="chip(!picked.length, presets.length ? presetRow : perRow)"
       @click="$emit('clear')"
     >
       All
@@ -48,7 +53,7 @@ const chip = (on, perRow) => [
       type="button"
       :aria-pressed="String(isPreset(p))"
       v-bind="{ [`data-${item}`]: p.name }"
-      :class="chip(isPreset(p), 3)"
+      :class="chip(isPreset(p), presetRow)"
       @click="$emit('set', p.options)"
     >
       {{ p.name }}

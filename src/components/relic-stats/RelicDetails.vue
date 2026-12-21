@@ -12,7 +12,7 @@ import QualityBadge from '../ui/QualityBadge.vue';
 import RelicImage from './RelicImage.vue';
 import PopoverEffect from './PopoverEffect.vue';
 import StarRating from './StarRating.vue';
-import { qualityGlow } from '../../data/index.js';
+import { effectLabel, qualityGlow } from '../../data/index.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 import { useTrackerView } from '../../composables/useTrackerView.js';
 import { percent } from '../../core/format.js';
@@ -61,7 +61,7 @@ const element = computed(() => {
   <PopoverEffect :label="base != null ? 'Base effect' : 'Effect'">
     <template v-if="base != null">
       <!-- The base value, as the base totals count it; what stars or awakening add goes on the line under, on top of it. -->
-      {{ tip.stat.label }} +{{ percent(base) }}
+      {{ effectLabel(tip.stat) }} +{{ percent(base) }}
     </template>
     <template v-else>{{ relic.effect }}</template>
     <template v-if="base != null" #sub>

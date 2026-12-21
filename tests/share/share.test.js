@@ -6,6 +6,8 @@ import { data } from '../../src/data/index.js';
 import { fixtureData } from '../helpers/fixture-data.js';
 
 const DATE = new Date(Date.UTC(2026, 11, 21));
+// A share link has to fit in a chat message (Discord: 2,000 characters) with the site's address and a few words.
+const LINK_ROOM = 1800;
 const META = { name: 'Kai ✨ 凯', server: 'EU-3', date: DATE };
 
 // Boxes in the start regions' relic series (always counted): three relics (one at 3★) and a set bonus.
@@ -45,7 +47,7 @@ describe('share codes', () => {
 
   it('round-trip a full collection, in a link short enough for a chat', () => {
     const code = encodeShare(data, full(), META);
-    expect(code.length).toBeLessThan(600);
+    expect(code.length).toBeLessThan(LINK_ROOM);
     const out = decodeShare(code, data);
     expect(out.state.on).toEqual(full().on);
     expect(out.state.st).toEqual(full().st);

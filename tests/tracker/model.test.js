@@ -39,8 +39,8 @@ describe('rowsOf', () => {
   });
   it('shows the right rows for shared, split and full series', () => {
     expect(rowsOf(data, data.seriesById.vc)).toEqual(['ms', 'm3', 'ma']);
-    expect(rowsOf(data, data.seriesById.syl)).toEqual(['m', 'l', 'l3', 'la', 'e3']);
-    expect(rowsOf(data, data.seriesById.aur)).toEqual(['m', 'ms', 'm3', 'ma', 'l', 'l3', 'la', 'e', 'e3']);
+    expect(rowsOf(data, data.seriesById.syl)).toEqual(['m', 'l', 'ls', 'l3', 'la', 'e', 'es', 'e3', 'ea', 'rs', 'r3', 'ra']);
+    expect(rowsOf(data, data.seriesById.aur)).toEqual(['m', 'ms', 'm3', 'ma', 'l', 'ls', 'l3', 'la', 'e', 'es', 'e3', 'ea', 'rs', 'r3', 'ra']);
   });
 });
 

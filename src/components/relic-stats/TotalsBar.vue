@@ -3,25 +3,35 @@
  * The stat totals card, kept at the top while scrolling: frosted glass (a see-through tint over a blur). Full,
  * condensed (one line and a bar per stat) or hidden: a per-browser view preference (store.totalsMode), chosen in
  * the toolbar, the quick toolbar or the phone menu, so the card itself has no controls.
- * On phones the stats are one row you drag sideways (useDragScroll); a tap still opens a stat's details.
- * From 900px (where table view is offered: `wide` in media.js) it's one row laid out like the relic series tables: a
- * w-32 label column, then the 9 stats in equal columns padded like the table cells, so each total sits right
- * above its column. Same in List view, so nothing moves when you switch. The card spans the full width like the
- * region cards; the tables sit inside those, so the card's row is padded by the region card's padding and border
- * (--region-pad + 1px) to line up with them.
+ * The stats are always one row, never wrapping onto more: under 900px you drag it sideways (useDragScroll); a tap still
+ * opens a stat's details.
+ * From 900px (where Table view is offered: `wide` in media.js) it's one row laid out like the relic series tables: a
+ * w-32 label column, then the stats in equal columns padded like the table cells, so each total sits right above its
+ * column; names too long for a column wrap onto a second line (StatTotal's `wrap`). Same in List view, so nothing
+ * moves when you switch. With more stats than fit (store.tableFits), the columns are sized so whole ones fill
+ * the row (statColPx) and the stats are dragged sideways, together with every table (useDragScroll's `shared`), while
+ * the label column stays put. The card spans the full width like the region cards; the tables sit inside those, so
+ * the card's row is padded by the region card's padding and border (--region-pad + 1px) to line up with them.
  * It sticks just below the site header while that shows (--header-offset, useHeadroom), sliding up with it.
  */
 import { computed, ref } from 'vue';
 import StatTotal from './StatTotal.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
+import { useWidth } from '../../composables/useWidth.js';
 import { useDragScroll } from '../../composables/useDragScroll.js';
-import { wide as aligned } from '../../composables/media.js';
-
-const row = ref(null);
-const { atStart, atEnd, handlers } = useDragScroll(row);
+import { STAT_COL_MIN_PX, statColPx, wide as aligned } from '../../composables/media.js';
 
 const store = useTrackerStore();
 const condensed = computed(() => store.totalsMode === 'condensed');
+// The lined-up columns are wider than the page: they're dragged sideways.
+const overflow = computed(() => aligned.value && !store.tableFits);
+const row = ref(null);
+const { atStart, atEnd, handlers } = useDragScroll(row, { active: computed(() => !aligned.value || overflow.value), shared: true });
+const rowWidth = useWidth(row);
+const columns = computed(
+  () => `repeat(${store.statsShown.length}, minmax(${overflow.value ? statColPx(rowWidth.value) : STAT_COL_MIN_PX}px, 1fr))`,
+);
+const fades = computed(() => ({ 'fade-start': !atStart.value, 'fade-end': !atEnd.value }));
 </script>
 
 <template>
@@ -36,32 +46,43 @@ const condensed = computed(() => store.totalsMode === 'condensed');
       class="card flex bg-frost! backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pr-0 max-sm:pl-3"
       :class="[condensed ? 'py-2' : 'py-3', aligned ? 'px-0' : 'px-4']"
     >
-      <!-- Phones: one row, dragged sideways (overflow hidden, so only the drag moves it), from the card's left edge,
-           with fades on the sides that have more. Wider: a grid of 5; from 900px the table-aligned row. -->
+      <!-- From 900px: the table's row-name column, then the stats' columns (dragged sideways when they don't fit). -->
+      <div v-if="aligned" class="flex min-w-0 flex-1 px-[calc(var(--region-pad)+1px)]">
+        <div class="flex w-32 shrink-0 flex-col justify-center pr-2 pl-4" data-totals-lead>
+          <span class="font-display leading-tight font-semibold text-ink" :class="condensed ? 'text-[15px]' : 'text-lg'">Base totals</span>
+          <span v-if="!condensed" class="mt-1 text-xs leading-snug text-faint">
+            At 0★, before stars. Select one for details<template v-if="overflow">; drag for more</template>
+          </span>
+        </div>
+        <div
+          ref="row"
+          data-stat-row
+          class="grid min-w-0 flex-1"
+          :class="[overflow && 'touch-pan-y overflow-x-hidden select-none', fades]"
+          :style="{ gridTemplateColumns: columns }"
+          v-on="handlers"
+        >
+          <div v-for="stat in store.statsShown" :key="stat.key" class="min-w-0 border-l border-line/60 px-2">
+            <StatTotal :stat="stat" :condensed="condensed" wrap />
+          </div>
+        </div>
+      </div>
+      <!-- Under 900px: one row, dragged sideways (overflow hidden, so only the drag moves it), with fades on the sides
+           that have more; on phones from the card's left edge. About 3½ (Full) or 4½ (Condensed) stats show on
+           phones, 5½ or 6½ from 640px. -->
       <div
+        v-else
         ref="row"
         data-stat-row
-        class="min-w-0 flex-1 max-sm:-my-1.5 max-sm:-ml-3 max-sm:flex max-sm:touch-pan-y max-sm:overflow-x-hidden max-sm:py-1.5 max-sm:pr-1.5 max-sm:pl-3 max-sm:select-none sm:grid"
-        :class="[
-          aligned
-            ? 'grid-cols-[8rem_repeat(var(--stat-count),minmax(0,1fr))] gap-y-0 px-[calc(var(--region-pad)+1px)]'
-            : 'gap-x-4 sm:grid-cols-5',
-          aligned ? '' : condensed ? 'gap-y-2' : 'gap-y-3',
-          { 'fade-start': !atStart, 'fade-end': !atEnd },
-        ]"
-        :style="{ '--stat-count': store.statsShown.length }"
+        class="flex min-w-0 flex-1 touch-pan-y gap-x-4 overflow-x-hidden select-none max-sm:-my-1.5 max-sm:-ml-3 max-sm:py-1.5 max-sm:pr-1.5 max-sm:pl-3"
+        :class="fades"
         v-on="handlers"
       >
-        <!-- The table's row-name column: what this is, and that a stat opens its details. -->
-        <div v-if="aligned" class="flex min-w-0 flex-col justify-center pr-2 pl-4" data-totals-lead>
-          <span class="font-display leading-tight font-semibold text-ink" :class="condensed ? 'text-[15px]' : 'text-lg'">Base totals</span>
-          <span v-if="!condensed" class="mt-1 text-xs leading-snug text-faint">At 0★, before stars. Select one for details</span>
-        </div>
         <div
           v-for="stat in store.statsShown"
           :key="stat.key"
-          class="min-w-0 max-sm:shrink-0"
-          :class="[condensed ? 'max-sm:w-[22%]' : 'max-sm:w-[28%]', { 'border-l border-line/60 px-1.5 lg:px-3': aligned }]"
+          class="min-w-0 shrink-0"
+          :class="condensed ? 'w-[22%] sm:w-[15%]' : 'w-[28%] sm:w-[18%]'"
         >
           <StatTotal :stat="stat" :condensed="condensed" />
         </div>

@@ -66,10 +66,53 @@
     "valueLabel": "Each epic relic"
   },
   {
+    "key": "es",
+    "quality": "Epic",
+    "label": "Complete set",
+    "fullName": "Epic complete set",
+    "kind": "set"
+  },
+  {
     "key": "e3",
     "quality": "Epic",
     "label": "3-star",
     "fullName": "Epic 3-star",
+    "kind": "set"
+  },
+  {
+    "key": "ea",
+    "quality": "Epic",
+    "label": "Awakened",
+    "fullName": "Epic awakened",
+    "kind": "set"
+  },
+  {
+    "key": "r",
+    "quality": "Rare",
+    "label": "Rare",
+    "fullName": "Rare",
+    "kind": "relic",
+    "valueLabel": "Each rare relic"
+  },
+  {
+    "key": "rs",
+    "quality": "Rare",
+    "label": "Complete set",
+    "fullName": "Rare complete set",
+    "kind": "set"
+  },
+  {
+    "key": "r3",
+    "quality": "Rare",
+    "label": "3-star",
+    "fullName": "Rare 3-star",
+    "kind": "set"
+  },
+  {
+    "key": "ra",
+    "quality": "Rare",
+    "label": "Awakened",
+    "fullName": "Rare awakened",
     "kind": "set"
   }
 ]

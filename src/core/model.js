@@ -228,7 +228,7 @@ export const allKeys = (data, state) => data.series.flatMap((s) => seriesKeys(da
 export const isIncluded = (data, state, series, rowKey) => !state.x[series.id] && (state.sb || !isSetRow(data, rowKey));
 
 /**
- * Totals per stat (never filtered: special stats are account-wide).
+ * Totals per stat (never filtered: relic stats are account-wide).
  *   obtained / total  the % from ticked boxes / all boxes, at 0★
  *   bonus             the extra % that ticked relics' stars and awakening add on top of obtained
  * @returns {{ stats: Record<string, { obtained: number, total: number, bonus: number }> }}

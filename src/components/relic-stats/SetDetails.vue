@@ -8,7 +8,7 @@ import { computed } from 'vue';
 import QualityBadge from '../ui/QualityBadge.vue';
 import RelicImage from './RelicImage.vue';
 import PopoverEffect from './PopoverEffect.vue';
-import { qualityGlow } from '../../data/index.js';
+import { effectLabel, qualityGlow } from '../../data/index.js';
 import { useTrackerView } from '../../composables/useTrackerView.js';
 import { percent } from '../../core/format.js';
 
@@ -34,7 +34,7 @@ const relicName = (id) => view.data.relics.relics[id]?.name ?? '';
   </p>
 
   <PopoverEffect :label="`${tip.row.label} bonus`">
-    <template v-if="base != null">{{ tip.stat.label }} +{{ percent(base) }}</template>
+    <template v-if="base != null">{{ effectLabel(tip.stat) }} +{{ percent(base) }}</template>
     <template v-else>{{ bonus?.effect }}</template>
   </PopoverEffect>
 
