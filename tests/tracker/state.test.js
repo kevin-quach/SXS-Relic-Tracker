@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { deserialize, serialize } from '../src/core/state.js';
-import { defaultState } from '../src/core/model.js';
-import { data } from '../src/data/index.js';
+import { deserialize, serialize } from '../../src/core/state.js';
+import { defaultState } from '../../src/core/model.js';
+import { data } from '../../src/data/index.js';
 
 describe('serialize / deserialize', () => {
   it('round-trips', () => {

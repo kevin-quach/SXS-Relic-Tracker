@@ -10,19 +10,20 @@
  * place sheet: it slides up, has a grab handle and a close button, and closes on a drag down (useDragDismiss). The
  * box it shows is scrolled clear of it (useSheetScroll). Collected and the stars are how to change a box on touch.
  * After a few boxes collected that way, the sheet offers One tap mode at its foot (OneTapTip).
+ * Place it inside what provides the collection shown (useTrackerView): the tracker's, or a share's, read-only.
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRelicTip } from "../../composables/useRelicTip.js";
 import { useDragDismiss } from "../../composables/useDragDismiss.js";
 import { usePopoverPlacement } from "../../composables/usePopoverPlacement.js";
 import { useSheetScroll } from "../../composables/useSheetScroll.js";
-import { useTrackerStore } from "../../stores/tracker.js";
+import { useTrackerView } from "../../composables/useTrackerView.js";
 import CloseButton from "../ui/CloseButton.vue";
 import PopoverArrow from "../ui/PopoverArrow.vue";
 import RelicTipContent from "./RelicTipContent.vue";
 import OneTapTip from "./OneTapTip.vue";
 
-const store = useTrackerStore();
+const view = useTrackerView();
 const { tip, host, keep, hide, hideSoon } = useRelicTip();
 const card = ref(null);
 const body = ref(null);
@@ -181,9 +182,9 @@ useSheetScroll(
             :closable="asSheet || asCorner"
           >
             <OneTapTip
-              v-if="asSheet"
+              v-if="asSheet && !view.readonly"
               :tick-key="tip.key"
-              :ticked="store.isTicked(tip.key)"
+              :ticked="view.isTicked(tip.key)"
             />
           </RelicTipContent>
         </div>

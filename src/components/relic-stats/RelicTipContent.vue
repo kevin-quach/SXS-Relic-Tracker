@@ -3,7 +3,7 @@
  * What the relic details show, wherever they're drawn (RelicPopover's card and sheet, the stat details' side
  * panel): the relic series' region picture faint at the top (fading out by about 58% of the height), RelicDetails
  * (with StarRating) or SetDetails, then the Collect / Collected button, which collects or uncollects either (a collected
- * relic with no lit star is 0★). Extra content (the sheet's One tap offer) goes in the default slot.
+ * relic with no lit star is 0★; read-only, a shared collection through useTrackerView, it just says which). Extra content (the sheet's One tap offer) goes in the default slot.
  * The parent draws the box around it, `relative overflow-hidden` with its padding, so the picture fills it.
  *   tip: the box shown (useRelicTip); sheet: larger star buttons; closable: a close button sits at the top right;
  *   fill: fills a taller parent (a flex column), the Collect button at its foot, so it's in the same place for a
@@ -16,7 +16,7 @@ import {
   regionsOf,
   bannerPicture,
 } from "../../data/index.js";
-import { useTrackerStore } from "../../stores/tracker.js";
+import { useTrackerView } from "../../composables/useTrackerView.js";
 import { seriesOfKey } from "../../core/model.js";
 import RelicDetails from "./RelicDetails.vue";
 import SetDetails from "./SetDetails.vue";
@@ -27,9 +27,9 @@ const props = defineProps({
   closable: { type: Boolean, default: false },
   fill: { type: Boolean, default: false },
 });
-const store = useTrackerStore();
+const view = useTrackerView();
 const item = computed(() => props.tip.item);
-const ticked = computed(() => store.isTicked(props.tip.key));
+const ticked = computed(() => view.isTicked(props.tip.key));
 const series = computed(() => data.seriesById[seriesOfKey(props.tip.key)]);
 const pic = computed(
   () => series.value && bannerPicture(regionsOf(data, series.value)),
@@ -62,7 +62,18 @@ const pic = computed(
          toggle named "Collected", pressed or not ("Collect" is in that name, so what's seen matches what's heard). -->
     <!-- Only in a flex column (fill): takes the spare height, so the button sits at the foot. -->
     <span v-if="fill" class="flex-1" aria-hidden="true" />
+    <!-- Read-only (a shared collection): no button, just whether it's collected. -->
+    <p
+      v-if="view.readonly"
+      class="mt-4 flex items-center gap-2 text-[13px] font-semibold"
+      :class="ticked ? 'text-ink' : 'text-muted'"
+      data-collected-status
+    >
+      <FaIcon :icon="ticked ? 'check' : 'xmark'" class="text-xs" aria-hidden="true" />
+      {{ ticked ? "Collected" : "Not collected" }}
+    </p>
     <button
+      v-else
       type="button"
       aria-label="Collected"
       :aria-pressed="String(!!ticked)"
@@ -73,7 +84,7 @@ const pic = computed(
           ? 'border-transparent bg-accent text-surface'
           : 'border-line-strong text-muted hover:border-accent-rail hover:text-ink'
       "
-      @click="store.setTick(tip.key, !ticked)"
+      @click="view.setTick(tip.key, !ticked)"
     >
       <FaIcon
         :icon="ticked ? 'check' : item.kind === 'relic' ? 'gem' : 'layer-group'"

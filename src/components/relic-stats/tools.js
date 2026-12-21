@@ -31,5 +31,12 @@ export const progressActions = (store, admin) => [
     hint: 'Saved in this browser; use a code to move or share it.',
     open: () => (store.exportOpen = true),
   },
+  {
+    key: 'share',
+    label: 'Share',
+    icon: 'share-nodes',
+    hint: 'A read-only link to your collection, to show others.',
+    open: () => (store.shareOpen = true),
+  },
   ...(admin ? [{ key: 'admin', label: 'Admin settings', icon: 'sliders', open: () => (store.settingsOpen = true) }] : []),
 ];

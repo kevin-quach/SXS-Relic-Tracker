@@ -8,6 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:tracker": "vitest run tests/tracker",
+    "test:share": "vitest run tests/share",
     "test:watch": "vitest",
     "import:relics": "node scripts/import-relics.mjs"
   },

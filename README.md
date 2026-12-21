@@ -47,7 +47,9 @@ Other commands:
 | --- | --- |
 | `npm run build` | Builds the site into `dist/` |
 | `npm run preview` | Serves the built `dist/` at http://localhost:4173 so you can check it |
-| `npm test` | Runs the unit tests once |
+| `npm test` | Runs all the unit tests once |
+| `npm run test:tracker` | Only the tracker's tests (`tests/tracker/`): when working on the tracker |
+| `npm run test:share` | Only Share's tests (`tests/share/`): when working on Share |
 | `npm run test:watch` | Reruns the tests as you edit |
 | `npm run import:relics` | Syncs series, box counts, default values, relic details and icons with Purrwikimania (see [Game data comes from the wiki](#game-data-comes-from-the-wiki)) |
 | `npm run import:relics -- --check` | Only reports where our data differs from the wiki |
@@ -81,6 +83,7 @@ src/
     state.js           turning state into JSON and back, dropping anything invalid
     format.js          percent and star-level wording
     codec.js           export / import codes
+    share/             Share: codec.js (share links, S1.…), snapshot.js (a shared collection as plain data)
     storage/           where progress is saved (localStorage today)
 
   stores/tracker.js  The Pinia store for the stat tracker: state, view flags, actions.
@@ -89,6 +92,7 @@ src/
   pages/             One component per page
     RelicStatsPage.vue   Relic Special Stat Tracker
     RelicStarsPage.vue   Relic Star Tracker (WIP)
+    SharePage.vue        a shared relic collection, read-only (/#/share/<code>)
 
   components/        Vue components. They read the store and call its actions; no logic.
     layout/          SiteHeader (logo + main nav), MobileMenu, ThemeToggle (in the footer), SiteFooter, PageHeader
@@ -96,7 +100,9 @@ src/
                      menus and actions from tools.js (TrackingPanel, ViewPanel, FilterPanel; Export / import,
                      Reset, Admin settings). TotalsBar, StatTotal, StatDetails; SeriesList, RegionHeading,
                      SeriesGroup, SeriesRow / SeriesTable, StatCell, StatBox (one box: RelicTick or a plain
-                     TickBox), RelicImage, RelicPopover; ExportModal, ResetModal, SettingsDrawer
+                     TickBox; its look is RelicFace), RelicImage, RelicPopover; ExportModal, ResetModal,
+                     SettingsDrawer
+    share/           Share: ShareModal (on the tracker), ShareSnapshot, ShareBox, ShareMeter (the share page)
     admin/           AdminLogin (the password prompt on /#/admin)
     ui/              Generic pieces: BaseButton, IconButton (+ HoverLabel), CloseButton, ToggleSwitch,
                      SegmentedControl, ChipFilter, FieldGroup (a setting's name, hint and controls), TickBox,
@@ -109,7 +115,8 @@ src/
                    useModalDialog / useDismiss (opening a <dialog>; closing a menu on a press outside or Escape),
                    useDragDismiss / useDragScroll (drag a drawer or sheet shut; drag the totals sideways),
                    useRelicTip (the one relic popover on the page),
-                   useSeriesJump (the popover's "From" link to a relic series card)
+                   useSeriesJump (the popover's "From" link to a relic series card),
+                   useTrackerView (what the relic details read: the tracker, or a share, read-only)
   icons.js         the Font Awesome icons the site uses (only these are bundled)
   css/app.css      Tailwind import, design tokens (colours, fonts), small component styles
 public/
@@ -123,7 +130,10 @@ art/
   stickers/        images not used by the site yet, kept out of the build
 scripts/
   import-relics.mjs  syncs game data and icons with Purrwikimania (npm run import:relics)
-tests/             Vitest unit tests for core/ and the relic data
+tests/
+  tracker/         Vitest unit tests for the tracker's core/ and the relic data (npm run test:tracker)
+  share/           Vitest unit tests for core/share/ (npm run test:share)
+  helpers/         a small made-up data set for tests
 ```
 
 The rule that keeps it easy to change: **data in `data/`, logic in `core/`, wiring in the store, markup in components.**
@@ -307,7 +317,7 @@ Add to `src/data/row-types.json`:
 Its name shows in its `quality`'s colour (`QUALITY_COLORS`). Then add it to `ROWS` in `scripts/import-relics.mjs` (its game quality, and the set bonus for set rows) and run `npm run import:relics`, which adds it to the series that have it and sets its values.
 
 ### Add a feature
-1. **Logic:** write a pure function in `src/core/` and a test for it in `tests/`.
+1. **Logic:** write a pure function in `src/core/` and a test for it in `tests/tracker/` (Share's in `tests/share/`).
 2. **State:** if it changes saved data, add an action to `src/stores/tracker.js` that goes through `change(...)`, so saving works automatically. If it is a view setting, add a `ref` to the store.
 3. **UI:** add or extend a component in `src/components/relic-stats/` that calls the action. Reuse `ui/` pieces. Admin-only options belong in `SettingsDrawer.vue` (only on the admin page) rather than the toolbar. A setting goes in `ViewPanel.vue` if it only changes how the page looks, `TrackingPanel.vue` if it changes what counts or how you collect, `FilterPanel.vue` if it changes what shows; each is both a toolbar menu and a section of the phone Settings drawer (a choice is a `SegmentedControl`, with icons if they help; explain it in one short bullet in the toolbar's `HELP`, not in the menu); a setting with a name and hint is a `FieldGroup`. A new menu or a one-off action (like Export / import) goes in `relic-stats/tools.js` (`MENUS`, `progressActions`), which the toolbar, the quick toolbar and the Settings drawer all list.
 
@@ -340,3 +350,12 @@ Then return it from `createStorage()`. The store already coalesces saves and sho
 
 ### Change the export code format
 The format lives entirely in `src/core/codec.js` (`encode` / `decode`). If you change it, change `PREFIX` too so old codes are rejected cleanly instead of loading wrongly.
+
+### Share
+**Share** (a Progress action in `relic-stats/tools.js`, so it's in the toolbar, the quick toolbar and the Settings drawer) opens `share/ShareModal.vue`: a name and a server, both optional and remembered in this browser (`relic-share-name`, `relic-share-server`), a line saying what the link will show, then **Copy link** and **Open**. The link is `/#/share/<code>`, and holds everything: the site has no server. It's the collection as it is when the link is made, with that day's date; it doesn't follow later changes.
+
+- **The code** (`core/share/codec.js`, `encodeShare` / `decodeShare`): `S1.<base64url bytes>.<checksum>`, a compact bit stream so even a full collection with every relic awakened stays under 500 characters (the export code is about 4,000 then, over Discord's 2,000-character limit). Per relic series the tracker counts: its id, a hash of its box layout, a bit per box and 3 bits of stars per collected relic. A relic series whose boxes changed since (or that's gone) is skipped and named on the page; the rest still shows. Admin edits to counts and values aren't shared. To change the format, write `S2` and leave `S1` links unreadable rather than misread.
+- **The snapshot** (`core/share/snapshot.js`, `buildSnapshot`): the shared collection as plain data, built only from `core/model.js` (`computeTotals`, `seriesProgress`, …), so a share always adds up as the tracker does. The page draws only this, so a later "Save image" can draw the same thing without changing the page.
+- **The page** (`pages/SharePage.vue`, `components/share/`): header (name, server, Server progress, the date, % complete), what's collected by rarity and by stars, the base totals, then each region tracked with its relic series and every box (collected ones with their stars, the rest dimmed). The only interaction is a box's details: hover or focus with a mouse or keyboard, a tap on touch (the relic sheet). It never reads or changes the visitor's own progress.
+- **What it shares with the tracker** (keep this small): `core/` functions, `src/data`, `RelicFace.vue` (a box's look), and the relic details (`RelicPopover`, `RelicTipContent`, `RelicDetails`, `SetDetails`, `StarRating`), which read a collection through `composables/useTrackerView.js`: the tracker's store by default, or the share's state, read-only (no Collect button, stars only shown, "From" as plain text). Tracker changes elsewhere don't reach Share.
+- **Checks:** working on the tracker, run `npm run test:tracker`; on Share, `npm run test:share`. Run both only when changing what they share (above).

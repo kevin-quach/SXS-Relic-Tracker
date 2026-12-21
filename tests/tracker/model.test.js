@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, boxShown, seriesProgress, collect, collectedHidden, isUnlocked, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../src/core/model.js';
-import { data } from '../src/data/index.js';
-import { fixtureData } from './helpers/fixture-data.js';
+import { allKeys, boxShown, seriesProgress, collect, collectedHidden, isUnlocked, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../../src/core/model.js';
+import { data } from '../../src/data/index.js';
+import { fixtureData } from '../helpers/fixture-data.js';
 
 const fx = fixtureData();
 const one = fx.seriesById.one;

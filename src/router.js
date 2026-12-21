@@ -34,6 +34,13 @@ export const routes = [
     component: () => import('./pages/RelicStarsPage.vue'),
     meta: { nav: 'Relic Star Tracker', title: 'Relic Star Tracker', wip: true },
   },
+  // A shared relic collection, read-only (the tracker's Share makes the link). Not in the navigation.
+  {
+    path: '/share/:code',
+    name: 'share',
+    component: () => import('./pages/SharePage.vue'),
+    meta: { title: 'Shared relic collection' },
+  },
   { path: '/:pathMatch(.*)*', redirect: '/stats' },
 ];
 

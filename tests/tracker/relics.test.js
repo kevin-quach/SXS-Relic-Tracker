@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
-import { data, boxItem, ELEMENTS } from '../src/data/index.js';
-import banners from '../src/data/banners.json';
+import { data, boxItem, ELEMENTS } from '../../src/data/index.js';
+import banners from '../../src/data/banners.json';
 
 describe('relic data (src/data/relics.json)', () => {
   // The wiki is the source of truth: `npm run import:relics` keeps these in step. If one fails,

@@ -66,6 +66,7 @@ export const useTrackerStore = defineStore("tracker", () => {
   // View flags: not saved. Starting values come from defaults.json.
   const editMode = ref(!!data.defaults.editMode);
   const exportOpen = ref(false);
+  const shareOpen = ref(false); // the Share modal (share/ShareModal.vue)
   const resetOpen = ref(false); // the Reset confirmation (ResetModal.vue)
   const settingsOpen = ref(false);
   // The stat whose details modal is open (a stat key), or null.
@@ -507,6 +508,7 @@ export const useTrackerStore = defineStore("tracker", () => {
     state,
     editMode,
     exportOpen,
+    shareOpen,
     resetOpen,
     settingsOpen,
     openStat,

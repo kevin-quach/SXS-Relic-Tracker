@@ -9,20 +9,20 @@ import QualityBadge from '../ui/QualityBadge.vue';
 import RelicImage from './RelicImage.vue';
 import PopoverEffect from './PopoverEffect.vue';
 import { qualityGlow } from '../../data/index.js';
-import { useTrackerStore } from '../../stores/tracker.js';
+import { useTrackerView } from '../../composables/useTrackerView.js';
 import { percent } from '../../core/format.js';
 
 const props = defineProps({
   tip: { type: Object, required: true },
   closable: { type: Boolean, default: false }, // a close button sits at the top right: the title leaves room
 });
-const store = useTrackerStore();
+const view = useTrackerView();
 
 const set = computed(() => props.tip.item.set);
-const base = computed(() => store.rate(props.tip.row.key, props.tip.stat.key));
+const base = computed(() => view.rate(props.tip.row.key, props.tip.stat.key));
 const bonus = computed(() => set.value.bonuses.find((b) => b.label === props.tip.row.label));
 const otherBonuses = computed(() => set.value.bonuses.filter((b) => b !== bonus.value));
-const relicName = (id) => store.data.relics.relics[id]?.name ?? '';
+const relicName = (id) => view.data.relics.relics[id]?.name ?? '';
 </script>
 
 <template>

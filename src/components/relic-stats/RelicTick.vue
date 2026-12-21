@@ -1,9 +1,9 @@
 <script setup>
 /**
- * A box with a relic (or set) bound to it: shows the relic's icon, or the set's four icons.
- * Greyed out until ticked. A ticked box gets a border in its rarity's colour (Mythic, Legendary, Epic:
- * QUALITY_COLORS, like its glow) and a badge with its stars, its border in the same colour; star levels don't
- * change the colours. An awakened relic gets the holographic gradient border, wash, glow and badge.
+ * A box with a relic (or set) bound to it: shows the relic's icon, or the set's four icons (RelicFace, which the
+ * share page's boxes use too). Greyed out until ticked. A ticked box gets a border in its rarity's colour (Mythic,
+ * Legendary, Epic: QUALITY_COLORS, like its glow) and a badge with its stars, its border in the same colour; star
+ * levels don't change the colours. An awakened relic gets the holographic gradient border, wash, glow and badge.
  * With a mouse, a click steps the box on (store.cycleTick): a relic goes off → 0★ → 1★ … → awakened, so each new
  * star is one more click, and stops there (one click too many would lose every star); a set ticks on and off. A
  * right-click steps it back (store.stepBackTick): one
@@ -17,14 +17,12 @@
  * Awakened again.
  */
 import { computed, ref } from 'vue';
-import { QUALITY_COLORS, qualityGlow } from '../../data/index.js';
 import { useRelicTip } from '../../composables/useRelicTip.js';
 import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { maxStar } from '../../core/model.js';
 import { starLabel } from '../../core/format.js';
-import StarIcon from '../ui/StarIcon.vue';
-import RelicImage from './RelicImage.vue';
+import RelicFace, { faceBoxStyle } from './RelicFace.vue';
 
 const props = defineProps({
   item: { type: Object, required: true }, // from boxItem()
@@ -41,30 +39,9 @@ const ticked = computed(() => store.isTicked(props.tickKey));
 // which box they're about.
 const inSheet = computed(() => (tip.value?.sheet || tip.value?.pane) && tip.value.key === props.tickKey);
 const star = computed(() => (props.item.kind === 'relic' ? store.star(props.tickKey) : 0));
-const quality = computed(() => (props.item.kind === 'relic' ? props.item.relic.quality : props.item.set.quality));
-const glow = computed(() => qualityGlow(quality.value));
-const rarity = computed(() => QUALITY_COLORS[quality.value]?.color ?? 'var(--color-muted)');
 const max = maxStar(store.data);
 const awakened = computed(() => star.value === max);
-// Awakened: the holographic gradient (--star-holo in app.css) as the border, with a glow in --star-6.
-const holo = (fill, glow) => ({
-  borderColor: 'transparent',
-  background: `${fill} padding-box, var(--star-holo) border-box`,
-  boxShadow: `0 0 ${glow}`,
-});
-const boxStyle = computed(() => {
-  if (!ticked.value) return null;
-  if (awakened.value) return holo('var(--star-holo-wash)', '10px color-mix(in oklab, var(--star-6) 75%, transparent)');
-  return { borderColor: rarity.value };
-});
-const badge = computed(() =>
-  awakened.value
-    ? {
-        ...holo('linear-gradient(var(--color-surface), var(--color-surface))', '6px color-mix(in oklab, var(--star-6) 60%, transparent)'),
-        color: 'color-mix(in oklab, var(--star-6) 72%, var(--color-ink))',
-      }
-    : { color: 'var(--color-ink)', background: 'var(--color-surface)', borderColor: rarity.value },
-);
+const boxStyle = computed(() => faceBoxStyle(props.item, ticked.value, awakened.value));
 const label = computed(() => (star.value ? `${props.label}, ${starLabel(star.value, max).toLowerCase()}` : props.label));
 
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
@@ -159,12 +136,6 @@ function onKey(e) {
     @contextmenu="onContextMenu"
     @click="onClick"
   >
-    <span
-      class="pointer-events-none absolute inset-0 -z-10 rounded-ctl transition-[opacity,filter]"
-      :class="ticked ? 'opacity-100' : 'opacity-30 grayscale'"
-      :style="{ background: glow }"
-      aria-hidden="true"
-    />
     <input
       :checked="ticked"
       type="checkbox"
@@ -175,26 +146,7 @@ function onKey(e) {
       @blur="hideSoon()"
       @keydown="onKey"
     />
-    <RelicImage
-      v-if="item.kind === 'relic'"
-      :id="item.id"
-      loading="lazy"
-      class="size-full p-0.5 transition"
-      :class="{ 'opacity-45 grayscale': !ticked }"
-    />
-    <span v-else class="grid size-4/5 grid-cols-2 grid-rows-2 transition" :class="{ 'opacity-45 grayscale': !ticked }">
-      <RelicImage v-for="id in item.set.relics.slice(0, 4)" :id="id" :key="id" loading="lazy" class="size-full min-h-0 min-w-0" />
-    </span>
-    <span
-      v-if="ticked"
-      class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center gap-px rounded-[3px] border px-1 font-mono text-[9px] leading-none font-semibold"
-      :style="badge"
-      aria-hidden="true"
-    >
-      <StarIcon v-if="awakened" prismatic class="size-3" />
-      <template v-else-if="star">{{ star }}<StarIcon class="size-2.5" :glow="false" /></template>
-      <FaIcon v-else icon="check" />
-    </span>
+    <RelicFace :item="item" :ticked="ticked" :star="star" :max="max" />
     <span
       v-if="echo"
       :key="echo.n"

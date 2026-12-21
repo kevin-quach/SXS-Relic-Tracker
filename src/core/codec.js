@@ -17,8 +17,8 @@ import { defaultState, seriesKeys, switchable } from './model.js';
 
 export const PREFIX = 'RELIC';
 
-const toBase64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const fromBase64 = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+export const toBase64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const fromBase64 = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 
 /** FNV-1a 32-bit hash in base 36. A checksum against typos, not security. */
 export function checksum(t) {

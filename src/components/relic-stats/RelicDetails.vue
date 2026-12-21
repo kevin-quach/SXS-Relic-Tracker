@@ -14,7 +14,7 @@ import PopoverEffect from './PopoverEffect.vue';
 import StarRating from './StarRating.vue';
 import { qualityGlow } from '../../data/index.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
-import { useTrackerStore } from '../../stores/tracker.js';
+import { useTrackerView } from '../../composables/useTrackerView.js';
 import { percent } from '../../core/format.js';
 import { maxStar } from '../../core/model.js';
 
@@ -24,23 +24,23 @@ const props = defineProps({
   sheet: { type: Boolean, default: false },
   closable: { type: Boolean, default: false }, // a close button sits at the top right: the title leaves room
 });
-const store = useTrackerStore();
+const view = useTrackerView();
 const { goToSeries } = useSeriesJump();
 
 const relic = computed(() => props.tip.item.relic);
-const star = computed(() => store.star(props.tip.key));
-const base = computed(() => store.rate(props.tip.row.key, props.tip.stat.key));
-const value = computed(() => store.valueAt(props.tip.row.key, props.tip.stat.key, star.value));
+const star = computed(() => view.star(props.tip.key));
+const base = computed(() => view.rate(props.tip.row.key, props.tip.stat.key));
+const value = computed(() => view.valueAt(props.tip.row.key, props.tip.stat.key, star.value));
 // "2★" or "awakening": where the green extra comes from.
-const starSource = computed(() => (star.value === maxStar(store.data) ? 'awakening' : `${star.value}★`));
+const starSource = computed(() => (star.value === maxStar(view.data) ? 'awakening' : `${star.value}★`));
 // At 0★ (or not collected) the line under shows what awakening would make it, so the line is always there and the
 // popover keeps its height while stepping through stars.
-const awakened = computed(() => store.valueAt(props.tip.row.key, props.tip.stat.key, maxStar(store.data)));
+const awakened = computed(() => view.valueAt(props.tip.row.key, props.tip.stat.key, maxStar(view.data)));
 // "Water Affinity 12.5" → "Affinity 12.5": the element itself is shown as its icon. Stars multiply it too.
 const element = computed(() => {
   const e = relic.value.elementStat;
   if (!e) return '';
-  const v = Math.floor(e.value * (store.data.stars[star.value] ?? 1) * 100) / 100;
+  const v = Math.floor(e.value * (view.data.stars[star.value] ?? 1) * 100) / 100;
   return `${e.name.replace(new RegExp(`^${relic.value.element}\\s+`), '')} ${v}${e.unit}`;
 });
 </script>
@@ -86,7 +86,7 @@ const element = computed(() => {
       <dt class="text-muted">From</dt>
       <dd>
         <a
-          v-if="series"
+          v-if="series && !view.readonly"
           :href="`#${seriesAnchor(series.id)}`"
           class="rounded-sm text-accent underline decoration-accent-rail underline-offset-2 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-accent"
           :title="`Go to ${series.name}`"

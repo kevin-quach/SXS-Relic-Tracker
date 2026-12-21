@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { decode, encode } from '../src/core/codec.js';
-import { defaultState } from '../src/core/model.js';
-import { data } from '../src/data/index.js';
-import { fixtureData } from './helpers/fixture-data.js';
+import { decode, encode } from '../../src/core/codec.js';
+import { defaultState } from '../../src/core/model.js';
+import { data } from '../../src/data/index.js';
+import { fixtureData } from '../helpers/fixture-data.js';
 
 const sample = () => ({
   ...defaultState(data),
