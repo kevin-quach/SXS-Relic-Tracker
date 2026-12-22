@@ -46,7 +46,6 @@ const ROWS = {
   m3: { quality: 'Gold', bonus: 'FullThreeStar' },
   ma: { quality: 'Gold', bonus: 'FullMaxStar' },
   l: { quality: 'Orange' },
-  ls: { quality: 'Orange', bonus: 'FullCollected' },
   l3: { quality: 'Orange', bonus: 'FullThreeStar' },
   la: { quality: 'Orange', bonus: 'FullMaxStar' },
   e: { quality: 'Purple' },
@@ -90,12 +89,18 @@ const tracked = (r) => r.pool && r.ep[0] && Object.values(STAT_PROPS).includes(r
 
 const diffs = [];
 const warnings = [];
+const notes = [];
 
 // ── Series the wiki has and we don't ────────────────────────────────────
 const known = new Set(series.flatMap((s) => s.pools || []));
 const usedIds = new Set(series.map((s) => s.id));
 for (const [id, pool] of Object.entries(wiki.pools).sort((a, b) => a[1].o - b[1].o)) {
   if (known.has(+id)) continue;
+  // A placeholder for one not out yet: added once the wiki has its relics.
+  if (!wiki.relics.some((r) => r.pool === +id)) {
+    notes.push(`"${pool.n}" (${wiki.maps[pool.map] ?? 'unknown region'}) has no relics on the wiki yet, so it isn't added`);
+    continue;
+  }
   const regionName = wiki.maps[pool.map];
   const region = regions.find((r) => r.name.toLowerCase() === regionName?.toLowerCase());
   if (!region) warnings.push(`region "${regionName}" is not in regions.json; add it, then run again`);
@@ -233,7 +238,8 @@ for (const [stat, prop] of Object.entries(STAT_PROPS)) {
 // ── Write ────────────────────────────────────────────────────────────────
 if (CHECK) {
   console.log(diffs.length ? `Our data differs from the wiki (${wiki.v}) in ${diffs.length} place(s):\n  ${diffs.join('\n  ')}` : `Our data matches the wiki (${wiki.v}).`);
-  if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ${warnings.join('\n  ')}`);
+  if (notes.length) console.log(`\n${notes.join('\n')}`);
+if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ${warnings.join('\n  ')}`);
   process.exit(diffs.length ? 1 : 0);
 }
 
@@ -261,4 +267,5 @@ const boxes = Object.values(out.cells).flatMap((rows) => Object.values(rows).fla
 console.log(`Synced with wiki data ${wiki.v}: ${series.length} series, ${boxes} boxes, ${Object.keys(out.sets).length} sets, ${Object.keys(out.relics).length} relics.`);
 console.log(`Icons: ${downloaded} downloaded to public/relics/ (${wanted.length} in use).`);
 if (diffs.length) console.log(`\nChanged ${diffs.length} thing(s) to match the wiki:\n  ${diffs.join('\n  ')}`);
+if (notes.length) console.log(`\n${notes.join('\n')}`);
 if (warnings.length) console.log(`\n${warnings.length} warning(s):\n  ${warnings.join('\n  ')}`);

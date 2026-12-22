@@ -7,6 +7,8 @@
  * is exposed as `el`, for things that must be drawn inside it (the page outside a modal dialog is inert).
  *   size: "lg" (default, 768px wide), "xl" (1024px) or "sm" (384px)
  *   full: fills the screen on phones (under 640px), for long content such as the stat details
+ * The footer slot, if given, is a bar under the scrolling content, its top border across the whole modal like the
+ * header's bottom one (a note that belongs to all of it).
  */
 import { ref } from 'vue';
 import CloseButton from './CloseButton.vue';
@@ -47,8 +49,11 @@ const onClick = (e) => e.target === dialog.value && (open.value = false);
         @click="open = false"
       />
     </div>
-    <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-5" :class="full && 'max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))]'">
+    <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-5" :class="full && !$slots.footer && 'max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))]'">
       <slot />
+    </div>
+    <div v-if="$slots.footer" class="border-t border-line px-5 py-3" :class="full && 'max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]'" data-modal-footer>
+      <slot name="footer" />
     </div>
   </dialog>
 </template>

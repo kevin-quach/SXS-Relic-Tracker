@@ -19,7 +19,7 @@ const props = defineProps({ snapshot: { type: Object, required: true } });
 const date = computed(() =>
   props.snapshot.meta.date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }),
 );
-const seriesCount = computed(() => props.snapshot.regions.reduce((n, r) => n + r.series.length, 0));
+const seriesCount = computed(() => props.snapshot.regions.reduce((n, r) => n + r.series.filter((s) => s.released).length, 0));
 const max = computed(() => props.snapshot.stars.length - 1);
 // Collected relics by star level, for the star breakdown: "0★" … "5★", "Awakened".
 const starRows = computed(() =>
@@ -113,7 +113,7 @@ const count = (t) => `${t.have} / ${t.total}`;
     <!-- Base totals: at 0★, with what stars and awakening add in green, as in the tracker. -->
     <section class="card p-5" aria-labelledby="share-totals" data-share-totals>
       <h2 id="share-totals" class="eyebrow mb-1">Base totals</h2>
-      <p class="mb-4 text-sm text-muted">Special stats from what’s collected, at 0★; green is what stars and awakening add.</p>
+      <p class="mb-4 text-sm text-muted">Stats from what’s collected, at 0★; green is what stars and awakening add.</p>
       <ul class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
         <li v-for="t in snapshot.totals" :key="t.key" class="min-w-0" :data-share-total="t.key">
           <p class="truncate text-[12.5px] font-semibold text-muted">{{ t.label }}</p>
@@ -148,13 +148,23 @@ const count = (t) => `${t.have} / ${t.total}`;
           {{ r.pct }}%<span class="sr-only"> complete</span>
         </span>
       </h2>
-      <div class="grid gap-px bg-line lg:grid-cols-2">
+      <!-- From 1024px: a region's relic series side by side, three to a row when it has three (a region has at most
+           three), else two (a lone last one spanning the row). -->
+      <div class="grid gap-px bg-line" :class="r.series.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'">
         <article
           v-for="s in r.series"
           :key="s.id"
-          class="bg-surface p-4 sm:p-5 lg:last:odd:col-span-2"
+          class="p-4 sm:p-5"
+          :class="[r.series.length !== 3 && 'lg:last:odd:col-span-2', s.released ? 'bg-surface' : 'bg-raised']"
           :data-share-series="s.id"
+          :data-unreleased="!s.released || null"
         >
+          <!-- Not reached on the sharer's server yet: greyed out, its name and a note, no boxes. -->
+          <template v-if="!s.released">
+            <h3 class="font-display text-lg leading-tight font-semibold text-muted">{{ s.name }}</h3>
+            <p class="mt-1 text-sm text-muted">Not released yet</p>
+          </template>
+          <template v-else>
           <div class="mb-1 flex items-baseline justify-between gap-3">
             <h3 class="font-display text-lg leading-tight font-semibold">{{ s.name }}</h3>
             <span class="shrink-0 font-mono text-xs text-muted" data-share-count>{{ count(s) }}</span>
@@ -168,6 +178,7 @@ const count = (t) => `${t.have} / ${t.total}`;
               <ShareBox v-for="b in g.sets" :key="b.key" :box="b" />
             </div>
           </div>
+          </template>
         </article>
       </div>
     </section>

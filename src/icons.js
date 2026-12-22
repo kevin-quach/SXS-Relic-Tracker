@@ -9,7 +9,11 @@ import { library, config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import {
   faArrowUp,
+  faAnglesLeft,
+  faAnglesRight,
   faBars,
+  faChartSimple,
+  faStar,
   faCheck,
   faChevronDown,
   faChevronLeft,
@@ -45,7 +49,11 @@ config.autoAddCss = false;
 library.add(
   // UI
   faArrowUp,
+  faAnglesLeft,
+  faAnglesRight,
   faBars,
+  faChartSimple,
+  faStar,
   faCheck,
   faChevronDown,
   faChevronLeft,

@@ -1,5 +1,5 @@
 <script setup>
-/** A relic quality (rarity) as a coloured badge: Mythic, Legendary, Epic or Rare. Text defaults to the quality. */
+/** A relic quality (rarity) as a coloured badge: Mythic, Legendary or Epic. Text defaults to the quality. */
 import { computed } from 'vue';
 import { QUALITY_COLORS } from '../../data/index.js';
 

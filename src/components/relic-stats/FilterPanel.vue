@@ -28,6 +28,7 @@ const props = defineProps({
 });
 const store = useTrackerStore();
 const uid = (part) => `${props.id}-${part}`;
+// In stats.json order, as the totals and tables show them.
 const statKeys = data.stats.map((s) => s.key);
 const statLabels = Object.fromEntries(data.stats.map((s) => [s.key, s.label]));
 </script>
@@ -71,7 +72,7 @@ const statLabels = Object.fromEntries(data.stats.map((s) => [s.key, s.label]));
           </ChipFilter>
         </FieldGroup>
 
-        <!-- Two to a row: "Legendary" needs the width. -->
+        <!-- Two to a row, all the same size: "Legendary" needs the width. -->
         <FieldGroup
           :id="uid('rarity')"
           group
@@ -94,7 +95,8 @@ const statLabels = Object.fromEntries(data.stats.map((s) => [s.key, s.label]));
         </FieldGroup>
       </div>
 
-      <!-- Two to a row: "Block Efficiency" needs the width. -->
+      <!-- All, Offense and Survival (STAT_GROUPS), a divider, then the stats, all two to a row ("Block Efficiency"
+           needs the width). -->
       <FieldGroup
         :id="uid('stats')"
         group

@@ -1,6 +1,6 @@
 {
   "source": "https://www.purrwikimania.com/relics",
-  "version": "dc6d48c9",
+  "version": "c9298e07",
   "stars": [
     1,
     1.2,
@@ -65,17 +65,6 @@
       "db": 1.5,
       "dr": 1.5,
       "hb": null
-    },
-    "ls": {
-      "cr": 0.8,
-      "cd": 1.6,
-      "cs": 0.8,
-      "ac": 0.8,
-      "bl": 0.8,
-      "be": null,
-      "db": 0.4,
-      "dr": 0.4,
-      "hb": 0.4
     },
     "l3": {
       "cr": 0.8,
@@ -4648,7 +4637,7 @@
       "from": "Ignis · Frostfire Rhapsody"
     },
     "71434": {
-      "name": "Gale Herald",
+      "name": "Windreaver Herald",
       "quality": "Mythic",
       "element": "Wind",
       "elementStat": {
@@ -8899,7 +8888,7 @@
       "from": "Aeperis · Hallowed Verses"
     },
     "72649": {
-      "name": "Abyssal Echo",
+      "name": "Deepsea Hymn",
       "quality": "Legendary",
       "element": "Water",
       "elementStat": {

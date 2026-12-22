@@ -20,6 +20,7 @@ const items = computed(() => [
   ...(hasTouch.value ? TOUCH : MOUSE),
   'Under Tracking, pick the latest relic series your server has unlocked.',
   'Select a region’s banner to fold it away.',
+  'A set whose relics are all here collects its bonuses itself, as in the game; collecting one of its bonuses raises its relics to match.',
   'Base totals count your relics at 0★; the green +% next to one is what stars and awakening add.',
   'Select a base total for what adds up to it.',
 ]);

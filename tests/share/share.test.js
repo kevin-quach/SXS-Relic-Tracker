@@ -6,6 +6,8 @@ import { data } from '../../src/data/index.js';
 import { fixtureData } from '../helpers/fixture-data.js';
 
 const DATE = new Date(Date.UTC(2026, 11, 21));
+// A share link has to fit in a chat message (Discord: 2,000 characters) with the site's address and a few words.
+const LINK_ROOM = 1800;
 const META = { name: 'Kai ✨ 凯', server: 'EU-3', date: DATE };
 
 // Boxes in the start regions' relic series (always counted): three relics (one at 3★) and a set bonus.
@@ -45,7 +47,7 @@ describe('share codes', () => {
 
   it('round-trip a full collection, in a link short enough for a chat', () => {
     const code = encodeShare(data, full(), META);
-    expect(code.length).toBeLessThan(600);
+    expect(code.length).toBeLessThan(LINK_ROOM);
     const out = decodeShare(code, data);
     expect(out.state.on).toEqual(full().on);
     expect(out.state.st).toEqual(full().st);
@@ -111,8 +113,9 @@ describe('snapshots', () => {
     const totals = computeTotals(data, state).stats;
     for (const t of snap.totals) expect(t).toMatchObject(totals[t.key]);
     for (const r of snap.regions)
-      for (const s of r.series) expect({ have: s.have, total: s.total }).toEqual(seriesProgress(data, state, data.seriesById[s.id]));
-    const sum = (k) => snap.regions.flatMap((r) => r.series).reduce((n, s) => n + s[k], 0);
+      for (const s of r.series.filter((x) => x.released))
+        expect({ have: s.have, total: s.total }).toEqual(seriesProgress(data, state, data.seriesById[s.id]));
+    const sum = (k) => snap.regions.flatMap((r) => r.series).filter((s) => s.released).reduce((n, s) => n + s[k], 0);
     expect(snap.overall.have).toBe(sum('have'));
     expect(snap.overall.total).toBe(sum('total'));
     expect(snap.relics.have + snap.sets.have).toBe(snap.overall.have);
@@ -121,21 +124,74 @@ describe('snapshots', () => {
     expect(snap.stars[3]).toBe(1);
   });
 
-  it('show only the relic series tracked, in unlocked regions, in page order', () => {
-    const snap = buildSnapshot(data, tracked(), META);
+  it('show the regions with a relic series tracked, all their relic series in page order', () => {
+    const state = tracked();
+    const snap = buildSnapshot(data, state, META);
     const ids = snap.regions.flatMap((r) => r.series.map((s) => s.id));
-    expect(ids).toEqual(data.series.filter((s) => !tracked().x[s.id]).map((s) => s.id).filter((id) => ids.includes(id)));
+    expect(ids).toEqual(data.series.map((s) => s.id).filter((id) => ids.includes(id)));
     expect(ids).toContain(next.id);
-    expect(ids.every((id) => !tracked().x[id])).toBe(true);
+    // Each shown region whole: every relic series of it, released exactly when tracked.
+    for (const r of snap.regions) {
+      expect(r.series.map((s) => s.id)).toEqual(data.series.filter((s) => regionKey(s) === r.key).map((s) => s.id));
+      for (const s of r.series) expect(s.released).toBe(!state.x[s.id]);
+    }
     const keys = snap.regions.map((r) => r.key);
     expect(keys).toContain(regionKey(next));
     expect(keys).not.toContain(regionKey(progressLine(data).find((s) => regionKey(s) !== regionKey(next))));
   });
 
+  // Partway into a region with more than one relic series: its first unlocked, the rest not yet.
+  const line = progressLine(data);
+  const at = line.findIndex((s, i) => line.filter((t) => regionKey(t) === regionKey(s)).length > 1 && line.findIndex((t) => regionKey(t) === regionKey(s)) === i);
+  const partway = () => {
+    const s = sample();
+    setServerProgress(data, s, at + 1);
+    return s;
+  };
+
+  it('show a region’s relic series not reached yet as not released, without boxes or counts', () => {
+    const state = partway();
+    const snap = buildSnapshot(data, state, META);
+    const region = snap.regions.find((r) => r.key === regionKey(line[at]));
+    const later = region.series.filter((s) => !s.released);
+    expect(later.length).toBeGreaterThan(0);
+    for (const s of later) expect(s).toEqual({ id: s.id, name: data.seriesById[s.id].name, released: false });
+    const released = region.series.filter((s) => s.released);
+    expect(region.total).toBe(released.reduce((n, s) => n + s.total, 0));
+  });
+
+  it('leave out relic series the link couldn’t read (the page names them)', () => {
+    const state = partway();
+    const region = buildSnapshot(data, state, META).regions.find((r) => r.key === regionKey(line[at]));
+    const later = region.series.find((s) => !s.released);
+    const again = buildSnapshot(data, state, META, [later.name]).regions.find((r) => r.key === regionKey(line[at]));
+    expect(again.series.map((s) => s.id)).not.toContain(later.id);
+  });
+
+  it('show each set once, its bonuses in order, with the highest collected', () => {
+    const state = tracked();
+    // Sylvan Relics' legendary set 60102: 3-star (Crit RES) and awakened (DMG RES); 3-star collected.
+    state.on['syl-l3-cs-1'] = 1;
+    const snap = buildSnapshot(data, state, META);
+    const syl = snap.regions.flatMap((r) => r.series).find((s) => s.id === 'syl');
+    const leg = syl.groups.find((g) => g.quality === 'Legendary');
+    const set = leg.sets.find((x) => x.id === '60102');
+    expect(set.tiers.map((t) => [t.key, t.label, t.on])).toEqual([
+      ['syl-l3-cs-1', '3-star', true],
+      ['syl-la-dr-1', 'Awakened', false],
+    ]);
+    expect([set.have, set.top]).toEqual([1, 0]);
+    // Each set once: as many entries as sets, as many tiers in all as set bonus boxes.
+    const all = snap.regions.flatMap((r) => r.series).filter((s) => s.released).flatMap((s) => s.groups).flatMap((g) => g.sets);
+    expect(new Set(all.map((x) => x.seriesId + x.id)).size).toBe(all.length);
+    expect(all.reduce((n, x) => n + x.tiers.length, 0)).toBe(snap.sets.total);
+    expect(all.reduce((n, x) => n + x.have, 0)).toBe(snap.sets.have);
+  });
+
   it('leave set bonuses out while they’re off', () => {
     const snap = buildSnapshot(data, { ...sample(), sb: false }, META);
     expect(snap.sets.total).toBe(0);
-    expect(snap.regions.flatMap((r) => r.series).flatMap((s) => s.groups).every((g) => !g.sets.length)).toBe(true);
+    expect(snap.regions.flatMap((r) => r.series).filter((s) => s.released).flatMap((s) => s.groups).every((g) => !g.sets.length)).toBe(true);
   });
 
   it('name the server progress', () => {

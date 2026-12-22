@@ -34,8 +34,12 @@ export function progressLabel(data, state) {
 }
 
 /**
- * One counted relic series' boxes, by rarity (Mythic, Legendary, Epic as rows are), relics then set bonuses. A box:
- * { key, seriesId, rowKey, statKey, j, kind: 'relic' | 'set', id (its relic or set, or null), on, star }.
+ * One counted relic series' boxes, by rarity (Mythic, Legendary, Epic as rows are): its relics, then its sets.
+ * A relic: { key, seriesId, rowKey, statKey, j, kind: 'relic', id (or null), on, star }.
+ * A set is one entry for all its bonuses (unlike the tracker, where each is a box in its stat's column):
+ * { key, seriesId, kind: 'set', id, tiers, have, top }, `tiers` its bonus boxes in row order (complete, 3-star,
+ * awakened; the same shape as a relic's, with `label`), `have` how many are collected and `top` the highest collected
+ * (its index in tiers; -1 for none).
  */
 function seriesBoxes(data, state, series) {
   const groups = [];
@@ -60,23 +64,50 @@ function seriesBoxes(data, state, series) {
       });
     }
   }
+  for (const g of groups) g.sets = mergeSets(data, g.sets);
   return groups.filter((g) => g.relics.length || g.sets.length);
 }
 
+/** A rarity's set bonus boxes as one entry per set, in the order its sets first appear. */
+function mergeSets(data, boxes) {
+  const byId = new Map();
+  for (const b of boxes) {
+    const id = b.id ?? b.key; // a box with no set behind it stays on its own
+    if (!byId.has(id)) byId.set(id, { key: b.key, seriesId: b.seriesId, kind: 'set', id: b.id, tiers: [] });
+    byId.get(id).tiers.push({ ...b, label: data.rowType[b.rowKey].label });
+  }
+  return [...byId.values()].map((s) => ({
+    ...s,
+    have: s.tiers.filter((t) => t.on).length,
+    top: s.tiers.findLastIndex((t) => t.on),
+  }));
+}
+
 /**
- * Everything a share shows.
+ * Everything a share shows. A region shows when it has a relic series the share tracks, with all its relic series in
+ * order: the ones not tracked (beyond the sharer's server progress) as { id, name, released: false }, no boxes, so the
+ * region reads whole. `skipped` (decodeShare's: names, or ids) are relic series the link has but couldn't read: left
+ * out, since the page names them already.
  * @param {{ name: string, server: string, date: Date }} meta
  */
-export function buildSnapshot(data, state, meta) {
+export function buildSnapshot(data, state, meta, skipped = []) {
   const regions = [];
   const relics = { have: 0, total: 0 };
   const sets = { have: 0, total: 0 };
   const byQuality = new Map();
   const stars = Array(maxStar(data) + 1).fill(0); // collected relics at 0★ … awakened
 
+  const regionOf = (s, key) => {
+    if (regions.at(-1)?.key !== key)
+      regions.push({ key, regions: [].concat(s.region || []).map((id) => data.regionById[id]).filter(Boolean), series: [] });
+    return regions.at(-1);
+  };
   for (const s of data.series) {
-    if (state.x[s.id]) continue;
     const key = regionKey(s);
+    if (state.x[s.id]) {
+      if (!skipped.includes(s.name) && !skipped.includes(s.id)) regionOf(s, key).series.push({ id: s.id, name: s.name, released: false });
+      continue;
+    }
     if (!isUnlocked(data, state, key)) continue;
     const groups = seriesBoxes(data, state, s);
     if (!groups.length) continue;
@@ -91,19 +122,19 @@ export function buildSnapshot(data, state, meta) {
         q.have++;
         stars[b.star]++;
       }
-      for (const b of g.sets) {
-        sets.total++;
-        if (b.on) sets.have++;
+      for (const s of g.sets) {
+        sets.total += s.tiers.length;
+        sets.have += s.have;
       }
     }
     const { have, total } = seriesProgress(data, state, s);
-    if (regions.at(-1)?.key !== key)
-      regions.push({ key, regions: [].concat(s.region || []).map((id) => data.regionById[id]).filter(Boolean), series: [] });
-    regions.at(-1).series.push({ id: s.id, name: s.name, ...tally(have, total), groups });
+    regionOf(s, key).series.push({ id: s.id, name: s.name, released: true, ...tally(have, total), groups });
   }
-  for (const r of regions) {
-    const have = r.series.reduce((n, s) => n + s.have, 0);
-    Object.assign(r, tally(have, r.series.reduce((n, s) => n + s.total, 0)));
+  // Regions with nothing tracked go; the rest count what's released.
+  const shown = regions.filter((r) => r.series.some((s) => s.released));
+  for (const r of shown) {
+    const out = r.series.filter((s) => s.released);
+    Object.assign(r, tally(out.reduce((n, s) => n + s.have, 0), out.reduce((n, s) => n + s.total, 0)));
   }
 
   const totals = computeTotals(data, state).stats;
@@ -117,6 +148,6 @@ export function buildSnapshot(data, state, meta) {
     byQuality: [...byQuality].filter(([, q]) => q.total).map(([quality, q]) => ({ quality, ...tally(q.have, q.total) })),
     stars,
     totals: data.stats.map((s) => ({ key: s.key, label: s.label, ...totals[s.key] })),
-    regions,
+    regions: shown,
   };
 }

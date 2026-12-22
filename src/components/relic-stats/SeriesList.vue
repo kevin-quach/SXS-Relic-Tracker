@@ -66,10 +66,12 @@ const items = computed(() => {
   return out;
 });
 const anyLocked = computed(() => sections.value.some((sec) => sec.locked));
-// Across the whole page, scrollbar included (body clips the overflow): margins out to the edges, padding back in.
-const BLEED = "mx-[calc(50%-50vw)] px-[calc(50vw-50%)]";
+// Across the whole page beside the sidebar (--page-inset: its width from lg, else 0), scrollbar included (body clips
+// the overflow): margins out to the edges, padding back in.
+const BLEED = "mx-[calc(50%-(100vw-var(--page-inset))/2)] px-[calc((100vw-var(--page-inset))/2-50%)]";
 // Where the bottom padding goes: under the locked regions when there are some, so their tint reaches the footer.
-const END_PAD = "pb-24 dock:pb-12";
+// Room for the quick toolbar at the bottom.
+const END_PAD = "pb-24";
 // Each region's space above it: padding (not margin) on its item, so the locked ones' tint has no gaps.
 const GAP = "pt-5 sm:pt-8";
 const FIRST_GAP = "pt-4 sm:pt-5";
@@ -108,6 +110,7 @@ const itemClass = (it) => [
         :class="it.divider ? DIVIDER : itemClass(it)"
         :data-locked-divider="it.divider || undefined"
         :data-locked-region="it.locked || undefined"
+        :data-region="it.divider ? undefined : it.region"
       >
         <!-- The line: its lower half already in the locked tint, so the text sits on the edge between the two. -->
         <template v-if="it.divider">

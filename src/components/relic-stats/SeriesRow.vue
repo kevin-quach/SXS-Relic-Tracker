@@ -13,6 +13,7 @@ import { useTrackerStore } from '../../stores/tracker.js';
 const props = defineProps({
   series: { type: Object, required: true },
   row: { type: String, required: true },
+  label: { type: String, required: true }, // its name, from rowLabel()
 });
 const store = useTrackerStore();
 
@@ -32,7 +33,7 @@ const strip = computed(() => nameColor(type.value.quality));
         :class="nameText"
         class="rotate-180 leading-none whitespace-nowrap [writing-mode:vertical-rl] lg:rotate-0 lg:leading-tight lg:whitespace-normal lg:[writing-mode:horizontal-tb]"
       >
-        {{ type.label }}
+        {{ label }}
       </span>
     </span>
     <div

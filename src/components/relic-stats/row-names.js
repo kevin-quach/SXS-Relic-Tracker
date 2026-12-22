@@ -1,9 +1,18 @@
 /**
  * A row's name, shared by the card rows (SeriesRow) and the table (SeriesTable): the row's short label ("Mythic",
  * "Complete set", "3-star") in its rarity's colour, on a neutral strip, in caps everywhere. The colour says the rarity, so set rows
- * don't repeat it in words.
+ * under their rarity's relic row don't repeat it in words; a set row that opens its rarity (some relic series have no
+ * Legendary or Epic relic row) names it ("Epic 3-star"), so it's never told by colour alone (WCAG 1.4.1).
  */
 import { QUALITY_COLORS } from '../../data/index.js';
+
+/** The name of row i of a relic series' rows (row-type keys, as shown): its label, or its full name when it's a set
+ * row opening its rarity. */
+export function rowLabel(data, rows, i) {
+  const type = data.rowType[rows[i]];
+  const opens = i === 0 || data.rowType[rows[i - 1]].quality !== type.quality;
+  return opens && type.kind === 'set' ? type.fullName : type.label;
+}
 
 /** The name's type: uppercase and spaced out, so it reads easily, even rotated in the narrow card strip. */
 export const nameText = 'font-sans text-[13px] font-semibold tracking-[0.08em] uppercase';

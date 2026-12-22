@@ -53,7 +53,7 @@ onBeforeUnmount(() => document.removeEventListener("toggle", onToggle, true));
     :style="bottom"
     role="status"
     aria-live="polite"
-    class="pointer-events-none fixed inset-x-3 top-auto m-0 flex w-auto max-w-sm flex-col gap-2 overflow-visible border-0 bg-transparent p-0 sm:left-4 sm:right-auto sm:w-full"
+    class="pointer-events-none fixed inset-x-3 top-auto m-0 flex w-auto max-w-sm flex-col gap-2 overflow-visible border-0 bg-transparent p-0 sm:left-4 sm:right-auto sm:w-full lg:left-[calc(var(--sidebar-w)+1rem)]"
   >
     <TransitionGroup
       enter-from-class="-translate-x-4 opacity-0"

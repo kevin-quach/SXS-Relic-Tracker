@@ -14,6 +14,7 @@ import { rate, starMultiplier, starOf } from '../core/model.js';
  * @property {(row: string, stat: string) => number|null} rate   the % one box of a row adds to a stat, at 0★
  * @property {(row: string, stat: string, star: number) => number} valueAt   the same at a star level
  * @property {boolean} readonly   nothing can be changed: no Collect button, stars only shown
+ * @property {boolean} setBonuses   whether set bonuses count (off: Relics only, and set info is left out)
  * @property {(key: string, on: boolean) => void} [setTick]
  * @property {(key: string, star: number) => void} [setStar]
  */
@@ -25,6 +26,7 @@ export function readonlyView(data, state) {
   return {
     data,
     readonly: true,
+    setBonuses: !!state.sb,
     isTicked: (key) => !!state.on[key],
     star: (key) => starOf(data, state, key),
     rate: (row, stat) => rate(data, state, row, stat),
@@ -45,6 +47,9 @@ export function useTrackerView() {
       return store.data;
     },
     readonly: false,
+    get setBonuses() {
+      return store.state.sb;
+    },
     isTicked: store.isTicked,
     star: store.star,
     rate: store.rate,

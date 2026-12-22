@@ -1,46 +1,34 @@
 <script setup>
 /**
- * The phone menu: a drawer that slides in from the left, under the header's hamburger (store.menuOpen), so it isn't
- * mistaken for Settings (the floating button and its drawer, on the right).
- * Site things only: the pages and the theme (in the footer on wider screens; on phones the floating Settings button
- * would cover it there). The tracker's options are in the floating Toolbar button's drawer
- * (TrackerDrawer). Following a page link closes it.
+ * The menu below lg (1024px), where there's no sidebar: the sidebar in a drawer that slides in from the left, under the
+ * header's hamburger (store.menuOpen), so it isn't mistaken for Settings (the floating button and its drawer, on the
+ * right). The pages (under the tracker's link, its regions to jump to) and the theme. Following a page link or a region
+ * closes it, and so does the screen growing to where the sidebar shows.
  */
 import { watch } from 'vue';
 import { useRoute } from 'vue-router';
 import SideDrawer from '../ui/SideDrawer.vue';
-import WipBadge from '../ui/WipBadge.vue';
 import ThemeToggle from './ThemeToggle.vue';
-import { navLinks } from '../../router.js';
+import PageLinks from './PageLinks.vue';
+import RegionNav from './RegionNav.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { mobile } from '../../composables/media.js';
+import { sidebar } from '../../composables/media.js';
 
 const store = useTrackerStore();
 const route = useRoute();
 
-// Leaving the phone layout (rotating, resizing) closes it; so does going to another page.
-watch(mobile, (m) => !m && (store.menuOpen = false));
+watch(sidebar, (s) => s && (store.menuOpen = false));
 watch(() => route.fullPath, () => (store.menuOpen = false));
-
-const heading = 'eyebrow mb-2';
 </script>
 
 <template>
   <SideDrawer v-model:open="store.menuOpen" title="Menu" size="menu" side="left">
-    <nav aria-label="Pages" class="mb-6">
-      <h3 :class="heading">Pages</h3>
-      <RouterLink
-        v-for="link in navLinks"
-        :key="link.path"
-        :to="link.path"
-        class="-mx-2 flex min-h-12 items-center gap-2 rounded-ctl px-2 font-semibold text-muted"
-        active-class="bg-raised !text-ink"
-      >
-        {{ link.meta.nav }}
-        <WipBadge v-if="link.meta.wip" small />
-      </RouterLink>
-    </nav>
-    <section class="flex items-center justify-between border-t border-line pt-4">
+    <div class="-mx-2">
+      <PageLinks>
+        <template #sub><RegionNav @jump="store.menuOpen = false" /></template>
+      </PageLinks>
+    </div>
+    <section class="mt-6 flex items-center justify-between border-t border-line pt-4">
       <span class="font-semibold">Dark theme</span>
       <ThemeToggle />
     </section>

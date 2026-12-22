@@ -115,8 +115,8 @@ export function bannerPicture(regions) {
 export const ELEMENTS = ["Light", "Dark", "Wind", "Water", "Fire"];
 
 /**
- * The stat filter's quick picks (stats.json `group`): Offense (Crit Rate, Crit DMG, Accuracy, DMG Boost) and Survival
- * (Crit RES, Block, Block Efficiency, DMG RES). A stat in neither (Healing Boost) is picked on its own.
+ * The stat filter's quick picks, by role (stats.json `group`): Offense (Crit Rate, Crit DMG, Accuracy, DMG Boost) and
+ * Survival (Crit RES, Block, Block Efficiency, DMG RES). A stat in neither (Healing Boost) is picked on its own.
  */
 export const STAT_GROUPS = ["Offense", "Survival"].map((name) => ({
   name,
@@ -134,7 +134,6 @@ export const QUALITY_COLORS = {
   Mythic: { color: "var(--star-4)", text: "var(--star-4-ink)" },
   Legendary: { color: "var(--star-3)", text: "var(--star-3-ink)" },
   Epic: { color: "var(--star-2)", text: "var(--star-2-ink)" },
-  Rare: { color: "var(--star-1)", text: "var(--star-1-ink)" },
 };
 
 // Where the glow's fade is half done, as a share of the way to the box's nearest side (a CSS colour hint; 50% is an

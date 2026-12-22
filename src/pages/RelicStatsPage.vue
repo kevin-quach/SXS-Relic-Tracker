@@ -4,6 +4,7 @@ import ToolBar from '../components/relic-stats/ToolBar.vue';
 import ExportModal from '../components/relic-stats/ExportModal.vue';
 import ShareModal from '../components/share/ShareModal.vue';
 import ResetModal from '../components/relic-stats/ResetModal.vue';
+import SetRelicsModal from '../components/relic-stats/SetRelicsModal.vue';
 import TotalsBar from '../components/relic-stats/TotalsBar.vue';
 import StatDetails from '../components/relic-stats/StatDetails.vue';
 import SeriesList from '../components/relic-stats/SeriesList.vue';
@@ -62,6 +63,7 @@ watch(admin, (on) => {
     <ExportModal />
     <ShareModal />
     <ResetModal />
+    <SetRelicsModal />
     <QuickToolbar :show="!toolbarInView" />
     <!-- Its drawer: phones, and touch devices of any size (the floating Settings button, see QuickToolbar). -->
     <TrackerDrawer v-if="mobile || hasTouch" />
