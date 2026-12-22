@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allKeys, boxShown, seriesProgress, collect, collectedHidden, isUnlocked, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../../src/core/model.js';
+import { allKeys, boxShown, seriesProgress, collect, collectedHidden, isUnlocked, computeTotals, count, defaultState, nextTap, prevTap, progressLine, rate, regionSeason, regionStatus, rowsOf, serverProgress, setTiers, setBonusKeys, setOfRelic, relicKey, relicRaise, syncSets, followsRelics, setOfBox, setServerProgress, startHiddenRegions, statBreakdown, visibleRows } from '../../src/core/model.js';
 import { data } from '../../src/data/index.js';
 import { fixtureData } from '../helpers/fixture-data.js';
 
@@ -330,5 +330,110 @@ describe('statBreakdown', () => {
       const total = statBreakdown(data, s, key).reduce((n, r) => n + r.total, 0);
       expect(total).toBeCloseTo(t.stats[key].total, 6);
     }
+  });
+});
+
+describe('setTiers (a set bonus brings its set’s other bonuses)', () => {
+  it('finds the same set in the other tiers of its rarity, wherever its stat puts it', () => {
+    // Sylvan Relics' legendary set 60102: complete set gives ATK%, 3-star Crit RES, awakened DMG RES.
+    expect(setTiers(data, 'syl-l3-cs-1')).toEqual({ below: ['syl-ls-ap-1'], above: ['syl-la-dr-1'] });
+    expect(setTiers(data, 'syl-ls-ap-1')).toEqual({ below: [], above: ['syl-l3-cs-1', 'syl-la-dr-1'] });
+    expect(setTiers(data, 'syl-la-dr-1')).toEqual({ below: ['syl-ls-ap-1', 'syl-l3-cs-1'], above: [] });
+  });
+  it('is empty for a relic box', () => {
+    expect(setTiers(data, 'syl-m-cr-0')).toEqual({ below: [], above: [] });
+  });
+  it('every set bonus box finds one box in each other tier its relic series has', () => {
+    for (const s of data.series) {
+      for (const r of rowsOf(data, s).filter((r) => data.rowType[r].kind === 'set')) {
+        const tiers = rowsOf(data, s).filter((t) => t !== r && data.rowType[t].kind === 'set' && data.rowType[t].quality === data.rowType[r].quality);
+        for (const [stat, ids] of Object.entries(data.relics.cells[s.id][r] ?? {})) {
+          ids.forEach((_, j) => {
+            const { below, above } = setTiers(data, `${s.id}-${r}-${stat}-${j}`);
+            expect(below.length + above.length).toBe(tiers.length);
+          });
+        }
+      }
+    }
+  });
+});
+
+describe('a set’s relics and bonuses', () => {
+  it('relicKey: each relic box’s relic leads back to it; a relic with no box has none', () => {
+    for (const [seriesId, rows] of Object.entries(data.relics.cells))
+      for (const [rowKey, stats] of Object.entries(rows))
+        if (data.rowType[rowKey].kind === 'relic')
+          for (const [statKey, ids] of Object.entries(stats)) ids.forEach((id, j) => expect(relicKey(data, id)).toBe(`${seriesId}-${rowKey}-${statKey}-${j}`));
+    expect(relicKey(data, '61001')).toBe(null); // Prime Dynamo: "For every Boots ×2 dismantled …", not tracked yet
+    expect(relicKey(data, 'nope')).toBe(null);
+  });
+  it('setOfRelic and setBonusKeys: a relic’s set, and its bonuses in order', () => {
+    expect(setOfRelic(data, data.relics.sets['60102'].relics[0])).toBe('60102');
+    expect(setBonusKeys(data, '60102')).toEqual([
+      { key: 'syl-ls-ap-1', label: 'Complete set', rowKey: 'ls' },
+      { key: 'syl-l3-cs-1', label: '3-star', rowKey: 'l3' },
+      { key: 'syl-la-dr-1', label: 'Awakened', rowKey: 'la' },
+    ]);
+    expect(setBonusKeys(data, 'nope')).toEqual([]);
+  });
+  it('relicRaise: what a set bonus needs of its relics, only those with a box', () => {
+    // Elysian Radiance (shared mythic sets): Horn of Abundance and Pinnacle Radiance have boxes; the other two don’t.
+    const [ms, m3, ma] = setBonusKeys(data, Object.keys(data.relics.sets).find((id) => data.relics.sets[id].name === 'Elysian Radiance')).map((t) => t.key);
+    const horn = relicKey(data, Object.keys(data.relics.relics).find((id) => data.relics.relics[id].name === 'Horn of Abundance'));
+    const s = defaultState(data);
+    expect(relicRaise(data, s, ms).map((r) => [r.star, r.was])).toEqual([[0, null], [0, null]]);
+    s.on[horn] = 1;
+    s.st[horn] = 4;
+    expect(relicRaise(data, s, ms).length).toBe(1); // Horn is collected
+    expect(relicRaise(data, s, m3).map((r) => [r.key === horn, r.star])).toEqual([[false, 3]]); // Horn is 4★ already
+    expect(relicRaise(data, s, ma).map((r) => [r.key === horn, r.star, r.was])).toEqual([[true, 6, 4], [false, 6, null]]);
+    expect(relicRaise(data, s, 'syl-m-cr-0')).toEqual([]); // a relic box
+  });
+});
+
+describe('syncSets (sets that follow their relics)', () => {
+  // A set whose four relics all have boxes.
+  const setId = Object.keys(data.relics.sets).find((id) => followsRelics(data, id));
+  const relics = data.relics.sets[setId].relics.map((r) => relicKey(data, r));
+  const [ms, m3, ma] = setBonusKeys(data, setId).map((t) => t.key);
+  const er = Object.keys(data.relics.sets).find((id) => data.relics.sets[id].name === 'Elysian Radiance');
+  it('followsRelics: only when all four relics have a box; setOfBox finds a bonus box’s set', () => {
+    expect(followsRelics(data, er)).toBe(false); // two of its relics aren’t tracked yet
+    expect(setOfBox(data, ms)).toBe(setId);
+    expect(setOfBox(data, relics[0])).toBe(null);
+    const n = Object.keys(data.relics.sets).filter((id) => followsRelics(data, id)).length;
+    expect(n).toBeGreaterThan(0);
+  });
+  it('nothing until all four are collected', () => {
+    const s = defaultState(data);
+    relics.slice(0, 3).forEach((k) => (s.on[k] = 1));
+    expect(syncSets(data, s, relics)).toEqual({ on: [], off: [] });
+  });
+  it('collects complete set, then 3-star, then awakened, as the least of its relics allows', () => {
+    const s = defaultState(data);
+    relics.forEach((k) => (s.on[k] = 1));
+    expect(syncSets(data, s, [relics[0]])).toEqual({ on: [ms], off: [] });
+    relics.forEach((k) => (s.st[k] = 3));
+    expect(syncSets(data, s, [relics[0]]).on).toEqual([ms, m3]);
+    s.on[ms] = s.on[m3] = 1;
+    relics.forEach((k) => (s.st[k] = 6));
+    expect(syncSets(data, s, [relics[3]])).toEqual({ on: [ma], off: [] });
+  });
+  it('takes them back as the relics fall short, a bonus set by hand too', () => {
+    const s = defaultState(data);
+    relics.forEach((k) => ((s.on[k] = 1), (s.st[k] = 6)));
+    s.on[ms] = s.on[m3] = s.on[ma] = 1;
+    s.st[relics[2]] = 2;
+    expect(syncSets(data, s, [relics[2]])).toEqual({ on: [], off: [m3, ma] });
+    delete s.on[relics[2]];
+    expect(syncSets(data, s, [relics[2]]).off).toEqual([ms, m3, ma]);
+  });
+  it('leaves sets set by hand alone, and checks every set with no relic given', () => {
+    const s = defaultState(data);
+    const ks = data.relics.sets[er].relics.map((r) => relicKey(data, r)).filter(Boolean);
+    ks.forEach((k) => ((s.on[k] = 1), (s.st[k] = 6)));
+    expect(syncSets(data, s, ks)).toEqual({ on: [], off: [] });
+    s.on[ms] = 1; // collected with none of its relics
+    expect(syncSets(data, s).off).toContain(ms);
   });
 });

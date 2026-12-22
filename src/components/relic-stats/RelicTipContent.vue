@@ -17,7 +17,7 @@ import {
   bannerPicture,
 } from "../../data/index.js";
 import { useTrackerView } from "../../composables/useTrackerView.js";
-import { seriesOfKey } from "../../core/model.js";
+import { followsRelics, maxStar, seriesOfKey, setOfBox } from "../../core/model.js";
 import RelicDetails from "./RelicDetails.vue";
 import SetDetails from "./SetDetails.vue";
 
@@ -30,6 +30,13 @@ const props = defineProps({
 const view = useTrackerView();
 const item = computed(() => props.tip.item);
 const ticked = computed(() => view.isTicked(props.tip.key));
+// A set bonus that follows its relics (all four tracked) isn't collected here: it says what it needs instead.
+const follows = computed(() => !view.readonly && !props.tip.tiers && followsRelics(view.data, setOfBox(view.data, props.tip.key)));
+const needs = computed(() => {
+  const n = view.data.rowType[props.tip.row.key]?.relicStar ?? 0;
+  if (!n) return "collected";
+  return n === maxStar(view.data) ? "awakened" : `at ${n}★`;
+});
 const series = computed(() => data.seriesById[seriesOfKey(props.tip.key)]);
 const pic = computed(
   () => series.value && bannerPicture(regionsOf(data, series.value)),
@@ -56,24 +63,35 @@ const pic = computed(
       :series="series"
       :sheet="sheet"
       :closable="closable"
+      :fold="!fill && !view.readonly"
     />
     <SetDetails v-else :tip="tip" :closable="closable" />
     <!-- Says what it does: "Collect", then "Collected" (pressed, with a check) once it is. For screen readers it's one
          toggle named "Collected", pressed or not ("Collect" is in that name, so what's seen matches what's heard). -->
     <!-- Only in a flex column (fill): takes the spare height, so the button sits at the foot. -->
     <span v-if="fill" class="flex-1" aria-hidden="true" />
-    <!-- Read-only (a shared collection): no button, just whether it's collected. -->
+    <!-- Read-only (a shared collection): no button, just whether it's collected (a set's whole list says that), lit
+         like a set's bonuses there (SetDetails): an ink fill when collected, greyed out when not. -->
     <p
-      v-if="view.readonly"
-      class="mt-4 flex items-center gap-2 text-[13px] font-semibold"
-      :class="ticked ? 'text-ink' : 'text-muted'"
+      v-if="view.readonly && !tip.tiers"
+      class="mt-4 rounded-xs px-2 py-0.5 text-[13px]"
+      :class="ticked ? 'bg-ink font-semibold text-surface' : 'bg-ink/6 text-muted'"
       data-collected-status
     >
-      <FaIcon :icon="ticked ? 'check' : 'xmark'" class="text-xs" aria-hidden="true" />
       {{ ticked ? "Collected" : "Not collected" }}
     </p>
+    <!-- A set bonus that follows its relics: lit like a collected bonus, or greyed out with what it needs. -->
+    <p
+      v-else-if="follows"
+      class="mt-4 rounded-xs px-2 py-1 text-[13px]"
+      :class="ticked ? 'bg-ink font-semibold text-surface' : 'bg-ink/6 text-muted'"
+      data-collected-status
+      data-follows-relics
+    >
+      {{ ticked ? `Collected: all four relics ${needs}` : `Collects itself once all four relics are ${needs}` }}
+    </p>
     <button
-      v-else
+      v-else-if="!view.readonly"
       type="button"
       aria-label="Collected"
       :aria-pressed="String(!!ticked)"

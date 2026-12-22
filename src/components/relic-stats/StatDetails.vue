@@ -329,16 +329,18 @@ const paneTip = computed(() => (tip.value?.pane ? tip.value : null));
           </section>
         </div>
         <!-- The side panel: stays in view while the list scrolls (sticky in the modal's scrolling body). The card and
-           the placeholder before it share a height (--pane-h, about the tallest card), so the modal keeps its size. -->
+           the placeholder before it share a height (--pane-h: the tallest card, a relic's with its set, is about 37rem),
+           so the modal keeps its size; on a short window it's what fits under the modal's header, and the card
+           scrolls inside. -->
         <aside
           v-if="paned"
-          class="sticky top-0 [--pane-h:26rem]"
+          class="sticky top-0 [--pane-h:min(37.5rem,calc(100dvh-15rem))]"
           aria-label="Relic details"
           data-stat-pane
         >
           <div
             v-if="paneTip"
-            class="relative flex min-h-(--pane-h) flex-col overflow-hidden rounded-card border border-line bg-surface p-4 text-sm shadow-card"
+            class="relative flex h-(--pane-h) flex-col select-none scrollbar-none overflow-x-hidden overflow-y-auto rounded-card border border-line bg-surface p-4 text-sm shadow-card"
           >
             <CloseButton
               class="absolute top-2 right-2 z-10"
@@ -349,7 +351,7 @@ const paneTip = computed(() => (tip.value?.pane ? tip.value : null));
           </div>
           <p
             v-else
-            class="grid min-h-(--pane-h) place-items-center rounded-card border border-dashed border-line-strong p-6 text-center text-sm text-muted"
+            class="grid h-(--pane-h) place-items-center rounded-card border border-dashed border-line-strong p-6 text-center text-sm text-muted"
             data-stat-pane-empty
           >
             Hover a relic or set to see its details here.

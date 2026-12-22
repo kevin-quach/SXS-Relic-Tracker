@@ -1,8 +1,10 @@
 <script setup>
 /**
  * A relic's details, in the relic popover or sheet (RelicPopover): name, rarity and element, its effect on the
- * box's stat at 0★ (base, like the base totals) with what its stars or awakening add after it in green and the total, element stat, set, where it's from (a link that jumps
- * to that relic series card) and its stars (StarRating).
+ * box's stat at 0★ (base, like the base totals) with what its stars or awakening add after it in green and the total,
+ * element stat, where it's from (a link that jumps to that relic series card), its stars (StarRating), then, as the
+ * game shows it, its set: the set's relics, this one marked, and its bonuses (SetMembers); left out under Relics only
+ * (set bonuses off), and folded to one line in the popover and the sheet (`fold`) until opened.
  *   tip: the popover's box (useRelicTip); series: the box's relic series; sheet: shown as the touch sheet (larger
  *   star buttons)
  */
@@ -12,20 +14,24 @@ import QualityBadge from '../ui/QualityBadge.vue';
 import RelicImage from './RelicImage.vue';
 import PopoverEffect from './PopoverEffect.vue';
 import StarRating from './StarRating.vue';
+import SetMembers from './SetMembers.vue';
 import { effectLabel, qualityGlow } from '../../data/index.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 import { useTrackerView } from '../../composables/useTrackerView.js';
 import { percent } from '../../core/format.js';
-import { maxStar } from '../../core/model.js';
+import { maxStar, setOfRelic } from '../../core/model.js';
 
 const props = defineProps({
   tip: { type: Object, required: true },
   series: { type: Object, default: null },
   sheet: { type: Boolean, default: false },
   closable: { type: Boolean, default: false }, // a close button sits at the top right: the title leaves room
+  fold: { type: Boolean, default: false }, // the set starts as one line (SetMembers' foldable)
 });
 const view = useTrackerView();
 const { goToSeries } = useSeriesJump();
+
+const setId = computed(() => (view.setBonuses ? setOfRelic(view.data, props.tip.item.id) : null));
 
 const relic = computed(() => props.tip.item.relic);
 const star = computed(() => view.star(props.tip.key));
@@ -78,10 +84,6 @@ const element = computed(() => {
       <dt class="text-muted">Element</dt>
       <dd class="flex items-center gap-1"><ElementIcon :element="relic.element" />{{ element }}</dd>
     </template>
-    <template v-if="relic.set">
-      <dt class="text-muted">Set</dt>
-      <dd>{{ relic.set }}</dd>
-    </template>
     <template v-if="relic.from">
       <dt class="text-muted">From</dt>
       <dd>
@@ -102,4 +104,6 @@ const element = computed(() => {
     <p class="mb-2 text-xs font-semibold text-muted">Stars</p>
     <StarRating :tick-key="tip.key" :large="sheet" />
   </div>
+
+  <SetMembers v-if="setId" :set-id="setId" :title="view.data.relics.sets[setId].name" named :current="tip.item.id" :foldable="fold" />
 </template>

@@ -19,6 +19,7 @@ const props = defineProps({
   // In narrow columns (the table-aligned row): the name wraps onto a second line rather than being cut off, and
   // always takes two lines' room, so every column's number sits at the same height. No chevron there: the column
   // needs the room, and the card's lead says to select one.
+  // There it also fills its column's height (its highlight as tall as the column's divider), the content centred.
   wrap: { type: Boolean, default: false },
 });
 const store = useTrackerStore();
@@ -42,8 +43,8 @@ const BAR = { up: 'bg-good', down: 'bg-warn' };
   <button
     type="button"
     aria-haspopup="dialog"
-    class="group -m-1.5 block w-[calc(100%+0.75rem)] min-w-0 cursor-pointer rounded-ctl p-1.5 text-left leading-tight whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-accent"
-    :class="lit ? 'bg-accent-wash' : 'hover:bg-ink/5'"
+    class="group -m-1.5 w-[calc(100%+0.75rem)] min-w-0 cursor-pointer rounded-ctl p-1.5 text-left leading-tight whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-accent"
+    :class="[lit ? 'bg-accent-wash' : 'hover:bg-ink/5', wrap ? 'flex flex-1 flex-col justify-center' : 'block']"
     :data-lit="lit || null"
     :title="`${has ? `Base total ${percent(t.obtained)} of ${percent(t.total)}${t.bonus > 0 ? `, +${percent(t.bonus)} from stars and awakening` : ''}. ` : ''}Show ${stat.label} details`"
     @click="store.openStat = stat.key"

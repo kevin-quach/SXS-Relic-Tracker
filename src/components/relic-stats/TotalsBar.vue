@@ -35,15 +35,16 @@ const fades = computed(() => ({ 'fade-start': !atStart.value, 'fade-end': !atEnd
 </script>
 
 <template>
+  <!-- The stat rows clip what spills out of them (they scroll sideways), so each has room above and below (py-1.5,
+       taken back with -my-1.5) for a stat's hover and lit background, which reaches 6px past it (StatTotal's -m-1.5). -->
   <!-- No background or blur on this wrapper: a backdrop-filter here would stop the card's own blur from seeing the page. -->
-  <!-- Phones: flush to the top and the screen edges (out of the page margin), square, like an app bar. -->
   <div
     v-if="store.totalsMode !== 'hidden'"
     data-totals
-    class="sticky top-(--header-offset) z-10 py-2 transition-[top] duration-200 ease-out max-sm:-mx-3 max-sm:py-0">
+    class="sticky top-(--header-offset) z-10 py-2 transition-[top] duration-200 ease-out">
     <section
       aria-label="Base totals"
-      class="card flex bg-frost! backdrop-blur-lg backdrop-saturate-150 max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:pr-0 max-sm:pl-3"
+      class="card flex bg-frost! backdrop-blur-lg backdrop-saturate-150 max-sm:pr-0 max-sm:pl-3"
       :class="[condensed ? 'py-2' : 'py-3', aligned ? 'px-0' : 'px-4']"
     >
       <!-- From 900px: the table's row-name column, then the stats' columns (dragged sideways when they don't fit). -->
@@ -57,24 +58,26 @@ const fades = computed(() => ({ 'fade-start': !atStart.value, 'fade-end': !atEnd
         <div
           ref="row"
           data-stat-row
-          class="grid min-w-0 flex-1"
+          class="-my-1.5 grid min-w-0 flex-1"
           :class="[overflow && 'touch-pan-y overflow-x-hidden select-none', fades]"
           :style="{ gridTemplateColumns: columns }"
           v-on="handlers"
         >
-          <div v-for="stat in store.statsShown" :key="stat.key" class="min-w-0 border-l border-line/60 px-2">
+          <!-- The stat fills its column's height (the "Base totals" label can make the row taller), content centred; the
+               room for its highlight (py-1.5) is the column's own, so the divider runs exactly as tall as the highlight. -->
+          <div v-for="stat in store.statsShown" :key="stat.key" class="flex min-w-0 flex-col justify-center border-l border-line/60 px-2 py-1.5">
             <StatTotal :stat="stat" :condensed="condensed" wrap />
           </div>
         </div>
       </div>
       <!-- Under 900px: one row, dragged sideways (overflow hidden, so only the drag moves it), with fades on the sides
-           that have more; on phones from the card's left edge. About 3½ (Full) or 4½ (Condensed) stats show on
+           that have more; on phones from the card's left edge to its right edge (a rounded card like on wider screens). About 3½ (Full) or 4½ (Condensed) stats show on
            phones, 5½ or 6½ from 640px. -->
       <div
         v-else
         ref="row"
         data-stat-row
-        class="flex min-w-0 flex-1 touch-pan-y gap-x-4 overflow-x-hidden select-none max-sm:-my-1.5 max-sm:-ml-3 max-sm:py-1.5 max-sm:pr-1.5 max-sm:pl-3"
+        class="-my-1.5 flex min-w-0 flex-1 touch-pan-y gap-x-4 overflow-x-hidden py-1.5 select-none max-sm:-ml-3 max-sm:pr-1.5 max-sm:pl-3"
         :class="fades"
         v-on="handlers"
       >

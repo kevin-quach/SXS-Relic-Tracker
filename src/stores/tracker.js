@@ -38,6 +38,13 @@ import {
   serverProgress as serverProgressIn,
   setServerProgress as setServerProgressIn,
   collect,
+  setTiers,
+  relicRaise,
+  syncSets,
+  applySync,
+  followsRelics,
+  setOfBox,
+  isSetRow,
 } from "../core/model.js";
 import { decode, encode } from "../core/codec.js";
 import { createStorage } from "../core/storage/index.js";
@@ -69,6 +76,10 @@ export const useTrackerStore = defineStore("tracker", () => {
   const exportOpen = ref(false);
   const shareOpen = ref(false); // the Share modal (share/ShareModal.vue)
   const resetOpen = ref(false); // the Reset confirmation (ResetModal.vue)
+  // Collecting a set bonus that changes its relics asks first (SetRelicsModal.vue), until "Don't remind me again":
+  // the set bonus box and the relics it would change (relicRaise), or null when it isn't asking.
+  const setRelicsAsk = ref(null);
+  const setRelicsReminder = usePersistentRef("set-relics-reminder", true);
   const settingsOpen = ref(false);
   // The stat whose details modal is open (a stat key), or null.
   const openStat = ref(null);
@@ -262,18 +273,74 @@ export const useTrackerStore = defineStore("tracker", () => {
   async function init() {
     const saved = await storage.value.load();
     if (saved) state.value = saved;
+    fixSets();
   }
 
   // ── actions ──────────────────────────────────────────────────────────
-  function setTick(key, on) {
-    if (on) keep(key); // stays shown under Missing only
-    collectWithUndo(key, (s) => {
-      if (on) collect(data, s, key);
-      else {
-        delete s.on[key];
-        delete s.st[key];
+  /**
+   * Collects a box or takes it back. A set bonus brings its set's lower ones with it (collecting Awakened collects
+   * 3-star and Complete set too) and takes the higher ones away with it (setTiers), so a set is never awakened but
+   * not complete. Collecting one also collects its set's relics, at the stars it needs (relicRaise: 3★ for 3-star,
+   * awakened for Awakened); the first times, it asks first (setRelicsAsk), and nothing changes until Continue.
+   * A set whose four relics are all tracked follows them instead (followsRelics): its bonuses can't be set by hand
+   * (this does nothing), and any relic change brings them in line (changeRelics).
+   * @param {{ confirmed?: boolean }} [opts] confirmed: the ask was answered (confirmSetRelics)
+   */
+  function setTick(key, on, { confirmed = false } = {}) {
+    if (followsRelics(data, setOfBox(data, key))) return;
+    const { below, above } = setTiers(data, key);
+    const keys = [key, ...(on ? below : above)];
+    const raise = on ? relicRaise(data, state.value, key) : [];
+    if (raise.length && setRelicsReminder.value && !confirmed) {
+      setRelicsAsk.value = { key, raise };
+      return;
+    }
+    const apply = (s) => {
+      for (const k of keys) {
+        if (on) collect(data, s, k);
+        else {
+          delete s.on[k];
+          delete s.st[k];
+        }
       }
+      for (const r of raise) {
+        collect(data, s, r.key);
+        if (r.star > 0) s.st[r.key] = r.star;
+      }
+    };
+    const relics = [...(isSetRow(data, key.split("-")[1]) ? [] : [key]), ...raise.map((r) => r.key)];
+    changeRelics([...keys, ...raise.map((r) => r.key)], apply, relics, on);
+  }
+
+  /**
+   * Makes a change with Undo (collectWithUndo): what `apply` does, then the bonuses of the sets that follow the
+   * changed relics (`relics`, tick keys) brought in line (syncSets: collected or taken back), worked out on a copy of
+   * the state first, so Undo knows every box it touched.
+   */
+  function changeRelics(keys, apply, relics, shown = true) {
+    const next = { ...state.value, x: { ...state.value.x }, on: { ...state.value.on }, st: { ...state.value.st } };
+    apply(next);
+    const sync = relics.length ? syncSets(data, next, relics) : { on: [], off: [] };
+    const all = [...keys, ...sync.on, ...sync.off];
+    if (shown) [...keys, ...sync.on].forEach(keep); // stays shown under Missing only
+    collectWithUndo(all, (s) => {
+      apply(s);
+      applySync(data, s, sync);
     });
+  }
+
+  /** Brings every set that follows its relics in line with them (saved progress or a code from before the rule). */
+  function fixSets() {
+    const sync = syncSets(data, state.value);
+    if (sync.on.length || sync.off.length) change((s) => applySync(data, s, sync));
+  }
+
+  /** The set bonus ask's Continue: collects it as asked, and with remember off, never asks again. */
+  function confirmSetRelics(remind = true) {
+    const ask = setRelicsAsk.value;
+    setRelicsAsk.value = null;
+    if (!remind) setRelicsReminder.value = false;
+    if (ask) setTick(ask.key, true, { confirmed: true });
   }
 
   /**
@@ -285,12 +352,15 @@ export const useTrackerStore = defineStore("tracker", () => {
     const on = !!state.value.on[key];
     if (n === 0 && on && !star(key)) return setTick(key, false);
     if (on && n === star(key)) return;
-    keep(key);
-    collectWithUndo(key, (s) => {
-      collect(data, s, key);
-      if (n > 0) s.st[key] = n;
-      else delete s.st[key];
-    });
+    changeRelics(
+      [key],
+      (s) => {
+        collect(data, s, key);
+        if (n > 0) s.st[key] = n;
+        else delete s.st[key];
+      },
+      [key],
+    );
   }
 
   /** A click on a box: a relic steps up to awakened and stops there; a set toggles (nextTap). */
@@ -366,15 +436,14 @@ export const useTrackerStore = defineStore("tracker", () => {
   }
 
   /**
-   * Collects a box (or picks its stars) with changeUnlocks, and when that unlocks regions, says so in a toast with
-   * Undo: it takes back just that, the box as it was and the relic series switched on (their banners fold again),
-   * leaving anything done since alone.
+   * Collects boxes (or picks a relic's stars) with changeUnlocks, and when that unlocks regions, says so in a toast with
+   * Undo: it takes back just that, the boxes as they were and the relic series switched on (their banners fold
+   * again), leaving anything done since alone.
    */
-  function collectWithUndo(key, fn) {
+  function collectWithUndo(keys, fn) {
     const before = {
       x: { ...state.value.x },
-      on: !!state.value.on[key],
-      st: state.value.st[key],
+      boxes: keys.map((k) => [k, !!state.value.on[k], state.value.st[k]]),
     };
     const opened = changeUnlocks(fn);
     const regions = [...new Set(opened.filter((k) => !k.includes("+")))].map(
@@ -389,11 +458,12 @@ export const useTrackerStore = defineStore("tracker", () => {
         run: () =>
           changeUnlocks((s) => {
             s.x = before.x;
-            if (!before.on) {
-              delete s.on[key];
-              delete s.st[key];
-            } else if (before.st) s.st[key] = before.st;
-            else delete s.st[key];
+            for (const [k, on, st] of before.boxes) {
+              if (on) s.on[k] = 1;
+              else delete s.on[k];
+              if (on && st) s.st[k] = st;
+              else delete s.st[k];
+            }
           }),
       },
     });
@@ -496,6 +566,7 @@ export const useTrackerStore = defineStore("tracker", () => {
   /** Replaces the current progress with a code from checkCode(). @returns {string} what happened */
   function loadCode(code) {
     change((s) => Object.assign(s, code.state));
+    fixSets();
     const n = Object.keys(code.state.on).length;
     let message = `Loaded ${n} collected ${n === 1 ? "relic or set bonus" : "relics and set bonuses"}.`;
     if (code.skipped.length)
@@ -514,6 +585,9 @@ export const useTrackerStore = defineStore("tracker", () => {
     exportOpen,
     shareOpen,
     resetOpen,
+    setRelicsAsk,
+    setRelicsReminder,
+    confirmSetRelics,
     settingsOpen,
     openStat,
     saveStatus,

@@ -306,6 +306,15 @@
   box-shadow: var(--shadow-card);
 }
 
+/* Scrolls without a visible scrollbar (wheel, touch and keys still work): for a small pane where the bar would take
+   width and make text wrap, e.g. the stat details side panel. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
   /* Scrollbars that look the same in every browser, like a Mac's: a thin rounded thumb on a transparent track, kept
      off the edge by a transparent border (background-clip), darker on hover. Chrome, Edge and Safari style the

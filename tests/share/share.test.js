@@ -134,6 +134,28 @@ describe('snapshots', () => {
     expect(keys).not.toContain(regionKey(progressLine(data).find((s) => regionKey(s) !== regionKey(next))));
   });
 
+  it('show each set once, its bonuses in order, with the highest collected', () => {
+    const state = tracked();
+    // Sylvan Relics' legendary set 60102: complete (ATK%), 3-star (Crit RES), awakened (DMG RES); 3-star and lower.
+    state.on['syl-ls-ap-1'] = 1;
+    state.on['syl-l3-cs-1'] = 1;
+    const snap = buildSnapshot(data, state, META);
+    const syl = snap.regions.flatMap((r) => r.series).find((s) => s.id === 'syl');
+    const leg = syl.groups.find((g) => g.quality === 'Legendary');
+    const set = leg.sets.find((x) => x.id === '60102');
+    expect(set.tiers.map((t) => [t.key, t.label, t.on])).toEqual([
+      ['syl-ls-ap-1', 'Complete set', true],
+      ['syl-l3-cs-1', '3-star', true],
+      ['syl-la-dr-1', 'Awakened', false],
+    ]);
+    expect([set.have, set.top]).toEqual([2, 1]);
+    // Each set once: as many entries as sets, as many tiers in all as set bonus boxes.
+    const all = snap.regions.flatMap((r) => r.series).flatMap((s) => s.groups).flatMap((g) => g.sets);
+    expect(new Set(all.map((x) => x.seriesId + x.id)).size).toBe(all.length);
+    expect(all.reduce((n, x) => n + x.tiers.length, 0)).toBe(snap.sets.total);
+    expect(all.reduce((n, x) => n + x.have, 0)).toBe(snap.sets.have);
+  });
+
   it('leave set bonuses out while they’re off', () => {
     const snap = buildSnapshot(data, { ...sample(), sb: false }, META);
     expect(snap.sets.total).toBe(0);

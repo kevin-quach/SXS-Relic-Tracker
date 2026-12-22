@@ -311,6 +311,135 @@ export function statBreakdown(data, state, statKey) {
   return rows;
 }
 
+/**
+ * A set bonus box's set's other bonuses, by tick key: `below` the ones it implies (a 3-star set is complete, an
+ * awakened one is 3-star and complete), `above` the ones that imply it. Tiers are the set rows of its rarity in
+ * row-types.json order (complete, 3-star, awakened); a tier the relic series has no box for is left out.
+ * Both are empty for a relic box.
+ */
+export function setTiers(data, key) {
+  const [seriesId, rowKey, statKey, j] = key.split('-');
+  const type = data.rowType[rowKey];
+  const cells = data.relics.cells[seriesId];
+  const id = cells?.[rowKey]?.[statKey]?.[j];
+  const out = { below: [], above: [] };
+  if (type?.kind !== 'set' || id == null) return out;
+  const tiers = data.rowTypes.filter((r) => r.kind === 'set' && r.quality === type.quality).map((r) => r.key);
+  const at = tiers.indexOf(rowKey);
+  tiers.forEach((r, i) => {
+    if (i === at) return;
+    for (const [stat, ids] of Object.entries(cells[r] ?? {})) {
+      const k = ids.indexOf(id);
+      if (k >= 0) (i < at ? out.below : out.above).push(`${cellKey(seriesId, r, stat)}-${k}`);
+    }
+  });
+  return out;
+}
+
+// Where each relic and set has its boxes, worked out once per data (relicKey, setOfRelic, setBonusKeys).
+const boxIndex = new WeakMap();
+function indexOf(data) {
+  if (!boxIndex.has(data)) {
+    const relicBox = new Map();
+    const setBoxes = new Map();
+    const relicSet = new Map();
+    for (const [id, set] of Object.entries(data.relics.sets)) for (const r of set.relics) relicSet.set(r, id);
+    for (const [seriesId, rows] of Object.entries(data.relics.cells))
+      for (const [rowKey, stats] of Object.entries(rows))
+        for (const [statKey, ids] of Object.entries(stats))
+          ids.forEach((id, j) => {
+            const key = `${cellKey(seriesId, rowKey, statKey)}-${j}`;
+            if (!isSetRow(data, rowKey)) return relicBox.set(id, key);
+            if (!setBoxes.has(id)) setBoxes.set(id, new Map());
+            if (!setBoxes.get(id).has(rowKey)) setBoxes.get(id).set(rowKey, key);
+          });
+    boxIndex.set(data, { relicBox, setBoxes, relicSet });
+  }
+  return boxIndex.get(data);
+}
+
+/**
+ * A relic's box, by tick key (from its relic id), wherever it is: a shared relic series' set has relics from other
+ * relic series. Null for a relic the tracker has no box for (a conditional or Rare one).
+ */
+export const relicKey = (data, relicId) => indexOf(data).relicBox.get(relicId) ?? null;
+/** The set a relic belongs to (its id), or null. */
+export const setOfRelic = (data, relicId) => indexOf(data).relicSet.get(relicId) ?? null;
+/** A set's bonus boxes in row order (complete, 3-star, awakened): { key, label, rowKey }; [] for a set with none. */
+export function setBonusKeys(data, setId) {
+  const boxes = indexOf(data).setBoxes.get(setId);
+  if (!boxes) return [];
+  return data.rowTypes.filter((r) => boxes.has(r.key)).map((r) => ({ key: boxes.get(r.key), label: r.label, rowKey: r.key }));
+}
+
+/**
+ * What collecting a set bonus box would change in its set's relics, so the bonus makes sense: each needs collecting,
+ * and 3-star or awakened needs every relic at that star at least (row-types.json `relicStar`). Only relics with a box.
+ * @returns {{ id: string, key: string, star: number, was: number | null }[]} each relic to change: the star it gets,
+ *   and the one it had (null: not collected)
+ */
+export function relicRaise(data, state, key) {
+  const [seriesId, rowKey, statKey, j] = key.split('-');
+  const need = data.rowType[rowKey]?.relicStar;
+  const setId = data.relics.cells[seriesId]?.[rowKey]?.[statKey]?.[j];
+  if (need == null || setId == null) return [];
+  const out = [];
+  for (const id of data.relics.sets[setId]?.relics ?? []) {
+    const k = relicKey(data, id);
+    if (!k) continue;
+    const was = state.on[k] ? starOf(data, state, k) : null;
+    if (was === null || was < need) out.push({ id, key: k, star: Math.max(need, was ?? 0), was });
+  }
+  return out;
+}
+
+/** The set a set bonus box (tick key) belongs to (its id), or null for any other box. */
+export function setOfBox(data, key) {
+  const [seriesId, rowKey, statKey, j] = key.split('-');
+  return isSetRow(data, rowKey) ? (data.relics.cells[seriesId]?.[rowKey]?.[statKey]?.[j] ?? null) : null;
+}
+
+/**
+ * Whether a set's bonuses follow its relics, as in the game (where a set bonus can't be switched on): when all four
+ * of its relics have a box. The others (a relic still untracked: conditional, flat-stat, Rare) are set by hand.
+ */
+export const followsRelics = (data, setId) =>
+  !!data.relics.sets[setId]?.relics.every((id) => relicKey(data, id)) && setBonusKeys(data, setId).length > 0;
+
+/**
+ * Brings the bonuses of the sets that follow their relics in line with them: a bonus is collected exactly when all
+ * four relics are collected and at its `relicStar` or more (a complete set; 3-star once all are 3★; awakened once
+ * all are awakened). For the sets of the given relic boxes (tick keys), or every such set.
+ * @returns {{ on: string[], off: string[] }} the set bonus boxes to collect and to take back
+ */
+export function syncSets(data, state, relicKeys = [...indexOf(data).relicBox.values()]) {
+  const out = { on: [], off: [] };
+  const seen = new Set();
+  for (const key of relicKeys) {
+    const [seriesId, rowKey, statKey, j] = key.split('-');
+    const setId = setOfRelic(data, data.relics.cells[seriesId]?.[rowKey]?.[statKey]?.[j]);
+    if (!setId || seen.has(setId) || !followsRelics(data, setId)) continue;
+    seen.add(setId);
+    const keys = data.relics.sets[setId].relics.map((id) => relicKey(data, id));
+    const least = keys.every((k) => state.on[k]) ? Math.min(...keys.map((k) => starOf(data, state, k))) : -1;
+    for (const t of setBonusKeys(data, setId)) {
+      const want = least >= data.rowType[t.rowKey].relicStar;
+      if (want && !state.on[t.key]) out.on.push(t.key);
+      else if (!want && state.on[t.key]) out.off.push(t.key);
+    }
+  }
+  return out;
+}
+
+/** Applies syncSets' result to a state (collect: the tracker's collect, which can switch relic series on). */
+export function applySync(data, state, { on, off }) {
+  for (const k of on) collect(data, state, k);
+  for (const k of off) {
+    delete state.on[k];
+    delete state.st[k];
+  }
+}
+
 /** The elements of a box: its relic's, or for a set box its relics' (almost always one). [] when it has none. */
 export function boxElements(data, seriesId, rowKey, statKey, j) {
   const id = data.relics.cells[seriesId]?.[rowKey]?.[statKey]?.[j];

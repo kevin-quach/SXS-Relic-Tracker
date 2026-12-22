@@ -12,21 +12,24 @@
     "quality": "Mythic",
     "label": "Complete set",
     "fullName": "Mythic complete set",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 0
   },
   {
     "key": "m3",
     "quality": "Mythic",
     "label": "3-star",
     "fullName": "Mythic 3-star",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 3
   },
   {
     "key": "ma",
     "quality": "Mythic",
     "label": "Awakened",
     "fullName": "Mythic awakened",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 6
   },
   {
     "key": "l",
@@ -41,21 +44,24 @@
     "quality": "Legendary",
     "label": "Complete set",
     "fullName": "Legendary complete set",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 0
   },
   {
     "key": "l3",
     "quality": "Legendary",
     "label": "3-star",
     "fullName": "Legendary 3-star",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 3
   },
   {
     "key": "la",
     "quality": "Legendary",
     "label": "Awakened",
     "fullName": "Legendary awakened",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 6
   },
   {
     "key": "e",
@@ -70,21 +76,24 @@
     "quality": "Epic",
     "label": "Complete set",
     "fullName": "Epic complete set",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 0
   },
   {
     "key": "e3",
     "quality": "Epic",
     "label": "3-star",
     "fullName": "Epic 3-star",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 3
   },
   {
     "key": "ea",
     "quality": "Epic",
     "label": "Awakened",
     "fullName": "Epic awakened",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 6
   },
   {
     "key": "r",
@@ -99,20 +108,23 @@
     "quality": "Rare",
     "label": "Complete set",
     "fullName": "Rare complete set",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 0
   },
   {
     "key": "r3",
     "quality": "Rare",
     "label": "3-star",
     "fullName": "Rare 3-star",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 3
   },
   {
     "key": "ra",
     "quality": "Rare",
     "label": "Awakened",
     "fullName": "Rare awakened",
-    "kind": "set"
+    "kind": "set",
+    "relicStar": 6
   }
 ]

@@ -120,7 +120,7 @@ useSheetScroll(
         :data-side="asSheet ? null : asCorner ? 'corner' : pos.side"
         :data-dimmed="dimmed || null"
         :aria-label="item.kind === 'relic' ? item.relic.name : item.set.name"
-        class="fixed z-50 text-sm text-ink"
+        class="fixed z-50 text-sm text-ink select-none"
         :class="place.class"
         :style="place.style"
         @mouseenter="keep()"
@@ -134,7 +134,7 @@ useSheetScroll(
       >
         <!-- The arrow pointing at the box: under the card when it's above the box, over it when below. -->
         <PopoverArrow
-          v-if="!asSheet && !asCorner"
+          v-if="!asSheet && !asCorner && pos.side !== 'beside' && !pos.pinned"
           :points="pos.side === 'above' ? 'down' : 'up'"
           data-popover-arrow
           :class="

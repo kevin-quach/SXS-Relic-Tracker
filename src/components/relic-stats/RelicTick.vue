@@ -15,12 +15,17 @@
  * opens the sheet; each tap shows what it did in a short label above the box ("Collected", "2★", "Awakened", or
  * "Removed" for a set tapped off), so the steps are clear where the finger is; a tap on an awakened relic shows
  * Awakened again.
+ * While a mouse hovers a set bonus, the set's other bonuses a click would change too (collecting Awakened collects
+ * 3-star and Complete set; taking back Complete set takes back the higher ones) are lightly outlined: useSetPreview.
+ * A set bonus whose set follows its relics (followsRelics: all four tracked) can't be collected by hand, as in the
+ * game: a click or tap only opens its details (which say what it needs), a right-click or Space does nothing.
  */
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { useRelicTip } from '../../composables/useRelicTip.js';
+import { useSetPreview } from '../../composables/useSetPreview.js';
 import { isTouch, LONG_PRESS_MS, MOVE_TOLERANCE } from '../../composables/useTouch.js';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { maxStar } from '../../core/model.js';
+import { followsRelics, maxStar, setOfBox } from '../../core/model.js';
 import { starLabel } from '../../core/format.js';
 import RelicFace, { faceBoxStyle } from './RelicFace.vue';
 
@@ -35,6 +40,10 @@ const store = useTrackerStore();
 const { tip, show, hide, hideSoon, holdOpen } = useRelicTip();
 
 const ticked = computed(() => store.isTicked(props.tickKey));
+// Lightly outlined while the hovered set bonus would change it too (useSetPreview).
+const preview = useSetPreview();
+const affected = computed(() => preview.isAffected(props.tickKey));
+onBeforeUnmount(() => preview.leave(props.tickKey));
 // Outlined while its details are in the relic sheet or the stat details' side panel, which stay put: so it's clear
 // which box they're about.
 const inSheet = computed(() => (tip.value?.sheet || tip.value?.pane) && tip.value.key === props.tickKey);
@@ -44,6 +53,8 @@ const awakened = computed(() => star.value === max);
 const boxStyle = computed(() => faceBoxStyle(props.item, ticked.value, awakened.value));
 const label = computed(() => (star.value ? `${props.label}, ${starLabel(star.value, max).toLowerCase()}` : props.label));
 
+// A set bonus that follows its relics: only its details open.
+const follows = computed(() => followsRelics(store.data, setOfBox(store.data, props.tickKey)));
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
 const open = (el) => show(box(), el, { corner: store.popoverPlace === 'corner' });
 
@@ -51,6 +62,13 @@ const open = (el) => show(box(), el, { corner: store.popoverPlace === 'corner' }
 const ECHO_MS = 1100; // as long as the tap-echo animation (app.css)
 const echo = ref(null);
 let echoTimer = 0;
+// Space on the box: ticks it on or off. The checkbox then shows what the store has, which is unchanged while it asks
+// first (collecting a set bonus: SetRelicsModal) or after Cancel.
+function onChange(e) {
+  store.setTick(props.tickKey, e.target.checked);
+  e.target.checked = ticked.value;
+}
+
 function showEcho() {
   const relic = props.item.kind === 'relic';
   const text = !ticked.value ? 'Removed' : !relic || !star.value ? 'Collected' : awakened.value ? 'Awakened' : `${star.value}★`;
@@ -81,10 +99,14 @@ function onPointerMove(e) {
 }
 // Hover only for a mouse: a tap's emulated hover would open the popover.
 function onEnter(e) {
-  if (e.pointerType === 'mouse') open(e.currentTarget);
+  if (e.pointerType !== 'mouse') return;
+  preview.enter(props.tickKey);
+  open(e.currentTarget);
 }
 function onLeave(e) {
-  if (e.pointerType === 'mouse') hideSoon();
+  if (e.pointerType !== 'mouse') return;
+  preview.leave(props.tickKey);
+  hideSoon();
 }
 // The label's click is what toggles its checkbox: prevent that and step the box instead.
 function onClick(e) {
@@ -92,8 +114,10 @@ function onClick(e) {
   if (e.detail === 0) return open(e.currentTarget); // keyboard (Space): the checkbox ticks on/off as usual
   e.preventDefault();
   const touch = isTouch(press.type);
-  if (touch && !store.oneTap) return sheet(e.currentTarget);
+  if (touch && (!store.oneTap || follows.value)) return sheet(e.currentTarget);
+  if (follows.value) return open(e.currentTarget);
   store.cycleTick(props.tickKey, props.item.kind === 'relic');
+  if (store.setRelicsAsk) return; // it asks first (SetRelicsModal): nothing has changed yet
   // A mouse keeps the hovered popover open, showing the new star. A tap keeps this box's sheet if it's open
   // (showing the new star) and closes another's.
   if (!touch) return open(e.currentTarget);
@@ -103,7 +127,7 @@ function onClick(e) {
 // No browser menu over a box (a long press on touch would open one); with a mouse, a right-click steps it back.
 function onContextMenu(e) {
   e.preventDefault();
-  if (isTouch(press.type)) return;
+  if (isTouch(press.type) || follows.value) return;
   store.stepBackTick(props.tickKey);
   open(e.currentTarget);
 }
@@ -123,10 +147,11 @@ function onKey(e) {
 
 <template>
   <label
-    class="relative isolate flex size-(--relic-box) shrink-0 cursor-pointer select-none [-webkit-touch-callout:none] items-center justify-center rounded-ctl border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
-    :class="[ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail', inSheet && 'outline-2 outline-offset-2 outline-accent', echo && 'z-20']"
+    class="relative isolate flex size-(--relic-box) shrink-0 select-none [-webkit-touch-callout:none] items-center justify-center rounded-ctl border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+    :class="[follows ? 'cursor-default' : 'cursor-pointer', ticked ? '' : ['border-line-strong bg-surface', !follows && 'hover:border-accent-rail'], inSheet ? 'outline-2 outline-offset-2 outline-accent' : affected && 'outline-1 outline-offset-2 outline-accent-rail', echo && 'z-20']"
     :style="boxStyle"
     data-relic-box
+    :data-set-preview="affected || null"
     @pointerdown="onPointerDown"
     @pointermove="onPointerMove"
     @pointerup="endHold"
@@ -141,7 +166,9 @@ function onKey(e) {
       type="checkbox"
       class="sr-only"
       :aria-label="label"
-      @change="store.setTick(tickKey, $event.target.checked)"
+      :aria-readonly="follows || null"
+      :aria-description="follows ? 'Collected by its relics' : null"
+      @change="onChange"
       @focus="onFocus"
       @blur="hideSoon()"
       @keydown="onKey"

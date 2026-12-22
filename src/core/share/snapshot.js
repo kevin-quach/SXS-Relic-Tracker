@@ -34,8 +34,12 @@ export function progressLabel(data, state) {
 }
 
 /**
- * One counted relic series' boxes, by rarity (Mythic, Legendary, Epic as rows are), relics then set bonuses. A box:
- * { key, seriesId, rowKey, statKey, j, kind: 'relic' | 'set', id (its relic or set, or null), on, star }.
+ * One counted relic series' boxes, by rarity (Mythic, Legendary, Epic, Rare as rows are): its relics, then its sets.
+ * A relic: { key, seriesId, rowKey, statKey, j, kind: 'relic', id (or null), on, star }.
+ * A set is one entry for all its bonuses (unlike the tracker, where each is a box in its stat's column):
+ * { key, seriesId, kind: 'set', id, tiers, have, top }, `tiers` its bonus boxes in row order (complete, 3-star,
+ * awakened; the same shape as a relic's, with `label`), `have` how many are collected and `top` the highest collected
+ * (its index in tiers; -1 for none).
  */
 function seriesBoxes(data, state, series) {
   const groups = [];
@@ -60,7 +64,23 @@ function seriesBoxes(data, state, series) {
       });
     }
   }
+  for (const g of groups) g.sets = mergeSets(data, g.sets);
   return groups.filter((g) => g.relics.length || g.sets.length);
+}
+
+/** A rarity's set bonus boxes as one entry per set, in the order its sets first appear. */
+function mergeSets(data, boxes) {
+  const byId = new Map();
+  for (const b of boxes) {
+    const id = b.id ?? b.key; // a box with no set behind it stays on its own
+    if (!byId.has(id)) byId.set(id, { key: b.key, seriesId: b.seriesId, kind: 'set', id: b.id, tiers: [] });
+    byId.get(id).tiers.push({ ...b, label: data.rowType[b.rowKey].label });
+  }
+  return [...byId.values()].map((s) => ({
+    ...s,
+    have: s.tiers.filter((t) => t.on).length,
+    top: s.tiers.findLastIndex((t) => t.on),
+  }));
 }
 
 /**
@@ -91,9 +111,9 @@ export function buildSnapshot(data, state, meta) {
         q.have++;
         stars[b.star]++;
       }
-      for (const b of g.sets) {
-        sets.total++;
-        if (b.on) sets.have++;
+      for (const s of g.sets) {
+        sets.total += s.tiers.length;
+        sets.have += s.have;
       }
     }
     const { have, total } = seriesProgress(data, state, s);
