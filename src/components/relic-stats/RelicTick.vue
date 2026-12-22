@@ -17,8 +17,9 @@
  * Awakened again.
  * While a mouse hovers a set bonus, the set's other bonuses a click would change too (collecting Awakened collects
  * 3-star and Complete set; taking back Complete set takes back the higher ones) are lightly outlined: useSetPreview.
- * A set bonus whose set follows its relics (followsRelics: all four tracked) can't be collected by hand, as in the
- * game: a click or tap only opens its details (which say what it needs), a right-click or Space does nothing.
+ * A set bonus whose set follows its relics (followsRelics: all four tracked) is collected like any other (it raises
+ * the relics, without asking: store.setTick); once collected it can't be taken back by hand (its relics would collect
+ * it again): a click or tap only opens its details (which say what gave it), a right-click or Space does nothing.
  */
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useRelicTip } from '../../composables/useRelicTip.js';
@@ -53,8 +54,8 @@ const awakened = computed(() => star.value === max);
 const boxStyle = computed(() => faceBoxStyle(props.item, ticked.value, awakened.value));
 const label = computed(() => (star.value ? `${props.label}, ${starLabel(star.value, max).toLowerCase()}` : props.label));
 
-// A set bonus that follows its relics: only its details open.
-const follows = computed(() => followsRelics(store.data, setOfBox(store.data, props.tickKey)));
+// A collected set bonus that follows its relics: only its details open.
+const locked = computed(() => ticked.value && followsRelics(store.data, setOfBox(store.data, props.tickKey)));
 const box = () => ({ item: props.item, row: props.row, stat: props.stat, key: props.tickKey });
 const open = (el) => show(box(), el, { corner: store.popoverPlace === 'corner' });
 
@@ -114,8 +115,8 @@ function onClick(e) {
   if (e.detail === 0) return open(e.currentTarget); // keyboard (Space): the checkbox ticks on/off as usual
   e.preventDefault();
   const touch = isTouch(press.type);
-  if (touch && (!store.oneTap || follows.value)) return sheet(e.currentTarget);
-  if (follows.value) return open(e.currentTarget);
+  if (touch && (!store.oneTap || locked.value)) return sheet(e.currentTarget);
+  if (locked.value) return open(e.currentTarget);
   store.cycleTick(props.tickKey, props.item.kind === 'relic');
   if (store.setRelicsAsk) return; // it asks first (SetRelicsModal): nothing has changed yet
   // A mouse keeps the hovered popover open, showing the new star. A tap keeps this box's sheet if it's open
@@ -127,7 +128,7 @@ function onClick(e) {
 // No browser menu over a box (a long press on touch would open one); with a mouse, a right-click steps it back.
 function onContextMenu(e) {
   e.preventDefault();
-  if (isTouch(press.type) || follows.value) return;
+  if (isTouch(press.type) || locked.value) return;
   store.stepBackTick(props.tickKey);
   open(e.currentTarget);
 }
@@ -148,7 +149,7 @@ function onKey(e) {
 <template>
   <label
     class="relative isolate flex size-(--relic-box) shrink-0 select-none [-webkit-touch-callout:none] items-center justify-center rounded-ctl border-[1.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
-    :class="[follows ? 'cursor-default' : 'cursor-pointer', ticked ? '' : ['border-line-strong bg-surface', !follows && 'hover:border-accent-rail'], inSheet ? 'outline-2 outline-offset-2 outline-accent' : affected && 'outline-1 outline-offset-2 outline-accent-rail', echo && 'z-20']"
+    :class="[locked ? 'cursor-default' : 'cursor-pointer', ticked ? '' : 'border-line-strong bg-surface hover:border-accent-rail', inSheet ? 'outline-2 outline-offset-2 outline-accent' : affected && 'outline-1 outline-offset-2 outline-accent-rail', echo && 'z-20']"
     :style="boxStyle"
     data-relic-box
     :data-set-preview="affected || null"
@@ -166,8 +167,8 @@ function onKey(e) {
       type="checkbox"
       class="sr-only"
       :aria-label="label"
-      :aria-readonly="follows || null"
-      :aria-description="follows ? 'Collected by its relics' : null"
+      :aria-readonly="locked || null"
+      :aria-description="locked ? 'Collected by its relics' : null"
       @change="onChange"
       @focus="onFocus"
       @blur="hideSoon()"

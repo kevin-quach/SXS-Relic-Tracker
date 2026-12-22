@@ -76,7 +76,6 @@
 
   /* Set bonuses' share of a stat (stat details bar), next to the rarity colours. */
   --color-sets: oklch(0.74 var(--chroma-neutral) var(--hue-neutral));
-  --color-sets-ink: oklch(0.27 var(--chroma-neutral) var(--hue-neutral));
 
   /* On top of pictures (region banners): always light text over a dark wash, whatever the theme. */
   --color-on-image: #fff;

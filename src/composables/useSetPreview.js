@@ -3,8 +3,8 @@
  * its lower bonuses not collected yet (collecting Awakened collects 3-star and Complete set), or takes back its
  * higher ones collected (taking back Complete set takes back 3-star and Awakened): setTiers in core/model.js. Collecting
  * also raises the set's relics to the stars it needs (relicRaise), so those relics that would change are outlined too.
- * Their boxes (RelicTick) get a light outline, so it's clear what the click will do. A set that follows its relics can't
- * be clicked, so it previews nothing. One hovered box for the whole page: the boxes share this state.
+ * Their boxes (RelicTick) get a light outline, so it's clear what the click will do. A collected bonus of a set that
+ * follows its relics can't be taken back by a click, so it previews nothing. One hovered box for the whole page: the boxes share this state.
  */
 import { computed, ref } from 'vue';
 import { followsRelics, relicRaise, setOfBox, setTiers } from '../core/model.js';
@@ -19,7 +19,8 @@ export function useSetPreview() {
     const key = hovered.value;
     if (!key) return null;
     const { below, above } = setTiers(store.data, key);
-    if ((!below.length && !above.length) || followsRelics(store.data, setOfBox(store.data, key))) return null;
+    if (!below.length && !above.length) return null;
+    if (store.isTicked(key) && followsRelics(store.data, setOfBox(store.data, key))) return null;
     // Collecting: the lower bonuses, and the set's relics it raises to the stars it needs (relicRaise, as the
     // store's setTick does). Taking back: the higher bonuses collected.
     const keys = store.isTicked(key)

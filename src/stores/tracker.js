@@ -287,11 +287,15 @@ export const useTrackerStore = defineStore("tracker", () => {
    * @param {{ confirmed?: boolean }} [opts] confirmed: the ask was answered (confirmSetRelics)
    */
   function setTick(key, on, { confirmed = false } = {}) {
-    if (followsRelics(data, setOfBox(data, key))) return;
+    // A set that follows its relics: collecting a bonus raises the relics (no need to ask: the bonus is theirs to
+    // give), and syncSets then collects it from them; taking one back by hand can't stick (the relics would collect
+    // it again), so it's done by changing a relic.
+    const follows = followsRelics(data, setOfBox(data, key));
+    if (follows && !on) return;
     const { below, above } = setTiers(data, key);
     const keys = [key, ...(on ? below : above)];
     const raise = on ? relicRaise(data, state.value, key) : [];
-    if (raise.length && setRelicsReminder.value && !confirmed) {
+    if (raise.length && setRelicsReminder.value && !confirmed && !follows) {
       setRelicsAsk.value = { key, raise };
       return;
     }

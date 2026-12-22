@@ -50,13 +50,13 @@ const withStars = computed(() =>
   percent(obtained.shown.value + bonus.shown.value),
 );
 const hasBonus = computed(() => bonus.shown.value > 0.005);
-// The sum in words, for screen readers (the grid's + and = are only drawn).
+// The figures above in words, for screen readers.
 const srSum = computed(() =>
   !t.value?.total
     ? "Nothing collected counts toward this stat."
     : `Collected ${percent(t.value.obtained)}` +
       (t.value.bonus > 0
-        ? `, plus ${percent(t.value.bonus)} from stars and awakening, ${percent(t.value.obtained + t.value.bonus)} in total.`
+        ? `, plus ${percent(t.value.bonus)} from stars and awakening: ${percent(t.value.obtained + t.value.bonus)} with stars and awakening.`
         : "."),
 );
 // Collected / all boxes, for relic rows or set rows only.
@@ -76,7 +76,7 @@ const figures = computed(() =>
       label: "Remaining",
       value: percent(t.value.total - t.value.obtained),
     },
-    { key: "total", label: "Base total", value: percent(t.value.total) },
+    { key: "total", label: "Max", value: percent(t.value.total) }, // the most it can be, at 0★
     {
       key: "relics",
       label: "Relics collected",
@@ -94,7 +94,7 @@ const figures = computed(() =>
 // The progress bar, split by where the obtained % comes from: mythic, legendary and epic relics (in their badge
 // colours) and set bonuses (grey). Each segment's width is its share of the stat's total, so together they fill
 // as much of the bar as is obtained (at 0★, like the totals).
-const SETS = { color: "var(--color-sets)", text: "var(--color-sets-ink)" };
+const SETS = { color: "var(--color-sets)" };
 const segments = computed(() => {
   if (!t.value?.total) return [];
   const sum = (keep) =>
@@ -117,12 +117,6 @@ const segments = computed(() => {
     .filter((s) => s.value > 0)
     .map((s) => ({ ...s, width: (s.value / t.value.total) * 100 }));
 });
-const barLabel = computed(() =>
-  segments.value.length
-    ? `${percent(t.value.obtained)} of ${percent(t.value.total)}: ${segments.value.map((s) => `${s.label} ${percent(s.value)}`).join(", ")}`
-    : `None of ${percent(t.value?.total ?? 0)} yet`,
-);
-
 // Rows grouped by quality, in row-types order: Mythic relics, then its sets, then Legendary…
 const groups = computed(() => {
   const out = [];
@@ -162,96 +156,42 @@ const paneTip = computed(() => (tip.value?.pane ? tip.value : null));
   >
     <template v-if="stat" #header>
       <h2 class="pr-10 text-2xl">{{ stat.label }}</h2>
-      <!-- Laid out as a sum, each figure with its label under it: Collected (the base value, the big one) + Stars
-           (what stars and awakening add) = Total. Without stars it's just Collected. A grid, so the numbers share a
-           baseline whatever their size, each centred over its label (alone, it lines up with the title). -->
-      <div
-        class="mt-2 grid w-max items-baseline gap-x-3"
-        :class="
-          hasBonus
-            ? 'grid-cols-[repeat(5,auto)] justify-items-center'
-            : 'grid-cols-1'
-        "
-        aria-hidden="true"
-        data-stat-sum
-      >
-        <b class="font-display text-3xl font-semibold">{{
-          t.total ? obtained.text() : "–"
-        }}</b>
-        <template v-if="hasBonus">
-          <span class="text-xl text-faint" aria-hidden="true">+</span>
-          <b
-            class="font-mono text-xl font-semibold text-good"
-            data-stars-figure
-            >{{ bonus.text() }}</b
-          >
-          <span class="text-xl text-faint" aria-hidden="true">=</span>
-          <b class="font-display text-xl font-semibold" data-with-stars>{{
-            withStars
-          }}</b>
-        </template>
+      <!-- Like the totals card: what's collected (the base value, the big one) with the green +% that stars and
+           awakening add beside it; then, as in the relic details, a muted line with the two together, the value the
+           game shows. Without stars it's just Collected. -->
+      <div class="mt-2" aria-hidden="true" data-stat-sum>
+        <p class="flex items-baseline gap-2">
+          <b class="font-display text-3xl font-semibold">{{ t.total ? obtained.text() : "–" }}</b>
+          <b v-if="hasBonus" class="font-mono text-base font-semibold text-good" data-stars-figure>+{{ bonus.text() }}</b>
+        </p>
         <span class="eyebrow">Collected</span>
-        <template v-if="hasBonus">
-          <span />
-          <span class="eyebrow">Stars &amp; awakening</span>
-          <span />
-          <span class="eyebrow">Total</span>
-        </template>
+        <p v-if="hasBonus" class="mt-1 text-xs text-muted" data-with-stars>{{ withStars }} with stars &amp; awakening</p>
       </div>
       <p class="sr-only">{{ srSum }}</p>
-      <!-- Hover (or keyboard focus) grows the bar to show each segment's % where it fits, and opens a legend
-           under it with every part, so narrow segments are covered too. -->
-      <div
-        tabindex="0"
-        role="img"
-        :aria-label="barLabel"
-        data-stat-bar
-        class="group/bar mt-2 rounded-ctl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-      >
-        <div
-          class="flex h-1.5 overflow-hidden rounded-xs bg-raised transition-[height] duration-200 group-hover/bar:h-6 group-focus-visible/bar:h-6"
-        >
-          <span
-            v-for="s in segments"
-            :key="s.key"
-            :data-segment="s.key"
-            class="@container flex min-w-0 items-center justify-center overflow-hidden transition-[width] duration-300 not-last:border-r not-last:border-surface/70"
-            :style="{
-              width: `${s.width}%`,
-              background: s.color,
-              color: s.text,
-            }"
-            :title="`${s.label}: ${percent(s.value)}`"
-          >
-            <span
-              class="hidden truncate px-0.5 font-mono text-[11px] leading-none font-semibold opacity-0 transition-opacity duration-200 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100 @min-[1.5rem]:block"
-            >
-              {{ percent(s.value) }}
-            </span>
-          </span>
-        </div>
-        <ul
-          v-if="segments.length"
-          data-stat-legend
-          class="grid grid-rows-[0fr] gap-x-4 overflow-hidden font-mono text-xs opacity-0 transition-all duration-200 group-hover/bar:mt-2 group-hover/bar:grid-rows-[1fr] group-hover/bar:opacity-100 group-focus-visible/bar:mt-2 group-focus-visible/bar:grid-rows-[1fr] group-focus-visible/bar:opacity-100"
-        >
-          <li class="flex min-h-0 flex-wrap gap-x-4 gap-y-1">
-            <span
-              v-for="s in segments"
-              :key="s.key"
-              class="flex items-center gap-1.5"
-            >
-              <ColorSwatch :color="s.color" />
-              <span class="text-muted">{{ s.label }}</span>
-              <b class="font-semibold text-ink">{{ percent(s.value) }}</b>
-            </span>
-          </li>
-        </ul>
+      <!-- The bar only shows how much is collected and from where (each segment its share of the stat's total), so no
+           figures in it: a number in a progress bar reads as how full it is. The legend under it, always shown (touch
+           has no hover), gives each part's value by its colour. The bar is decorative: the legend says it all. -->
+      <div data-stat-bar class="mt-2 flex h-1.5 overflow-hidden rounded-xs bg-raised" aria-hidden="true">
+        <span
+          v-for="s in segments"
+          :key="s.key"
+          :data-segment="s.key"
+          class="min-w-0 transition-[width] duration-300 not-last:border-r not-last:border-surface/70"
+          :style="{ width: `${s.width}%`, background: s.color }"
+        />
       </div>
+      <ul v-if="segments.length" data-stat-legend class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
+        <li v-for="s in segments" :key="s.key" class="flex items-center gap-1.5">
+          <ColorSwatch :color="s.color" />
+          <span class="text-muted">{{ s.label }}</span>
+          <b class="font-semibold text-ink">{{ percent(s.value) }}</b>
+        </li>
+      </ul>
       <!-- One row everywhere, the figures sharing the width evenly. On phones: tighter, with short labels ("Relics", "Sets"), and swiped sideways if it
            still doesn't fit (the row runs to the screen's edges). -->
+      <!-- A line above them across the whole modal (out of the header's padding), like the header's bottom border. -->
       <dl
-        class="mt-3 flex max-sm:-mx-5 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-5 max-sm:[scrollbar-width:none]"
+        class="-mx-5 mt-3 flex border-t border-line px-5 pt-3 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:[scrollbar-width:none]"
         data-stat-figures
       >
         <div
@@ -330,17 +270,18 @@ const paneTip = computed(() => (tip.value?.pane ? tip.value : null));
         </div>
         <!-- The side panel: stays in view while the list scrolls (sticky in the modal's scrolling body). The card and
            the placeholder before it share a height (--pane-h: the tallest card, a relic's with its set, is about 37rem),
-           so the modal keeps its size; on a short window it's what fits under the modal's header, and the card
-           scrolls inside. -->
+           so the modal keeps its size; on a short window it's what fits between the modal's header and footer, and the
+           card scrolls inside. 23.5rem: the screen margins (2rem), the tallest header (with the stars line and the
+           legend, about 16rem), the footer note (2.6rem) and the body's padding (2.5rem), plus a little room. -->
         <aside
           v-if="paned"
-          class="sticky top-0 [--pane-h:min(37.5rem,calc(100dvh-15rem))]"
+          class="sticky top-0 [--pane-h:min(37.5rem,calc(100dvh-23.5rem))]"
           aria-label="Relic details"
           data-stat-pane
         >
           <div
             v-if="paneTip"
-            class="relative flex h-(--pane-h) flex-col select-none scrollbar-none overflow-x-hidden overflow-y-auto rounded-card border border-line bg-surface p-4 text-sm shadow-card"
+            class="relative flex h-(--pane-h) flex-col select-none scrollbar-none overflow-x-hidden overflow-y-auto rounded-card border border-line bg-surface px-4 pt-4 text-sm shadow-card"
           >
             <CloseButton
               class="absolute top-2 right-2 z-10"
@@ -358,11 +299,10 @@ const paneTip = computed(() => (tip.value?.pane ? tip.value : null));
           </p>
         </aside>
       </div>
-      <!-- Across the whole modal, under the list and the side panel. -->
-      <p
-        v-if="excluded || !store.state.sb"
-        class="mt-6 border-t border-line pt-3 text-xs text-faint"
-      >
+    </template>
+    <!-- The modal's footer: across the whole modal, under the list and the side panel. -->
+    <template v-if="stat && (excluded || !store.state.sb)" #footer>
+      <p class="text-xs text-faint">
         Only what counts toward the base totals is shown<template
           v-if="excluded"
           >: {{ excluded }} relic series switched off</template

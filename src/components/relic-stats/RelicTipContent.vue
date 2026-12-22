@@ -6,7 +6,8 @@
  * relic with no lit star is 0★; read-only, a shared collection through useTrackerView, it just says which). Extra content (the sheet's One tap offer) goes in the default slot.
  * The parent draws the box around it, `relative overflow-hidden` with its padding, so the picture fills it.
  *   tip: the box shown (useRelicTip); sheet: larger star buttons; closable: a close button sits at the top right;
- *   fill: fills a taller parent (a flex column), the Collect button at its foot, so it's in the same place for a
+ *   fill: fills a taller parent (a flex column with no bottom padding: the foot is its padding), the Collect button
+ *         pinned at its foot, so it's in the same place for a
  *   set as for a relic (the stat details' side panel)
  */
 import { computed } from "vue";
@@ -30,8 +31,9 @@ const props = defineProps({
 const view = useTrackerView();
 const item = computed(() => props.tip.item);
 const ticked = computed(() => view.isTicked(props.tip.key));
-// A set bonus that follows its relics (all four tracked) isn't collected here: it says what it needs instead.
-const follows = computed(() => !view.readonly && !props.tip.tiers && followsRelics(view.data, setOfBox(view.data, props.tip.key)));
+// A collected set bonus that follows its relics (all four tracked) can't be taken back here (its relics would collect
+// it again): it says what gave it instead of the button. Not collected yet, it has the Collect button like any other.
+const follows = computed(() => !view.readonly && !props.tip.tiers && ticked.value && followsRelics(view.data, setOfBox(view.data, props.tip.key)));
 const needs = computed(() => {
   const n = view.data.rowType[props.tip.row.key]?.relicStar ?? 0;
   if (!n) return "collected";
@@ -70,6 +72,11 @@ const pic = computed(
          toggle named "Collected", pressed or not ("Collect" is in that name, so what's seen matches what's heard). -->
     <!-- Only in a flex column (fill): takes the spare height, so the button sits at the foot. -->
     <span v-if="fill" class="flex-1" aria-hidden="true" />
+    <!-- In a panel (fill) the button, or what stands for it, is pinned to the panel's foot (the panel scrolls), so on a
+         short window the details scroll above it and it's never out of reach. It's the panel's bottom padding (pb-4;
+         the panel has none of its own, so the button sits as far from the edge stuck or not) and covers its sides
+         (-mx-4 px-4). A flex column, so the margins above stay inside its background. Elsewhere it's not a box. -->
+    <div :class="fill ? 'sticky bottom-0 -mx-4 flex flex-col bg-surface px-4 pb-4' : 'contents'" data-tip-foot>
     <!-- Read-only (a shared collection): no button, just whether it's collected (a set's whole list says that), lit
          like a set's bonuses there (SetDetails): an ink fill when collected, greyed out when not. -->
     <p
@@ -80,15 +87,14 @@ const pic = computed(
     >
       {{ ticked ? "Collected" : "Not collected" }}
     </p>
-    <!-- A set bonus that follows its relics: lit like a collected bonus, or greyed out with what it needs. -->
+    <!-- A collected set bonus that follows its relics: lit like a collected bonus, saying what gave it. -->
     <p
       v-else-if="follows"
-      class="mt-4 rounded-xs px-2 py-1 text-[13px]"
-      :class="ticked ? 'bg-ink font-semibold text-surface' : 'bg-ink/6 text-muted'"
+      class="mt-4 rounded-xs bg-ink px-2 py-1 text-[13px] font-semibold text-surface"
       data-collected-status
       data-follows-relics
     >
-      {{ ticked ? `Collected: all four relics ${needs}` : `Collects itself once all four relics are ${needs}` }}
+      Collected: all four relics {{ needs }}
     </p>
     <button
       v-else-if="!view.readonly"
@@ -110,6 +116,7 @@ const pic = computed(
       />
       {{ ticked ? "Collected" : "Collect" }}
     </button>
+    </div>
     <slot />
   </div>
 </template>
