@@ -120,16 +120,17 @@ export const ELEMENTS = ["Light", "Dark", "Wind", "Water", "Fire"];
  * DMG RES, DEF%, HP%). A stat in neither (Healing Boost, SPD%) is picked on its own.
  */
 export const STAT_GROUPS = [
-  { name: "Special", options: stats.filter((s) => s.special).map((s) => s.key) },
   ...["Offense", "Survival"].map((name) => ({
     name,
     options: stats.filter((s) => s.group === name).map((s) => s.key),
   })),
+  { name: "Special", label: "Special Stat", options: stats.filter((s) => s.special).map((s) => s.key) },
 ];
 
 /**
  * A stat's name in an effect line, before its value: the % stats drop their "%", which the value already has
- * ("ATK +12.5%", not "ATK% +12.5%"); the rest keep their name ("Crit Rate +5%").
+ * ("ATK +12.5%", not "ATK% +12.5%"); the rest keep their name ("Crit Rate +5%"). The Stats filter names them the
+ * same way ("ATK"): once flat ATK is tracked, picking ATK will show both.
  */
 export const effectLabel = (stat) => stat.label.replace(/%$/, "");
 
