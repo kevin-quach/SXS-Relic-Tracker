@@ -5,6 +5,9 @@
  * that axis (pan-y for "x"); the browser only looks up to the nearest scroll container, so set it there too.
  * With the pointer captured, the click that ends a drag lands on the panel itself: dragged() says to ignore it.
  *
+ * follow(px), if given, is told how far the panel is dragged (null when it's let go), for what moves with it: the
+ * page a pushing drawer moved aside.
+ *
  *   const drag = useDragDismiss(panelRef, 'x', () => (open.value = false));   // sign -1: toward the left
  *   <el @pointerdown="drag.down" @pointermove="drag.move" @pointerup="drag.up" @pointercancel="drag.up">
  */
@@ -17,12 +20,13 @@ const BACK_MS = 200; // sliding back into place after a short drag
 const OUT_MS = 500; // longer than the panels' closing transitions, after which the drag's leftover style goes
 const CLICK_MS = 400; // how soon after a drag ends its click arrives
 
-export function useDragDismiss(panel, axis, close, sign = 1) {
+export function useDragDismiss(panel, axis, close, sign = 1, follow = null) {
   let press = null; // where it started, and whether it became a drag
   let ended = -Infinity; // when the last drag ended (performance.now())
   const along = (e) => (axis === 'x' ? e.clientX : e.clientY);
   const across = (e) => (axis === 'x' ? e.clientY : e.clientX);
   const shift = (px) => {
+    follow?.(px);
     const el = panel.value;
     if (!el) return;
     el.style.transition = px == null ? '' : 'none';
@@ -52,6 +56,7 @@ export function useDragDismiss(panel, axis, close, sign = 1) {
     press = null;
     if (!dragging) return;
     ended = performance.now();
+    follow?.(null);
     const el = panel.value;
     const size = axis === 'x' ? el?.offsetWidth : el?.offsetHeight;
     if (!(d / Math.max(1, e.timeStamp - t) > FLICK || d > (size ?? 0) * SHARE)) {

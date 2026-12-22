@@ -3,11 +3,12 @@
  * A compact toolbar that appears once the main toolbar has scrolled out of view, at the bottom middle of the page
  * (beside the sidebar from lg: --page-inset). It can be hidden; a small tab at the page's left edge brings it back,
  * and the choice is remembered. The page's controls stay in the page; the sidebar is for navigation.
- * Phones get a floating "Settings" button at the bottom right instead (the toolbar drawer with the tracker's
- * options, TrackerDrawer); the site menu is the header's hamburger, which comes back on any scroll up (useHeadroom).
+ * Below lg, where the header's hamburger replaces the sidebar, a floating "Settings" button at the bottom right
+ * takes its place (the toolbar drawer with the tracker's options, TrackerDrawer), so both switch at one breakpoint.
  * So do touch devices of any size (hasTouch: touch is the main input): the quick toolbar's icons explain
  * themselves only in hover tooltips, which touch doesn't have, while the button says "Settings" and its drawer
- * labels every option. From 640px the page has its toolbar, so there the button shows once that's scrolled away.
+ * labels every option. Phones have no toolbar on the page, so there it always shows; from 640px it shows once the
+ * page's toolbar has scrolled away. It hides while its drawer is open (the drawer pushes the page aside).
  */
 import { computed } from 'vue';
 import IconButton from '../ui/IconButton.vue';
@@ -19,7 +20,7 @@ import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
-import { hasTouch, mobile } from '../../composables/media.js';
+import { hasTouch, mobile, sidebar } from '../../composables/media.js';
 import { useScrollDirection } from '../../composables/useScrollDirection.js';
 import { useFooterLift } from '../../composables/useFooterLift.js';
 
@@ -30,10 +31,10 @@ const { active: admin } = useAdmin();
 const { down, y } = useScrollDirection();
 // The phone's floating button shrinks to its icon while scrolling down (not at the very top).
 const collapsed = computed(() => down.value && y.value > 0);
-// The floating Settings button instead of the icon toolbar: phones (always, as they have no toolbar on the page)
-// and touch devices (once the page's toolbar has scrolled away).
-const fab = computed(() => mobile.value || hasTouch.value);
-const fabShown = computed(() => mobile.value || props.show);
+// The floating Settings button instead of the icon toolbar: below lg (with the hamburger) and on touch devices.
+// Phones always show it, as they have no toolbar on the page; wider screens once the page's toolbar has scrolled away.
+const fab = computed(() => !sidebar.value || hasTouch.value);
+const fabShown = computed(() => (mobile.value || props.show) && !store.toolsOpen);
 
 // Tooltips and menus open above the bar.
 const tip = 'top';
@@ -51,7 +52,7 @@ const rule = 'mx-0.5 my-2 w-px';
 </script>
 
 <template>
-  <!-- Phones and touch devices: a floating "Settings" button at the bottom right (like Gmail's Compose), in thumb reach; it opens the
+  <!-- Below lg and on touch devices: a floating "Settings" button at the bottom right (like Gmail's Compose), in thumb reach; it opens the
        toolbar drawer (TrackerDrawer). A card like the desktop quick toolbar, so it follows the theme. It shows its
        label at the top of the page and after a scroll up, and shrinks to its icon while scrolling down, leaving more
        room to read. The label shrinks with a grid column (0fr ↔ 1fr), so the width animates without measuring it. -->

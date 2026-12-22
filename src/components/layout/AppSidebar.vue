@@ -25,7 +25,7 @@ const toggleLabel = computed(() => (rail.value ? 'Expand sidebar' : 'Collapse si
 <template>
   <aside
     id="sidebar"
-    class="fixed inset-y-0 left-0 z-30 flex w-(--sidebar-w) flex-col border-r border-line bg-surface transition-[width] duration-200 ease-out motion-reduce:transition-none max-lg:hidden"
+    class="fixed inset-y-0 left-0 z-30 flex w-(--sidebar-w) flex-col border-r border-line page-push bg-surface max-lg:hidden"
     aria-label="Sidebar"
     data-sidebar
     :data-rail="rail || undefined"
