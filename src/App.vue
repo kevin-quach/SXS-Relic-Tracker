@@ -12,11 +12,13 @@ import MobileMenu from './components/layout/MobileMenu.vue';
 
 <template>
   <AppSidebar />
-  <div class="flex min-h-dvh flex-col transition-[padding] duration-200 ease-out motion-reduce:transition-none lg:pl-(--sidebar-w)">
+  <!-- page-push: slides aside under the Settings drawer and the menu (SideDrawer push). Things fixed to the screen stay outside
+       it (a transform would pin them to the column instead), or hide while it's moved (the Settings button). -->
+  <div class="page-push flex min-h-dvh flex-col lg:pl-(--sidebar-w)">
     <SiteHeader />
     <RouterView class="flex-1" />
     <SiteFooter />
-    <MobileMenu />
-    <ToastHost />
   </div>
+  <MobileMenu />
+  <ToastHost />
 </template>

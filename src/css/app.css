@@ -278,6 +278,30 @@
     translate: -100% 0;
   }
 }
+/*
+ * The page (App.vue's column and the sidebar) sliding aside under a drawer that pushes it (SideDrawer push: the
+ * Settings drawer to the left, the menu to the right: --push-dir), by the drawer's width (--push-w), and following a
+ * drag that closes it (--push-drag). The
+ * translate is only set while pushed: any transform, even none moved, would pin fixed things inside to the column.
+ * It also animates the sidebar folding to its rail (width) and the column following it (padding).
+ */
+.page-push {
+  transition:
+    translate 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    padding 0.2s ease-out,
+    width 0.2s ease-out;
+}
+:root[data-push] .page-push {
+  translate: calc(var(--push-dir) * (var(--push-w) - var(--push-drag, 0px))) 0;
+}
+:root[data-push-dragging] .page-push {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-push {
+    transition: none;
+  }
+}
 .drawer::backdrop {
   background: transparent;
   transition:

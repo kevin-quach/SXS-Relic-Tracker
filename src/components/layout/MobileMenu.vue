@@ -22,7 +22,7 @@ watch(() => route.fullPath, () => (store.menuOpen = false));
 </script>
 
 <template>
-  <SideDrawer v-model:open="store.menuOpen" title="Menu" size="menu" side="left">
+  <SideDrawer v-model:open="store.menuOpen" title="Menu" size="menu" side="left" push>
     <div class="-mx-2">
       <PageLinks>
         <template #sub><RegionNav @jump="store.menuOpen = false" /></template>

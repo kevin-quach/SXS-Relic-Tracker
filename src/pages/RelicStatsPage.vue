@@ -19,7 +19,7 @@ import AdminLogin from '../components/admin/AdminLogin.vue';
 import { ref, watch } from 'vue';
 import { useAdmin } from '../composables/useAdmin.js';
 import { useInView } from '../composables/useInView.js';
-import { hasTouch, mobile } from '../composables/media.js';
+import { hasTouch, sidebar } from '../composables/media.js';
 import { useTrackerStore } from '../stores/tracker.js';
 import { data } from '../data/index.js';
 
@@ -66,7 +66,7 @@ watch(admin, (on) => {
     <SetRelicsModal />
     <QuickToolbar :show="!toolbarInView" />
     <!-- Its drawer: phones, and touch devices of any size (the floating Settings button, see QuickToolbar). -->
-    <TrackerDrawer v-if="mobile || hasTouch" />
+    <TrackerDrawer v-if="!sidebar || hasTouch" />
     <RelicPopover />
   </main>
 </template>
