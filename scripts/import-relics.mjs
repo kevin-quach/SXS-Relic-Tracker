@@ -38,10 +38,6 @@ const STAT_PROPS = {
   db: 'DmgAddPercent',
   dr: 'DmgReducePercent',
   hb: 'CureAddPercent',
-  ap: 'BaseAttackPercent',
-  dp: 'BaseDefencePercent',
-  pp: 'BaseMaxHpPercent',
-  sp: 'BaseSpeedPercent',
 };
 // What each row type (src/data/row-types.json) is in the game: a quality, and for set rows the bonus.
 const ROWS = {
@@ -50,18 +46,10 @@ const ROWS = {
   m3: { quality: 'Gold', bonus: 'FullThreeStar' },
   ma: { quality: 'Gold', bonus: 'FullMaxStar' },
   l: { quality: 'Orange' },
-  ls: { quality: 'Orange', bonus: 'FullCollected' },
   l3: { quality: 'Orange', bonus: 'FullThreeStar' },
   la: { quality: 'Orange', bonus: 'FullMaxStar' },
   e: { quality: 'Purple' },
-  es: { quality: 'Purple', bonus: 'FullCollected' },
   e3: { quality: 'Purple', bonus: 'FullThreeStar' },
-  ea: { quality: 'Purple', bonus: 'FullMaxStar' },
-  // Rare relics only add flat stats (not tracked yet); their sets add % ATK, DEF, HP and SPD.
-  r: { quality: 'Blue' },
-  rs: { quality: 'Blue', bonus: 'FullCollected' },
-  r3: { quality: 'Blue', bonus: 'FullThreeStar' },
-  ra: { quality: 'Blue', bonus: 'FullMaxStar' },
 };
 const BONUS_LABELS = { FullCollected: 'Complete set', FullThreeStar: '3-star', FullMaxStar: 'Awakened' };
 

@@ -20,7 +20,7 @@ const props = defineProps({ box: { type: Object, required: true } });
 const { tip, show, hideSoon } = useRelicTip();
 
 const max = maxStar(data);
-// A set's tier as a relic's stars, for its badge: by its row's last letter (ls, l3, la).
+// A set's tier as a relic's stars, for its badge: by its row's last letter (ms, m3, ma).
 const TIER_STAR = { s: 0, 3: 3, a: max };
 const isSet = computed(() => !!props.box.tiers);
 // What the face shows: a relic's own box, or a set's highest collected bonus (else its first).

@@ -11,7 +11,7 @@ import { computed } from 'vue';
 import ElementIcon from '../ui/ElementIcon.vue';
 import ColorSwatch from '../ui/ColorSwatch.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { QUALITY_COLORS, effectLabel } from '../../data/index.js';
+import { QUALITY_COLORS } from '../../data/index.js';
 
 const store = useTrackerStore();
 
@@ -21,7 +21,7 @@ const chips = computed(() => [
   ...store.qualityFilter.map((q) => ({ key: `q-${q}`, label: q, color: QUALITY_COLORS[q].color, remove: () => store.toggleQualityFilter(q) })),
   ...store.statFilter.map((k) => ({
     key: `stat-${k}`,
-    label: effectLabel(store.data.stats.find((s) => s.key === k)), // as the Stats filter names it
+    label: store.data.stats.find((s) => s.key === k).label,
     remove: () => store.toggleStatFilter(k),
   })),
 ]);

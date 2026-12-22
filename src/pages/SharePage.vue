@@ -18,7 +18,7 @@ import RelicPopover from '../components/relic-stats/RelicPopover.vue';
 
 const route = useRoute();
 const shared = computed(() => decodeShare(route.params.code, data));
-const snapshot = computed(() => shared.value && buildSnapshot(data, shared.value.state, shared.value.meta));
+const snapshot = computed(() => shared.value && buildSnapshot(data, shared.value.state, shared.value.meta, shared.value.skipped));
 
 // The details read whichever collection the link holds (the route can change to another share).
 const view = computed(() => readonlyView(data, shared.value?.state ?? defaultState(data)));

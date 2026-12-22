@@ -39,8 +39,8 @@ describe('rowsOf', () => {
   });
   it('shows the right rows for shared, split and full series', () => {
     expect(rowsOf(data, data.seriesById.vc)).toEqual(['ms', 'm3', 'ma']);
-    expect(rowsOf(data, data.seriesById.syl)).toEqual(['m', 'l', 'ls', 'l3', 'la', 'e', 'es', 'e3', 'ea', 'rs', 'r3', 'ra']);
-    expect(rowsOf(data, data.seriesById.aur)).toEqual(['m', 'ms', 'm3', 'ma', 'l', 'ls', 'l3', 'la', 'e', 'es', 'e3', 'ea', 'rs', 'r3', 'ra']);
+    expect(rowsOf(data, data.seriesById.syl)).toEqual(['m', 'l', 'l3', 'la', 'e3']);
+    expect(rowsOf(data, data.seriesById.aur)).toEqual(['m', 'ms', 'm3', 'ma', 'l', 'l3', 'la', 'e', 'e3']);
   });
 });
 
@@ -335,10 +335,10 @@ describe('statBreakdown', () => {
 
 describe('setTiers (a set bonus brings its set’s other bonuses)', () => {
   it('finds the same set in the other tiers of its rarity, wherever its stat puts it', () => {
-    // Sylvan Relics' legendary set 60102: complete set gives ATK%, 3-star Crit RES, awakened DMG RES.
-    expect(setTiers(data, 'syl-l3-cs-1')).toEqual({ below: ['syl-ls-ap-1'], above: ['syl-la-dr-1'] });
-    expect(setTiers(data, 'syl-ls-ap-1')).toEqual({ below: [], above: ['syl-l3-cs-1', 'syl-la-dr-1'] });
-    expect(setTiers(data, 'syl-la-dr-1')).toEqual({ below: ['syl-ls-ap-1', 'syl-l3-cs-1'], above: [] });
+    // Sylvan Relics' legendary set 60102: 3-star gives Crit RES, awakened DMG RES (its complete set bonus, ATK%, isn't
+    // a special stat, so it has no box).
+    expect(setTiers(data, 'syl-l3-cs-1')).toEqual({ below: [], above: ['syl-la-dr-1'] });
+    expect(setTiers(data, 'syl-la-dr-1')).toEqual({ below: ['syl-l3-cs-1'], above: [] });
   });
   it('is empty for a relic box', () => {
     expect(setTiers(data, 'syl-m-cr-0')).toEqual({ below: [], above: [] });
@@ -370,7 +370,6 @@ describe('a set’s relics and bonuses', () => {
   it('setOfRelic and setBonusKeys: a relic’s set, and its bonuses in order', () => {
     expect(setOfRelic(data, data.relics.sets['60102'].relics[0])).toBe('60102');
     expect(setBonusKeys(data, '60102')).toEqual([
-      { key: 'syl-ls-ap-1', label: 'Complete set', rowKey: 'ls' },
       { key: 'syl-l3-cs-1', label: '3-star', rowKey: 'l3' },
       { key: 'syl-la-dr-1', label: 'Awakened', rowKey: 'la' },
     ]);
@@ -393,7 +392,8 @@ describe('a set’s relics and bonuses', () => {
 
 describe('syncSets (sets that follow their relics)', () => {
   // A set whose four relics all have boxes.
-  const setId = Object.keys(data.relics.sets).find((id) => followsRelics(data, id));
+  // One with all three bonuses (a mythic set: legendary and epic ones have no complete set bonus that's a special stat).
+  const setId = Object.keys(data.relics.sets).find((id) => followsRelics(data, id) && setBonusKeys(data, id).length === 3);
   const relics = data.relics.sets[setId].relics.map((r) => relicKey(data, r));
   const [ms, m3, ma] = setBonusKeys(data, setId).map((t) => t.key);
   const er = Object.keys(data.relics.sets).find((id) => data.relics.sets[id].name === 'Elysian Radiance');

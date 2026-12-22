@@ -20,7 +20,6 @@ import {
   QUALITY_COLORS,
   STAT_GROUPS,
   data,
-  effectLabel,
 } from "../../data/index.js";
 
 const props = defineProps({
@@ -29,10 +28,9 @@ const props = defineProps({
 });
 const store = useTrackerStore();
 const uid = (part) => `${props.id}-${part}`;
-// ATK, DEF, HP, SPD first, then the special stats; stats.json order otherwise, which the totals and tables keep.
-const statKeys = [...data.stats.filter((s) => !s.special), ...data.stats.filter((s) => s.special)].map((s) => s.key);
-// "ATK", not "ATK%": once flat ATK is tracked, the ATK chip will pick both (effectLabel).
-const statLabels = Object.fromEntries(data.stats.map((s) => [s.key, effectLabel(s)]));
+// In stats.json order, as the totals and tables show them.
+const statKeys = data.stats.map((s) => s.key);
+const statLabels = Object.fromEntries(data.stats.map((s) => [s.key, s.label]));
 </script>
 
 <template>
@@ -97,8 +95,8 @@ const statLabels = Object.fromEntries(data.stats.map((s) => [s.key, effectLabel(
         </FieldGroup>
       </div>
 
-      <!-- All, Offense, Survival and Special Stat (STAT_GROUPS), a divider, then the stats, all two to a
-           row ("Block Efficiency" needs the width): ATK, DEF, HP, SPD, then the special stats. -->
+      <!-- All, Offense and Survival (STAT_GROUPS), a divider, then the stats, all two to a row ("Block Efficiency"
+           needs the width). -->
       <FieldGroup
         :id="uid('stats')"
         group

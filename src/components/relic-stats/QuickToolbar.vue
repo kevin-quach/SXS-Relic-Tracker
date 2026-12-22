@@ -1,8 +1,8 @@
 <script setup>
 /**
- * A compact toolbar that appears once the main toolbar has scrolled out of view.
- * Docked on the left on wide screens, at the bottom on narrower ones. It can be hidden;
- * a small tab brings it back, and the choice is remembered.
+ * A compact toolbar that appears once the main toolbar has scrolled out of view, at the bottom middle of the page
+ * (beside the sidebar from lg: --page-inset). It can be hidden; a small tab at the page's left edge brings it back,
+ * and the choice is remembered. The page's controls stay in the page; the sidebar is for navigation.
  * Phones get a floating "Settings" button at the bottom right instead (the toolbar drawer with the tracker's
  * options, TrackerDrawer); the site menu is the header's hamburger, which comes back on any scroll up (useHeadroom).
  * So do touch devices of any size (hasTouch: touch is the main input): the quick toolbar's icons explain
@@ -19,7 +19,7 @@ import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
-import { docked as wide, hasTouch, mobile } from '../../composables/media.js';
+import { hasTouch, mobile } from '../../composables/media.js';
 import { useScrollDirection } from '../../composables/useScrollDirection.js';
 import { useFooterLift } from '../../composables/useFooterLift.js';
 
@@ -35,8 +35,8 @@ const collapsed = computed(() => down.value && y.value > 0);
 const fab = computed(() => mobile.value || hasTouch.value);
 const fabShown = computed(() => mobile.value || props.show);
 
-// Wide enough for a bar beside the page column (`docked`): dock left, tooltips and menus to the right.
-const tip = computed(() => (wide.value ? 'right' : 'top'));
+// Tooltips and menus open above the bar.
+const tip = 'top';
 const menuLabel = (m) => (m.count?.(store) ? `${m.label} (${m.count(store)} on)` : m.label);
 
 // At the bottom of the page the bar, its tab and the Settings button sit on top of the footer, clear of its text
@@ -46,8 +46,8 @@ const bottom = computed(() => ({ bottom: `calc(1rem + ${footerLift.value}px)` })
 const fabBottom = computed(() => ({ bottom: `calc(1rem + max(env(safe-area-inset-bottom, 0px), ${footerLift.value}px))` }));
 
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-// The dividers between groups of buttons: across the bar when it's a column, down it when it's a row.
-const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px'));
+// The dividers between groups of buttons, down the bar.
+const rule = 'mx-0.5 my-2 w-px';
 </script>
 
 <template>
@@ -83,12 +83,10 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         v-if="show && !hidden"
         role="toolbar"
         aria-label="Quick toolbar"
-        class="card fixed z-30 flex gap-1 p-1.5"
-        :class="wide ? 'top-1/2 left-4 -translate-y-1/2 flex-col' : 'left-1/2 -translate-x-1/2 flex-row'"
-        :style="wide ? undefined : bottom"
+        class="card fixed left-[calc(50%+var(--page-inset)/2)] z-30 flex -translate-x-1/2 flex-row gap-1 p-1.5"
+        :style="bottom"
       >
-        <!-- The same menus as the toolbar, in the same order (tools.js), opening beside the bar on wide screens and
-             above it otherwise. -->
+        <!-- The same menus as the toolbar, in the same order (tools.js), opening above the bar. -->
         <DropdownMenu v-for="m in MENUS" :id="`quick-${m.key}-menu`" :key="m.key" :label="m.label" :placement="tip" :wide="m.wide">
           <template #trigger="{ open, toggle, attrs }">
             <IconButton
@@ -117,12 +115,12 @@ const rule = computed(() => (wide.value ? 'mx-2 my-0.5 h-px' : 'mx-0.5 my-2 w-px
         <IconButton icon="arrow-up" label="Back to top" :tooltip="tip" @click="toTop" />
         <span class="bg-line" :class="rule" aria-hidden="true" />
         <!-- A chevron toward the edge it hides into (the eye is for showing and hiding content, e.g. the totals card). -->
-        <IconButton :icon="wide ? 'chevron-left' : 'chevron-down'" label="Hide quick toolbar" :tooltip="tip" @click="hidden = true" />
+        <IconButton icon="chevron-down" label="Hide quick toolbar" :tooltip="tip" @click="hidden = true" />
       </div>
     </FadeTransition>
 
     <!-- When hidden, a small tab on the left edge brings it back. -->
-    <div v-if="show && hidden" class="fixed left-0 z-30" :style="bottom" data-quick-tab>
+    <div v-if="show && hidden" class="fixed left-(--page-inset) z-30" :style="bottom" data-quick-tab>
       <span class="group relative inline-flex">
         <button
           type="button"

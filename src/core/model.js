@@ -360,7 +360,7 @@ function indexOf(data) {
 
 /**
  * A relic's box, by tick key (from its relic id), wherever it is: a shared relic series' set has relics from other
- * relic series. Null for a relic the tracker has no box for (a conditional or Rare one).
+ * relic series. Null for a relic the tracker has no box for (a conditional or flat-stat one).
  */
 export const relicKey = (data, relicId) => indexOf(data).relicBox.get(relicId) ?? null;
 /** The set a relic belongs to (its id), or null. */
@@ -401,7 +401,7 @@ export function setOfBox(data, key) {
 
 /**
  * Whether a set's bonuses follow its relics, as in the game (where a set bonus can't be switched on): when all four
- * of its relics have a box. The others (a relic still untracked: conditional, flat-stat, Rare) are set by hand.
+ * of its relics have a box. The others (a relic still untracked: conditional, flat-stat, or another stat) are set by hand.
  */
 export const followsRelics = (data, setId) =>
   !!data.relics.sets[setId]?.relics.every((id) => relicKey(data, id)) && setBonusKeys(data, setId).length > 0;

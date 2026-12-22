@@ -4,7 +4,7 @@
  * three bonuses in zebra stripes. A collected relic is in colour (its icon, bright bold text; no fill or border), a
  * missing one greyed out; a collected bonus is lit (an ink fill, like a primary button: light with dark text in dark
  * mode), the rest greyed out; screen readers hear which. A relic the tracker has no box for yet (a conditional or
- * Rare one) is in red, so it isn't taken for a missing one.
+ * flat-stat one, or another stat) is in red, so it isn't taken for a missing one.
  * In RelicDetails and SetDetails, the tracker and a share alike (through useTrackerView).
  *   setId: the set; title: the relics' heading ("Relics", or the set's name under a relic, after "Set");
  *   current: the relic the details are about (aria-current); tiers: a share's set bonuses ({ key, label, on }), else

@@ -1,8 +1,9 @@
 <script setup>
 /**
- * A relic's details, in the relic popover or sheet (RelicPopover): name, rarity and element, its effect on the
- * box's stat at 0★ (base, like the base totals) with what its stars or awakening add after it in green and the total,
- * element stat, where it's from (a link that jumps to that relic series card), its stars (StarRating), then, as the
+ * A relic's details, in the relic popover or sheet (RelicPopover), kept short: name, rarity and element (its icon,
+ * then its element stat), its effect on the box's stat at 0★ (base, like the base totals) with what its stars or
+ * awakening add right after it in green, as the totals card shows it (the full figures are in the stat details),
+ * where it's from (a link that jumps to that relic series card), its stars (StarRating), then, as the
  * game shows it, its set: the set's relics, this one marked, and its bonuses (SetMembers); left out under Relics only
  * (set bonuses off), and folded to one line in the popover and the sheet (`fold`) until opened.
  *   tip: the popover's box (useRelicTip); series: the box's relic series; sheet: shown as the touch sheet (larger
@@ -15,11 +16,11 @@ import RelicImage from './RelicImage.vue';
 import PopoverEffect from './PopoverEffect.vue';
 import StarRating from './StarRating.vue';
 import SetMembers from './SetMembers.vue';
-import { effectLabel, qualityGlow } from '../../data/index.js';
+import { qualityGlow } from '../../data/index.js';
 import { seriesAnchor, useSeriesJump } from '../../composables/useSeriesJump.js';
 import { useTrackerView } from '../../composables/useTrackerView.js';
 import { percent } from '../../core/format.js';
-import { maxStar, setOfRelic } from '../../core/model.js';
+import { setOfRelic } from '../../core/model.js';
 
 const props = defineProps({
   tip: { type: Object, required: true },
@@ -37,11 +38,6 @@ const relic = computed(() => props.tip.item.relic);
 const star = computed(() => view.star(props.tip.key));
 const base = computed(() => view.rate(props.tip.row.key, props.tip.stat.key));
 const value = computed(() => view.valueAt(props.tip.row.key, props.tip.stat.key, star.value));
-// "2★" or "awakening": where the green extra comes from.
-const starSource = computed(() => (star.value === maxStar(view.data) ? 'awakening' : `${star.value}★`));
-// At 0★ (or not collected) the line under shows what awakening would make it, so the line is always there and the
-// popover keeps its height while stepping through stars.
-const awakened = computed(() => view.valueAt(props.tip.row.key, props.tip.stat.key, maxStar(view.data)));
 // "Water Affinity 12.5" → "Affinity 12.5": the element itself is shown as its icon. Stars multiply it too.
 const element = computed(() => {
   const e = relic.value.elementStat;
@@ -59,32 +55,22 @@ const element = computed(() => {
       <p class="mt-1.5 flex items-center gap-1.5">
         <QualityBadge :quality="relic.quality" />
         <ElementIcon :element="relic.element" />
+        <span v-if="element" class="text-[13px] text-ink" data-element-stat>{{ element }}</span>
       </p>
     </div>
   </div>
 
-  <!-- "Base effect": the big number is the one the base totals count; the line under is extra, kept quiet. -->
+  <!-- "Base effect" (like a set's "Complete set bonus"): the value the base totals count, then (with stars) what stars
+       or awakening add, in green beside it, as in the totals card. -->
   <PopoverEffect :label="base != null ? 'Base effect' : 'Effect'">
     <template v-if="base != null">
-      <!-- The base value, as the base totals count it; what stars or awakening add goes on the line under, on top of it. -->
-      {{ effectLabel(tip.stat) }} +{{ percent(base) }}
+      {{ tip.stat.label }} +{{ percent(base) }}
+      <span v-if="star" class="font-mono text-sm font-semibold text-good" data-star-extra>+{{ percent(value - base) }}</span>
     </template>
     <template v-else>{{ relic.effect }}</template>
-    <template v-if="base != null" #sub>
-      <span v-if="star" class="text-muted" data-star-line>
-        <span class="font-mono font-semibold text-good" data-star-extra>+{{ percent(value - base) }}</span>
-        from {{ starSource }} · <span data-star-sum>{{ percent(value) }}</span> total
-      </span>
-      <span v-else class="text-muted" data-star-line>Awakened: {{ percent(awakened) }}</span>
-    </template>
   </PopoverEffect>
 
-  <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
-    <template v-if="element">
-      <dt class="text-muted">Element</dt>
-      <dd class="flex items-center gap-1"><ElementIcon :element="relic.element" />{{ element }}</dd>
-    </template>
-    <template v-if="relic.from">
+  <dl v-if="relic.from" class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
       <dt class="text-muted">From</dt>
       <dd>
         <a
@@ -97,11 +83,10 @@ const element = computed(() => {
         >
         <template v-else>{{ relic.from }}</template>
       </dd>
-    </template>
   </dl>
 
+  <!-- No heading: the rating says what it is (screen readers hear its group named Stars). -->
   <div class="mt-4">
-    <p class="mb-2 text-xs font-semibold text-muted">Stars</p>
     <StarRating :tick-key="tip.key" :large="sheet" />
   </div>
 

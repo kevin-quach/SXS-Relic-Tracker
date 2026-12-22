@@ -10,7 +10,6 @@ import { computed } from 'vue';
 import QualityBadge from '../ui/QualityBadge.vue';
 import PopoverEffect from './PopoverEffect.vue';
 import SetMembers from './SetMembers.vue';
-import { effectLabel } from '../../data/index.js';
 import { useTrackerView } from '../../composables/useTrackerView.js';
 import { percent } from '../../core/format.js';
 
@@ -34,7 +33,7 @@ const bonus = computed(() => set.value.bonuses.find((b) => b.label === props.tip
   </p>
 
   <PopoverEffect v-if="!tip.tiers" :label="`${tip.row.label} bonus`">
-    <template v-if="base != null">{{ effectLabel(tip.stat) }} +{{ percent(base) }}</template>
+    <template v-if="base != null">{{ tip.stat.label }} +{{ percent(base) }}</template>
     <template v-else>{{ bonus?.effect }}</template>
   </PopoverEffect>
 

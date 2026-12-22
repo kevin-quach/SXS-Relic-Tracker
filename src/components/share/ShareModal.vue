@@ -32,7 +32,7 @@ const meta = () => ({ name: clip(name.value, NAME_MAX), server: clip(server.valu
 const summary = computed(() => {
   if (!store.shareOpen) return null;
   const s = buildSnapshot(store.data, store.state, meta());
-  const series = s.regions.reduce((n, r) => n + r.series.length, 0);
+  const series = s.regions.reduce((n, r) => n + r.series.filter((x) => x.released).length, 0);
   return `${s.overall.pct}% complete: ${series} relic series in ${s.regions.length} region${s.regions.length === 1 ? '' : 's'}.`;
 });
 const link = computed(() => {

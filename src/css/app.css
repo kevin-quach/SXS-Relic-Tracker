@@ -36,9 +36,6 @@
   --font-display: "Spectral", "Spectral fallback", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Mono fallback", ui-monospace, Menlo, monospace;
 
-  /* Breakpoints of our own, beside Tailwind's (sm 640px, lg 1024px). Keep them the same as media.js. */
-  --breakpoint-dock: 1360px; /* the quick toolbar docks beside the page column, on the left */
-
   /* Page structure: lightness steps of the neutral (dark mode's page is the seed, #121617). */
   --color-ground: light-dark(oklch(0.951 var(--chroma-neutral) var(--hue-neutral)), oklch(0.196 var(--chroma-neutral) var(--hue-neutral))); /* page background */
   --color-surface: light-dark(oklch(0.992 var(--chroma-neutral) var(--hue-neutral)), oklch(0.232 var(--chroma-neutral) var(--hue-neutral))); /* cards, header */
@@ -364,6 +361,16 @@
     --relic-box: 2.75rem;
     /* How much of the sticky site header shows (useHeadroom: its height, or 0 while hidden). */
     --header-offset: 0px;
+    /* The sidebar's width, from lg (AppSidebar; SIDEBAR_PX in media.js), and how far it pushes the page in. */
+    --sidebar-w: 16rem;
+    --page-inset: 0px;
+    @media (width >= 64rem) {
+      --page-inset: var(--sidebar-w);
+    }
+  }
+  /* The sidebar folded to a rail of icons (useSidebar.js; SIDEBAR_RAIL_PX). */
+  :root[data-sidebar-rail] {
+    --sidebar-w: 4.5rem;
   }
   :root[data-icon-size="sm"] {
     --relic-box: 2.25rem;

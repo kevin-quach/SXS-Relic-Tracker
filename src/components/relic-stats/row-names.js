@@ -1,8 +1,8 @@
 /**
  * A row's name, shared by the card rows (SeriesRow) and the table (SeriesTable): the row's short label ("Mythic",
  * "Complete set", "3-star") in its rarity's colour, on a neutral strip, in caps everywhere. The colour says the rarity, so set rows
- * under their rarity's relic row don't repeat it in words; a set row that opens its rarity (Rare has no relic row, and
- * some relic series have no Epic one) names it ("Rare complete set"), so it's never told by colour alone (WCAG 1.4.1).
+ * under their rarity's relic row don't repeat it in words; a set row that opens its rarity (some relic series have no
+ * Legendary or Epic relic row) names it ("Epic 3-star"), so it's never told by colour alone (WCAG 1.4.1).
  */
 import { QUALITY_COLORS } from '../../data/index.js';
 

@@ -115,27 +115,16 @@ export function bannerPicture(regions) {
 export const ELEMENTS = ["Light", "Dark", "Wind", "Water", "Fire"];
 
 /**
- * The stat filter's quick picks: Special (the 9 special stats, stats.json `special`), then by role (stats.json
- * `group`): Offense (Crit Rate, Crit DMG, Accuracy, DMG Boost, ATK%) and Survival (Crit RES, Block, Block Efficiency,
- * DMG RES, DEF%, HP%). A stat in neither (Healing Boost, SPD%) is picked on its own.
+ * The stat filter's quick picks, by role (stats.json `group`): Offense (Crit Rate, Crit DMG, Accuracy, DMG Boost) and
+ * Survival (Crit RES, Block, Block Efficiency, DMG RES). A stat in neither (Healing Boost) is picked on its own.
  */
-export const STAT_GROUPS = [
-  ...["Offense", "Survival"].map((name) => ({
-    name,
-    options: stats.filter((s) => s.group === name).map((s) => s.key),
-  })),
-  { name: "Special", label: "Special Stat", options: stats.filter((s) => s.special).map((s) => s.key) },
-];
-
-/**
- * A stat's name in an effect line, before its value: the % stats drop their "%", which the value already has
- * ("ATK +12.5%", not "ATK% +12.5%"); the rest keep their name ("Crit Rate +5%"). The Stats filter names them the
- * same way ("ATK"): once flat ATK is tracked, picking ATK will show both.
- */
-export const effectLabel = (stat) => stat.label.replace(/%$/, "");
+export const STAT_GROUPS = ["Offense", "Survival"].map((name) => ({
+  name,
+  options: stats.filter((s) => s.group === name).map((s) => s.key),
+}));
 
 /** The rarities a row can have (row-types.json `quality`), in the order the rarity filter lists them. */
-export const QUALITIES = ["Mythic", "Legendary", "Epic", "Rare"];
+export const QUALITIES = ["Mythic", "Legendary", "Epic"];
 
 /**
  * Colours of each relic quality: `color` is the badge background and the icon glow, `text` the badge text.
@@ -145,7 +134,6 @@ export const QUALITY_COLORS = {
   Mythic: { color: "var(--star-4)", text: "var(--star-4-ink)" },
   Legendary: { color: "var(--star-3)", text: "var(--star-3-ink)" },
   Epic: { color: "var(--star-2)", text: "var(--star-2-ink)" },
-  Rare: { color: "var(--star-1)", text: "var(--star-1-ink)" },
 };
 
 // Where the glow's fade is half done, as a share of the way to the box's nearest side (a CSS colour hint; 50% is an

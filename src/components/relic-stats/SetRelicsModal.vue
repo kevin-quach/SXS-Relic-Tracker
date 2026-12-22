@@ -27,7 +27,7 @@ const ask = computed(() => {
   const [seriesId, rowKey, statKey, j] = a.key.split('-');
   const setId = store.data.relics.cells[seriesId]?.[rowKey]?.[statKey]?.[j];
   const set = store.data.relics.sets[setId];
-  // Some of its relics have no box (conditional or Rare): those can't be collected here.
+  // Some of its relics have no box (conditional or another stat): those can't be collected here.
   const untracked = set.relics.some((id) => relicKey(store.data, id) === null);
   return { set, bonus: store.data.rowType[rowKey].label, untracked };
 });

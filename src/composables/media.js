@@ -1,8 +1,9 @@
 import { ref } from 'vue';
+import { sidebarCollapsed } from './useSidebar.js';
 
 /**
  * The page's breakpoints and motion settings, shared by everything that reacts to them. Each is one live ref for
- * the whole page. The px values match Tailwind's: sm is 640px, and --breakpoint-dock (dock:) in app.css.
+ * the whole page. The px values match Tailwind's: sm is 640px, lg 1024px.
  */
 
 /** Phone layout (Tailwind's `max-sm`): the hamburger menu, the floating Settings button, no toolbar on the page. */
@@ -18,15 +19,21 @@ export const TABLE_MIN_WIDTH = 900;
  * more stats than fit, the columns keep this width and the row is dragged sideways instead (tableFits).
  */
 export const STAT_COL_MIN_PX = 74;
-/** The most stat columns shown at once, even on a wide screen: past this they're dragged sideways (8 read comfortably). */
-export const MAX_STAT_COLS = 8;
+/** The most stat columns shown at once, even on a wide screen: past this they're dragged sideways (all 9 special stats). */
+export const MAX_STAT_COLS = 9;
 // What's around the stat columns, in px: the row-name column (w-32), the page's side padding (2 × 16) and the region
 // card's padding and borders (2 × 13). The page column is at most WRAP_MAX wide (`wrap` in app.css).
 const TABLE_LABEL_PX = 128;
 const TABLE_CHROME_PX = 58;
 const WRAP_MAX = 1240;
-/** Wide enough for the quick toolbar to dock beside the page column, on the left. */
-export const DOCK_MIN_WIDTH = 1360;
+/**
+ * From here (Tailwind's `lg`) the sidebar (AppSidebar) is always there at the left, SIDEBAR_PX wide (--sidebar-w in
+ * app.css); below it, it's the menu drawer under the header's hamburger.
+ */
+export const SIDEBAR_MIN_WIDTH = 1024;
+export const SIDEBAR_PX = 256;
+/** The sidebar folded to a rail of icons (sidebarCollapsed; --sidebar-w under data-sidebar-rail in app.css). */
+export const SIDEBAR_RAIL_PX = 72;
 
 /** A ref that follows a media query. */
 function mediaRef(query) {
@@ -38,7 +45,7 @@ function mediaRef(query) {
 
 export const mobile = mediaRef(PHONE_QUERY);
 export const wide = mediaRef(`(min-width: ${TABLE_MIN_WIDTH}px)`);
-export const docked = mediaRef(`(min-width: ${DOCK_MIN_WIDTH}px)`);
+export const sidebar = mediaRef(`(min-width: ${SIDEBAR_MIN_WIDTH}px)`);
 
 /** The page's width (without the scrollbar), following resizes. */
 export const pageWidth = ref(typeof document === 'undefined' ? 0 : document.documentElement.clientWidth);
@@ -50,8 +57,11 @@ if (typeof window !== 'undefined')
  * the base totals card's row and the tables are dragged sideways. Reactive: call it inside a computed.
  */
 export const tableFits = (columns) => columns <= MAX_STAT_COLS && statsRoom() >= columns * STAT_COL_MIN_PX;
-/** The page width left for the stat columns, beside the row names. */
-const statsRoom = () => Math.min(pageWidth.value, WRAP_MAX) - TABLE_CHROME_PX - TABLE_LABEL_PX;
+/** The page width left for the stat columns, beside the row names (and the sidebar, where it shows). */
+const statsRoom = () =>
+  Math.min(pageWidth.value - (pageWidth.value >= SIDEBAR_MIN_WIDTH ? (sidebarCollapsed.value ? SIDEBAR_RAIL_PX : SIDEBAR_PX) : 0), WRAP_MAX) -
+  TABLE_CHROME_PX -
+  TABLE_LABEL_PX;
 /** How much of the next stat column peeks in at the right when they're dragged sideways, to show there's more. */
 const PEEK_COLS = 0.5;
 /**
