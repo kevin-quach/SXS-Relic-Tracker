@@ -7,6 +7,8 @@
  * closes it. Centred under the "?", nudged sideways to stay inside the window. Point the control it explains
  * at it with `aria-describedby` and the same `id`, so screen readers read the text with the control too.
  * With `label` the "?" is a small text button instead (e.g. "How to use"), and the card is wider.
+ * With `opens` (a function), the button calls it instead of showing the card: How to use opening the Settings
+ * drawer at its own How to use section, where the page uses that drawer.
  */
 import { nextTick, ref } from 'vue';
 import FadeTransition from './FadeTransition.vue';
@@ -17,6 +19,7 @@ const props = defineProps({
   id: { type: String, required: true },
   title: { type: String, required: true },
   label: { type: String, default: '' },
+  opens: { type: Function, default: null },
 });
 
 const MARGIN = 8; // px kept clear of the window's edges
@@ -38,8 +41,9 @@ async function show() {
   const r = tip.value.getBoundingClientRect();
   const left = r.left - shift.value;
   const right = left + r.width;
-  shift.value =
-    left < MARGIN ? MARGIN - left : right > window.innerWidth - MARGIN ? window.innerWidth - MARGIN - right : 0;
+  // The body's width: it clips what's past it (app.css), short of the scrollbar's reserved gutter.
+  const edge = document.body.clientWidth - MARGIN;
+  shift.value = left < MARGIN ? MARGIN - left : right > edge ? edge - right : 0;
 }
 function hide() {
   open.value = pinned.value = false;
@@ -47,9 +51,10 @@ function hide() {
 }
 
 const isMouse = (e) => e.pointerType === 'mouse';
-const onEnter = (e) => isMouse(e) && show();
+const onEnter = (e) => isMouse(e) && !props.opens && show();
 const onLeave = (e) => isMouse(e) && !pinned.value && hide();
 function onClick() {
+  if (props.opens) return props.opens();
   // Opened by hovering: the click pins it. Otherwise (touch, keyboard, or already pinned) it toggles.
   if (open.value && !pinned.value && root.value?.matches(':hover')) return (pinned.value = true);
   if (open.value) return hide();
@@ -65,7 +70,8 @@ const onFocusOut = (e) => !root.value?.contains(e.relatedTarget) && hide();
       type="button"
       :aria-label="label ? null : `About ${props.title}`"
       :aria-expanded="String(open)"
-      :aria-controls="id"
+      :aria-controls="opens ? null : id"
+      :aria-haspopup="opens ? 'dialog' : null"
       data-help
       class="flex shrink-0 cursor-help items-center justify-center border font-sans leading-none tracking-normal normal-case transition-colors focus-visible:outline-2 focus-visible:outline-accent"
       :class="[
@@ -83,6 +89,7 @@ const onFocusOut = (e) => !root.value?.contains(e.relatedTarget) && hide();
          (it can't be hovered or clicked), so leaving the "?" closes it. -->
     <FadeTransition>
       <span
+        v-if="!opens"
         v-show="open"
         :id="id"
         ref="tip"

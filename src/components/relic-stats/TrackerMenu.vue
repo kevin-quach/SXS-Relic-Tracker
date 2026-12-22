@@ -13,7 +13,7 @@ import { useAdmin } from '../../composables/useAdmin.js';
 const store = useTrackerStore();
 const { active: admin } = useAdmin();
 
-// Opened from a toolbar menu on a touch screen (store.openTools): start at that menu's section; otherwise where
+// Opened from a toolbar menu on a touch screen, or How to use (store.openTools): start at that section; otherwise where
 // it was left.
 watch(
   () => store.toolsOpen,

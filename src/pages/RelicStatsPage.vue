@@ -19,7 +19,7 @@ import AdminLogin from '../components/admin/AdminLogin.vue';
 import { ref, watch } from 'vue';
 import { useAdmin } from '../composables/useAdmin.js';
 import { useInView } from '../composables/useInView.js';
-import { hasTouch, sidebar } from '../composables/media.js';
+import { settingsDrawer } from '../composables/media.js';
 import { useTrackerStore } from '../stores/tracker.js';
 import { data } from '../data/index.js';
 
@@ -46,9 +46,19 @@ watch(admin, (on) => {
       title="Relic Special Stat Tracker"
       :intro="intro"
     >
-      <!-- Phones: the toolbar and how to use are in the floating Toolbar button's drawer (TrackerDrawer) instead. -->
+      <!-- Phones: the toolbar and how to use are in the floating Settings button's drawer (TrackerDrawer) instead.
+           Where that drawer is used (settingsDrawer), How to use opens it at its How to use section, at the bottom;
+           elsewhere it's a card on hover or click. -->
       <template #aside>
-        <HelpTip id="how-to-use" label="How to use" title="How to use" class="max-sm:hidden"><UsageHint /></HelpTip>
+        <HelpTip
+          id="how-to-use"
+          label="How to use"
+          title="How to use"
+          class="max-sm:hidden"
+          :opens="settingsDrawer ? () => store.openTools('how') : null"
+        >
+          <UsageHint />
+        </HelpTip>
       </template>
       <div ref="toolbar" class="mt-5 scroll-mt-4 max-sm:hidden"><ToolBar /></div>
     </PageHeader>
@@ -66,7 +76,7 @@ watch(admin, (on) => {
     <SetRelicsModal />
     <QuickToolbar :show="!toolbarInView" />
     <!-- Its drawer: phones, and touch devices of any size (the floating Settings button, see QuickToolbar). -->
-    <TrackerDrawer v-if="!sidebar || hasTouch" />
+    <TrackerDrawer v-if="settingsDrawer" />
     <RelicPopover />
   </main>
 </template>
