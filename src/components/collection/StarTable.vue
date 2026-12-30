@@ -4,16 +4,17 @@
  * sorts in its first direction (Stars: highest first), the next turns it round (aria-sort says which). On phones
  * (under 640px) the rows are cards, and a select with a direction button stands in for the headers.
  * Rows: Full (40px icons, two lines) or Condensed (20px icons, one line, more in the details), above the table.
- * Bulk edit (beside Rows): a checkbox column at the far left (on phones, at each card's left), the header's one for the
- * whole page, and the `bulk` slot (StarBulkBar) under the bar. The page keeps the selection.
+ * Selecting: a checkbox column at the far left, always there (on phones, at each card's left), the header's one for
+ * the whole page. Selecting any relic is bulk edit: while some are selected (`bulk`), the `bulk` slot (StarBulkBar)
+ * takes the place of the Rows bar, at the same height, so the rows don't move; unselecting them all brings Rows back.
+ * The page keeps the selection.
  */
 import { computed, ref, watch } from 'vue';
 import StarRow from './StarRow.vue';
 import NativeSelect from '../ui/NativeSelect.vue';
 import SegmentedControl from '../ui/SegmentedControl.vue';
-import BaseButton from '../ui/BaseButton.vue';
 import CheckBox from '../ui/CheckBox.vue';
-import { CARD_CHECK, CHECK_CELL, CHECK_HIT } from './check.js';
+import { BAR_H, CARD_CHECK, CHECK_CELL, CHECK_HIT } from './check.js';
 import { hasTouch, mobile } from '../../composables/media.js';
 import { FIRST_DIR, nextSort } from '../../core/collection/table.js';
 
@@ -22,9 +23,9 @@ const props = defineProps({
   catalog: { type: Object, required: true },
   levels: { type: Object, required: true },
   selected: { type: Object, default: () => new Set() }, // Set of relic ids
+  bulk: { type: Boolean, default: false }, // some are selected: bulk edit
 });
 const emit = defineEmits(['select', 'select-page']);
-const bulk = defineModel('bulk', { type: Boolean, default: false });
 
 // The header's checkbox: on when every relic on the page is selected, half when some are.
 const pageCount = computed(() => props.rows.filter((r) => props.selected.has(r.id)).length);
@@ -66,7 +67,8 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
 
 <template>
   <div class="card overflow-clip" data-star-table>
-    <div class="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
+    <slot v-if="bulk" name="bulk" :page-all="pageAll" />
+    <div v-else class="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2" :class="BAR_H">
       <span id="star-density" class="text-sm font-medium">Rows</span>
       <div class="w-60">
         <SegmentedControl
@@ -77,19 +79,11 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
           item="star-density"
         />
       </div>
-      <BaseButton
-        icon="list-check"
-        :pressed="bulk"
-        class="ml-auto h-9 pointer-coarse:h-11"
-        data-bulk-toggle
-        @click="bulk = !bulk"
-        >Bulk edit</BaseButton
-      >
     </div>
-    <slot v-if="bulk" name="bulk" :page-all="pageAll" />
+
     <template v-if="mobile">
       <div class="flex items-end gap-2 p-3">
-        <span v-if="bulk" class="cursor-pointer" :class="CARD_CHECK" @click="emit('select-page', !pageAll)">
+        <span class="cursor-pointer" :class="CARD_CHECK" @click="emit('select-page', !pageAll)">
           <CheckBox
             size="lg"
             :checked="pageAll"
@@ -124,7 +118,6 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
           :levels="levels"
           :condensed="density === 'condensed'"
           :open="open.has(row.id)"
-          :selectable="bulk"
           :selected="selected.has(row.id)"
           @toggle="toggle(row.id)"
           @select="(shift) => emit('select', row.id, shift)"
@@ -135,7 +128,7 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
     <table v-else class="w-full border-collapse text-left">
       <thead class="bg-raised">
         <tr>
-          <th v-if="bulk" scope="col" class="py-1" :class="CHECK_CELL">
+          <th scope="col" class="py-1" :class="CHECK_CELL">
             <span class="cursor-pointer" :class="CHECK_HIT" @click="emit('select-page', !pageAll)">
               <CheckBox
                 :checked="pageAll"
@@ -151,7 +144,7 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
             scope="col"
             :aria-sort="ariaSort(c.key)"
             class="py-1 pr-3"
-            :class="[c.width, !bulk && c.key === 'collected' && 'pl-3']"
+            :class="c.width"
           >
             <button
               type="button"
@@ -181,7 +174,6 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
           :levels="levels"
           :condensed="density === 'condensed'"
           :open="open.has(row.id)"
-          :selectable="bulk"
           :selected="selected.has(row.id)"
           @toggle="toggle(row.id)"
           @select="(shift) => emit('select', row.id, shift)"

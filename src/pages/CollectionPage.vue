@@ -83,8 +83,8 @@ watch([query, filters, sort, pageSize], () => (page.value = 1));
 const info = computed(() => pageOf(ordered.value, page.value, pageSize.value));
 
 // ── Bulk edit: the relics selected (ids), across pages, as in Gmail. Shift selects a range from the last one
-// selected (anchor) in the order shown. Only what the search and filters show stays selected; turning it off clears.
-const bulk = ref(false);
+// selected (anchor) in the order shown. Only what the search and filters show stays selected. Selecting any is bulk
+// edit (its bar shows); unselecting them all ends it.
 const selected = ref(new Set());
 const anchor = ref(null);
 const shownIds = computed(() => ordered.value.map((r) => r.id));
@@ -101,7 +101,6 @@ const clearSelection = () => {
   selected.value = new Set();
   anchor.value = null;
 };
-watch(bulk, (on) => !on && clearSelection());
 watch(shownIds, (ids) => {
   const keep = new Set(ids);
   if ([...selected.value].some((id) => !keep.has(id))) selected.value = new Set([...selected.value].filter((id) => keep.has(id)));
@@ -123,7 +122,7 @@ function resetFilters() {
 <template>
   <main>
     <PageHeader
-      eyebrow="Tracker"
+      eyebrow="Relic"
       title="Collection Tracker"
       intro="Every relic in the game, with its stars. Select Uncollected beside a relic to collect it, or pick its stars. Stars are shared with the Special Stat Summary."
     />
@@ -143,10 +142,11 @@ function resetFilters() {
           @reset="resetFilters"
         />
         <div ref="top" class="scroll-mt-20 flex flex-col gap-3">
+          <StarPager v-if="info.pages > 1" v-model:size="pageSize" :info="info" place="top" @page="goTo" />
           <StarTable
             v-model:sort="sort"
             v-model:density="density"
-            v-model:bulk="bulk"
+            :bulk="selected.size > 0"
             :rows="info.rows"
             :catalog="catalog"
             :levels="levels"

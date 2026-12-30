@@ -6,7 +6,7 @@
  * opens its details underneath: a conditional relic's condition, its element stat, its set and NPC affinity.
  * Condensed: one line, a smaller icon and stars; its rarity and "Conditional" move into the details (on phones its
  * region, relic series and element too). A row's background lights up a little under the pointer.
- * Bulk edit (`selectable`): a checkbox first, which emits select with whether shift was held (a range, as in Gmail);
+ * A checkbox first (selecting is bulk edit), which emits select with whether shift was held (a range, as in Gmail);
  * a selected row is tinted.
  */
 import { computed } from 'vue';
@@ -27,7 +27,6 @@ const props = defineProps({
   card: { type: Boolean, default: false },
   condensed: { type: Boolean, default: false },
   open: { type: Boolean, default: false },
-  selectable: { type: Boolean, default: false },
   selected: { type: Boolean, default: false },
 });
 defineEmits(['toggle', 'select']);
@@ -81,7 +80,7 @@ const expandBtn =
       :class="{ 'bg-accent-wash': selected }"
       :data-star-row="relic.id"
     >
-      <td v-if="selectable" :class="[cell, CHECK_CELL]">
+      <td :class="[cell, CHECK_CELL]">
         <span class="cursor-pointer" :class="CHECK_HIT" @click="$emit('select', $event.shiftKey)">
           <CheckBox
             :checked="selected"
@@ -90,7 +89,7 @@ const expandBtn =
           />
         </span>
       </td>
-      <td :class="[cell, selectable ? '' : 'pl-3']"><StarCollect :relic="relic" :condensed="condensed" /></td>
+      <td :class="cell"><StarCollect :relic="relic" :condensed="condensed" /></td>
       <td :class="cell">
         <p v-if="condensed" class="truncate text-sm">
           <span class="font-semibold" :style="nameColor(relic.quality)">{{ relic.name }}</span>
@@ -135,7 +134,7 @@ const expandBtn =
       </td>
     </tr>
     <tr v-if="open" :id="detailsId" class="bg-raised">
-      <td v-if="selectable" />
+      <td />
       <td />
       <td colspan="6" class="py-2.5 pr-3">
         <dl class="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[max-content_1fr]">
@@ -158,7 +157,7 @@ const expandBtn =
     :data-star-row="relic.id"
   >
     <div class="flex items-center gap-2.5">
-      <span v-if="selectable" class="cursor-pointer" :class="CARD_CHECK" @click="$emit('select', $event.shiftKey)">
+      <span class="cursor-pointer" :class="CARD_CHECK" @click="$emit('select', $event.shiftKey)">
         <CheckBox
           size="lg"
           :checked="selected"

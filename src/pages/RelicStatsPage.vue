@@ -42,7 +42,7 @@ watch(admin, (on) => {
 <template>
   <main>
     <PageHeader
-      eyebrow="Tracker"
+      eyebrow="Relic"
       title="Special Stat Summary"
       :intro="intro"
     >

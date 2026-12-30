@@ -1,7 +1,9 @@
 <script setup>
 /**
  * The Collection Tracker's pages: "Showing 1–50 of 1,393", Previous / Next, the page numbers (the first, the last and
- * two either side of this one, with … between: pageList) and how many relics a page holds.
+ * two either side of this one, with … between: pageList) and how many relics a page holds. There's one above the table
+ * and one under it (`place`), so the next page is at hand either end (bulk edit pages through a lot); the top one has
+ * no Per page, and only the bottom one is announced when it changes.
  */
 import { computed } from 'vue';
 import NativeSelect from '../ui/NativeSelect.vue';
@@ -10,6 +12,7 @@ import { pageList } from '../../core/collection/table.js';
 
 const props = defineProps({
   info: { type: Object, required: true }, // pageOf(): { page, pages, from, to, total }
+  place: { type: String, default: 'bottom' }, // 'top' (above the table) or 'bottom'
 });
 const size = defineModel('size', { type: Number, required: true });
 const emit = defineEmits(['page']);
@@ -25,8 +28,12 @@ const idle = 'border-line text-muted hover:enabled:border-muted hover:enabled:te
 </script>
 
 <template>
-  <nav class="flex flex-wrap items-center justify-between gap-3" aria-label="Pages" data-star-pager>
-    <p class="text-sm text-muted" aria-live="polite">
+  <nav
+    class="flex flex-wrap items-center justify-between gap-3"
+    :aria-label="place === 'top' ? 'Pages (top)' : 'Pages'"
+    :data-star-pager="place"
+  >
+    <p class="text-sm text-muted" :aria-live="place === 'top' ? undefined : 'polite'">
       <template v-if="info.total">Showing {{ n(info.from) }}–{{ n(info.to) }} of {{ n(info.total) }}</template>
       <template v-else>No relics to show</template>
     </p>
@@ -52,7 +59,7 @@ const idle = 'border-line text-muted hover:enabled:border-muted hover:enabled:te
         <FaIcon icon="chevron-right" />
       </button>
     </div>
-    <label class="flex items-center gap-2 text-sm text-muted">
+    <label v-if="place !== 'top'" class="flex items-center gap-2 text-sm text-muted">
       Per page
       <NativeSelect v-model="sizeModel" :size="hasTouch ? 'lg' : 'md'" class="w-20" data-page-size>
         <option v-for="s in SIZES" :key="s" :value="String(s)">{{ s }}</option>

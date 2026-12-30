@@ -11,3 +11,10 @@ export const CHECK_HIT = '-m-2 flex items-center justify-center p-2 pointer-coar
 
 /** A phone card's box (and the page's, beside Sort by): 44px to hit, its 20px box at the card's left edge. */
 export const CARD_CHECK = '-mx-3 flex size-11 shrink-0 items-center justify-center';
+
+/**
+ * The height of the bar over the table, the same for the Rows bar and the bulk edit bar that takes its place while
+ * relics are selected (StarTable, StarBulkBar), so the rows don't move when the first box is ticked: the Rows bar's own
+ * height, 60px, or 64px where touch is the main input (its controls are 44px).
+ */
+export const BAR_H = 'min-h-15 pointer-coarse:min-h-16';
