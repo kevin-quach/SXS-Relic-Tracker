@@ -44,6 +44,7 @@ import {
   applySync,
   followsRelics,
   setOfBox,
+  relicKey,
   isSetRow,
 } from "../core/model.js";
 import { decode, encode } from "../core/codec.js";
@@ -170,7 +171,7 @@ export const useTrackerStore = defineStore("tracker", () => {
   const totals = computed(() => computeTotals(data, state.value));
   const exportCode = computed(() => encode(data, state.value));
   const hasEditedValues = computed(() => Object.keys(state.value.v).length > 0);
-  const hasTicks = computed(() => Object.keys(state.value.on).length > 0);
+  const hasTicks = computed(() => Object.keys(state.value.on).length > 0 || Object.keys(state.value.r).length > 0);
   /** Whether Reset would change anything: ticks, set bonuses, series switches, folded regions or relic series. */
   const canReset = computed(() => {
     const start = defaultState(data);
@@ -367,6 +368,38 @@ export const useTrackerStore = defineStore("tracker", () => {
     );
   }
 
+  // ── a relic by its id (the Relic Star Tracker) ─────────────────────────
+  // A relic with a box here is that box (the same progress on both pages); any other is kept in `r`.
+  /** Whether a relic is collected. */
+  const relicCollected = (id) => {
+    const key = relicKey(data, id);
+    return key ? isTicked(key) : id in state.value.r;
+  };
+  /** A collected relic's star level (0 for none or not collected). */
+  const relicStar = (id) => {
+    const key = relicKey(data, id);
+    return key ? star(key) : (state.value.r[id] ?? 0);
+  };
+  /** Collects a relic at a star level, as setStar does a box: 0 on one collected at 0★ takes it back. */
+  function setRelicStar(id, raw) {
+    const key = relicKey(data, id);
+    if (key) return setStar(key, raw);
+    const n = toStar(data, raw);
+    if (n === 0 && relicCollected(id) && !relicStar(id)) return setRelicCollected(id, false);
+    if (relicCollected(id) && n === relicStar(id)) return;
+    change((s) => (s.r = { ...s.r, [id]: n }));
+  }
+  /** Collects a relic (at 0★) or takes it back, with its stars. */
+  function setRelicCollected(id, on) {
+    const key = relicKey(data, id);
+    if (key) return setTick(key, on);
+    if (on === relicCollected(id)) return;
+    change((s) => {
+      const { [id]: _, ...rest } = s.r;
+      s.r = on ? { ...rest, [id]: 0 } : rest;
+    });
+  }
+
   /** A click on a box: a relic steps up to awakened and stops there; a set toggles (nextTap). */
   function cycleTick(key, isRelic) {
     const on = isTicked(key);
@@ -543,6 +576,7 @@ export const useTrackerStore = defineStore("tracker", () => {
     await change((s) => {
       s.on = {};
       s.st = {};
+      s.r = {};
       s.sb = start.sb;
       s.x = start.x;
     });
@@ -615,6 +649,10 @@ export const useTrackerStore = defineStore("tracker", () => {
     init,
     setTick,
     setStar,
+    relicCollected,
+    relicStar,
+    setRelicStar,
+    setRelicCollected,
     cycleTick,
     stepBackTick,
     setCount,

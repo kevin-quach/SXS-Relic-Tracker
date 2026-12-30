@@ -43,7 +43,7 @@ watch(admin, (on) => {
   <main>
     <PageHeader
       eyebrow="Tracker"
-      title="Relic Special Stat Tracker"
+      title="Relic Special Stat Summary"
       :intro="intro"
     >
       <!-- Phones: the toolbar and how to use are in the floating Settings button's drawer (TrackerDrawer) instead.

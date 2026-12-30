@@ -1,8 +1,8 @@
 # Relic Tools
 
 A small site of relic trackers:
-- **Relic Special Stat Tracker:** a checklist for relic collections that tracks the special stats relics give: crit rate, crit DMG, crit RES, accuracy, block, block efficiency, DMG boost, DMG RES and healing boost. Relics and set bonuses of other stats (ATK, DEF, HP, SPD, Effect Hit Rate, Effect RES …) aren't tracked. Tick the relics and set bonuses you own, and the bar at the top shows the obtained, missing and total percentage of every stat.
-- **Relic Star Tracker:** a work-in-progress placeholder page.
+- **Relic Special Stat Summary:** a checklist for relic collections that tracks the special stats relics give: crit rate, crit DMG, crit RES, accuracy, block, block efficiency, DMG boost, DMG RES and healing boost. Relics and set bonuses of other stats (ATK, DEF, HP, SPD, Effect Hit Rate, Effect RES …) aren't tracked. Tick the relics and set bonuses you own, and the bar at the top shows the obtained, missing and total percentage of every stat.
+- **Relic Star Tracker** (early build, `/#/stars`): every relic in the game (about 1,400, Rare and event ones included) in one sortable, searchable table with pages, each with its star rating. Values follow your relic level and season level, conditional relics counted with their condition maxed out. Stars are the same record as the Special Stat Summary's.
 
 It builds to a static site, so it needs no server. Relic names, details and icons come from [Purrwikimania](https://www.purrwikimania.com/relics).
 
@@ -76,6 +76,8 @@ src/
     banners.json       pictures for shared banners (two regions)
     series.json        every relic series: name, region(s), game relic pools, rows, box counts
     relics.json        GENERATED: the relic or set behind each box, with its details (don't edit)
+    catalog.json       GENERATED: every relic, with its value curves, season bonuses and star tables, for the Relic Star
+                       Tracker (loaded only by that page; don't edit)
     index.js           loads the JSON and builds lookups
 
   core/            Pure logic: no Vue, no DOM, unit-tested.
@@ -84,14 +86,16 @@ src/
     format.js          percent and star-level wording
     codec.js           export / import codes
     share/             Share: codec.js (share links, S1.…), snapshot.js (a shared collection as plain data)
+    stars/             Relic Star Tracker: value.js (a relic's value at your levels and stars, as the wiki works it out),
+                       table.js (rows, search, filters, sorting, pages)
     storage/           where progress is saved (localStorage today)
 
   stores/tracker.js  The Pinia store for the stat tracker: state, view flags, actions.
 
   router.js          The pages, and the main navigation built from them
   pages/             One component per page
-    RelicStatsPage.vue   Relic Special Stat Tracker
-    RelicStarsPage.vue   Relic Star Tracker (WIP)
+    RelicStatsPage.vue   Relic Special Stat Summary
+    RelicStarsPage.vue   Relic Star Tracker (early build)
     SharePage.vue        a shared relic collection, read-only (/#/share/<code>)
 
   components/        Vue components. They read the store and call its actions; no logic.
@@ -105,6 +109,8 @@ src/
                      TickBox; its look is RelicFace), RelicImage, RelicPopover; ExportModal, ResetModal,
                      SettingsDrawer
     share/           Share: ShareModal (on the tracker), ShareSnapshot, ShareBox, ShareMeter (the share page)
+    relic-stars/     Relic Star Tracker: StarControls (levels, search, filters), StarTable, StarRow (a row, or a card on
+                     phones), StarPager
     admin/           AdminLogin (the password prompt on /#/admin)
     ui/              Generic pieces: BaseButton, IconButton (+ HoverLabel), CloseButton, ToggleSwitch,
                      SegmentedControl, ChipFilter, FieldGroup (a setting's name, hint and controls), TickBox,
@@ -152,6 +158,7 @@ Progress is one object (see `TrackerState` in `src/core/model.js`):
 | `st` | star level of ticked relics: 1–5, 6 = awakened (0★ is left out) | same as `on` |
 | `x` | relic series left out of the totals (not unlocked) | series id |
 | `sb` | whether set bonuses count | |
+| `r` | collected relics with no box (Relic Star Tracker): star level 0–6, 0 = collected without stars | relic id, e.g. `61405` |
 
 View settings (`editMode`, `exportOpen`) live in the store and are not saved. `hideCollected` ("Missing only", `hide-collected`), `elementFilter` (picked elements, `element-filter`), `qualityFilter` (picked rarities, `quality-filter`), `statFilter` (picked stats, `stat-filter`), `hiddenRegions` (region banners whose relic series are folded away, `hidden-regions`) and `foldedSeries` (relic series cards folded to their header by selecting it, `folded-series`) are per-browser preferences in localStorage, not part of progress or export codes. So is how the base totals card shows (`totals-mode`: Full, Condensed or Hidden), chosen in the View menu (the toolbar's, the quick toolbar's, or the drawer's View section); the card itself has no controls. The toolbar's View "?" and How to use say the totals are base values at 0★ and the green +% is the extra from stars. Hovering a relic or set (or showing it in the relic sheet) lights up the stat total it counts toward, and a total that changes counts to its new value (`composables/useCountUp.js`, one decimal on the way) with its bar, both green going up and red going down. The stat details modal counts its figures the same way, without the colours. The relic popover keeps clear of the totals card above its box where it can (`usePopoverPlacement`). From 900px it's laid out like the relic series tables (a `w-32` "Base totals" column, then the stats in equal columns, names wrapping onto two lines), so each total sits above its column. With more stats than fit (`store.tableFits`: at most `MAX_STAT_COLS`, all 9, each at least `STAT_COL_MIN_PX`, beside the sidebar from 1024px), the columns are sized so as many as fit and a half fill the row, the next one peeking in (`statColPx`) and are dragged sideways together with every table (`useDragScroll`'s `shared` option: moving one row moves the others), "Base totals" and the tables' row names staying put; under 900px each stat has a faint chevron to show it opens its details. So is the icon size (View menu) (`icon-size`: Small, Medium (default, 44px) or Large), set as `data-icon-size` on `<html>`, which picks `--relic-box` in `app.css`. So is the relic series view (`series-view`: List, the default, or Table), and where a relic's details show on hover (`popover-place`: Next to relic, the default, or Bottom right; mouse only). A card row (`SeriesRow.vue`) has no background colour and a neutral strip down its left edge with its name in uppercase in its rarity colour (`QUALITY_COLORS`, mixed with ink for contrast), set rows included (just "Complete set", "3-star" or "Awakened": the colour says the rarity): written vertically in a narrow strip below 1024px (`lg`), across in a 128px strip from there. Table view's first column is the same strip. On phones (under 640px) its stats are stacked one per line with the names in a narrow fixed-width column (Healing Boost and Block Efficiency wrap onto two lines) so the boxes line up close to them. Table view (`SeriesTable.vue`) shows each relic series as a table with the stats shown as columns, in the same order everywhere so they line up down the page; it reuses `StatCell` (with `bare`) and `row-names.js` from the cards, and its first column is the same neutral strip with each row's name in its rarity colour. Its row of stat names (the table's `<thead>`) stays at the top of the table, since the base totals card above already names the columns as you scroll; only with that card Hidden does it stick under the site header while you scroll through that relic series (the cards are `overflow-clip`, not `hidden`, so sticky still works). It needs a wide screen (`wide` in `composables/media.js`, 900px): narrower screens always show the list and don't offer the switch. All 9 stat columns show at once where they fit (`MAX_STAT_COLS`), each at least `STAT_COL_MIN_PX` (74px) wide; where they don't (1024px with the sidebar; picking fewer under Filter › Stats shows them all) each table becomes a sideways scroller (`data-series-scroller`) dragged together with the base totals, its row names sticky at the left. Its row of stat names then doesn't stick at the top when the totals card is hidden (a sideways scroller stops a sticky header).
 
@@ -229,7 +236,8 @@ Existing progress and export codes keep working.
 - `series.json`: adds missing series, and sets each series' name, rows and box counts
 - `defaults.json`: the default % of every row and stat (`statValues`), at level 1 with no stars
 - `relics.json` (generated): the relic or set behind each box, its details, and the star multipliers
-- `public/relics/`: the icons
+- `catalog.json` (generated): every relic for the Relic Star Tracker, with the value curves (per relic level), season bonuses (per season level) and star tables, trimmed to the properties relics use
+- `public/relics/`: every relic's icon
 
 Run it after a game update, and check what changed in its output:
 
@@ -238,11 +246,21 @@ Run it after a game update, and check what changed in its output:
 | `npm run import:relics` | Syncs everything above, and downloads icons that aren't saved yet |
 | `npm run import:relics -- --check` | Changes nothing; lists every difference (exit code 1 if there are any) |
 | `npm run import:relics -- --refresh` | Also downloads every icon again |
-| `npm run import:relics -- --all-images` | Also downloads icons of relics the tracker doesn't use (all ~1,400) |
 
 `npm test` fails if `series.json` or the default values drift from `relics.json`, so a hand edit gets caught; re-run the import to fix it.
 
 How a box is matched: a relic row (Mythic, Legendary, Epic) takes the relics of that quality from the series' pool whose effect is the box's stat (shared series have no relic rows). A set row takes the sets of that quality whose relics come from exactly the series' pools and whose bonus for that row (complete, 3-star, awakened) is the box's stat. Within a cell they're in game id order. Only the special stats are tracked (`STAT_PROPS`): relics and set bonuses of other stats get no box, so a row type shows only where a relic series has some (Rare relics and sets have none, and Legendary and Epic complete set bonuses, and Epic awakened ones, give other stats, so there are no such rows). A new relic series the wiki lists with no relics yet (a placeholder, like Nova's) isn't added until it has some. The maps from stat keys and row types to the game's names (`STAT_PROPS`, `ROWS`) are at the top of the script.
+
+### Relic Star Tracker
+`pages/RelicStarsPage.vue` lists every relic in `catalog.json` (imported with a dynamic `import()`, so it's a chunk of its own the stat tracker never loads). It's a table, like a database site's: **Icon** (75px; greyed out until collected, and selecting it collects the relic or takes it back), **Stat** (the name in its rarity's colour, rarity and element, then the effect: the 0★ value with the green extra from stars beside it, and a "Conditional" tag), **Stars** (`StarRating`, the popover's: picking a star collects at that level, the highest lit one again goes back to 0★), **Region**, **Relic series** (a relic from no relic series: Other / Event), and a "+" that opens its details under the row (a conditional relic's condition with what one trigger gives and its trigger limit, its element stat, its set, an NPC's affinity bonus).
+
+- **Your levels:** Relic level (1–28), Season and Season level (0 to the season's max; levels past the promotion's cap). A value is worked out as the wiki does (`core/stars/value.js`): the curve at the relic level, the season's bonus at the season level, then the star multiplier, rounding down at each step; a conditional relic counts every trigger up to its limit at relic level + season level (its condition is assumed maxed out).
+- **Find:** search (every word, in name, set, stat, relic series, region, NPC), Rarity (Divine, Mythic, Legendary, Epic, Rare), Element and Region chips, a Stat select (Special stats, Flat, %, Other), Status (All / Collected / Missing) and Type (All / Plain / Conditional), the count ("85 / 1,393 relics") and Reset filters.
+- **Sorting:** each header sorts by its column (Icon by rarity, Stat by stat then value, Stars highest first, Region and Relic series in page order; ties by relic series, rarity, id), and again the other way (`aria-sort`). Rows keep their place while you change stars: the order and filters apply again when you change them, so a row doesn't jump or vanish under the pointer (like Missing only's `kept`).
+- **Pages:** 25, 50 (default) or 100 a page, "Showing 1–50 of 1,393", Previous / Next and page numbers; a new search, filter or sort goes back to page 1.
+- **Phones:** cards (icon, name, effect, region and relic series, then the stars), with a Sort select and a direction button.
+- **Shared stars:** `composables/useStarView.js` gives `StarRating` a view keyed by relic id. A relic with a box in the Special Stat Summary (`relicKey`) reads and writes that box (`setStar` / `setTick`, with unlocks, Undo and set syncing); any other is in the saved progress' `r` (`store.setRelicStar`, `setRelicCollected`). So the export code carries both; Share doesn't carry `r` yet.
+- Remembered per browser: `star-level`, `star-season`, `star-season-level`, `star-filters`, `star-sort`, `star-page-size`; the search and page aren't.
 
 ### Relic boxes, stars and the popover
 Each box shows the relic it stands for (on set rows, the set's four relics), greyed out until ticked. Hovering or focusing one opens a popover (`RelicPopover.vue`, with `RelicDetails` / `SetDetails` and `StarRating` inside): on the side of the box with more room in the window under the totals card, so a box in its upper part opens below and one in its lower part above (`usePopoverPlacement`, as Radix and Floating UI do it). The side depends only on where the box is, never on the card's height, so a whole row opens the same way; it sticks (for the next boxes too) until the other side has clearly more room (`HYSTERESIS`), and doesn't flip while scrolling. Only a card that fits neither above nor below goes beside the box, in cards and table view alike. With a mouse, View's **Relic details** (`popover-place`, per browser) can put it at the bottom right of the screen instead (Bottom right): it then stays, showing the last box hovered, until its close button, Escape or a click elsewhere, so the pointer can travel to it. Touch screens don't offer the choice. On touch screens a tap opens it as a sheet at the bottom of the screen. For a relic it shows the name, quality, element, effect, set and source, plus a **star rating** like the game's (`data-star-rating`): five stars that light up gold to its star level (with a mouse, hovering previews which would light), then the awakened star (`ui/StarIcon.vue`, from `public/icons/star.svg` and `immortal_star.svg`; awakened turns all five prismatic too). Choosing a star collects the relic at that level; choosing the highest lit star again goes back to 0★ (awakened goes back to 5★). **Collected** ticks or unticks a relic or a set bonus, with a mouse too: a collected relic with no lit star is 0★. With a relic box focused, keys 0–6 set its stars too. For a set it shows its relics and all three bonuses, with the row's bonus highlighted.

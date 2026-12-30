@@ -127,13 +127,15 @@ export const STAT_GROUPS = ["Offense", "Survival"].map((name) => ({
 export const QUALITIES = ["Mythic", "Legendary", "Epic"];
 
 /**
- * Colours of each relic quality: `color` is the badge background and the icon glow, `text` the badge text.
+ * Colours of each relic quality (Divine and Rare only show in the Relic Star Tracker): `color` is the badge background and the icon glow, `text` the badge text.
  * Same in light and dark mode.
  */
 export const QUALITY_COLORS = {
+  Divine: { color: "var(--star-5)", text: "var(--star-5-ink)" },
   Mythic: { color: "var(--star-4)", text: "var(--star-4-ink)" },
   Legendary: { color: "var(--star-3)", text: "var(--star-3-ink)" },
   Epic: { color: "var(--star-2)", text: "var(--star-2-ink)" },
+  Rare: { color: "var(--star-1)", text: "var(--star-1-ink)" },
 };
 
 // Where the glow's fade is half done, as a share of the way to the box's nearest side (a CSS colour hint; 50% is an

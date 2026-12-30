@@ -99,7 +99,7 @@
 }
 
 /*
- * Rarity colours, following the game's ladder: --star-1 to --star-4 (blue, purple, orange, yellow) are the quality
+ * Rarity colours, following the game's ladder: --star-1 to --star-5 (blue, purple, orange, yellow, red) are the quality
  * badges' colours, with --star-N-ink the text on them (QUALITY_COLORS), also the row names and the glow behind a
  * relic, and a ticked box's border. Star levels 0–5 have no colour of their own (a box's badge takes its rarity's); awakened (6)
  * stands out: --star-holo (the gradient border), --star-holo-wash (a pale version, for the box behind the icon)
@@ -114,6 +114,9 @@
   --star-3-ink: #5a2a0b;
   --star-4: #e8cc5a;
   --star-4-ink: #4f3f02;
+  /* Divine, the rarest (red): only in the Relic Star Tracker, which lists every relic. */
+  --star-5: #ef6b6b;
+  --star-5-ink: #5c1111;
   --star-6: light-dark(#9a5fc9, #e2b4f2);
   /* Deeper stops in light mode, where the pale ones would fade into the page. */
   --star-holo: linear-gradient(

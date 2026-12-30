@@ -12,7 +12,7 @@
  * never breaks existing codes. If one series' boxes changed since a code was made, only that
  * series is skipped on import, and its name is reported.
  */
-import { keyPatterns, pickNumbers, pickStars } from './state.js';
+import { keyPatterns, pickNumbers, pickRelicStars, pickStars } from './state.js';
 import { defaultState, seriesKeys, switchable } from './model.js';
 
 export const PREFIX = 'RELIC';
@@ -45,6 +45,7 @@ export function encode(data, state) {
     ...(Object.keys(state.st).length && { st: state.st }),
     ...(x.length && { x }),
     sb: state.sb,
+    ...(Object.keys(state.r ?? {}).length && { r: state.r }),
   };
   const head = `${PREFIX}.${toBase64(new TextEncoder().encode(JSON.stringify(payload)))}`;
   return `${head}.${checksum(head)}`;
@@ -67,6 +68,7 @@ export function decode(text, data) {
       st: {},
       x: Object.fromEntries((Array.isArray(q.x) ? q.x : []).filter((id) => switchable(data, id)).map((id) => [id, 1])),
       sb: typeof q.sb === 'boolean' ? q.sb : defaultState(data).sb,
+      r: pickRelicStars(data, q.r),
     };
     const skipped = [];
     for (const [id, packed] of Object.entries(q.t && typeof q.t === 'object' ? q.t : {})) {

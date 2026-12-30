@@ -11,6 +11,8 @@
  * @property {Record<string, number>} st   star level of ticked relics (1–5, 6 = awakened), keyed like `on`; 0★ is left out
  * @property {Record<string, 1>} x   series left out of the totals, keyed by series id
  * @property {boolean} sb   whether set bonuses count
+ * @property {Record<string, number>} r   collected relics with no box here (the Relic Star Tracker's), keyed by relic id:
+ *   their star level, 0–6 (0 = collected, no stars). A relic with a box keeps its progress in `on` / `st` only.
  */
 
 export const MAX_COUNT = 12;
@@ -123,6 +125,7 @@ export const defaultState = (data) => ({
   st: {},
   x: Object.fromEntries(data.series.filter((s) => !isStartSeries(data, s)).map((s) => [s.id, 1])),
   sb: data.defaults.setBonuses !== false,
+  r: {},
 });
 
 /** A non-negative number, or null for blank / invalid input. */

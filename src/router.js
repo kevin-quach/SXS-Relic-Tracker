@@ -19,7 +19,7 @@ export const routes = [
     path: '/stats',
     name: 'relic-stats',
     component: RelicStatsPage,
-    meta: { nav: 'Relic Special Stat Tracker', icon: 'chart-simple', title: 'Relic Special Stat Tracker', settings: true },
+    meta: { nav: 'Relic Special Stat Summary', icon: 'chart-simple', title: 'Relic Special Stat Summary', settings: true },
   },
   // The same page with Settings, after a password (see admin.config.js). Not in the navigation.
   {
@@ -32,7 +32,7 @@ export const routes = [
     path: '/stars',
     name: 'relic-stars',
     component: () => import('./pages/RelicStarsPage.vue'),
-    meta: { nav: 'Relic Star Tracker', icon: 'star', title: 'Relic Star Tracker', wip: true },
+    meta: { nav: 'Relic Star Tracker', icon: 'star', title: 'Relic Star Tracker' },
   },
   // A shared relic collection, read-only (the tracker's Share makes the link). Not in the navigation.
   {

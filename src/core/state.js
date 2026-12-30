@@ -1,7 +1,7 @@
 /**
  * Turning untrusted saved data (localStorage, export codes) into a clean TrackerState.
  */
-import { defaultState, maxStar, switchable } from './model.js';
+import { defaultState, maxStar, relicKey, switchable } from './model.js';
 
 const alt = (xs) => xs.join('|');
 
@@ -24,6 +24,18 @@ export function pickStars(data, o, re = keyPatterns(data).star) {
   );
 }
 
+/**
+ * Stars of collected relics with no box (`r`): relic ids (digits) with a whole star level from 0 to the max. A relic
+ * that has a box is dropped: its box is its one record.
+ */
+export function pickRelicStars(data, o) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return {};
+  const max = maxStar(data);
+  return Object.fromEntries(
+    Object.entries(o).filter(([id, v]) => /^\d+$/.test(id) && Number.isInteger(v) && v >= 0 && v <= max && !relicKey(data, id)),
+  );
+}
+
 /** Keep only entries whose key matches and whose value is a finite number or null. */
 export function pickNumbers(o, re) {
   if (!o || typeof o !== 'object' || Array.isArray(o)) return {};
@@ -35,7 +47,7 @@ const toSet = (list, ok) => Object.fromEntries((Array.isArray(list) ? list : [])
 
 /** State → plain JSON-safe object (lists instead of `{ key: 1 }` maps). */
 export function serialize(s) {
-  return { on: Object.keys(s.on).sort(), n: s.n, v: s.v, st: s.st, x: Object.keys(s.x).sort(), sb: s.sb };
+  return { on: Object.keys(s.on).sort(), n: s.n, v: s.v, st: s.st, x: Object.keys(s.x).sort(), sb: s.sb, r: s.r };
 }
 
 /** Saved object → clean state. Anything unrecognised is dropped; missing fields use the defaults. */
@@ -51,5 +63,6 @@ export function deserialize(data, d) {
     st: Object.fromEntries(Object.entries(pickStars(data, d.st, re.star)).filter(([k]) => on[k])),
     x: Array.isArray(d.x) ? toSet(d.x, (k) => switchable(data, k)) : base.x,
     sb: typeof d.sb === 'boolean' ? d.sb : base.sb,
+    r: pickRelicStars(data, d.r),
   };
 }

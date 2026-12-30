@@ -108,7 +108,7 @@ describe('defaultState', () => {
       { id: 'both', name: 'Both', region: ['r', 'q'], rows: ['m'], counts: {} },
     ];
     const d = fixtureData(extra, { setBonuses: false, startRegions: ['r'] });
-    expect(defaultState(d)).toEqual({ on: {}, n: {}, v: {}, st: {}, x: { three: 1, both: 1 }, sb: false });
+    expect(defaultState(d)).toEqual({ on: {}, n: {}, v: {}, st: {}, x: { three: 1, both: 1 }, sb: false, r: {} });
     expect(startHiddenRegions(d)).toEqual(['q', 'r+q']);
   });
   it('switches every series on when there are no start regions', () => {

@@ -5,7 +5,6 @@
  *   npm run import:relics                  sync: updates series.json, defaults.json (stat values) and
  *                                          relics.json, adds series the wiki has and we don't, downloads icons
  *   npm run import:relics -- --check       only reports where our data differs from the wiki (exit code 1 if it does)
- *   npm run import:relics -- --all-images  also downloads icons of relics the tracker doesn't use
  *   npm run import:relics -- --refresh     downloads every icon again, even ones already saved
  *
  * What it syncs, per series (matched to the wiki by "pools", the game's relic pool ids):
@@ -13,6 +12,7 @@
  *   rows     the row types that have at least one relic or set
  *   counts   how many relics / sets each row has per stat
  * and the default % of every row and stat (defaults.json statValues), at level 1 with no stars.
+ * It also writes catalog.json, every relic for the Relic Star Tracker, and downloads every relic's icon.
  *
  * How a box is matched: a relic row ("m", "l") takes the series' relics of the row's quality whose effect
  * is the box's stat, in id order (only for series with one pool: shared series only hold the shared sets). A set row ("ms", "l3", ...) takes the sets of the row's quality whose
@@ -235,6 +235,55 @@ for (const [stat, prop] of Object.entries(STAT_PROPS)) {
   if (out.values.m[stat] != null && !same(own, out.stars)) warnings.push(`stars: ${stat} scales differently from crit rate`);
 }
 
+// ── The Relic Star Tracker's catalog: every relic, with what it takes to work out its value ─────────
+// Its value at any relic level, season level and star (core/stars/value.js, as the wiki's relic page does it).
+const catalog = (() => {
+  const seriesOfPool = new Map(series.filter((s) => s.pools?.length === 1).map((s) => [s.pools[0], s.id]));
+  const setName = new Map(wiki.sets.map((s) => [s.id, s.n]));
+  const relics = [...wiki.relics]
+    .sort((a, b) => a.id - b.id)
+    .map((r) => ({
+      id: String(r.id),
+      name: r.n,
+      quality: wiki.qualName[r.q] ?? r.q,
+      element: wiki.elName[r.el] ?? r.el,
+      series: seriesOfPool.get(r.pool) ?? null,
+      prop: r.ep[0] ?? null,
+      elementProp: r.sp[0] ?? null,
+      cv: r.cv,
+      sc: r.sc,
+      ...(r.set && setName.has(r.set) && { set: setName.get(r.set) }),
+      ...(r.npc && { npc: r.npc }),
+      ...(r.task && { task: { per: r.task.per, max: r.task.max, hits: r.task.hits ?? [], tpl: r.tpl } }),
+      ...(!r.img && { noImage: true }),
+    }));
+  const used = new Set(relics.flatMap((r) => [r.prop, r.elementProp]).filter(Boolean));
+  const pick = (row) => Object.fromEntries([...used].filter((p) => row?.[p] != null).map((p) => [p, row[p]]));
+  const table = (t, upTo = Infinity) =>
+    Object.fromEntries(
+      Object.entries(t).map(([id, rows]) => [id, Object.fromEntries(Object.entries(rows).filter(([lv]) => +lv <= upTo).map(([lv, row]) => [lv, pick(row)]))]),
+    );
+  return {
+    source: `${SITE}/relics`,
+    version: wiki.v,
+    maxLevel: wiki.maxLv,
+    props: Object.fromEntries([...used].sort().map((p) => [p, { name: propName(p).trim(), pct: !!prop(p)?.pct }])),
+    curves: table(Object.fromEntries(Object.entries(wiki.curves).filter(([id]) => relics.some((r) => String(r.cv) === id))), wiki.maxLv),
+    bless: table(wiki.bless),
+    star: table(wiki.star),
+    seasons: wiki.fams.map((f) => ({ id: f.cls, name: f.name, max: f.max })),
+    npcRate: Object.fromEntries(Object.entries(wiki.npcRate).map(([q, v]) => [wiki.qualName[q] ?? q, v])),
+    relics,
+  };
+})();
+const oldCatalog = await readJson('src/data/catalog.json').catch(() => null);
+if (!oldCatalog) diffs.push('catalog.json is missing');
+else {
+  const { version: _a, ...a } = oldCatalog;
+  const { version: _b, ...b } = catalog;
+  if (!same(a, b)) diffs.push(`catalog.json differs from the wiki (${oldCatalog.relics.length} → ${catalog.relics.length} relics)`);
+}
+
 // ── Write ────────────────────────────────────────────────────────────────
 if (CHECK) {
   console.log(diffs.length ? `Our data differs from the wiki (${wiki.v}) in ${diffs.length} place(s):\n  ${diffs.join('\n  ')}` : `Our data matches the wiki (${wiki.v}).`);
@@ -247,10 +296,12 @@ defaults.statValues = out.values;
 await writeJson('src/data/series.json', series);
 await writeJson('src/data/defaults.json', defaults);
 await writeJson('src/data/relics.json', out);
+await writeJson('src/data/catalog.json', catalog);
 
 const dir = root('public/relics');
 await mkdir(dir, { recursive: true });
-const wanted = args.has('--all-images') ? wiki.relics.filter((r) => r.img).map((r) => r.id) : Object.keys(out.relics);
+// Every relic's icon: the Relic Star Tracker lists them all.
+const wanted = wiki.relics.filter((r) => r.img).map((r) => r.id);
 let downloaded = 0;
 for (const id of wanted) {
   const file = `${dir}/${id}.webp`;
