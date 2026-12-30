@@ -103,7 +103,7 @@
  * badges' colours, with --star-N-ink the text on them (QUALITY_COLORS), also the row names and the glow behind a
  * relic, and a ticked box's border. Star levels 0–5 have no colour of their own (a box's badge takes its rarity's); awakened (6)
  * stands out: --star-holo (the gradient border), --star-holo-wash (a pale version, for the box behind the icon)
- * and --star-6, a solid stand-in for its glow and text. Used from inline styles in RelicTick and StarIcon.
+ * and --star-6, a solid stand-in for its glow and text. Used from inline styles in RelicTick.
  */
 :root {
   --star-1: #81b2f7;

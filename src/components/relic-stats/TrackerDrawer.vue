@@ -9,10 +9,10 @@ import { onBeforeUnmount, watch } from 'vue';
 import SideDrawer from '../ui/SideDrawer.vue';
 import TrackerMenu from './TrackerMenu.vue';
 import { useTrackerStore } from '../../stores/tracker.js';
-import { hasTouch, sidebar } from '../../composables/media.js';
+import { settingsDrawer } from '../../composables/media.js';
 
 const store = useTrackerStore();
-watch(() => sidebar.value && !hasTouch.value, (quick) => quick && (store.toolsOpen = false));
+watch(settingsDrawer, (on) => !on && (store.toolsOpen = false));
 onBeforeUnmount(() => (store.toolsOpen = false));
 </script>
 

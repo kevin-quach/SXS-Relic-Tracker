@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { sidebarCollapsed } from './useSidebar.js';
 
 /**
@@ -78,6 +78,12 @@ export const statColPx = (room) => {
  * switching to tablet mode.
  */
 export const hasTouch = mediaRef('(pointer: coarse)');
+/**
+ * Whether the Settings drawer stands in for the page's floating controls: below lg, where the header's hamburger
+ * replaces the sidebar, and on touch screens. There the floating Settings button opens it (not the quick toolbar),
+ * and How to use opens it at its How to use section (not a hover card).
+ */
+export const settingsDrawer = computed(() => !sidebar.value || hasTouch.value);
 
 /** Whether the visitor prefers reduced motion (checked when a motion starts). */
 export const reducedMotion = () =>

@@ -20,7 +20,7 @@ import { MENUS, progressActions } from './tools.js';
 import { useTrackerStore } from '../../stores/tracker.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { useAdmin } from '../../composables/useAdmin.js';
-import { hasTouch, mobile, sidebar } from '../../composables/media.js';
+import { mobile, settingsDrawer } from '../../composables/media.js';
 import { useScrollDirection } from '../../composables/useScrollDirection.js';
 import { useFooterLift } from '../../composables/useFooterLift.js';
 
@@ -33,7 +33,7 @@ const { down, y } = useScrollDirection();
 const collapsed = computed(() => down.value && y.value > 0);
 // The floating Settings button instead of the icon toolbar: below lg (with the hamburger) and on touch devices.
 // Phones always show it, as they have no toolbar on the page; wider screens once the page's toolbar has scrolled away.
-const fab = computed(() => !sidebar.value || hasTouch.value);
+const fab = settingsDrawer;
 const fabShown = computed(() => (mobile.value || props.show) && !store.toolsOpen);
 
 // Tooltips and menus open above the bar.
