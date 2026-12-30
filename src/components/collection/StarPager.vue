@@ -1,12 +1,12 @@
 <script setup>
 /**
- * The Relic Star Tracker's pages: "Showing 1–50 of 1,393", Previous / Next, the page numbers (the first, the last and
+ * The Collection Tracker's pages: "Showing 1–50 of 1,393", Previous / Next, the page numbers (the first, the last and
  * two either side of this one, with … between: pageList) and how many relics a page holds.
  */
 import { computed } from 'vue';
 import NativeSelect from '../ui/NativeSelect.vue';
 import { hasTouch } from '../../composables/media.js';
-import { pageList } from '../../core/stars/table.js';
+import { pageList } from '../../core/collection/table.js';
 
 const props = defineProps({
   info: { type: Object, required: true }, // pageOf(): { page, pages, from, to, total }

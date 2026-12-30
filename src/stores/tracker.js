@@ -368,7 +368,7 @@ export const useTrackerStore = defineStore("tracker", () => {
     );
   }
 
-  // ── a relic by its id (the Relic Star Tracker) ─────────────────────────
+  // ── a relic by its id (the Collection Tracker) ─────────────────────────
   // A relic with a box here is that box (the same progress on both pages); any other is kept in `r`.
   /** Whether a relic is collected. */
   const relicCollected = (id) => {
@@ -505,6 +505,83 @@ export const useTrackerStore = defineStore("tracker", () => {
       },
     });
   }
+  /**
+   * Bulk edit (the Collection Tracker): many relics, by id, in one change. `on: false` takes them back (their stars
+   * too); `on: true` collects them, at `star` if given (0–6; 0 = no stars), else keeping the stars they have. A relic
+   * with a box changes its box (unlocking its relic series and syncing its set, as one collect does); any other, `r`.
+   * One toast says what changed, with Undo, which puts every relic touched (and the relic series it unlocked) back.
+   * @returns {number} how many relics changed
+   */
+  function bulkRelics(ids, { on, star = null }) {
+    const n = star == null ? null : toStar(data, star);
+    const changes = (id) => {
+      if (!on) return relicCollected(id);
+      return !relicCollected(id) || (n != null && relicStar(id) !== n);
+    };
+    const todo = ids.filter(changes);
+    if (!todo.length) return 0;
+    const boxed = todo.map((id) => relicKey(data, id)).filter(Boolean);
+    const free = todo.filter((id) => !relicKey(data, id));
+    const apply = (s) => {
+      for (const k of boxed) {
+        if (!on) {
+          delete s.on[k];
+          delete s.st[k];
+          continue;
+        }
+        collect(data, s, k);
+        if (n > 0) s.st[k] = n;
+        else if (n === 0) delete s.st[k];
+      }
+      const r = { ...s.r };
+      for (const id of free) {
+        if (on) r[id] = n ?? r[id] ?? 0;
+        else delete r[id];
+      }
+      s.r = r;
+    };
+    // Worked out on a copy first, so Undo knows every box it touches, sets that follow these relics included.
+    const next = { ...state.value, x: { ...state.value.x }, on: { ...state.value.on }, st: { ...state.value.st } };
+    apply(next);
+    const sync = boxed.length ? syncSets(data, next, boxed) : { on: [], off: [] };
+    const keys = [...boxed, ...sync.on, ...sync.off];
+    const before = {
+      x: { ...state.value.x },
+      boxes: keys.map((k) => [k, !!state.value.on[k], state.value.st[k]]),
+      r: free.map((id) => [id, state.value.r[id]]),
+    };
+    const opened = changeUnlocks((s) => {
+      apply(s);
+      applySync(data, s, sync);
+    });
+    const regions = [...new Set(opened.filter((k) => !k.includes("+")))].map((k) => data.regionById[k]?.name ?? k);
+    const what = !on ? "Took back" : n == null ? "Collected" : n === maxStar(data) ? "Awakened" : `Set to ${n}★`;
+    toast({
+      title: `${what} ${todo.length} ${todo.length === 1 ? "relic" : "relics"}`,
+      detail: regions.length ? `Unlocked ${listText(regions)}.` : undefined,
+      action: {
+        label: "Undo",
+        run: () =>
+          changeUnlocks((s) => {
+            s.x = before.x;
+            for (const [k, was, st] of before.boxes) {
+              if (was) s.on[k] = 1;
+              else delete s.on[k];
+              if (was && st) s.st[k] = st;
+              else delete s.st[k];
+            }
+            const r = { ...s.r };
+            for (const [id, st] of before.r) {
+              if (st == null) delete r[id];
+              else r[id] = st;
+            }
+            s.r = r;
+          }),
+      },
+    });
+    return todo.length;
+  }
+
   /** Whether a region banner (by key) has been unlocked: one that isn't says "Locked". */
   const isRegionUnlocked = (key) => isUnlocked(data, state.value, key);
 
@@ -653,6 +730,7 @@ export const useTrackerStore = defineStore("tracker", () => {
     relicStar,
     setRelicStar,
     setRelicCollected,
+    bulkRelics,
     cycleTick,
     stepBackTick,
     setCount,

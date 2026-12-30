@@ -2,7 +2,7 @@ import { useTrackerStore } from '../stores/tracker.js';
 import { provideTrackerView } from './useTrackerView.js';
 
 /**
- * The Relic Star Tracker's view of your collection, for the relic details components (StarRating): its keys are relic
+ * The Collection Tracker's view of your collection, for the relic details components (StarRating): its keys are relic
  * ids, not box keys. A relic with a box in the Special Stat Summary is that box (the same stars on both pages); any
  * other is the store's `r` (relicCollected, relicStar, setRelicStar, setRelicCollected in stores/tracker.js).
  * Provides it to the component's children and returns it.

@@ -127,7 +127,7 @@ export const STAT_GROUPS = ["Offense", "Survival"].map((name) => ({
 export const QUALITIES = ["Mythic", "Legendary", "Epic"];
 
 /**
- * Colours of each relic quality (Divine and Rare only show in the Relic Star Tracker): `color` is the badge background and the icon glow, `text` the badge text.
+ * Colours of each relic quality (Divine and Rare only show in the Collection Tracker): `color` is the badge background and the icon glow, `text` the badge text.
  * Same in light and dark mode.
  */
 export const QUALITY_COLORS = {

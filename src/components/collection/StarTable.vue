@@ -1,26 +1,48 @@
 <script setup>
 /**
- * The Relic Star Tracker's table: one page of relics (StarRow). Each column's header sorts by it: the first selection
+ * The Collection Tracker's table: one page of relics (StarRow). Each column's header sorts by it: the first selection
  * sorts in its first direction (Stars: highest first), the next turns it round (aria-sort says which). On phones
  * (under 640px) the rows are cards, and a select with a direction button stands in for the headers.
+ * Rows: Full (40px icons, two lines) or Condensed (20px icons, one line, more in the details), above the table.
+ * Bulk edit (beside Rows): a checkbox column at the far left (on phones, at each card's left), the header's one for the
+ * whole page, and the `bulk` slot (StarBulkBar) under the bar. The page keeps the selection.
  */
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import StarRow from './StarRow.vue';
 import NativeSelect from '../ui/NativeSelect.vue';
-import { mobile } from '../../composables/media.js';
-import { FIRST_DIR, nextSort } from '../../core/stars/table.js';
+import SegmentedControl from '../ui/SegmentedControl.vue';
+import BaseButton from '../ui/BaseButton.vue';
+import CheckBox from '../ui/CheckBox.vue';
+import { CARD_CHECK, CHECK_CELL, CHECK_HIT } from './check.js';
+import { hasTouch, mobile } from '../../composables/media.js';
+import { FIRST_DIR, nextSort } from '../../core/collection/table.js';
 
 const props = defineProps({
   rows: { type: Array, required: true },
   catalog: { type: Object, required: true },
   levels: { type: Object, required: true },
+  selected: { type: Object, default: () => new Set() }, // Set of relic ids
 });
+const emit = defineEmits(['select', 'select-page']);
+const bulk = defineModel('bulk', { type: Boolean, default: false });
+
+// The header's checkbox: on when every relic on the page is selected, half when some are.
+const pageCount = computed(() => props.rows.filter((r) => props.selected.has(r.id)).length);
+const pageAll = computed(() => props.rows.length > 0 && pageCount.value === props.rows.length);
+const pageSome = computed(() => pageCount.value > 0 && !pageAll.value);
 const sort = defineModel('sort', { type: Object, required: true });
+const density = defineModel('density', { type: String, required: true }); // 'full' | 'condensed'
+
+const DENSITIES = [
+  { key: 'full', label: 'Full', icon: 'list' },
+  { key: 'condensed', label: 'Condensed', icon: 'bars' },
+];
 
 const COLUMNS = [
-  { key: 'icon', label: 'Icon', hint: 'by rarity', width: 'w-[99px]' },
+  { key: 'collected', label: 'Collected', hint: 'collected first', width: 'w-44' },
   { key: 'stat', label: 'Stat', hint: 'by stat, then value' },
   { key: 'stars', label: 'Stars', hint: '' },
+  { key: 'element', label: 'Element', hint: '' },
   { key: 'region', label: 'Region', hint: '' },
   { key: 'series', label: 'Relic series', hint: '' },
 ];
@@ -44,8 +66,38 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
 
 <template>
   <div class="card overflow-clip" data-star-table>
+    <div class="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
+      <span id="star-density" class="text-sm font-medium">Rows</span>
+      <div class="w-60">
+        <SegmentedControl
+          v-model="density"
+          :options="DENSITIES"
+          :size="hasTouch ? 'lg' : 'md'"
+          aria-labelledby="star-density"
+          item="star-density"
+        />
+      </div>
+      <BaseButton
+        icon="list-check"
+        :pressed="bulk"
+        class="ml-auto h-9 pointer-coarse:h-11"
+        data-bulk-toggle
+        @click="bulk = !bulk"
+        >Bulk edit</BaseButton
+      >
+    </div>
+    <slot v-if="bulk" name="bulk" :page-all="pageAll" />
     <template v-if="mobile">
       <div class="flex items-end gap-2 p-3">
+        <span v-if="bulk" class="cursor-pointer" :class="CARD_CHECK" @click="emit('select-page', !pageAll)">
+          <CheckBox
+            size="lg"
+            :checked="pageAll"
+            :indeterminate="pageSome"
+            aria-label="Select every relic on this page"
+            data-select-page
+          />
+        </span>
         <label class="flex flex-1 flex-col gap-1 text-sm font-medium">
           Sort by
           <NativeSelect :model-value="sort.key" size="lg" data-star-sort @update:model-value="pickKey">
@@ -70,8 +122,12 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
           :row="row"
           :catalog="catalog"
           :levels="levels"
+          :condensed="density === 'condensed'"
           :open="open.has(row.id)"
+          :selectable="bulk"
+          :selected="selected.has(row.id)"
           @toggle="toggle(row.id)"
+          @select="(shift) => emit('select', row.id, shift)"
         />
       </ul>
     </template>
@@ -79,13 +135,23 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
     <table v-else class="w-full border-collapse text-left">
       <thead class="bg-raised">
         <tr>
+          <th v-if="bulk" scope="col" class="py-1" :class="CHECK_CELL">
+            <span class="cursor-pointer" :class="CHECK_HIT" @click="emit('select-page', !pageAll)">
+              <CheckBox
+                :checked="pageAll"
+                :indeterminate="pageSome"
+                aria-label="Select every relic on this page"
+                data-select-page
+              />
+            </span>
+          </th>
           <th
             v-for="c in COLUMNS"
             :key="c.key"
             scope="col"
             :aria-sort="ariaSort(c.key)"
-            class="py-1 pr-3 first:pl-3"
-            :class="c.width"
+            class="py-1 pr-3"
+            :class="[c.width, !bulk && c.key === 'collected' && 'pl-3']"
           >
             <button
               type="button"
@@ -113,8 +179,12 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
           :row="row"
           :catalog="catalog"
           :levels="levels"
+          :condensed="density === 'condensed'"
           :open="open.has(row.id)"
+          :selectable="bulk"
+          :selected="selected.has(row.id)"
           @toggle="toggle(row.id)"
+          @select="(shift) => emit('select', row.id, shift)"
         />
       </tbody>
     </table>

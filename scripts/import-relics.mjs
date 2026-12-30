@@ -12,7 +12,7 @@
  *   rows     the row types that have at least one relic or set
  *   counts   how many relics / sets each row has per stat
  * and the default % of every row and stat (defaults.json statValues), at level 1 with no stars.
- * It also writes catalog.json, every relic for the Relic Star Tracker, and downloads every relic's icon.
+ * It also writes catalog.json, every relic for the Collection Tracker, and downloads every relic's icon.
  *
  * How a box is matched: a relic row ("m", "l") takes the series' relics of the row's quality whose effect
  * is the box's stat, in id order (only for series with one pool: shared series only hold the shared sets). A set row ("ms", "l3", ...) takes the sets of the row's quality whose
@@ -235,8 +235,8 @@ for (const [stat, prop] of Object.entries(STAT_PROPS)) {
   if (out.values.m[stat] != null && !same(own, out.stars)) warnings.push(`stars: ${stat} scales differently from crit rate`);
 }
 
-// ── The Relic Star Tracker's catalog: every relic, with what it takes to work out its value ─────────
-// Its value at any relic level, season level and star (core/stars/value.js, as the wiki's relic page does it).
+// ── The Collection Tracker's catalog: every relic, with what it takes to work out its value ─────────
+// Its value at any relic level, season level and star (core/collection/value.js, as the wiki's relic page does it).
 const catalog = (() => {
   const seriesOfPool = new Map(series.filter((s) => s.pools?.length === 1).map((s) => [s.pools[0], s.id]));
   const setName = new Map(wiki.sets.map((s) => [s.id, s.n]));
@@ -300,7 +300,7 @@ await writeJson('src/data/catalog.json', catalog);
 
 const dir = root('public/relics');
 await mkdir(dir, { recursive: true });
-// Every relic's icon: the Relic Star Tracker lists them all.
+// Every relic's icon: the Collection Tracker lists them all.
 const wanted = wiki.relics.filter((r) => r.img).map((r) => r.id);
 let downloaded = 0;
 for (const id of wanted) {

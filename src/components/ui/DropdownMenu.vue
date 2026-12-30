@@ -5,6 +5,7 @@
  * The panel closes on a click outside, on Escape (focus goes back to the button) or when focus leaves it.
  *   placement: "bottom" (under the button, left-aligned; default), "top" (above, centred) or "right" (beside it)
  *   wide: twice as wide (36rem), for a panel laid out in two columns (the Filter menu)
+ *   fit: as wide as the button (at least 14rem), for a select-like button (MultiSelect)
  */
 import { computed, ref } from 'vue';
 import FadeTransition from './FadeTransition.vue';
@@ -15,6 +16,7 @@ const props = defineProps({
   label: { type: String, required: true }, // the panel's accessible name
   placement: { type: String, default: 'bottom' },
   wide: { type: Boolean, default: false },
+  fit: { type: Boolean, default: false },
 });
 
 const root = ref(null);
@@ -52,7 +54,7 @@ const PLACEMENT = {
         :aria-label="label"
         data-dropdown
         class="absolute z-40 max-w-[calc(100vw-16px)] rounded-card border border-line bg-surface p-4 text-left font-sans text-sm font-normal tracking-normal text-ink normal-case shadow-card"
-        :class="[PLACEMENT[placement], wide ? 'w-[36rem]' : 'w-72']"
+        :class="[PLACEMENT[placement], fit ? 'w-full min-w-56' : wide ? 'w-[36rem]' : 'w-72']"
       >
         <slot :close="close" />
       </div>
