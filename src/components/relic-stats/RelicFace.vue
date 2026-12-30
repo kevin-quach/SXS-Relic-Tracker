@@ -76,7 +76,7 @@ const badge = computed(() =>
     aria-hidden="true"
   >
     <StarIcon v-if="awakened" prismatic class="size-3" />
-    <template v-else-if="star">{{ star }}<StarIcon class="size-2.5" :glow="false" /></template>
+    <template v-else-if="star">{{ star }}<StarIcon class="size-2.5" /></template>
     <FaIcon v-else icon="check" />
   </span>
 </template>
