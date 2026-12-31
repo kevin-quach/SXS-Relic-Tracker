@@ -17,7 +17,19 @@ import { useTrackerStore } from '../stores/tracker.js';
 import { useStarView } from '../composables/useStarView.js';
 import { usePersistentRef } from '../composables/usePersistentRef.js';
 import { reducedMotion } from '../composables/media.js';
-import { FIRST_DIR, buildRows, cleanFilters, collectionSummary, filterRows, isReleased, noFilters, pageOf, selectRange, sortRows } from '../core/collection/table.js';
+import {
+  FIRST_DIR,
+  buildRows,
+  cleanFilters,
+  collectionSummary,
+  filterRows,
+  isReleased,
+  noFilters,
+  pageOf,
+  selectRange,
+  sortRows,
+  statSummary,
+} from '../core/collection/table.js';
 import { maxStar } from '../core/model.js';
 import { relicValue } from '../core/collection/value.js';
 
@@ -47,7 +59,10 @@ const page = ref(1);
 // The season comes from Server progress (shared with the Special Stat Summary): the latest region unlocked gives its
 // season number (Aqualis is Season 1), and the wiki's seasons are in that order. Null at the start regions.
 const season = computed(() => {
-  const n = Math.max(0, ...store.data.regions.map((r) => store.regionStatus(r.id)).map((st) => (st.on ? (st.season ?? 0) : 0)));
+  const n = Math.max(
+    0,
+    ...store.data.regions.map((r) => store.regionStatus(r.id)).map((st) => (st.on ? (st.season ?? 0) : 0)),
+  );
   const s = catalog.value?.seasons[n - 1];
   return s ? { ...s, number: n } : null;
 });
@@ -60,6 +75,12 @@ const rows = computed(() => (catalog.value ? buildRows(catalog.value, store.data
 // Only the relic series the server has unlocked (Server progress, shared with the Special Stat Summary).
 const released = (seriesId) => !store.isExcluded(seriesId);
 const summary = computed(() => collectionSummary(rows.value, store.relicCollected, released, store.relicStar));
+// The stats collected relics give at Your levels (the summary's By stats).
+const stats = computed(() =>
+  catalog.value
+    ? statSummary(rows.value, catalog.value, levels.value, store.relicCollected, store.relicStar, released)
+    : null,
+);
 // How many relics the server hasn't released yet (hidden unless the Released filter says All).
 const unreleased = computed(() => rows.value.filter((r) => !isReleased(r, released)).length);
 const regions = computed(() => store.data.regions.map((r) => ({ id: r.id, name: r.name })));
@@ -74,7 +95,11 @@ watch(
     if (!c) return;
     const starsOf = (r) => (store.relicCollected(r.id) ? store.relicStar(r.id) : -1);
     const value = (r) => relicValue(c, r.relic, { ...levels.value, star: Math.max(0, starsOf(r)) })?.total ?? 0;
-    ordered.value = sortRows(filterRows(rows.value, filters.value, query.value, store.relicCollected, released), sort.value, { value, stars: starsOf });
+    ordered.value = sortRows(
+      filterRows(rows.value, filters.value, query.value, store.relicCollected, released),
+      sort.value,
+      { value, stars: starsOf },
+    );
   },
   { immediate: true },
 );
@@ -103,7 +128,8 @@ const clearSelection = () => {
 };
 watch(shownIds, (ids) => {
   const keep = new Set(ids);
-  if ([...selected.value].some((id) => !keep.has(id))) selected.value = new Set([...selected.value].filter((id) => keep.has(id)));
+  if ([...selected.value].some((id) => !keep.has(id)))
+    selected.value = new Set([...selected.value].filter((id) => keep.has(id)));
 });
 const bulkDo = (change) => store.bulkRelics([...selected.value], change);
 
@@ -132,7 +158,7 @@ function resetFilters() {
       <template v-else>
         <StarLevels v-model:level="level" v-model:season-level="seasonLevel" :catalog="catalog" :season="season" />
         <hr class="my-2 border-line" />
-        <CollectionSummary :summary="summary" />
+        <CollectionSummary :summary="summary" :stats="stats" :catalog="catalog" />
         <StarControls
           v-model:filters="filters"
           v-model:query="query"

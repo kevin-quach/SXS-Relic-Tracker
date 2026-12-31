@@ -5,7 +5,9 @@
  * selecting as they go. Each panel is the caller's, with `id="<id>-<key>-panel"` and `aria-labelledby="<id>-<key>"`.
  *   id       prefix for the tabs' and panels' ids
  *   label    the tab list's accessible name
- *   tabs     [{ key, label, icon? }]
+ *   tabs     [{ key, label, short?, icon? }]: `short` is shown instead of the label on phones (under 640px), so a
+ *            row of tabs fits one line ("Region" for "By region"); screen readers still hear the label. Labels never
+ *            wrap: keep them short.
  *   item     each tab gets a `data-<item>` attribute (for tests)
  * Where touch is the main input each tab is 44px tall.
  */
@@ -44,13 +46,18 @@ async function onKey(e, i) {
       :aria-controls="`${id}-${t.key}-panel`"
       :tabindex="model === t.key ? 0 : -1"
       v-bind="{ [`data-${item}`]: t.key }"
-      class="-mb-px flex items-center gap-1.5 border-b-2 py-2.5 text-sm font-semibold transition-colors pointer-coarse:min-h-11"
+      :aria-label="t.short ? t.label : undefined"
+      class="-mb-px flex shrink-0 items-center gap-1.5 border-b-2 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors pointer-coarse:min-h-11"
       :class="model === t.key ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'"
       @click="model = t.key"
       @keydown="onKey($event, i)"
     >
       <FaIcon v-if="t.icon" :icon="t.icon" class="text-xs" aria-hidden="true" />
-      {{ t.label }}
+      <template v-if="t.short"
+        ><span class="sm:hidden" aria-hidden="true">{{ t.short }}</span
+        ><span class="max-sm:hidden" aria-hidden="true">{{ t.label }}</span></template
+      >
+      <template v-else>{{ t.label }}</template>
     </button>
   </div>
 </template>

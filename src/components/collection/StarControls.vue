@@ -15,16 +15,13 @@ import { ELEMENTS, QUALITY_COLORS } from '../../data/index.js';
 import {
   OTHER,
   OTHER_ID,
-  SPECIAL_PROPS,
   STAR_QUALITIES,
-  STAT_GROUPS,
   STAT_PRESET_PROPS,
   filterCount,
-  statGroup,
+  statOptions,
 } from '../../core/collection/table.js';
 import { hasTouch, mobile } from '../../composables/media.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
-import { propName } from '../../core/collection/value.js';
 
 const props = defineProps({
   catalog: { type: Object, required: true },
@@ -37,34 +34,11 @@ const query = defineModel('query', { type: String, required: true });
 defineEmits(['reset']);
 
 // The Stats filter, a select that picks several (MultiSelect): All, Offense and Survival, a divider, then every
-// effect stat relics have, under its group's heading: the special stats in stats.json order, ATK, DEF, HP, SPD (flat, then %),
-// the rest by name. A % stat that's also flat reads "ATK %".
-const ORDER = [
-  ...Object.values(SPECIAL_PROPS),
-  'Attack',
-  'Defence',
-  'MaxHp',
-  'Speed',
-  'BaseAttackPercent',
-  'BaseDefencePercent',
-  'BaseMaxHpPercent',
-  'BaseSpeedPercent',
-];
-const usedProps = computed(() => [...new Set(props.catalog.relics.map((r) => r.prop).filter(Boolean))]);
-const statLabels = computed(() =>
-  Object.fromEntries(
-    usedProps.value.map((p) => [p, `${propName(props.catalog, p)}${statGroup(p) === 'pct' ? ' %' : ''}`]),
-  ),
-);
-const rank = (p) => (ORDER.includes(p) ? ORDER.indexOf(p) : ORDER.length);
-const statGroups = computed(() =>
-  STAT_GROUPS.map((g) => ({
-    label: g.label,
-    options: usedProps.value
-      .filter((p) => statGroup(p) === g.key)
-      .sort((a, b) => rank(a) - rank(b) || statLabels.value[a].localeCompare(statLabels.value[b])),
-  })).filter((g) => g.options.length),
-);
+// effect stat relics have, under its group's heading (statOptions: special stats, flat, %, other).
+const stats = computed(() => statOptions(props.catalog));
+const usedProps = computed(() => stats.value.groups.flatMap((g) => g.options));
+const statLabels = computed(() => stats.value.labels);
+const statGroups = computed(() => stats.value.groups.map((g) => ({ label: g.label, options: g.options })));
 const statPresets = computed(() =>
   STAT_PRESET_PROPS.map((p) => ({
     ...p,

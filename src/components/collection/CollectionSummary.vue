@@ -1,25 +1,29 @@
 <script setup>
 /**
- * The Collection Tracker's summary, in four tabs (TabBar): **By region** (the default) is how much of each relic
- * series is collected, per rarity, grouped by region (relics from no relic series last, under Other); **By element** is
- * the same per element; **By rarity** is each rarity (Divine too) per element; **By stars** (StarSpread) is how the relics collected are spread over 0★ to awakened. The
- * overall count is in its header. The tab is remembered per browser (`star-summary-tab`). Counts every relic, whatever
- * the filters (collectionSummary in core/collection/table.js). Each bar has its count and its % above it (the % muted, at
- * its right end, so the counts line up). Selecting the header folds it away, remembered per browser
- * (`star-summary-open`); until chosen, it starts open, but folded on phones. When it's wider than the screen it
- * scrolls sideways, the relic series names staying at the left.
+ * The Collection Tracker's summary, in five tabs (TabBar): **By region** (the default) is how much of each relic
+ * series is collected, per rarity, grouped by region (relics from no relic series last, under Other); **By element**
+ * is the same per element; **By rarity** is each rarity (Divine too) per element; **By stars** (StarSpread) is how the
+ * relics collected are spread over 0★ to awakened. **By stats** (StatTotals) is the stats they give, per stat and
+ * rarity, with a total per stat. The overall count is in its header. The tab is remembered per browser
+ * (`star-summary-tab`). Counts every relic, whatever the filters (collectionSummary in core/collection/table.js). Each
+ * bar has its count and its % above it (the % muted, at its right end, so the counts line up). Selecting the header
+ * folds it away, remembered per browser (`star-summary-open`); until chosen, it starts open, but folded on phones.
+ * When it's wider than the screen it scrolls sideways, the relic series names staying at the left.
  */
 import { computed } from 'vue';
 import ColorSwatch from '../ui/ColorSwatch.vue';
 import ElementIcon from '../ui/ElementIcon.vue';
 import TabBar from '../ui/TabBar.vue';
 import StarSpread from './StarSpread.vue';
+import StatTotals from './StatTotals.vue';
 import { ELEMENTS, QUALITY_COLORS } from '../../data/index.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { mobile } from '../../composables/media.js';
 
 const props = defineProps({
   summary: { type: Object, required: true }, // collectionSummary()
+  stats: { type: Object, required: true }, // statSummary(), for By stats
+  catalog: { type: Object, required: true },
 });
 const choice = usePersistentRef('star-summary-open', null);
 const open = computed({ get: () => choice.value ?? !mobile.value, set: (v) => (choice.value = v) });
@@ -31,10 +35,11 @@ const pct = (c) => (c.total ? Math.floor((c.have / c.total) * 100) : 0);
 const overall = computed(() => props.summary.all);
 
 const TABS = [
-  { key: 'region', label: 'By region', first: 'Relic series', foot: 'All relic series' },
-  { key: 'element', label: 'By element', first: 'Element', foot: 'All elements' },
-  { key: 'rarity', label: 'By rarity', first: 'Rarity', foot: 'All rarities' },
-  { key: 'stars', label: 'By stars' },
+  { key: 'region', label: 'By region', short: 'Region', first: 'Relic series', foot: 'All relic series' },
+  { key: 'element', label: 'By element', short: 'Element', first: 'Element', foot: 'All elements' },
+  { key: 'rarity', label: 'By rarity', short: 'Rarity', first: 'Rarity', foot: 'All rarities' },
+  { key: 'stars', label: 'By stars', short: 'Stars' },
+  { key: 'stats', label: 'By stats', short: 'Stats' },
 ];
 const saved = usePersistentRef('star-summary-tab', 'region');
 const tab = computed({
@@ -112,6 +117,7 @@ const table = computed(() => {
         :data-summary-panel="tab"
       >
         <StarSpread v-if="tab === 'stars'" :summary="summary" />
+        <StatTotals v-else-if="tab === 'stats'" :stats="stats" :catalog="catalog" />
         <table v-else class="w-full border-collapse text-sm">
           <thead class="bg-raised">
             <tr>

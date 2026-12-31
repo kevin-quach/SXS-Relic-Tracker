@@ -18,6 +18,7 @@ import {
   pageOf,
   selectRange,
   sortRows,
+  statSummary,
 } from '../../src/core/collection/table.js';
 
 const relic = (id) => catalog.relics.find((r) => r.id === id);
@@ -150,6 +151,18 @@ describe('the star table (core/collection/table.js)', () => {
     expect(row.byElement[divine.relic.element].have).toBe(1);
     expect(sum.byElement[divine.relic.element].have).toBe(1);
     expect(sum.rarities.map((r) => r.id)).toEqual(['Divine', 'Mythic', 'Legendary', 'Epic', 'Rare']);
+  });
+
+  it('sums the stats collected relics give, per stat and rarity, at their stars, leaving Other out', () => {
+    const stars = { 61301: 5, 61405: 0 }; // Nymph's Sword Hilt (Crit Rate) at 5★, Everburn Throne (ATK) at 0★
+    const sum = statSummary(rows, catalog, L28, (id) => id in stars, (id) => stars[id]);
+    expect(sum.groups.map((g) => g.key)).toEqual(['special', 'flat', 'pct']);
+    const stat = (p) => sum.groups.flatMap((g) => g.stats).find((s) => s.prop === p);
+    expect(stat('CritRatePercent').total).toEqual({ base: 500, extra: 500, count: 1 });
+    expect(stat('CritRatePercent').byQuality.Mythic.base).toBe(500);
+    expect(stat('Attack').total).toEqual({ base: 179251, extra: 0, count: 1 });
+    expect(stat('Defence').total.count).toBe(0);
+    expect(sum.qualities).toEqual(['Mythic', 'Legendary', 'Epic', 'Rare']); // Divine's two relics give Other stats
   });
 
   it('sums the collection per element too, in element order, every relic counted once', () => {

@@ -45,7 +45,7 @@
  * @typedef {{ key: 'name'|'rarity'|'stat'|'stars'|'element'|'region'|'series', dir: 'asc'|'desc' }} StarSort
  */
 import { ELEMENTS, STAT_GROUPS as STAT_PRESETS, regionsOf } from '../../data/index.js';
-import { propName } from './value.js';
+import { propName, relicValue } from './value.js';
 
 /** Rarities, rarest first: the rarity filter's order, and the order the Icon column sorts by. */
 export const STAR_QUALITIES = ['Divine', 'Mythic', 'Legendary', 'Epic', 'Rare'];
@@ -83,6 +83,37 @@ export const STAT_GROUPS = [
 ];
 /** A property's Stat filter group (STAT_GROUPS' key). */
 export const statGroup = (prop) => (SPECIAL.has(prop) ? 'special' : FLAT.has(prop) ? 'flat' : /^Base\w+Percent$/.test(prop) ? 'pct' : 'other');
+
+// The order stats are listed in: the special stats in stats.json order, ATK, DEF, HP, SPD (flat, then %); the rest
+// by name.
+const STAT_ORDER = [
+  ...Object.values(SPECIAL_PROPS),
+  ...FLAT,
+  'BaseAttackPercent',
+  'BaseDefencePercent',
+  'BaseMaxHpPercent',
+  'BaseSpeedPercent',
+];
+const statRank = (p) => (STAT_ORDER.includes(p) ? STAT_ORDER.indexOf(p) : STAT_ORDER.length);
+
+/**
+ * Every effect stat relics have, under its group (STAT_GROUPS, in order; a group with none left out), each group's in
+ * listing order, with its label: the game's name, a % stat that's also flat reading "ATK %". The Stats filter's
+ * options and the Collection summary's By stats rows.
+ * @returns {{ groups: { key: string, label: string, options: string[] }[], labels: Record<string, string> }}
+ */
+export function statOptions(catalog) {
+  const used = [...new Set(catalog.relics.map((r) => r.prop).filter(Boolean))];
+  const labels = Object.fromEntries(used.map((p) => [p, `${propName(catalog, p)}${statGroup(p) === 'pct' ? ' %' : ''}`]));
+  const groups = STAT_GROUPS.map((g) => ({
+    key: g.key,
+    label: g.label,
+    options: used
+      .filter((p) => statGroup(p) === g.key)
+      .sort((a, b) => statRank(a) - statRank(b) || labels[a].localeCompare(labels[b])),
+  })).filter((g) => g.options.length);
+  return { groups, labels };
+}
 
 /** No filter on: every relic shows. */
 export const noFilters = () => ({ qualities: [], elements: [], regions: [], stats: [], status: 'all', released: 'released' });
@@ -322,6 +353,47 @@ export function collectionSummary(rows, collected, released = () => true, starOf
     byQuality,
     all,
     stars,
+  };
+}
+
+/**
+ * @typedef {{ base: number, extra: number, count: number }} StatTotal  a stat summed: at 0★ (`base`), what stars add
+ *   (`extra`), and over how many relics
+ */
+
+/**
+ * The stats your collected relics give, summed per stat and rarity at these levels (relicValue: at 0★, plus what their
+ * stars add), with each stat's total over every rarity: the Collection summary's By stats. Every effect stat relics
+ * have is a row (in statOptions' groups and order), collected or not, except the Other group's; only relic series
+ * `released` says the server has unlocked count, as in collectionSummary. `qualities`: the rarities any of those stats
+ * comes in, rarest first.
+ * @param {StarRow[]} rows
+ * @param {import('./value.js').Levels} levels  relic level, season and season level (not the stars: each relic's own)
+ * @param {(id: string) => boolean} collected
+ * @param {(id: string) => number} starOf
+ * @param {(seriesId: string) => boolean} [released]
+ */
+export function statSummary(rows, catalog, levels, collected, starOf, released = () => true) {
+  const zero = () => ({ base: 0, extra: 0, count: 0 });
+  const { groups, labels } = statOptions(catalog);
+  const kept = groups.filter((g) => g.key !== 'other');
+  const stats = new Map(kept.flatMap((g) => g.options).map((p) => [p, { prop: p, label: labels[p], byQuality: {}, total: zero() }]));
+  const qualities = new Set();
+  for (const r of rows) {
+    const stat = stats.get(r.relic.prop);
+    if (!stat || !isReleased(r, released)) continue;
+    qualities.add(r.relic.quality);
+    if (!collected(r.id)) continue;
+    const v = relicValue(catalog, r.relic, { ...levels, star: starOf(r.id) });
+    for (const t of [(stat.byQuality[r.relic.quality] ??= zero()), stat.total]) {
+      t.base += v.base;
+      t.extra += v.total - v.base;
+      t.count++;
+    }
+  }
+  return {
+    qualities: STAR_QUALITIES.filter((q) => qualities.has(q)),
+    groups: kept.map((g) => ({ key: g.key, label: g.label, stats: g.options.map((p) => stats.get(p)) })),
   };
 }
 
