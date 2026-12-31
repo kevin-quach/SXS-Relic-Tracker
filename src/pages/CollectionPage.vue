@@ -59,7 +59,7 @@ const levels = computed(() => ({
 const rows = computed(() => (catalog.value ? buildRows(catalog.value, store.data) : []));
 // Only the relic series the server has unlocked (Server progress, shared with the Special Stat Summary).
 const released = (seriesId) => !store.isExcluded(seriesId);
-const summary = computed(() => collectionSummary(rows.value, store.relicCollected, released));
+const summary = computed(() => collectionSummary(rows.value, store.relicCollected, released, store.relicStar));
 // How many relics the server hasn't released yet (hidden unless the Released filter says All).
 const unreleased = computed(() => rows.value.filter((r) => !isReleased(r, released)).length);
 const regions = computed(() => store.data.regions.map((r) => ({ id: r.id, name: r.name })));

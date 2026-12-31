@@ -50,6 +50,9 @@ import { propName } from './value.js';
 /** Rarities, rarest first: the rarity filter's order, and the order the Icon column sorts by. */
 export const STAR_QUALITIES = ['Divine', 'Mythic', 'Legendary', 'Epic', 'Rare'];
 
+/** The star levels a collected relic can be at: 0★–5★ and awakened (6). */
+export const STAR_LEVELS = 7;
+
 /** A relic from no relic series (an event's, an NPC's): its region and relic series. */
 export const OTHER = 'Other';
 export const OTHER_ID = 'other';
@@ -244,14 +247,22 @@ export function pageList(page, pages, around = 2) {
 /**
  * How much of the collection is collected: per relic series (in page order, grouped by region; relics from no relic
  * series last, as Event under Other), per element (in ELEMENTS order, with the same counts per rarity), per rarity,
- * and overall. Counts every relic, whatever the filters, but only in
+ * per rarity again with its count per element (`rarities`, Divine too, with `byElement`, the count per element over
+ * every rarity), and overall; and how the collected relics are spread over the star levels (`stars`: per rarity and overall, a count
+ * for each of 0★–5★ and awakened, index = star level). Counts every relic, whatever the filters, but only in
  * the relic series `released` says the server has unlocked (Server progress); relics from no relic series always count.
  * @param {StarRow[]} rows
  * @param {(id: string) => boolean} collected
  * @param {(seriesId: string) => boolean} [released]
- * @returns {{ qualities: string[], regions: RegionSummary[], elements: SeriesSummary[], byQuality: Record<string, Count>, all: Count }}
+ * @param {(id: string) => number} [starOf] a collected relic's star level, 0–6 (6: awakened)
+ * @returns {{ qualities: string[], regions: RegionSummary[], elements: SeriesSummary[], byQuality: Record<string, Count>,
+ *   all: Count, shown: Count, rarities: SeriesSummary[], byElement: Record<string, Count>,
+ *   stars: { byQuality: Record<string, number[]>, all: number[] } }}
+ * Divine has no column by region or by element (`qualities` leaves it out: its two relics are event ones), so a relic
+ * series' or element's `all`, and `shown` (their total), leave it out too, or All would count what no column shows;
+ * `all` (overall), `rarities` and `stars` count it.
  */
-export function collectionSummary(rows, collected, released = () => true) {
+export function collectionSummary(rows, collected, released = () => true, starOf = () => 0) {
   const count = () => ({ have: 0, total: 0 });
   const add = (c, on) => {
     c.total++;
@@ -260,7 +271,12 @@ export function collectionSummary(rows, collected, released = () => true) {
   const regions = new Map();
   const elements = new Map(ELEMENTS.map((e) => [e, { id: e, name: e, byQuality: {}, all: count() }]));
   const byQuality = {};
+  const byElement = Object.fromEntries(ELEMENTS.map((e) => [e, count()]));
   const all = count();
+  const shown = count();
+  const levels = () => Array(STAR_LEVELS).fill(0);
+  const stars = { byQuality: {}, all: levels() };
+  const rarityElements = {};
   const sorted = rows.filter((r) => isReleased(r, released)).sort((a, b) => a.regionOrder - b.regionOrder || a.seriesOrder - b.seriesOrder);
   for (const r of sorted) {
     if (!regions.has(r.regionId)) regions.set(r.regionId, { id: r.regionId, name: r.region, series: new Map(), all: count() });
@@ -270,24 +286,42 @@ export function collectionSummary(rows, collected, released = () => true) {
     const series = region.series.get(key);
     const on = collected(r.id);
     const q = r.relic.quality;
+    const column = q !== 'Divine';
     add((series.byQuality[q] ??= count()), on);
-    add(series.all, on);
-    add(region.all, on);
+    if (column) add(series.all, on);
+    if (column) add(region.all, on);
     const element = elements.get(r.relic.element);
     if (element) {
       add((element.byQuality[q] ??= count()), on);
-      add(element.all, on);
+      if (column) add(element.all, on);
+      add(byElement[r.relic.element], on);
     }
     add((byQuality[q] ??= count()), on);
     add(all, on);
+    if (column) add(shown, on);
+    rarityElements[q] ??= {};
+    if (element) add((rarityElements[q][r.relic.element] ??= count()), on);
+    if (on) {
+      const n = Math.min(Math.max(starOf(r.id) | 0, 0), STAR_LEVELS - 1);
+      (stars.byQuality[q] ??= levels())[n]++;
+      stars.all[n]++;
+    }
   }
   return {
-    // Divine has a column of its own nowhere: its two relics are event ones, counted in Other's All.
     qualities: STAR_QUALITIES.filter((q) => byQuality[q] && q !== 'Divine'),
+    rarities: STAR_QUALITIES.filter((q) => byQuality[q]).map((q) => ({
+      id: q,
+      name: q,
+      byElement: rarityElements[q],
+      all: byQuality[q],
+    })),
+    byElement,
+    shown,
     regions: [...regions.values()].map((g) => ({ ...g, series: [...g.series.values()] })),
     elements: [...elements.values()].filter((e) => e.all.total),
     byQuality,
     all,
+    stars,
   };
 }
 

@@ -1,9 +1,10 @@
 <script setup>
 /**
- * The Collection Tracker's summary, in two tabs (TabBar): **By region** (the default) is how much of each relic series
- * is collected, per rarity, grouped by region (relics from no relic series last, under Other); **By element** is the
- * same per element. The overall count is in its header. The tab is remembered per browser (`star-summary-tab`). Counts every relic, whatever the
- * filters (collectionSummary in core/collection/table.js). Each bar has its count and its % above it (the % muted, at
+ * The Collection Tracker's summary, in four tabs (TabBar): **By region** (the default) is how much of each relic
+ * series is collected, per rarity, grouped by region (relics from no relic series last, under Other); **By element** is
+ * the same per element; **By rarity** is each rarity (Divine too) per element; **By stars** (StarSpread) is how the relics collected are spread over 0★ to awakened. The
+ * overall count is in its header. The tab is remembered per browser (`star-summary-tab`). Counts every relic, whatever
+ * the filters (collectionSummary in core/collection/table.js). Each bar has its count and its % above it (the % muted, at
  * its right end, so the counts line up). Selecting the header folds it away, remembered per browser
  * (`star-summary-open`); until chosen, it starts open, but folded on phones. When it's wider than the screen it
  * scrolls sideways, the relic series names staying at the left.
@@ -12,7 +13,8 @@ import { computed } from 'vue';
 import ColorSwatch from '../ui/ColorSwatch.vue';
 import ElementIcon from '../ui/ElementIcon.vue';
 import TabBar from '../ui/TabBar.vue';
-import { QUALITY_COLORS } from '../../data/index.js';
+import StarSpread from './StarSpread.vue';
+import { ELEMENTS, QUALITY_COLORS } from '../../data/index.js';
 import { usePersistentRef } from '../../composables/usePersistentRef.js';
 import { mobile } from '../../composables/media.js';
 
@@ -31,6 +33,8 @@ const overall = computed(() => props.summary.all);
 const TABS = [
   { key: 'region', label: 'By region', first: 'Relic series', foot: 'All relic series' },
   { key: 'element', label: 'By element', first: 'Element', foot: 'All elements' },
+  { key: 'rarity', label: 'By rarity', first: 'Rarity', foot: 'All rarities' },
+  { key: 'stars', label: 'By stars' },
 ];
 const saved = usePersistentRef('star-summary-tab', 'region');
 const tab = computed({
@@ -38,10 +42,35 @@ const tab = computed({
   set: (v) => (saved.value = v),
 });
 const view = computed(() => TABS.find((t) => t.key === tab.value));
-// The rows, in groups under a heading: regions' relic series, or the elements as one group with no heading.
-const groups = computed(() =>
-  tab.value === 'region' ? props.summary.regions : [{ id: 'elements', name: null, series: props.summary.elements }],
-);
+
+/**
+ * The table tabs, one template: rows in groups under a heading (regions' relic series; the elements or the rarities as
+ * one group with no heading), a column per rarity (by region, by element; bars in the rarity's colour) or per element
+ * (by rarity; bars in the row's rarity colour), each cell a count; then All, the row's total, and a totals row.
+ * Divine has no column (its two relics are event ones), so All and the totals leave it out there (`shown`); by rarity
+ * it's a row, and its totals count every relic (`all`).
+ */
+const table = computed(() => {
+  const s = props.summary;
+  if (tab.value === 'rarity') {
+    return {
+      groups: [{ id: 'rarities', name: null, series: s.rarities }],
+      columns: ELEMENTS.filter((e) => s.byElement[e]?.total).map((e) => ({ key: e, element: true })),
+      cell: (row, c) => row.byElement[c.key],
+      bar: (row) => QUALITY_COLORS[row.id].color,
+      foot: (c) => s.byElement[c.key],
+      footAll: s.all,
+    };
+  }
+  return {
+    groups: tab.value === 'region' ? s.regions : [{ id: 'elements', name: null, series: s.elements }],
+    columns: s.qualities.map((q) => ({ key: q, color: QUALITY_COLORS[q].color })),
+    cell: (row, c) => row.byQuality[c.key],
+    bar: (row, c) => c.color,
+    foot: (c) => s.byQuality[c.key],
+    footAll: s.shown,
+  };
+});
 </script>
 
 <template>
@@ -82,23 +111,29 @@ const groups = computed(() =>
         class="overflow-x-auto select-none"
         :data-summary-panel="tab"
       >
-        <table class="w-full border-collapse text-sm">
+        <StarSpread v-if="tab === 'stars'" :summary="summary" />
+        <table v-else class="w-full border-collapse text-sm">
           <thead class="bg-raised">
             <tr>
               <th scope="col" class="eyebrow sticky left-0 z-10 bg-raised py-2 pr-3 pl-4 text-left sm:pl-6">
                 {{ view.first }}
               </th>
-              <th v-for="q in summary.qualities" :key="q" scope="col" class="eyebrow px-2 py-2 text-left">
-                <span class="flex items-center gap-1.5"><ColorSwatch :color="QUALITY_COLORS[q].color" />{{ q }}</span>
+              <th v-for="c in table.columns" :key="c.key" scope="col" class="eyebrow px-2 py-2 text-left">
+                <span class="flex items-center gap-1.5"
+                  ><ElementIcon v-if="c.element" :element="c.key" class="size-4" /><ColorSwatch
+                    v-else
+                    :color="c.color"
+                  />{{ c.key }}</span
+                >
               </th>
               <th scope="col" class="eyebrow py-2 pr-4 pl-2 text-left sm:pr-6">All</th>
             </tr>
           </thead>
-          <tbody v-for="g in groups" :key="g.id">
+          <tbody v-for="g in table.groups" :key="g.id">
             <tr v-if="g.name" class="border-t border-line">
               <th
                 scope="colgroup"
-                :colspan="summary.qualities.length + 2"
+                :colspan="table.columns.length + 2"
                 class="pt-3 pb-1 pl-4 text-left text-xs font-semibold tracking-wide text-muted uppercase sm:pl-6"
               >
                 {{ g.name }}
@@ -107,29 +142,32 @@ const groups = computed(() =>
             <tr v-for="s in g.series" :key="s.id" class="group hover:bg-row-hover" :data-summary-series="s.id">
               <th scope="row" class="py-1.5 pr-3 pl-4 text-left font-medium whitespace-nowrap sm:pl-6" :class="pinned">
                 <span class="flex items-center gap-2"
-                  ><ElementIcon v-if="tab === 'element'" :element="s.id" class="size-4" />{{ s.name }}</span
+                  ><ElementIcon v-if="tab === 'element'" :element="s.id" class="size-4" /><ColorSwatch
+                    v-else-if="tab === 'rarity'"
+                    :color="QUALITY_COLORS[s.id].color"
+                  />{{ s.name }}</span
                 >
               </th>
-              <td v-for="q in summary.qualities" :key="q" class="min-w-32 px-2 py-1.5">
-                <template v-if="s.byQuality[q]">
+              <td v-for="c in table.columns" :key="c.key" class="min-w-32 px-2 py-1.5">
+                <template v-if="table.cell(s, c)?.total">
                   <span
                     class="flex items-center gap-1 font-mono text-xs"
-                    :class="s.byQuality[q].have === s.byQuality[q].total ? 'text-good' : 'text-ink'"
+                    :class="table.cell(s, c).have === table.cell(s, c).total ? 'text-good' : 'text-ink'"
                   >
-                    {{ s.byQuality[q].have }} / {{ s.byQuality[q].total }}
-                    <FaIcon v-if="s.byQuality[q].have === s.byQuality[q].total" icon="check" class="text-[10px]" />
+                    {{ table.cell(s, c).have }} / {{ table.cell(s, c).total }}
+                    <FaIcon v-if="table.cell(s, c).have === table.cell(s, c).total" icon="check" class="text-[10px]" />
                     <span
                       class="ml-auto pl-2"
-                      :class="s.byQuality[q].have === s.byQuality[q].total ? 'text-good' : 'text-muted'"
+                      :class="table.cell(s, c).have === table.cell(s, c).total ? 'text-good' : 'text-muted'"
                       data-summary-pct
                     >
-                      {{ pct(s.byQuality[q]) }}%
+                      {{ pct(table.cell(s, c)) }}%
                     </span>
                   </span>
                   <span class="mt-1 block h-1 overflow-hidden rounded-xs bg-line" aria-hidden="true">
                     <span
                       class="block h-full"
-                      :style="{ width: `${pct(s.byQuality[q])}%`, background: QUALITY_COLORS[q].color }"
+                      :style="{ width: `${pct(table.cell(s, c))}%`, background: table.bar(s, c) }"
                     />
                   </span>
                 </template>
@@ -152,13 +190,15 @@ const groups = computed(() =>
               <th scope="row" class="sticky left-0 z-10 bg-surface py-2 pr-3 pl-4 text-left font-semibold sm:pl-6">
                 {{ view.foot }}
               </th>
-              <td v-for="q in summary.qualities" :key="q" class="px-2 py-2 font-mono text-xs font-semibold">
+              <td v-for="c in table.columns" :key="c.key" class="px-2 py-2 font-mono text-xs font-semibold">
                 <span class="flex items-center">
-                  {{ n(summary.byQuality[q].have) }} / {{ n(summary.byQuality[q].total) }}
-                  <span class="ml-auto pl-2 text-muted">{{ pct(summary.byQuality[q]) }}%</span>
+                  {{ n(table.foot(c).have) }} / {{ n(table.foot(c).total) }}
+                  <span class="ml-auto pl-2 text-muted">{{ pct(table.foot(c)) }}%</span>
                 </span>
               </td>
-              <td class="py-2 pr-4 pl-2 font-mono text-xs font-semibold sm:pr-6">{{ pct(overall) }}%</td>
+              <td class="py-2 pr-4 pl-2 font-mono text-xs font-semibold sm:pr-6" data-summary-foot-all>
+                {{ pct(table.footAll) }}%
+              </td>
             </tr>
           </tfoot>
         </table>

@@ -120,17 +120,43 @@ describe('the star table (core/collection/table.js)', () => {
     expect(sum.all).toEqual({ have: 2, total: catalog.relics.length });
     expect(sum.qualities).toEqual(['Mythic', 'Legendary', 'Epic', 'Rare']);
     const series = sum.regions.flatMap((g) => g.series);
-    expect(series.reduce((n, s) => n + s.all.total, 0)).toBe(catalog.relics.length);
+    expect(series.reduce((n, s) => n + s.all.total, 0)).toBe(sum.shown.total);
+    expect(sum.shown.total + sum.byQuality.Divine.total).toBe(catalog.relics.length);
     expect(sum.regions.at(-1).name).toBe(OTHER);
     const syl = series.find((s) => s.id === 'syl');
     expect(syl.byQuality.Mythic.have).toBe(1);
     expect(sum.byQuality.Mythic.have).toBe(2);
   });
 
+  it('spreads the collected relics over the star levels, per rarity and overall', () => {
+    const stars = { 61301: 0, 61302: 3, 61303: 6, 61405: 3 };
+    const sum = collectionSummary(rows, (id) => id in stars, undefined, (id) => stars[id]);
+    expect(sum.stars.all).toEqual([1, 0, 0, 2, 0, 0, 1]);
+    expect(sum.stars.all.reduce((a, b) => a + b, 0)).toBe(sum.all.have);
+    const q = rows.find((r) => r.id === '61301').relic.quality;
+    expect(sum.stars.byQuality[q].reduce((a, b) => a + b, 0)).toBe(sum.byQuality[q].have);
+  });
+
+  it('leaves Divine out of All by region and element, where it has no column, but counts it by rarity', () => {
+    const divine = rows.find((r) => r.relic.quality === 'Divine');
+    const sum = collectionSummary(rows, (id) => id === divine.id);
+    const series = sum.regions.flatMap((g) => g.series).find((s) => s.byQuality.Divine);
+    expect(series.all.have).toBe(0);
+    expect(sum.shown.have).toBe(0);
+    expect(sum.elements.every((e) => e.all.have === 0)).toBe(true);
+    expect(sum.all.have).toBe(1);
+    const row = sum.rarities.find((r) => r.id === 'Divine');
+    expect(row.all.have).toBe(1);
+    expect(row.byElement[divine.relic.element].have).toBe(1);
+    expect(sum.byElement[divine.relic.element].have).toBe(1);
+    expect(sum.rarities.map((r) => r.id)).toEqual(['Divine', 'Mythic', 'Legendary', 'Epic', 'Rare']);
+  });
+
   it('sums the collection per element too, in element order, every relic counted once', () => {
     const sum = collectionSummary(rows, (id) => id === '61301');
     expect(sum.elements.map((e) => e.id)).toEqual(['Light', 'Dark', 'Wind', 'Water', 'Fire']);
-    expect(sum.elements.reduce((n, e) => n + e.all.total, 0)).toBe(catalog.relics.length);
+    expect(sum.elements.reduce((n, e) => n + e.all.total, 0)).toBe(sum.shown.total);
+    expect(Object.values(sum.byElement).reduce((n, c) => n + c.total, 0)).toBe(catalog.relics.length);
     const el = rows.find((r) => r.id === '61301').relic.element;
     expect(sum.elements.find((e) => e.id === el).all.have).toBe(1);
   });
