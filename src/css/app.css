@@ -40,7 +40,7 @@
   --color-ground: light-dark(oklch(0.951 var(--chroma-neutral) var(--hue-neutral)), oklch(0.196 var(--chroma-neutral) var(--hue-neutral))); /* page background */
   --color-surface: light-dark(oklch(0.992 var(--chroma-neutral) var(--hue-neutral)), oklch(0.232 var(--chroma-neutral) var(--hue-neutral))); /* cards, header */
   --color-raised: light-dark(oklch(0.957 var(--chroma-neutral) var(--hue-neutral)), oklch(0.268 var(--chroma-neutral) var(--hue-neutral))); /* hover, insets */
-  --color-row-hover: color-mix(in oklab, var(--color-raised) 60%, var(--color-surface)); /* a fold header under the pointer (the Collection summary's, Filters') */
+  --color-row-hover: color-mix(in oklab, var(--color-raised) 60%, var(--color-surface)); /* a table row or fold header under the pointer (solid, for sticky cells) */
   --color-line: light-dark(oklch(0.883 var(--chroma-neutral) var(--hue-neutral)), oklch(0.325 var(--chroma-neutral) var(--hue-neutral))); /* borders */
   --color-line-strong: light-dark(oklch(0.62 var(--chroma-neutral) var(--hue-neutral)), oklch(0.56 var(--chroma-neutral) var(--hue-neutral))); /* control borders: at least 3:1 on surface and raised (WCAG 1.4.11) */
   /* Frosted glass over a blur: mutes what's behind so the text on it stays readable. */

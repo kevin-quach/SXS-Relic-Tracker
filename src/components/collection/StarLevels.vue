@@ -4,7 +4,7 @@
  * follows. Relic level; **Server progress**, a button opening a menu with the same panel as the Special Stat
  * Summary's Tracking menu (ServerProgress, shared state), from which the season comes (the latest region unlocked:
  * Aqualis is Season 1; worked out by the page, `season`); and Season level, up to that season's max. The page keeps
- * the levels (per browser).
+ * the levels (per browser). Their fields' borders are the cards' colour (`line`), like the search's.
  */
 import { computed } from 'vue';
 import NumberInput from '../ui/NumberInput.vue';
@@ -49,7 +49,7 @@ const size = computed(() => (hasTouch.value ? 'lg' : 'md'));
           :value="level"
           :min="1"
           :max="catalog.maxLevel"
-          class="h-9 pointer-coarse:h-11"
+          class="h-9 border-line focus:border-accent-rail pointer-coarse:h-11"
           data-relic-level
           @commit="setLevel"
         />
@@ -63,7 +63,7 @@ const size = computed(() => (hasTouch.value ? 'lg' : 'md'));
               v-bind="attrs"
               aria-labelledby="star-server-progress star-server-progress-value"
               class="relative flex w-full cursor-pointer items-center rounded-ctl border bg-surface pr-9 pl-3 text-left text-sm font-normal text-ink hover:border-accent-rail focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              :class="[size === 'lg' ? 'h-11' : 'h-9', open ? 'border-accent-rail' : 'border-line-strong']"
+              :class="[size === 'lg' ? 'h-11' : 'h-9', open ? 'border-accent-rail' : 'border-line']"
               data-server-progress-button
               @click="toggle"
             >
@@ -88,7 +88,7 @@ const size = computed(() => (hasTouch.value ? 'lg' : 'md'));
           :min="0"
           :max="seasonMax"
           :disabled="!season"
-          class="h-9 disabled:opacity-50 pointer-coarse:h-11"
+          class="h-9 border-line focus:border-accent-rail disabled:opacity-50 pointer-coarse:h-11"
           data-season-level
           @commit="setSeasonLevel"
         />

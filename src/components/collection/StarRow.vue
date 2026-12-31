@@ -1,19 +1,22 @@
 <script setup>
 /**
- * One relic in the Collection Tracker: a table row (or, on phones, a card) with its icon, which collects it or takes
- * it back (StarCollect), its effect at your levels (the 0★ value, then the green extra from its stars), its stars
- * (StarRating, as in the popover: picking a star collects it), its element, region and relic series, and a "+" that
- * opens its details underneath: a conditional relic's condition, its element stat, its set and NPC affinity.
- * Condensed: one line, a smaller icon and stars; its rarity and "Conditional" move into the details (on phones its
- * region, relic series and element too). A row's background lights up a little under the pointer.
+ * One relic in the Collection Tracker: a table row (or, on phones, a card). In the table: the Relic column, its icon
+ * and name (cut short with …), which collects it or takes it back (StarCollect); then, as the Columns menu shows them
+ * (`columns`), its stars (StarRating, as in the popover: picking a star collects it), its rarity, its stat (the
+ * stat's name, then its 0★ value at your levels and the green extra from its stars), its element, region and relic
+ * series; and a "+" that opens its details underneath: its full name, what hidden columns would say, a conditional
+ * relic's condition, its element stat, its set and NPC affinity. Condensed: one line, a smaller icon and stars (on
+ * phones its rarity, element, region and relic series move into the details).
  * A checkbox first (selecting is bulk edit), which emits select with whether shift was held (a range, as in Gmail);
- * a selected row is tinted.
+ * a selected row is tinted, any other lights up a little under the pointer (`--color-row-hover`).
  */
 import { computed } from 'vue';
 import StarCollect from './StarCollect.vue';
 import StarRating from '../relic-stats/StarRating.vue';
 import ElementIcon from '../ui/ElementIcon.vue';
 import CheckBox from '../ui/CheckBox.vue';
+import ColorSwatch from '../ui/ColorSwatch.vue';
+import { QUALITY_COLORS } from '../../data/index.js';
 import { CARD_CHECK, CHECK_CELL, CHECK_HIT } from './check.js';
 import { nameColor } from '../relic-stats/row-names.js';
 import { useTrackerStore } from '../../stores/tracker.js';
@@ -28,6 +31,7 @@ const props = defineProps({
   condensed: { type: Boolean, default: false },
   open: { type: Boolean, default: false },
   selected: { type: Boolean, default: false },
+  columns: { type: Object, default: () => new Set() }, // the table's columns shown (keys), besides Relic
 });
 defineEmits(['toggle', 'select']);
 const store = useTrackerStore();
@@ -46,13 +50,15 @@ const extra = computed(() => (value.value ? value.value.total - value.value.base
 const details = computed(() => {
   const r = relic.value;
   const out = [];
-  if (props.condensed) {
-    out.push({ label: 'Rarity', text: r.quality });
-    if (props.card) {
-      out.push({ label: 'Element', text: r.element });
-      out.push({ label: 'From', text: `${props.row.region} · ${props.row.seriesName}` });
-    }
-  }
+  // What isn't on show: on a condensed card its rarity, element and where it's from; in the table its full name (cut
+  // short in the Relic column) and whatever hidden columns would say.
+  const shows = (key) => (props.card ? !props.condensed : props.columns.has(key));
+  if (!props.card) out.push({ label: 'Relic', text: r.name });
+  if (!shows('rarity')) out.push({ label: 'Rarity', text: r.quality });
+  if (!props.card && !shows('stat') && effect.value) out.push({ label: 'Stat', text: effect.value, extra: extra.value, prop: r.prop });
+  if (!shows('element')) out.push({ label: 'Element', text: r.element });
+  if (!shows('region') || !shows('series')) out.push({ label: 'From', text: `${props.row.region} · ${props.row.seriesName}` });
+  if (!props.card && !shows('series') && unreleased.value) out.push({ label: 'Released', text: 'Not released yet' });
   if (r.task && value.value) {
     out.push({ label: 'Condition', text: conditionText(props.catalog, r, value.value.per) });
     const lv = props.levels.level + (props.levels.season ? props.levels.seasonLevel : 0);
@@ -77,7 +83,7 @@ const expandBtn =
   <template v-if="!card">
     <tr
       class="border-t border-line align-middle transition-colors"
-      :class="{ 'bg-accent-wash': selected }"
+      :class="selected ? 'bg-accent-wash' : 'hover:bg-row-hover'"
       :data-star-row="relic.id"
     >
       <td :class="[cell, CHECK_CELL]">
@@ -90,30 +96,26 @@ const expandBtn =
         </span>
       </td>
       <td :class="cell"><StarCollect :relic="relic" :condensed="condensed" /></td>
-      <td :class="cell">
-        <p v-if="condensed" class="truncate text-sm">
-          <span class="font-semibold" :style="nameColor(relic.quality)">{{ relic.name }}</span>
-          <template v-if="effect">
-            <span class="text-muted"> · </span>{{ effect }}<span v-if="extra > 0" class="ml-1 font-mono font-semibold text-good">+{{ fmt(relic.prop, extra) }}</span>
-          </template>
-        </p>
-        <template v-else>
-          <p class="text-sm">
-            <span class="font-semibold" :style="nameColor(relic.quality)">{{ relic.name }}</span>
-            <span class="ml-1.5 text-xs text-muted">{{ relic.quality }}</span>
-          </p>
-          <p v-if="effect" class="text-sm">
-            {{ effect }}<span v-if="extra > 0" class="ml-1.5 font-mono font-semibold text-good">+{{ fmt(relic.prop, extra) }}</span>
-            <span v-if="relic.task" class="ml-2 rounded-xs border border-line px-1 py-px text-[11px] text-muted">Conditional</span>
-          </p>
-        </template>
+      <td v-if="columns.has('stars')" :class="cell"><StarRating :tick-key="relic.id" :large="hasTouch" :small="condensed" class="w-fit" /></td>
+      <td v-if="columns.has('rarity')" :class="cell" class="text-sm whitespace-nowrap">
+        <span class="flex items-center gap-1.5"><ColorSwatch :color="QUALITY_COLORS[relic.quality].color" />{{ relic.quality }}</span>
       </td>
-      <td :class="cell"><StarRating :tick-key="relic.id" :large="hasTouch" :small="condensed" class="w-fit" /></td>
-      <td :class="cell" class="text-sm">
+      <!-- The stat on its own: its name, then the 0★ value and the green extra from stars, in figures that line up. -->
+      <td v-if="columns.has('stat')" :class="cell" class="text-sm" data-stat-cell>
+        <template v-if="value">
+          {{ row.statName }}
+          <span class="whitespace-nowrap"
+            ><span class="font-mono tabular-nums">+{{ fmt(relic.prop, value.base) }}</span
+            ><span v-if="extra > 0" class="ml-1 font-mono text-good tabular-nums">+{{ fmt(relic.prop, extra) }}</span></span
+          >
+        </template>
+        <span v-else class="text-faint">—</span>
+      </td>
+      <td v-if="columns.has('element')" :class="cell" class="text-sm">
         <span class="flex items-center gap-1.5 whitespace-nowrap"><ElementIcon :element="relic.element" class="size-4" />{{ relic.element }}</span>
       </td>
-      <td :class="cell" class="text-sm">{{ row.region }}</td>
-      <td :class="cell" class="text-sm">
+      <td v-if="columns.has('region')" :class="cell" class="text-sm">{{ row.region }}</td>
+      <td v-if="columns.has('series')" :class="cell" class="text-sm">
         {{ row.seriesName }}
         <span v-if="unreleased" :class="[LOCK_TAG, condensed ? 'ml-1.5' : 'mt-0.5 flex w-fit']" data-unreleased>
           <FaIcon icon="lock" class="text-[9px]" />Not released yet
@@ -135,13 +137,12 @@ const expandBtn =
     </tr>
     <tr v-if="open" :id="detailsId" class="bg-raised">
       <td />
-      <td />
-      <td colspan="6" class="py-2.5 pr-3">
+      <td :colspan="columns.size + 2" class="py-2.5 pr-3">
         <dl class="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[max-content_1fr]">
           <template v-for="d in details" :key="d.label">
             <dt class="text-muted">{{ d.label }}</dt>
             <dd>
-              {{ d.text }}<span v-if="d.extra > 0" class="ml-1.5 font-mono font-semibold text-good">+{{ fmt(d.prop, d.extra) }}</span>
+              {{ d.text }}<span v-if="d.extra > 0" class="ml-1.5 font-mono text-good">+{{ fmt(d.prop, d.extra) }}</span>
             </dd>
           </template>
           <dd v-if="!details.length" class="text-muted">Nothing more to show.</dd>
@@ -153,7 +154,7 @@ const expandBtn =
   <li
     v-else
     class="flex flex-col border-t border-line px-3 transition-colors"
-    :class="[condensed ? 'gap-1 py-1.5' : 'gap-2 py-2.5', { 'bg-accent-wash': selected }]"
+    :class="[condensed ? 'gap-1 py-1.5' : 'gap-2 py-2.5', selected ? 'bg-accent-wash' : 'hover:bg-row-hover']"
     :data-star-row="relic.id"
   >
     <div class="flex items-center gap-2.5">
@@ -180,11 +181,10 @@ const expandBtn =
             <span class="ml-1.5 text-xs text-muted">{{ relic.quality }}</span>
           </p>
           <p v-if="effect" class="text-sm">
-            {{ effect }}<span v-if="extra > 0" class="ml-1.5 font-mono font-semibold text-good">+{{ fmt(relic.prop, extra) }}</span>
+            {{ effect }}<span v-if="extra > 0" class="ml-1.5 font-mono text-good">+{{ fmt(relic.prop, extra) }}</span>
           </p>
           <p class="text-xs text-muted">
-            <ElementIcon :element="relic.element" class="mr-1 inline-block size-3.5 align-[-3px]" />{{ relic.element }} · {{ row.region }} · {{ row.seriesName
-            }}<template v-if="relic.task"> · Conditional</template>
+            <ElementIcon :element="relic.element" class="mr-1 inline-block size-3.5 align-[-3px]" />{{ relic.element }} · {{ row.region }} · {{ row.seriesName }}
           </p>
           <span v-if="unreleased" :class="[LOCK_TAG, 'mt-1']" data-unreleased><FaIcon icon="lock" class="text-[9px]" />Not released yet</span>
         </template>
@@ -206,7 +206,7 @@ const expandBtn =
       <template v-for="d in details" :key="d.label">
         <dt class="text-muted">{{ d.label }}</dt>
         <dd>
-          {{ d.text }}<span v-if="d.extra > 0" class="ml-1.5 font-mono font-semibold text-good">+{{ fmt(d.prop, d.extra) }}</span>
+          {{ d.text }}<span v-if="d.extra > 0" class="ml-1.5 font-mono text-good">+{{ fmt(d.prop, d.extra) }}</span>
         </dd>
       </template>
       <dd v-if="!details.length" class="col-span-2 text-muted">Nothing more to show.</dd>

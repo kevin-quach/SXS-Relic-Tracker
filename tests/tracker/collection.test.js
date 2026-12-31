@@ -88,14 +88,11 @@ describe('the star table (core/collection/table.js)', () => {
   it('sorts both ways, ties by relic series, rarity, id', () => {
     const ctx = { value: () => 0, stars: (r) => (r.id === '61301' ? 6 : -1) };
     expect(sortRows(rows, { key: 'stars', dir: 'desc' }, ctx)[0].id).toBe('61301');
-    // Collected first, then rarest first; the other way round: missing first, commonest first.
-    const byCollected = sortRows(rows, { key: 'collected', dir: 'asc' }, ctx);
-    expect(byCollected[0].id).toBe('61301');
-    expect(byCollected[1].relic.quality).toBe('Divine');
-    const back = sortRows(rows, { key: 'collected', dir: 'desc' }, ctx);
-    expect(back[0].relic.quality).toBe('Rare');
-    expect(back.at(-1).id).toBe('61301');
+    expect(sortRows(rows, { key: 'rarity', dir: 'asc' }, ctx)[0].relic.quality).toBe('Divine');
+    expect(sortRows(rows, { key: 'rarity', dir: 'desc' }, ctx)[0].relic.quality).toBe('Rare');
     expect(sortRows(rows, { key: 'region', dir: 'desc' }, ctx)[0].region).toBe(OTHER);
+    const byName = sortRows(rows, { key: 'name', dir: 'asc' }, ctx).map((r) => r.relic.name);
+    expect(byName).toEqual([...byName].sort((x, y) => x.localeCompare(y)));
     expect(sortRows(rows, { key: 'element', dir: 'asc' }, ctx)[0].relic.element).toBe('Light');
     expect(sortRows(rows, { key: 'element', dir: 'desc' }, ctx)[0].relic.element).toBe('Fire');
     expect(nextSort({ key: 'stat', dir: 'asc' }, 'stat')).toEqual({ key: 'stat', dir: 'desc' });

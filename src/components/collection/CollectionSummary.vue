@@ -18,7 +18,7 @@ const props = defineProps({
 const choice = usePersistentRef('star-summary-open', null);
 const open = computed({ get: () => choice.value ?? !mobile.value, set: (v) => (choice.value = v) });
 // The names' column stays put while the rest scrolls sideways, so it needs a solid background, lit like its row's.
-const pinned = 'sticky left-0 z-10 bg-surface';
+const pinned = 'sticky left-0 z-10 bg-surface group-hover:bg-row-hover';
 
 const n = (x) => x.toLocaleString('en-US');
 const pct = (c) => (c.total ? Math.floor((c.have / c.total) * 100) : 0);
@@ -43,7 +43,7 @@ const overall = computed(() => props.summary.all);
         <FaIcon icon="chevron-down" class="ml-auto text-xs text-muted transition-transform" :class="{ '-rotate-90': !open }" />
       </button>
     </h2>
-    <div v-show="open" id="collection-summary-body" class="overflow-x-auto border-t border-line">
+    <div v-show="open" id="collection-summary-body" class="overflow-x-auto border-t border-line select-none">
       <table class="w-full border-collapse text-sm">
         <thead class="bg-raised">
           <tr>
@@ -60,7 +60,7 @@ const overall = computed(() => props.summary.all);
               {{ g.name }}
             </th>
           </tr>
-          <tr v-for="s in g.series" :key="s.id" :data-summary-series="s.id">
+          <tr v-for="s in g.series" :key="s.id" class="group hover:bg-row-hover" :data-summary-series="s.id">
             <th scope="row" class="py-1.5 pr-3 pl-4 text-left font-medium whitespace-nowrap sm:pl-6" :class="pinned">{{ s.name }}</th>
             <td v-for="q in summary.qualities" :key="q" class="min-w-24 px-2 py-1.5">
               <template v-if="s.byQuality[q]">

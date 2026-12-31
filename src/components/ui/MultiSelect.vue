@@ -10,7 +10,8 @@
  *   presets   [{ name, label?, options }], as ChipFilter's
  *   labels    { key: text } (else the key)
  *   noun      what an option is, plural ("stats"), for the button's count
- * Emits toggle(key), clear() and set(keys) (a preset).
+ * Emits toggle(key), clear() and set(keys) (a preset). Its border is the cards' colour (`line`), as the Collection
+ * Tracker's other fields (its only user).
  */
 import { computed } from 'vue';
 import DropdownMenu from './DropdownMenu.vue';
@@ -55,7 +56,7 @@ const ROW = 'flex cursor-pointer items-center gap-2.5 rounded-xs px-2 py-1.5 hov
         v-bind="attrs"
         :aria-label="`${label}: ${text}`"
         class="relative flex w-full cursor-pointer items-center rounded-ctl border bg-surface pr-9 pl-3 text-left text-sm text-ink hover:border-accent-rail focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        :class="[size === 'lg' ? 'h-11' : 'h-9', open ? 'border-accent-rail' : 'border-line-strong']"
+        :class="[size === 'lg' ? 'h-11' : 'h-9', open ? 'border-accent-rail' : 'border-line']"
         @click="toggle"
       >
         <span class="truncate">{{ text }}</span>

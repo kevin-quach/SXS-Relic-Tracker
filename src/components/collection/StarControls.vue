@@ -228,6 +228,7 @@ const total = computed(() => props.catalog.relics.length.toLocaleString('en-US')
         </div>
       </div>
     </section>
+    <hr class="my-2 border-line" />
     <div class="flex items-center gap-2">
       <label class="relative block min-w-0 flex-1">
         <span class="sr-only">Search relics</span>
@@ -236,7 +237,7 @@ const total = computed(() => props.catalog.relics.length.toLocaleString('en-US')
           v-model="query"
           type="search"
           placeholder="Search by name, set, stat, relic series, region…"
-          class="h-10 w-full rounded-ctl border border-line-strong bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:h-11"
+          class="h-10 w-full rounded-ctl border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-faint focus:border-accent-rail focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent pointer-coarse:h-11"
           data-star-search
         />
       </label>

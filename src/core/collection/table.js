@@ -42,7 +42,7 @@
  *
  * @typedef {{ qualities: string[], elements: string[], regions: string[], stats: string[], status: 'all'|'collected'|'missing', released: 'released'|'all' }} StarFilters   stats: effect
  *   properties; released: only relics the server has released (their relic series unlocked by Server progress), or all
- * @typedef {{ key: 'collected'|'stat'|'stars'|'element'|'region'|'series', dir: 'asc'|'desc' }} StarSort
+ * @typedef {{ key: 'name'|'rarity'|'stat'|'stars'|'element'|'region'|'series', dir: 'asc'|'desc' }} StarSort
  */
 import { ELEMENTS, STAT_GROUPS as STAT_PRESETS, regionsOf } from '../../data/index.js';
 import { propName } from './value.js';
@@ -180,7 +180,7 @@ export function filterRows(rows, f, query, collected, released = () => true) {
 }
 
 /** Each column's first direction when its header is chosen: Stars starts with the highest. */
-export const FIRST_DIR = { collected: 'asc', stat: 'asc', stars: 'desc', element: 'asc', region: 'asc', series: 'asc' };
+export const FIRST_DIR = { name: 'asc', rarity: 'asc', stat: 'asc', stars: 'desc', element: 'asc', region: 'asc', series: 'asc' };
 
 /** The sort after choosing a column's header: its first direction, or the other one if it's already sorted by it. */
 export const nextSort = (sort, key) =>
@@ -188,7 +188,7 @@ export const nextSort = (sort, key) =>
 
 /**
  * Sorted rows (a new array).
- *   collected: collected first ascending, then rarity (rarest first); stat: the stat's name, then its value; stars: not collected, 0★ … awakened;
+ *   name: the relic's name; rarity: rarest first ascending; stat: the stat's name, then its value; stars: not collected, 0★ … awakened;
  *   element: Light, Dark, Wind, Water, Fire (ELEMENTS); region, series: page order. Ties: relic series, then rarity, then id.
  * @param {StarRow[]} rows
  * @param {StarSort} sort
@@ -197,7 +197,8 @@ export const nextSort = (sort, key) =>
  */
 export function sortRows(rows, sort, ctx) {
   const by = {
-    collected: (a, b) => (ctx.stars(b) >= 0) - (ctx.stars(a) >= 0) || a.qualityOrder - b.qualityOrder,
+    rarity: (a, b) => a.qualityOrder - b.qualityOrder,
+    name: (a, b) => a.relic.name.localeCompare(b.relic.name),
     stat: (a, b) => a.statName.localeCompare(b.statName) || ctx.value(a) - ctx.value(b),
     stars: (a, b) => ctx.stars(a) - ctx.stars(b),
     element: (a, b) => a.elementOrder - b.elementOrder,

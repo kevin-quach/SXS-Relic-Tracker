@@ -131,6 +131,7 @@ function resetFilters() {
       <p v-else-if="!catalog" class="card p-6 text-muted" aria-live="polite">Loading relics…</p>
       <template v-else>
         <StarLevels v-model:level="level" v-model:season-level="seasonLevel" :catalog="catalog" :season="season" />
+        <hr class="my-2 border-line" />
         <CollectionSummary :summary="summary" />
         <StarControls
           v-model:filters="filters"

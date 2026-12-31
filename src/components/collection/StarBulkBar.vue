@@ -3,8 +3,8 @@
  * Bulk edit's actions, in place of the Rows bar over the Collection Tracker's table while any relic is selected (the
  * same height: BAR_H), and gone once none is: how many relics are selected (with "Select
  * all N" once a whole page is, as in Gmail), Collect, Take back, a star level for them all (0★ to 5★, Awakened; it
- * collects them too; a native select where touch is the main input) and Clear selection, on one line (icons on
- * phones). Sticks under the site header while the table scrolls. The page does the change
+ * collects them too; a native select where touch is the main input) and Clear selection, on one line (icons in a
+ * table under 896px wide). Sticks under the site header while the table scrolls. The page does the change
  * (store.bulkRelics) and keeps the selection, so another action can follow.
  */
 import StarIcon from '../ui/StarIcon.vue';
@@ -55,14 +55,15 @@ const btn =
       Select all {{ n(shown) }}
     </button>
     <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
-      <!-- On phones the buttons are icons, their names kept for screen readers, so the bar stays one line. -->
-      <BaseButton icon="check" class="h-8 pointer-coarse:h-11 max-sm:w-11 max-sm:justify-center max-sm:px-0" data-bulk-collect @click="$emit('collect')">
-        <span class="max-sm:sr-only">Collect</span>
+      <!-- In a narrow table (under 896px: the card is the @container) the buttons are icons, their names kept for screen
+           readers, so the bar stays one line. -->
+      <BaseButton icon="check" class="h-8 pointer-coarse:h-11 @max-4xl:w-8 @max-4xl:justify-center @max-4xl:px-0 pointer-coarse:@max-4xl:w-11" data-bulk-collect @click="$emit('collect')">
+        <span class="@max-4xl:sr-only">Collect</span>
       </BaseButton>
-      <BaseButton icon="rotate-left" class="h-8 pointer-coarse:h-11 max-sm:w-11 max-sm:justify-center max-sm:px-0" data-bulk-take-back @click="$emit('take-back')">
-        <span class="max-sm:sr-only">Take back</span>
+      <BaseButton icon="rotate-left" class="h-8 pointer-coarse:h-11 @max-4xl:w-8 @max-4xl:justify-center @max-4xl:px-0 pointer-coarse:@max-4xl:w-11" data-bulk-take-back @click="$emit('take-back')">
+        <span class="@max-4xl:sr-only">Take back</span>
       </BaseButton>
-      <span class="mx-1 h-6 w-px bg-line max-sm:hidden" aria-hidden="true" />
+      <span class="mx-1 h-6 w-px bg-line @max-4xl:hidden" aria-hidden="true" />
       <!-- Stars: a button per level with a mouse; where touch is the main input, one native select (its own picker),
            as seven 44px buttons would wrap the bar onto more lines. -->
       <NativeSelect v-if="hasTouch" model-value="" size="lg" class="w-24" aria-label="Set stars for the selected relics" data-bulk-stars @change="pickStars">
@@ -85,8 +86,8 @@ const btn =
           <template v-else>{{ s }}<StarIcon class="size-3" /></template>
         </button>
       </div>
-      <BaseButton icon="xmark" class="h-8 pointer-coarse:h-11 max-sm:w-11 max-sm:justify-center max-sm:px-0" data-bulk-clear @click="$emit('clear')">
-        <span class="max-sm:sr-only">Clear selection</span>
+      <BaseButton icon="xmark" class="h-8 pointer-coarse:h-11 @max-4xl:w-8 @max-4xl:justify-center @max-4xl:px-0 pointer-coarse:@max-4xl:w-11" data-bulk-clear @click="$emit('clear')">
+        <span class="@max-4xl:sr-only">Clear selection</span>
       </BaseButton>
     </div>
   </div>
