@@ -186,6 +186,7 @@ const total = computed(() => props.catalog.relics.length.toLocaleString('en-US')
             data-star-region
             @toggle="(o) => toggle('regions', o)"
             @clear="set({ regions: [] })"
+            @set="(o) => set({ regions: o })"
           />
         </div>
         <div class="flex flex-col gap-2">

@@ -4,18 +4,21 @@
  * placeholder for none, an option's or a preset's name, else "3 stats") opening a DropdownMenu panel of checkboxes
  * (CheckBox): All (checked when none is picked; picks none), the presets (e.g. Offense, Survival: checked when the
  * pick is exactly theirs; selecting one picks just those), a divider, then the options under their groups' headings.
- * Nothing picked means everything shows, as in ChipFilter.
+ * Nothing picked means everything shows, as in ChipFilter. With a mouse, an option's row shows **Only** at its right
+ * while hovered (and, while the keyboard is in use, while its row has focus, so Tab reaches it), as Google Flights' airline filter does:
+ * selecting it picks just that option (set([key])). Not on touch, where nothing hovers.
  *   groups    [{ label, options }] (option keys)
  *   picked    the picked keys
  *   presets   [{ name, label?, options }], as ChipFilter's
  *   labels    { key: text } (else the key)
  *   noun      what an option is, plural ("stats"), for the button's count
- * Emits toggle(key), clear() and set(keys) (a preset). Its border is the cards' colour (`line`), as the Collection
+ * Emits toggle(key), clear() and set(keys) (a preset, or an option's Only). Its border is the cards' colour (`line`), as the Collection
  * Tracker's other fields (its only user).
  */
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import DropdownMenu from './DropdownMenu.vue';
 import CheckBox from './CheckBox.vue';
+import { hasTouch } from '../../composables/media.js';
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -45,7 +48,14 @@ const act = (e, now, fn) => {
   e.target.checked = now;
   fn();
 };
-const ROW = 'flex cursor-pointer items-center gap-2.5 rounded-xs px-2 py-1.5 hover:bg-raised pointer-coarse:min-h-11';
+const ROW = 'group flex cursor-pointer items-center gap-2.5 rounded-xs px-2 py-1.5 hover:bg-raised pointer-coarse:min-h-11';
+// Only: hidden (and out of the tab order) until its row is hovered, or, while the keyboard is in use, until its row
+// has focus. A click on a box focuses it too, so with the mouse it follows the hover alone (else it stayed up after the
+// mouse moved on). (:focus-visible won't do: Chrome drops the focus as Tab moves it from the box to a button that only
+// shows while the box has it.)
+const keyboard = ref(false);
+const ONLY =
+  'invisible -my-1 ml-auto rounded-xs px-1.5 py-0.5 text-xs font-semibold text-muted group-hover:visible hover:bg-surface hover:text-ink';
 </script>
 
 <template>
@@ -68,7 +78,12 @@ const ROW = 'flex cursor-pointer items-center gap-2.5 rounded-xs px-2 py-1.5 hov
         />
       </button>
     </template>
-    <div class="-m-2 flex max-h-[min(24rem,60vh)] flex-col overflow-y-auto p-1" data-multi-select>
+    <div
+      class="-m-2 flex max-h-[min(24rem,60vh)] flex-col overflow-y-auto p-1"
+      data-multi-select
+      @pointerdown="keyboard = false"
+      @keydown="keyboard = true"
+    >
       <label :class="ROW">
         <CheckBox :checked="!picked.length" data-option="all" @change="act($event, !picked.length, () => emit('clear'))" />All
       </label>
@@ -80,6 +95,16 @@ const ROW = 'flex cursor-pointer items-center gap-2.5 rounded-xs px-2 py-1.5 hov
         <p v-if="groups.length > 1" class="eyebrow px-2 pt-2 pb-1">{{ g.label }}</p>
         <label v-for="o in g.options" :key="o" :class="ROW">
           <CheckBox :checked="picked.includes(o)" :data-option="o" @change="act($event, picked.includes(o), () => emit('toggle', o))" />{{ name(o) }}
+          <button
+            v-if="!hasTouch"
+            type="button"
+            :class="[ONLY, { 'group-focus-within:visible': keyboard }]"
+            :aria-label="`Only ${name(o)}`"
+            :data-only="o"
+            @click.prevent="emit('set', [o])"
+          >
+            Only
+          </button>
         </label>
       </template>
     </div>
