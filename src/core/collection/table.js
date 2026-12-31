@@ -243,12 +243,13 @@ export function pageList(page, pages, around = 2) {
 
 /**
  * How much of the collection is collected: per relic series (in page order, grouped by region; relics from no relic
- * series last, as Event under Other), per rarity, and overall. Counts every relic, whatever the filters, but only in
+ * series last, as Event under Other), per element (in ELEMENTS order, with the same counts per rarity), per rarity,
+ * and overall. Counts every relic, whatever the filters, but only in
  * the relic series `released` says the server has unlocked (Server progress); relics from no relic series always count.
  * @param {StarRow[]} rows
  * @param {(id: string) => boolean} collected
  * @param {(seriesId: string) => boolean} [released]
- * @returns {{ qualities: string[], regions: RegionSummary[], byQuality: Record<string, Count>, all: Count }}
+ * @returns {{ qualities: string[], regions: RegionSummary[], elements: SeriesSummary[], byQuality: Record<string, Count>, all: Count }}
  */
 export function collectionSummary(rows, collected, released = () => true) {
   const count = () => ({ have: 0, total: 0 });
@@ -257,6 +258,7 @@ export function collectionSummary(rows, collected, released = () => true) {
     if (on) c.have++;
   };
   const regions = new Map();
+  const elements = new Map(ELEMENTS.map((e) => [e, { id: e, name: e, byQuality: {}, all: count() }]));
   const byQuality = {};
   const all = count();
   const sorted = rows.filter((r) => isReleased(r, released)).sort((a, b) => a.regionOrder - b.regionOrder || a.seriesOrder - b.seriesOrder);
@@ -271,6 +273,11 @@ export function collectionSummary(rows, collected, released = () => true) {
     add((series.byQuality[q] ??= count()), on);
     add(series.all, on);
     add(region.all, on);
+    const element = elements.get(r.relic.element);
+    if (element) {
+      add((element.byQuality[q] ??= count()), on);
+      add(element.all, on);
+    }
     add((byQuality[q] ??= count()), on);
     add(all, on);
   }
@@ -278,6 +285,7 @@ export function collectionSummary(rows, collected, released = () => true) {
     // Divine has a column of its own nowhere: its two relics are event ones, counted in Other's All.
     qualities: STAR_QUALITIES.filter((q) => byQuality[q] && q !== 'Divine'),
     regions: [...regions.values()].map((g) => ({ ...g, series: [...g.series.values()] })),
+    elements: [...elements.values()].filter((e) => e.all.total),
     byQuality,
     all,
   };

@@ -40,7 +40,9 @@
   --color-ground: light-dark(oklch(0.951 var(--chroma-neutral) var(--hue-neutral)), oklch(0.196 var(--chroma-neutral) var(--hue-neutral))); /* page background */
   --color-surface: light-dark(oklch(0.992 var(--chroma-neutral) var(--hue-neutral)), oklch(0.232 var(--chroma-neutral) var(--hue-neutral))); /* cards, header */
   --color-raised: light-dark(oklch(0.957 var(--chroma-neutral) var(--hue-neutral)), oklch(0.268 var(--chroma-neutral) var(--hue-neutral))); /* hover, insets */
-  --color-row-hover: color-mix(in oklab, var(--color-raised) 60%, var(--color-surface)); /* a table row or fold header under the pointer (solid, for sticky cells) */
+  --color-row-stripe: color-mix(in oklab, var(--color-raised) 40%, var(--color-surface)); /* every other table row (zebra, in place of divider lines) */
+  --color-row-hover: color-mix(in oklab, var(--color-raised) 85%, var(--color-surface)); /* a table row or fold header under the pointer (solid, for sticky cells; clearly more than a stripe) */
+  --color-ctl-hover: color-mix(in oklab, var(--color-ink) 9%, transparent); /* a borderless control under the pointer (see-through: lifts any background, a little lighter in dark, darker in light) */
   --color-line: light-dark(oklch(0.883 var(--chroma-neutral) var(--hue-neutral)), oklch(0.325 var(--chroma-neutral) var(--hue-neutral))); /* borders */
   --color-line-strong: light-dark(oklch(0.62 var(--chroma-neutral) var(--hue-neutral)), oklch(0.56 var(--chroma-neutral) var(--hue-neutral))); /* control borders: at least 3:1 on surface and raised (WCAG 1.4.11) */
   /* Frosted glass over a blur: mutes what's behind so the text on it stays readable. */
@@ -55,6 +57,8 @@
   );
   --color-shadow: light-dark(oklch(0.25 var(--chroma-neutral) var(--hue-neutral) / 0.07), oklch(0 0 0 / 0.45));
   /* The slightly darker page under "Not yet unlocked" (regions the server hasn't reached). */
+  /* A sunken well's shade (--inset-shadow-well): stronger than a card's in light mode, where that one barely shows inside. */
+  --color-well-shadow: light-dark(oklch(0.25 var(--chroma-neutral) var(--hue-neutral) / 0.13), oklch(0 0 0 / 0.3));
   --color-locked: color-mix(in oklab, var(--color-scrim) 30%, transparent);
 
   /* Text */
@@ -94,6 +98,10 @@
   --color-epic: light-dark(#8a4fc4, #b98ae6);
 
   --shadow-card: 0 1px 2px var(--color-shadow), 0 4px 14px var(--color-shadow);
+  /* A well sunk into the page, such as a table row's details: a soft shade under its top edge, fainter at its bottom. */
+  --inset-shadow-well:
+    inset 0 6px 12px -4px var(--color-well-shadow),
+    inset 0 -4px 8px -4px var(--color-well-shadow);
   /* Sharp corners: cards, popovers and modals (rounded-card); buttons, inputs and segments (rounded-ctl). */
   --radius-card: 6px;
   --radius-ctl: 4px;

@@ -69,19 +69,26 @@ export const propName = (catalog, prop) => catalog.props[prop]?.name ?? prop;
 /** Whether a property is a percentage (stored ×100). */
 export const isPct = (catalog, prop) => !!catalog.props[prop]?.pct;
 
-/** A value in the game's units as shown: "5%" (one or two decimals, as needed) or "188,213". */
-export function formatValue(catalog, prop, v) {
+// Flat values abbreviated: to three significant figures, in K (thousands) and M (millions): 188K, 1.88M; under
+// 1,000 as is.
+const SHORT = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 });
+
+/**
+ * A value in the game's units as shown: "5%" (one or two decimals, as needed) or "188,213"; with `short`, a flat value
+ * is abbreviated ("188K", "1.88M"), a percentage left as it is.
+ */
+export function formatValue(catalog, prop, v, { short = false } = {}) {
   if (isPct(catalog, prop)) return `${+(v / 100).toFixed(2)}%`;
-  return Math.round(v).toLocaleString('en-US');
+  return short ? SHORT.format(Math.round(v)) : Math.round(v).toLocaleString('en-US');
 }
 
 /**
  * A conditional relic's condition in words, with its number filled in and what one trigger gives
  * ("For every +1 of weapon enhancement, ATK +1,250"), as the wiki shows it. Null for a relic without one.
  */
-export function conditionText(catalog, relic, per) {
+export function conditionText(catalog, relic, per, format = {}) {
   const t = relic.task;
   if (!t?.tpl) return null;
-  const gives = `${propName(catalog, relic.prop)} +${formatValue(catalog, relic.prop, per ?? 0)}`;
+  const gives = `${propName(catalog, relic.prop)} +${formatValue(catalog, relic.prop, per ?? 0, format)}`;
   return t.tpl.replace('{0}', String(t.per)).replace('{1}', gives).replace(/\{[23]\}/g, '').trim();
 }

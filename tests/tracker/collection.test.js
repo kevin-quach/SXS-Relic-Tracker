@@ -29,6 +29,7 @@ describe('relic values (core/collection/value.js), as the wiki works them out', 
     expect(relicValue(catalog, r, { ...L28, star: 0 })).toMatchObject({ base: 500, total: 500 });
     expect(formatValue(catalog, r.prop, relicValue(catalog, r, { ...L28, star: 5 }).total)).toBe('10%');
     expect(formatValue(catalog, r.prop, relicValue(catalog, r, { ...L28, star: 6 }).total)).toBe('20%');
+    expect(formatValue(catalog, r.prop, 1250, { short: true })).toBe('12.5%');
   });
 
   it('a flat stat relic, raised by the season bonus at its season level', () => {
@@ -38,6 +39,10 @@ describe('relic values (core/collection/value.js), as the wiki works them out', 
     // No season picked: the season level doesn't count.
     expect(relicValue(catalog, r, { level: 28, season: null, seasonLevel: 18 }).base).toBe(179251);
     expect(formatValue(catalog, r.prop, 179251)).toBe('179,251');
+    expect(formatValue(catalog, r.prop, 500000, { short: true })).toBe('500K');
+    expect(formatValue(catalog, r.prop, 179251, { short: true })).toBe('179K');
+    expect(formatValue(catalog, r.prop, 1884483, { short: true })).toBe('1.88M');
+    expect(formatValue(catalog, r.prop, 64, { short: true })).toBe('64');
   });
 
   it('a conditional relic counts every trigger up to its limit, rounding per trigger down', () => {
@@ -120,6 +125,14 @@ describe('the star table (core/collection/table.js)', () => {
     const syl = series.find((s) => s.id === 'syl');
     expect(syl.byQuality.Mythic.have).toBe(1);
     expect(sum.byQuality.Mythic.have).toBe(2);
+  });
+
+  it('sums the collection per element too, in element order, every relic counted once', () => {
+    const sum = collectionSummary(rows, (id) => id === '61301');
+    expect(sum.elements.map((e) => e.id)).toEqual(['Light', 'Dark', 'Wind', 'Water', 'Fire']);
+    expect(sum.elements.reduce((n, e) => n + e.all.total, 0)).toBe(catalog.relics.length);
+    const el = rows.find((r) => r.id === '61301').relic.element;
+    expect(sum.elements.find((e) => e.id === el).all.have).toBe(1);
   });
 
   it('hides relics the server has not released, unless asked; event relics are always out', () => {

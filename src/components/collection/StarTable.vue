@@ -162,9 +162,10 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
       </div>
       <ul>
         <StarRow
-          v-for="row in rows"
+          v-for="(row, i) in rows"
           :key="row.id"
           card
+          :striped="i % 2 === 1"
           :row="row"
           :catalog="catalog"
           :levels="levels"
@@ -225,18 +226,19 @@ const flip = () => (sort.value = { ...sort.value, dir: sort.value.dir === 'asc' 
                 />
               </button>
             </th>
-            <th scope="col" class="w-12 py-1 pr-3"><span class="sr-only">Details</span></th>
+            <th scope="col" class="w-12 py-1 pr-2"><span class="sr-only">Details</span></th>
           </tr>
         </thead>
         <tbody>
           <StarRow
-            v-for="row in rows"
+            v-for="(row, i) in rows"
             :key="row.id"
+            :striped="i % 2 === 1"
             :row="row"
             :catalog="catalog"
             :levels="levels"
             :condensed="density === 'condensed'"
-            :open="open.has(row.id)"
+              :open="open.has(row.id)"
             :selected="selected.has(row.id)"
             :columns="shownKeys"
             @toggle="toggle(row.id)"
