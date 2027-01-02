@@ -51,4 +51,10 @@ describe('export codes', () => {
     expect(decode('RELIC.abc.def', data)).toBeNull();
     expect(decode(encode(data, sample()).replace('RELIC.', 'RELIC.x'), data)).toBeNull();
   });
+  it('carries stars of relics with no box (the Collection Tracker), dropping a relic that has one', () => {
+    const state = { ...sample(), r: { 61405: 6, 61001: 0 } };
+    expect(decode(encode(data, state), data).state.r).toEqual({ 61405: 6, 61001: 0 });
+    // 61301 has a box (syl-m-cr-0): its stars live there.
+    expect(decode(encode(data, { ...sample(), r: { 61301: 2 } }), data).state.r).toEqual({});
+  });
 });

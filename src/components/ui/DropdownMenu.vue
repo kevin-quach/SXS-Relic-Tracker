@@ -3,8 +3,10 @@
  * A button that opens a small panel of options under (or beside) it, e.g. the Filter menu. The trigger slot gets
  * { open, toggle, attrs }: bind `attrs` to the button (aria-expanded, aria-controls) and call `toggle` on click.
  * The panel closes on a click outside, on Escape (focus goes back to the button) or when focus leaves it.
- *   placement: "bottom" (under the button, left-aligned; default), "top" (above, centred) or "right" (beside it)
+ *   placement: "bottom" (under the button, left-aligned; default), "bottom-end" (under it, right-aligned: a button at
+ *              the right edge), "top" (above, centred) or "right" (beside it)
  *   wide: twice as wide (36rem), for a panel laid out in two columns (the Filter menu)
+ *   fit: as wide as the button (at least 14rem), for a select-like button (MultiSelect)
  */
 import { computed, ref } from 'vue';
 import FadeTransition from './FadeTransition.vue';
@@ -15,6 +17,7 @@ const props = defineProps({
   label: { type: String, required: true }, // the panel's accessible name
   placement: { type: String, default: 'bottom' },
   wide: { type: Boolean, default: false },
+  fit: { type: Boolean, default: false },
 });
 
 const root = ref(null);
@@ -36,6 +39,7 @@ const onFocusOut = (e) => e.relatedTarget && !root.value?.contains(e.relatedTarg
 const attrs = computed(() => ({ 'aria-expanded': String(open.value), 'aria-controls': props.id, 'aria-haspopup': 'true' }));
 const PLACEMENT = {
   bottom: 'top-full left-0 mt-2',
+  'bottom-end': 'top-full right-0 mt-2',
   top: 'bottom-full left-1/2 mb-3 -translate-x-1/2',
   right: 'top-1/2 left-full ml-3 -translate-y-1/2',
 };
@@ -52,7 +56,7 @@ const PLACEMENT = {
         :aria-label="label"
         data-dropdown
         class="absolute z-40 max-w-[calc(100vw-16px)] rounded-card border border-line bg-surface p-4 text-left font-sans text-sm font-normal tracking-normal text-ink normal-case shadow-card"
-        :class="[PLACEMENT[placement], wide ? 'w-[36rem]' : 'w-72']"
+        :class="[PLACEMENT[placement], fit ? 'w-full min-w-56' : wide ? 'w-[36rem]' : 'w-72']"
       >
         <slot :close="close" />
       </div>
