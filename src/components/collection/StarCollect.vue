@@ -3,7 +3,7 @@
  * A relic's collect toggle in the Collection Tracker's Relic column: its icon and its name, in its rarity's colour.
  * Selecting it collects the relic (at 0★) or takes it back. No border and no fill (a fill read as the row being
  * highlighted or selected): the state shows as colour against grey, as a game's collection does, with a check after the
- * name (inline, so it follows the last word when the name wraps): collected, the icon in colour on its rarity's glow, the name bold in its rarity's colour and a green check;
+ * name (inline, so it follows the last word when the name wraps): collected, the icon in colour on its rarity's glow, the name in its rarity's colour (same weight either way) and a green check;
  * uncollected, the icon greyed out and the name in muted grey. Under the pointer its background brightens a little
  * (`--color-ctl-hover`, see-through, so it works on any row's background). Screen readers hear "Collected: <name>" or
  * "Uncollected: <name>".
@@ -76,20 +76,20 @@ const layout = computed(() => {
     </span>
     <span
       v-if="stacked"
-      class="flex items-center gap-1 text-xs whitespace-nowrap"
-      :class="collected ? 'font-semibold text-ink' : 'text-muted'"
+      class="flex items-center gap-1 text-xs whitespace-nowrap transition"
+      :class="collected ? 'text-ink' : 'text-muted'"
       aria-hidden="true"
     >
       {{ collected ? 'Collected' : 'Uncollected' }}<FaIcon v-if="collected" icon="check" class="text-good" />
     </span>
     <span
       v-else
-      class="flex min-w-0 items-center"
-      :class="[nameText, collected ? 'font-semibold' : 'text-muted']"
+      class="flex min-w-0 items-center transition"
+      :class="[nameText, { 'text-muted': !collected }]"
       aria-hidden="true"
       data-collect-name
     >
-      <span :class="condensed ? 'truncate' : 'line-clamp-2'" :style="collected ? nameColor(relic.quality) : undefined">{{ nameParts.head
+      <span class="transition" :class="condensed ? 'truncate' : 'line-clamp-2'" :style="collected ? nameColor(relic.quality) : undefined">{{ nameParts.head
         }}<span class="whitespace-nowrap">{{ nameParts.last
           }}<FaIcon v-if="collected" icon="check" class="ml-1.5 text-good" data-collect-check /></span></span>
     </span>
